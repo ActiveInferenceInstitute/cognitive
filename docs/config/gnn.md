@@ -31,7 +31,7 @@ together, so editing one side alone fails the suite.
 The upstream parser revision is pinned. The declaration is checked with the
 revision recorded in the canonical **`gnn-importer-pin/v1`** declaration,
 [`specs/gnn-pin.json`](../../specs/gnn-pin.json) — GNN tag **`v5.2.0`**,
-commit `a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749` — never with a live checkout,
+commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` — never with a live checkout,
 and the recorded parser and validator files are digest-verified before use.
 
 ## Files
