@@ -9,7 +9,7 @@ The single canonical importer pin is [`specs/gnn-pin.json`](../specs/gnn-pin.jso
 with schema **`gnn-importer-pin/v1`**, repository
 `https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation`,
 tag **`v5.2.0`**, and commit
-**`a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749`**. It also records the SHA-256
+**`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`**. It also records the SHA-256
 of each parser file. The job checks that the tag still peels to the pinned
 commit, provisions that commit, and verifies parser digests before trusting
 its verdict. The JSON is the declaration consumed by tooling; this page is a
