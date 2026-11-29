@@ -30,8 +30,8 @@ together, so editing one side alone fails the suite.
 
 The upstream parser revision is pinned. The declaration is checked with the
 revision recorded in the canonical **`gnn-importer-pin/v1`** declaration,
-[`specs/gnn-pin.json`](../../specs/gnn-pin.json) — GNN tag **`v5.2.0`**,
-commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` — never with a live checkout,
+[`specs/gnn-pin.json`](../../specs/gnn-pin.json) — GNN tag **`v5.2.1`**,
+commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca` — never with a live checkout,
 and the recorded parser and validator files are digest-verified before use.
 
 ## Files
@@ -74,8 +74,8 @@ here.
 ## Adoption context
 
 The patterns and pin discipline this adoption follows are documented upstream in
-the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v5.2.0/docs/gnn/integration/downstream_adoption.md)
-(at the pinned `v5.2.0` revision). This repository uses **pattern D, structure-only declaration**, with
+the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v5.2.1/docs/gnn/integration/downstream_adoption.md)
+(at the pinned `v5.2.1` revision). This repository uses **pattern D, structure-only declaration**, with
 the authored `A`, `B`, `C`, `D`, and `E` declared alongside the structure: the
 document states the model, the YAML remains the runtime configuration the factory
 loads, no runtime code reads the document, and a conformance test binds the two
