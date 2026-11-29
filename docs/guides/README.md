@@ -47,6 +47,9 @@ that illustrative classes or external environments are shipped by this package.
   catalog of available topical paths.
 - [`learning_paths/active_inference_learning_path.md`](learning_paths/active_inference_learning_path.md):
   the general Active Inference path.
+- [Work one observation and action](../config/gnn.md#work-one-observation-and-action):
+  a Bayesian update and action-conditioned prediction using the canonical
+  discrete model.
 
 ## Accuracy boundary
 
