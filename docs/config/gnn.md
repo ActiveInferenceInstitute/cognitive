@@ -114,7 +114,7 @@ runtime configuration together.
 ## Adoption context
 
 The patterns and pin discipline this adoption follows are documented upstream in
-the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v5.2.1/docs/gnn/integration/downstream_adoption.md)
+the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/docs/gnn/integration/downstream_adoption.md)
 (at the pinned `v5.2.1` revision). This repository uses **pattern D, structure-only declaration**, with
 the authored `A`, `B`, `C`, `D`, and `E` declared alongside the structure: the
 document states the model, the YAML remains the runtime configuration the factory
@@ -128,11 +128,11 @@ sibling repositories show the other directions:
 - [ActiveBlockference](https://github.com/ActiveInferenceInstitute/ActiveBlockference) —
   a discrete grid-world POMDP whose document is generated from the implementation.
 
-The language itself is specified in the
-[GNN syntax reference](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/gnn_syntax.md),
-and the exemplar corpus under `input/gnn_files/` in the GNN repository is read by
-the courses' [GNN syntax track](https://github.com/ActiveInferenceInstitute/courses)
-at the same pin.
+Use the [GNN syntax specification](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/docs/gnn/gnn_syntax.md)
+and [exemplar corpus](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/input/gnn_files)
+for this repository's pinned GNN v5.2.1. The [GNN Syntax Track](https://github.com/ActiveInferenceInstitute/courses/blob/8ca5dc1ca10ca894203e1d366230941f62bcd6c2/course_development/gnn/README.md)
+is a separate course. Its [pipeline lab](https://github.com/ActiveInferenceInstitute/courses/blob/8ca5dc1ca10ca894203e1d366230941f62bcd6c2/course_development/gnn/01_gnn_syntax/lab.md) uses the
+courses repository's GNN v5.3.0 pin.
 
 ## Commands
 
