@@ -71,6 +71,46 @@ The remaining dispatcher keys (`method`, `policy_type`, `learning_rate`,
 model parameters; they stay the configuration's business and are not declared
 here.
 
+## Work one observation and action
+
+Start with probability and statistics in the
+[[knowledge_base/learning_roadmap|learning roadmap]]. Find *Bayesian Inference*
+and *Generative Model* in the [[knowledge_base/glossary|glossary]], then locate
+the observation likelihood `A`, the prior `D`, and the action-specific
+transition `B` in the [declaration](../../specs/discrete_variational.gnn.md).
+
+First work out the posterior after observing `bright`. Multiply the `bright`
+row of `A` element by element by `D` in state order `dark, light`, then
+normalize. Use that posterior as the starting belief for a prediction after
+the `flip` action. Compute each next-state probability by weighting the
+previous-state probabilities with the matching row of the `flip` slice of `B`.
+
+Run the same steps through the installed model from the repository root:
+
+```bash
+uv run --locked --extra dev --python 3.12 python - <<'PY'
+from pathlib import Path
+
+import numpy as np
+from cognitive import ActiveInferenceFactory
+
+config = Path("code/tools/src/models/active_inference/config_examples/discrete_variational.yaml")
+model = ActiveInferenceFactory.create_from_yaml(config).model
+posterior = model.posterior(1, model.D)
+after_flip = model.predict_states(posterior, action=1)
+np.testing.assert_allclose(posterior, [0.10, 0.90])
+np.testing.assert_allclose(after_flip, [0.82, 0.18])
+print("Posterior after bright:", posterior)
+print("State prediction after flip:", after_flip)
+PY
+```
+
+The observation makes `light` more likely, and the specified `flip` action
+makes `dark` more likely at the next step. Compare the two distributions to
+see the difference between updating on evidence and predicting after an action.
+Run the [GNN gate](#commands) to check the declaration, pinned parser and
+runtime configuration together.
+
 ## Adoption context
 
 The patterns and pin discipline this adoption follows are documented upstream in
