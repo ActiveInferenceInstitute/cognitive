@@ -30,8 +30,8 @@ together, so editing one side alone fails the suite.
 
 The upstream parser revision is pinned. The declaration is checked with the
 revision recorded in the canonical **`gnn-importer-pin/v1`** declaration,
-[`specs/gnn-pin.json`](../../specs/gnn-pin.json) — GNN tag **`v5.2.1`**,
-commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca` — never with a live checkout,
+[`specs/gnn-pin.json`](../../specs/gnn-pin.json) — GNN tag **`v5.4.0`**,
+commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436` — never with a live checkout,
 and the recorded parser and validator files are digest-verified before use.
 
 ## Files
@@ -114,8 +114,8 @@ runtime configuration together.
 ## Adoption context
 
 The patterns and pin discipline this adoption follows are documented upstream in
-the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/docs/gnn/integration/downstream_adoption.md)
-(at the pinned `v5.2.1` revision). This repository uses **pattern D, structure-only declaration**, with
+the [GNN downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/docs/gnn/integration/downstream_adoption.md)
+(at the pinned `v5.4.0` revision). This repository uses **pattern D, structure-only declaration**, with
 the authored `A`, `B`, `C`, `D`, and `E` declared alongside the structure: the
 document states the model, the YAML remains the runtime configuration the factory
 loads, no runtime code reads the document, and a conformance test binds the two
@@ -128,9 +128,9 @@ sibling repositories show the other directions:
 - [ActiveBlockference](https://github.com/ActiveInferenceInstitute/ActiveBlockference) —
   a discrete grid-world POMDP whose document is generated from the implementation.
 
-Use the [GNN syntax specification](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/docs/gnn/gnn_syntax.md)
-and [exemplar corpus](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/input/gnn_files)
-for this repository's pinned GNN v5.2.1. The [GNN Syntax Track](https://github.com/ActiveInferenceInstitute/courses/blob/8ca5dc1ca10ca894203e1d366230941f62bcd6c2/course_development/gnn/README.md)
+Use the [GNN syntax specification](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/docs/gnn/gnn_syntax.md)
+and [exemplar corpus](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/input/gnn_files)
+for this repository's pinned GNN v5.4.0. The [GNN Syntax Track](https://github.com/ActiveInferenceInstitute/courses/blob/8ca5dc1ca10ca894203e1d366230941f62bcd6c2/course_development/gnn/README.md)
 is a separate course. Its [pipeline lab](https://github.com/ActiveInferenceInstitute/courses/blob/8ca5dc1ca10ca894203e1d366230941f62bcd6c2/course_development/gnn/01_gnn_syntax/lab.md) uses the
 courses repository's GNN v5.3.0 pin.
 
