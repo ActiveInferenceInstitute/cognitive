@@ -71,6 +71,7 @@ dispatcher = ActiveInferenceDispatcher(
 )
 state = ModelState(model.D.copy(), model.E.copy(), 1.0, 0.0, 0.0)
 beliefs = dispatcher.dispatch_belief_update(1, state)   # q(s) after observing o = 1
+state.beliefs = beliefs  # use the new posterior to evaluate actions
 policies = dispatcher.dispatch_policy_inference(state)  # distribution over actions
 assert np.isclose(beliefs.sum(), 1.0)
 assert np.isclose(policies.sum(), 1.0)

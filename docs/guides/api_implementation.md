@@ -28,6 +28,7 @@ dispatcher = ActiveInferenceDispatcher(
 )
 state = ModelState(model.D.copy(), model.E.copy(), 1.0, 0.0, 0.0)
 posterior = dispatcher.dispatch_belief_update(1, state)
+state.beliefs = posterior
 policy = dispatcher.dispatch_policy_inference(state)
 assert np.isclose(posterior.sum(), 1.0)
 assert np.isclose(policy.sum(), 1.0)
