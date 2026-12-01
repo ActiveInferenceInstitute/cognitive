@@ -1,12 +1,12 @@
 {
   "schema": "cognitive-gate-measurements/v1",
   "baseline_revision": "b903407a7bdf2600a53bd6007a3be04c4697b998",
-  "host": "Darwin 27.2.0 arm64",
+  "host": "Linux 6.18.44-fc-v1045 x86_64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "e7757fbeeb057c06ce23a4435f075faa9db86b7feae04818312d2a5a9ee7ae3a",
-    "uv.lock": "5313fac226307884d0ad3e04f35ea2ca5bd096698a0c9dfb52576df4ca26d255",
+    "uv.lock": "5934cf3d6f294c6c414693e7eb161cd58755b05a7bebdcdb39d013859f358a8f",
     ".github/workflows/quality.yml": "fb28628afd00687c27b723a20af7e92d514b897240c915c578bdd27242e053f8",
     "code/scripts/gate.py": "a8e3c6dadbae3e4497c528cf66775affccd30a7481ffeddb28ef0c0614b98996",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
@@ -19,7 +19,7 @@
   },
   "before": {
     "lint": {
-      "seconds": 0.23,
+      "seconds": 0.153,
       "exit_code": 0,
       "commands": [
         [
@@ -47,7 +47,7 @@
       ]
     },
     "types": {
-      "seconds": 0.297,
+      "seconds": 0.142,
       "exit_code": 0,
       "commands": [
         [
@@ -61,7 +61,7 @@
       ]
     },
     "test": {
-      "seconds": 60.756,
+      "seconds": 6.712,
       "exit_code": 0,
       "commands": [
         [
@@ -82,7 +82,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.203,
+      "seconds": 0.108,
       "exit_code": 0,
       "commands": [
         [
@@ -110,7 +110,7 @@
       ]
     },
     "types": {
-      "seconds": 0.477,
+      "seconds": 0.111,
       "exit_code": 0,
       "commands": [
         [
@@ -124,7 +124,7 @@
       ]
     },
     "test": {
-      "seconds": 25.178,
+      "seconds": 6.53,
       "exit_code": 0,
       "commands": [
         [
@@ -144,6 +144,7 @@
     }
   },
   "notes": [
-    "Both phases measure lint, type checking, and the focused core tests. Full-suite and documentation validation are recorded separately."
+    "Both phases measure lint, type checking, and the focused core tests. Full-suite and documentation validation are recorded separately.",
+    "Both phases were measured serially on one host after a warm-up run of each arm; the after phase is source `cc05b6e725cb78bae48bb8afa8714732c7b6068d`."
   ]
 }
