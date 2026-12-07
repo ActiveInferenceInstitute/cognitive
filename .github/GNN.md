@@ -8,8 +8,8 @@ upstream parser needs its own interpreter.
 The single canonical importer pin is [`specs/gnn-pin.json`](../specs/gnn-pin.json),
 with schema **`gnn-importer-pin/v1`**, repository
 `https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation`,
-tag **`v5.4.0`**, and commit
-**`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`**. It also records the SHA-256
+tag **`v6.0.0`**, and commit
+**`574a43ed25670d52e1e6c0a8418ab25cb2f47041`**. It also records the SHA-256
 of each parser file. The job checks that the tag still peels to the pinned
 commit, provisions that commit, and verifies parser digests before trusting
 its verdict. The JSON is the declaration consumed by tooling; this page is a
