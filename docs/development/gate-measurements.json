@@ -1,12 +1,12 @@
 {
   "schema": "cognitive-gate-measurements/v1",
   "baseline_revision": "b903407a7bdf2600a53bd6007a3be04c4697b998",
-  "host": "Linux 6.18.44-fc-v1045 x86_64",
+  "host": "Linux 7.3.6-11-omarchy x86_64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "e7757fbeeb057c06ce23a4435f075faa9db86b7feae04818312d2a5a9ee7ae3a",
-    "uv.lock": "5934cf3d6f294c6c414693e7eb161cd58755b05a7bebdcdb39d013859f358a8f",
+    "uv.lock": "69f9c59091cd468363aacb6020bec4658a3f8e1166b03a60a91917ed6929043a",
     ".github/workflows/quality.yml": "fb28628afd00687c27b723a20af7e92d514b897240c915c578bdd27242e053f8",
     "code/scripts/gate.py": "a8e3c6dadbae3e4497c528cf66775affccd30a7481ffeddb28ef0c0614b98996",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
@@ -47,7 +47,7 @@
       ]
     },
     "types": {
-      "seconds": 0.142,
+      "seconds": 0.176,
       "exit_code": 0,
       "commands": [
         [
@@ -61,7 +61,7 @@
       ]
     },
     "test": {
-      "seconds": 6.712,
+      "seconds": 9.945,
       "exit_code": 0,
       "commands": [
         [
@@ -82,7 +82,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.108,
+      "seconds": 0.165,
       "exit_code": 0,
       "commands": [
         [
@@ -110,7 +110,7 @@
       ]
     },
     "types": {
-      "seconds": 0.111,
+      "seconds": 0.261,
       "exit_code": 0,
       "commands": [
         [
@@ -124,7 +124,7 @@
       ]
     },
     "test": {
-      "seconds": 6.53,
+      "seconds": 10.431,
       "exit_code": 0,
       "commands": [
         [
@@ -145,6 +145,6 @@
   },
   "notes": [
     "Both phases measure lint, type checking, and the focused core tests. Full-suite and documentation validation are recorded separately.",
-    "Both phases were measured serially on one host after a warm-up run of each arm; the after phase is source `cc05b6e725cb78bae48bb8afa8714732c7b6068d`."
+    "Both phases were measured serially on one host after a warm-up run of each arm; the after phase is source `ea57aedbf5a93e5889a2df357e66c3abb29166b7`. The host was shared with other workloads, so durations are noisy."
   ]
 }
