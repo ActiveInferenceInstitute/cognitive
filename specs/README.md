@@ -9,8 +9,8 @@ updated: 2026-11-03
 
 - [`discrete_variational.gnn.md`](discrete_variational.gnn.md) — the GNN
   declaration of the canonical discrete model.
-- [`gnn-pin.json`](gnn-pin.json) — the upstream repository, tag (`v5.4.0`),
-  commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`, and the SHA-256 digests of the
+- [`gnn-pin.json`](gnn-pin.json) — the upstream repository, tag (`v6.0.0`),
+  commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, and the SHA-256 digests of the
   parser and validator files used by conformance.
 
 Validate with `python -m scripts.validate_gnn_spec --gnn-runtime <python>
