@@ -56,9 +56,23 @@ the original source; the repository previously had no named fast arm. The
 generated report retains command selections and exit codes. Single samples
 do not establish a universal speedup.
 
-The docs arm runs `docs_index.py --check` and `gate_evidence.py --check` to
-check generated navigation and measured-evidence freshness without rewriting
-them.
+The docs arm runs `docs_index.py --check` to check generated navigation
+without rewriting it. It does not check the measured gate evidence: a
+Dependabot `uv.lock` bump or a gate-script edit must not fail everyday docs
+runs.
+
+The `evidence` arm is the release-time check. Run it before tagging a release:
+
+```bash
+./run.sh evidence
+```
+
+It runs `gate_evidence.py --check` and fails, naming each changed gate source,
+until the measurements are re-recorded with `gate_evidence.py --refresh` (see
+below). Any change to a bound source (`uv.lock`, `pyproject.toml`, `run.sh`,
+the quality workflow or a gate script) makes the evidence stale by design.
+Hosted Actions is currently unavailable for the organization, so this release
+check is local.
 
 ### Provisioned tools
 

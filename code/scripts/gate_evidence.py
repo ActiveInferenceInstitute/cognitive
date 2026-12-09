@@ -142,11 +142,19 @@ def main(argv: list[str] | None = None) -> int:
         DOCUMENT.write_text(render(data))
         return 0
     data = json.loads(DATA.read_text())
-    if data["sources"] != source_hashes() or DOCUMENT.read_text() != render(data):
+    current = source_hashes()
+    changed = sorted(
+        name
+        for name in set(data["sources"]) | set(current)
+        if data["sources"].get(name) != current.get(name)
+    )
+    if changed or DOCUMENT.read_text() != render(data):
         print(
             "Gate evidence is stale: refresh from the preserved measurement records.",
             file=sys.stderr,
         )
+        for name in changed:
+            print(f"  changed gate source: {name}", file=sys.stderr)
         return 1
     print("Gate measurements match recorded evidence and source bindings.")
     return 0

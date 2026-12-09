@@ -66,6 +66,7 @@ Run from the repository root through the shared entry point:
 ./run.sh test            # selected core-model tests only; no coverage
 ./run.sh test-full       # whole suite with branch coverage
 ./run.sh docs            # documentation, generated freshness, and OKN checks
+./run.sh evidence        # release-time check of the recorded gate measurements
 ./run.sh gnn             # validator + conformance; pinned runtime required
 ./run.sh manuscript      # no-render + HTML; --pdf adds PDF
 ```

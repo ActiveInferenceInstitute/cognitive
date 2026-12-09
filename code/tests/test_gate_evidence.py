@@ -148,3 +148,31 @@ def test_provision_preserves_existing_non_venv_directory(tmp_path: Path) -> None
     with pytest.raises(ValueError, match="existing non-venv"):
         gate.provision(tmp_path / "bin/python")
     assert original.read_bytes() == b"unrelated original bytes"
+
+
+def test_docs_arm_leaves_evidence_to_the_release_arm(tmp_path: Path) -> None:
+    docs = gate.commands("docs", tmp_path / "python", tmp_path / "out", False)
+    assert not any("code/scripts/gate_evidence.py" in command for command in docs)
+    evidence = gate.commands("evidence", tmp_path / "python", tmp_path / "out", False)
+    assert evidence == [[gate.PYTHON, "code/scripts/gate_evidence.py", "--check"]]
+
+
+def test_stale_evidence_names_the_changed_source(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with chdir(tmp_path):
+        for name in gate_evidence.SOURCES:
+            target = Path(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("source bytes\n")
+        gate_evidence.DATA.parent.mkdir(parents=True, exist_ok=True)
+        before = Path("before.json")
+        before.write_text(json.dumps({"test": {"seconds": 1.0, "exit_code": 0, "commands": []}}))
+        refresh = ["--refresh", "--before", str(before), "--baseline-revision", "b" * 40]
+        assert gate_evidence.main(refresh) == 0
+        Path("uv.lock").write_text("bumped lock\n")
+        capsys.readouterr()
+        assert gate_evidence.main(["--check"]) == 1
+        error = capsys.readouterr().err
+        assert "changed gate source: uv.lock" in error
+        assert "run.sh" not in error
