@@ -95,8 +95,9 @@ It invokes the locked Python development environment through root `run.sh`.
 `validate_docs.py` covers frontmatter, quoted `semantic_relations` links,
 compile-checking of Python fences, package exports, term policy, wiki and
 Markdown links, knowledge-base catalogs, and manuscript references. The docs
-arm also checks the flat documentation index, gate-measurement evidence, OKN
-submission and quality reports, and semantic-review freshness. Heading-anchor
+arm also checks the flat documentation index, OKN submission and quality
+reports, and semantic-review freshness. The recorded gate-measurement evidence
+is checked at release time with `./run.sh evidence`. Heading-anchor
 mismatches remain advisory; unresolved extensionless concept links are
 reported separately by the wiki-link checker.
 

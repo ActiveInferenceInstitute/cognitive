@@ -88,8 +88,9 @@ From the repository root:
 The shared root entry point runs the locked Python development environment.
 The docs arm includes `validate_docs.py` (frontmatter, Python fences, public
 exports, term policy, wiki and Markdown links, knowledge-base catalogs,
-manuscript references), generated documentation-index and gate-evidence
-freshness, and OKN submission, quality, and semantic-review checks.
+manuscript references), generated documentation-index freshness, and OKN
+submission, quality, and semantic-review checks. The docs arm does not check
+the recorded gate evidence; `./run.sh evidence` is the release-time check.
 See `docs/development/README.md` for index/catalog regeneration and the other
 shared gate arms. Keep measured counts and timings in the generated
 `docs/development/gate-measurements.md`, sourced from its JSON evidence.
