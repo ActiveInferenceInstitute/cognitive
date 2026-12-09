@@ -65,8 +65,9 @@ history; this file is not a log. Remove an item when it is done.
   directly in a checkout whose environment lacks them stops at the import;
   `code/tests/test_docs_sync.py` also imports the installed `cognitive` package.
   The arm covers frontmatter, link and manuscript checks, the generated
-  documentation index, measured-gate evidence freshness, OKN submission and
-  quality checks, and semantic-review freshness.
+  documentation index, OKN submission and quality checks, and semantic-review
+  freshness. The recorded gate evidence is checked separately at release time
+  by `./run.sh evidence`.
 - **Manuscript toolchain.** `./run.sh manuscript` builds the no-render pipeline
   and HTML; `--pdf` adds the PDF. HTML needs Pandoc and `pandoc-crossref` on
   `PATH`, and the PDF also needs XeLaTeX. `cognitive-build-manuscript

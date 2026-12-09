@@ -385,8 +385,9 @@ for prerequisites and additional benchmark and mutation commands.
 `test-full` measures branch coverage across the configured source tree, not a
 chosen subset ([why](docs/tools/coverage_tools.md)). The docs arm includes
 frontmatter, links, Python fences, catalogs, public exports, term policy,
-manuscript references, documentation-index and gate-evidence freshness, and OKN
-submission, quality, and semantic-review checks.
+manuscript references, documentation-index freshness, and OKN submission,
+quality, and semantic-review checks. It does not check the recorded gate
+evidence; the `evidence` arm does that at release time.
 
 CI ([`quality.yml`](.github/workflows/quality.yml), described in
 [CI tools](docs/tools/ci_tools.md)) is manually dispatched. Its
