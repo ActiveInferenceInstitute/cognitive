@@ -35,12 +35,13 @@ COMMANDS = {
     "test-full": [[PYTHON, "-m", "pytest", "-q", "-p", "pytest_cov", "--cov"]],
     "docs": [
         [PYTHON, "code/scripts/docs_index.py", "--check"],
-        [PYTHON, "code/scripts/gate_evidence.py", "--check"],
         [PYTHON, "code/scripts/validate_docs.py", "--json"],
         [PYTHON, "-m", "scripts.export_rdf", "--check-submission"],
         [PYTHON, "-m", "scripts.export_rdf", "--quality-report"],
         [PYTHON, "-m", "scripts.semantic_review", "--root", ".", "--output", "docs/okn", "--check"],
     ],
+    # Release-time only: any lock bump or gate-source edit makes the evidence stale by design.
+    "evidence": [[PYTHON, "code/scripts/gate_evidence.py", "--check"]],
 }
 
 
