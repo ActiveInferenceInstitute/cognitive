@@ -14,6 +14,10 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Added
 
+- A release-time `./run.sh evidence` arm for the gate-measurement freshness check, which
+  now names each changed gate source. The `docs` arm no longer runs it, so a lock bump
+  or gate-script edit no longer fails everyday docs runs.
+
 - A genuine November 16 OKN join capture and separate assertion-path explanation
   bound to the current knowledge-base export. CI replays this capture; all historical
   captures and explanations remain unchanged. External labels do not validate science.

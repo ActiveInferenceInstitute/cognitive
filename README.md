@@ -369,7 +369,8 @@ Use the shared root entry point; bare `./run.sh` defaults to `test`:
 ./run.sh types            # mypy
 ./run.sh test             # selected core-model tests only; no coverage
 ./run.sh test-full        # entire suite with branch coverage
-./run.sh docs             # docs, index/evidence freshness, OKN checks
+./run.sh docs             # docs, index freshness, OKN checks
+./run.sh evidence         # release-time gate-evidence freshness check
 ./run.sh gnn              # validator + conformance; requires pinned runtime
 ./run.sh manuscript       # no-render pipeline + HTML; --pdf adds PDF
 ```
