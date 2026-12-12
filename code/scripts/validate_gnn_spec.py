@@ -114,16 +114,23 @@ def semantic_conformance(text: str | None = None) -> dict[str, Any]:
 
     dispatcher = ActiveInferenceFactory.create_from_yaml(configuration)
     model = dispatcher.model
+    # The document stacks action slices first. With two actions and two states
+    # the wrong permutation still has the expected shape.
+    order = parameters.get("b_tensor_order")
+    if order != "action_next_state_previous_state":
+        differences.append(
+            f"b_tensor_order declares {order!r}, expected action_next_state_previous_state"
+        )
     expected = {
         "A": model.A,
-        "B": np.stack([model.B[:, :, action] for action in range(model.num_actions)]),
+        "B": np.moveaxis(model.B, -1, 0),
         "C": model.C,
         "D": model.D,
         "E": model.E,
     }
     expected_dims = {
         "A": (model.num_observations, model.num_states),
-        "B": tuple(model.B.shape),
+        "B": (model.num_actions, model.num_states, model.num_states),
         "C": (model.num_observations,),
         "D": (model.num_states,),
         "E": (model.num_actions,),
