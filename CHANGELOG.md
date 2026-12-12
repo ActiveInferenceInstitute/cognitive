@@ -58,6 +58,9 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Fixed
 
+- Correct the GNN transition axis label and reject missing or stale labels
+  in semantic validation. The model probabilities and predictions are unchanged.
+
 - Align saved-state and simulation-test call layout with the locked formatter;
   computations and validation semantics are unchanged.
 
