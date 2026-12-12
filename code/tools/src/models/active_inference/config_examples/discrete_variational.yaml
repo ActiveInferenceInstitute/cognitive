@@ -12,6 +12,7 @@ generative_model:
   A:
     - [0.9, 0.1]
     - [0.1, 0.9]
+  # Runtime axes [next state, previous state, action]. GNN stores the action axis first.
   B:
     - [[1.0, 0.1], [0.0, 0.9]]
     - [[0.0, 0.9], [1.0, 0.1]]

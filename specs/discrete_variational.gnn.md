@@ -22,8 +22,8 @@ the runtime contract is `DiscreteGenerativeModel` in `generative_model.py` and
 
 - Two hidden states (dark, light) and two observations (dim, bright); `A` is the
   2x2 column-stochastic likelihood `A[o, s] = P(observation o | hidden state s)`.
-- `B` is the transition tensor `B[s_next, s_prev, a] = P(s_next | s_prev, a)`.
-  The declaration holds one 2x2 matrix per action index, matching what
+- The file stores `B[a, s_next, s_prev]`. The YAML runtime stores the same
+  probabilities as `B[s_next, s_prev, a]`. Each 2x2 matrix here matches what
   `DiscreteGenerativeModel` applies when it slices `B[:, :, action]`; action
   index 0 keeps the hidden state and index 1 flips it with probability 0.90.
 - `C` holds log preferences over observations (the agent prefers "bright"), `D`
@@ -101,7 +101,7 @@ Likelihood (every column sums to 1 over observations):
   A[o, s] = P(o | s)
 
 Transition (every column sums to 1 over next states, for each action):
-  B[s_next, s_prev, a] = P(s_next | s_prev, a)
+  B_file[a, s_next, s_prev] = B[s_next, s_prev, a] = P(s_next | s_prev, a)
 
 Hidden-state prediction before the next observation:
   q(s) = B[:, :, a] q(s_prev)
@@ -139,7 +139,7 @@ num_timesteps: 2
 state_labels: dark, light
 observation_labels: dim, bright
 action_labels: keep, flip
-b_tensor_order: next_state_previous_state_action
+b_tensor_order: action_next_state_previous_state
 canonical_config: code/tools/src/models/active_inference/config_examples/discrete_variational.yaml
 
 ## Footer

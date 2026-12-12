@@ -59,9 +59,13 @@ canonical configuration, and the conformance test compares:
 - the declared ontology annotation of every declared variable.
 
 `DiscreteGenerativeModel` reads its `B` array as `B[s_next, s_prev, a]` and
-applies `B[:, :, action]`. The declaration holds one 2x2 matrix per action index,
-so each declared matrix is exactly the slice the runtime applies: index 0 keeps
-the hidden state, index 1 flips it with probability 0.90. The pinned parser also
+applies `B[:, :, action]`. In the GNN file, `b_tensor_order` is
+`action_next_state_previous_state`. Moving the last axis of the YAML tensor
+to the front gives exactly the stored array. With two states and two actions,
+both shapes are `(2, 2, 2)`, so checking the shape alone misses a swapped label.
+For example, `B_file[1, 0, 0]` and `B[0, 0, 1]` both equal 0.10, the probability
+of remaining dark after a flip. Reading `B_file[0, 0, 1]` instead would give
+zero. The pinned parser also
 reports a valid but ambiguous orientation because each action slice is doubly
 stochastic. Conformance requires the reported orientation to be valid.
 
