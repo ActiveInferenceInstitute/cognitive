@@ -103,7 +103,28 @@ def test_declared_parameters_match_the_runtime_configuration():
     assert parameters["num_actions"] == str(model.num_actions)
     assert parameters["num_timesteps"] == str(dispatcher.config.temporal_horizon)
     assert gnn_spec.parse_time()["ModelTimeHorizon"] == str(dispatcher.config.temporal_horizon)
-    assert parameters["b_tensor_order"] == "next_state_previous_state_action"
+    assert parameters["b_tensor_order"] == "action_next_state_previous_state"
+
+
+@pytest.mark.parametrize("order", ["next_state_previous_state_action", ""])
+def test_transition_axis_metadata_cannot_drift_at_equal_dimensions(order):
+    line = "b_tensor_order: action_next_state_previous_state"
+    text = gnn_spec.read_spec_text().replace(line, f"b_tensor_order: {order}" if order else "")
+    assert np.array_equal(gnn_spec.declared_matrices(text)["B"], gnn_spec.declared_matrices()["B"])
+    report = semantic_conformance(text)
+    assert not report["ok"]
+    assert len(report["differences"]) == 1
+    assert "b_tensor_order" in report["differences"][0]
+
+
+def test_stored_action_axis_matches_the_runtime_prediction():
+    model = _dispatcher().model
+    stored = gnn_spec.declared_matrices()["B"]
+    belief = np.array([0.1, 0.9])
+    assert stored[1, 0, 0] == model.B[0, 0, 1] == 0.1
+    assert stored[0, 0, 1] == 0
+    for action in range(model.num_actions):
+        np.testing.assert_allclose(stored[action] @ belief, model.predict_states(belief, action))
 
 
 def test_ontology_annotations_cover_every_declared_variable():
