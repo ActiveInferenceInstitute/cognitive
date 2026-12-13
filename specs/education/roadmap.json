@@ -1,0 +1,485 @@
+{
+  "schema": "education-contract/v1",
+  "provenance": {
+    "repository": "ActiveInferenceInstitute/cognitive",
+    "generator": "uv run python -m scripts.export_education"
+  },
+  "units": [
+    {
+      "unit_id": "week-01",
+      "title": "Probability and Statistics",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement basic Bayesian updating"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Calculate information measures"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Statistical analysis of simple datasets"
+        }
+      ],
+      "glossary_terms": [
+        "cognitive.bayesian_inference",
+        "mathematics.information_theory"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-02",
+      "title": "Linear Algebra and Optimization",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement matrix operations"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Solve optimization problems"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Visualize high-dimensional spaces"
+        }
+      ],
+      "glossary_terms": [],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-03",
+      "title": "Neuroscience and Physiology",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Model basic neural circuits"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Simulate physiological feedback loops"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Analyze neural data patterns"
+        }
+      ],
+      "glossary_terms": [
+        "biology.homeostasis"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-04",
+      "title": "Evolutionary and Ecological Biology",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Simulate evolutionary processes"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Model predator-prey dynamics"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Analyze behavioral patterns"
+        }
+      ],
+      "glossary_terms": [],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-05",
+      "title": "Perception and Attention",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement attention models"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Build perceptual classifiers"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Model consciousness measures"
+        }
+      ],
+      "glossary_terms": [
+        "cognitive.perception",
+        "cognitive.consciousness"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-07",
+      "title": "Learning and Memory",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement learning algorithms"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Model memory consolidation"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Simulate synaptic plasticity"
+        }
+      ],
+      "glossary_terms": [
+        "cognitive.synaptic_plasticity"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-09",
+      "title": "Free Energy Principle",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "[[active_inference_implementation|Implement basic active inference agents]]"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Simulate perception-action cycles"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Model belief updating processes"
+        }
+      ],
+      "glossary_terms": [
+        "mathematics.free_energy_principle",
+        "cognitive.active_inference"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-11",
+      "title": "Predictive Processing",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement predictive coding models"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Build hierarchical inference systems"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Analyze neural prediction errors"
+        }
+      ],
+      "glossary_terms": [
+        "cognitive.hierarchical_inference"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-13",
+      "title": "Complex Systems Fundamentals",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Model system feedback loops"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Simulate emergent behaviors"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Analyze network structures"
+        }
+      ],
+      "glossary_terms": [
+        "systems.systems_theory",
+        "systems.emergence"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-15",
+      "title": "Adaptive and Evolutionary Systems",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement evolutionary algorithms"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Model adaptive systems"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Simulate coevolutionary processes"
+        }
+      ],
+      "glossary_terms": [
+        "systems.adaptive_systems"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-17",
+      "title": "Multi-Agent and Social Cognition",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "[[swarm_intelligence_implementation|Implement swarm algorithms]]"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Build multi-agent active inference systems"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Model social interaction dynamics"
+        }
+      ],
+      "glossary_terms": [
+        "cognitive.social_cognition"
+      ],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-19",
+      "title": "Neuroscience and Brain Models",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Implement neural active inference models"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Analyze brain connectivity data"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Model consciousness measures"
+        }
+      ],
+      "glossary_terms": [],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-21",
+      "title": "Cross-Domain Integration",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Build integrated cognitive models"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Compare different theoretical approaches"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Develop unified frameworks"
+        }
+      ],
+      "glossary_terms": [],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    },
+    {
+      "unit_id": "week-23",
+      "title": "Advanced Applications",
+      "objectives": [
+        {
+          "objective_id": "exercise-1",
+          "statement": "Develop clinical assessment tools"
+        },
+        {
+          "objective_id": "exercise-2",
+          "statement": "Design AI systems with active inference"
+        },
+        {
+          "objective_id": "exercise-3",
+          "statement": "Conduct original research projects"
+        }
+      ],
+      "glossary_terms": [],
+      "prerequisites": [],
+      "source_path": "knowledge_base/learning_roadmap.md"
+    }
+  ],
+  "prerequisite_edges": [
+    {
+      "from_unit": "week-01",
+      "to_unit": "week-02",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-02",
+      "to_unit": "week-03",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-03",
+      "to_unit": "week-04",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-04",
+      "to_unit": "week-05",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-05",
+      "to_unit": "week-07",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-07",
+      "to_unit": "week-09",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-09",
+      "to_unit": "week-11",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-11",
+      "to_unit": "week-13",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-13",
+      "to_unit": "week-15",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-15",
+      "to_unit": "week-17",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-17",
+      "to_unit": "week-19",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-19",
+      "to_unit": "week-21",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    },
+    {
+      "from_unit": "week-21",
+      "to_unit": "week-23",
+      "kind": "soft",
+      "rationale": "These blocks are consecutive in the suggested study schedule."
+    }
+  ],
+  "glossary": [
+    {
+      "term_id": "cognitive.bayesian_inference",
+      "term": "Bayesian Inference",
+      "definition": "Statistical method for updating beliefs about unknown quantities based on observed data using Bayes' theorem.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "mathematics.information_theory",
+      "term": "Information Theory",
+      "definition": "Mathematical study of quantification, storage, and communication of information.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "biology.homeostasis",
+      "term": "Homeostasis",
+      "definition": "Process by which biological systems maintain internal stability despite external changes.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.perception",
+      "term": "Perception",
+      "definition": "Process of recognizing and interpreting sensory information to understand the environment.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.consciousness",
+      "term": "Consciousness",
+      "definition": "State of being aware of and responsive to one's surroundings and internal states.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.synaptic_plasticity",
+      "term": "Synaptic Plasticity",
+      "definition": "Ability of synapses to strengthen or weaken over time, fundamental to learning and memory.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "mathematics.free_energy_principle",
+      "term": "Free Energy Principle",
+      "definition": "Principle that adaptive systems minimize variational free energy to maintain their organization.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.active_inference",
+      "term": "Active Inference",
+      "definition": "A theoretical framework proposing that all cognitive processes can be understood as inference on generative models of the world, where action is inference about preferred outcomes.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.hierarchical_inference",
+      "term": "Hierarchical Inference",
+      "definition": "Multi-level process of drawing conclusions, where higher levels provide context for lower-level processing.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "systems.systems_theory",
+      "term": "Systems Theory",
+      "definition": "Interdisciplinary study of systems in general, focusing on principles that apply to all types of systems.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "systems.emergence",
+      "term": "Emergence",
+      "definition": "Phenomenon where complex patterns and behaviors arise from simple rules and interactions.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "systems.adaptive_systems",
+      "term": "Adaptive Systems",
+      "definition": "Systems that can modify their behavior or structure in response to environmental changes to improve performance.",
+      "source": "knowledge_base/glossary.md"
+    },
+    {
+      "term_id": "cognitive.social_cognition",
+      "term": "Social Cognition",
+      "definition": "Cognitive processes involved in understanding and interacting with other individuals and social groups.",
+      "source": "knowledge_base/glossary.md"
+    }
+  ]
+}
