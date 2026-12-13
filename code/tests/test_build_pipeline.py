@@ -248,6 +248,9 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     )
     html = (output / "manuscript.html").read_text(encoding="utf-8")
     assert "<html" in html
+    assert '<meta name="author" content="Daniel Ari Friedman"' in html
+    assert "Active Inference Institute" in html
+    assert '<meta name="author" content="Active Inference Institute"' not in html
     # Unresolved cross-references and unhydrated variables must not survive.
     assert "{{" not in html
     assert "[@fig:" not in html
