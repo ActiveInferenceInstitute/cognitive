@@ -1,0 +1,37 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/cognitive",
+  "host_baseline": "af76a6ce64d826e532825631a1b0bd0dfdae5bd2",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-discrete-perception",
+    "aii-gaussian-perception"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/cognitive",
+    "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
+    "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md",
+    "direct_skills": [
+      "aii-discrete-perception",
+      "aii-gaussian-perception"
+    ],
+    "prerequisite_skills": [],
+    "routes": [
+      {
+        "route_id": "repo-934362023",
+        "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
+        "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md",
+        "runtime": null,
+        "skills": [
+          "aii-gaussian-perception",
+          "aii-discrete-perception"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
