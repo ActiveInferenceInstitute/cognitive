@@ -73,6 +73,11 @@ def _load_config(path: Path) -> dict[str, Any]:
         unknown_author = set(author).difference({"name", "affiliation", "corresponding"})
         if unknown_author:
             raise ValueError(f"Unknown author fields: {sorted(unknown_author)}")
+        for field in ("name", "affiliation"):
+            if field == "name" or field in author:
+                value = author.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"author {field} must be non-empty text")
     keywords = config["keywords"]
     if not isinstance(keywords, list) or not all(isinstance(item, str) for item in keywords):
         raise ValueError("keywords must be a list of strings")
@@ -466,6 +471,23 @@ def _latex_preamble(source: str) -> str:
     return "\n\n".join(blocks) + "\n"
 
 
+def _byline(authors: list[dict[str, Any]]) -> dict[str, Any]:
+    """Use literal Pandoc text so the affiliation cannot enter the author index."""
+    display = []
+    names = []
+    for author in authors:
+        name = {"t": "Str", "c": author["name"].strip()}
+        line = [name]
+        if "affiliation" in author:
+            line.extend([{"t": "LineBreak"}, {"t": "Str", "c": author["affiliation"].strip()}])
+        display.append({"t": "MetaInlines", "c": line})
+        names.append({"t": "MetaInlines", "c": [name]})
+    return {
+        "author": {"t": "MetaList", "c": display},
+        "author-meta": {"t": "MetaList", "c": names},
+    }
+
+
 def _render(
     output: Path,
     combined: Path,
@@ -494,6 +516,7 @@ def _render(
         subprocess.run(preprocess, check=True, cwd=output)
         crossref_document = json.loads(crossref_json.read_text(encoding="utf-8"))
         _strip_crossref_caption_prefix(crossref_document)
+        crossref_document["meta"].update(_byline(config["authors"]))
         crossref_json.write_text(json.dumps(crossref_document), encoding="utf-8")
         common = [
             "pandoc",
