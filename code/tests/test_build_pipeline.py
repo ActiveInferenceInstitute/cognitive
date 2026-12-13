@@ -250,6 +250,9 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     assert "<html" in html
     assert '<meta name="author" content="Daniel Ari Friedman"' in html
     assert "Active Inference Institute" in html
+    assert 'src="cover.png"' in html
+    assert (output / "cover.png").read_bytes().startswith(b"\x89PNG")
+    assert "Observation and transition matrices" in html
     assert '<meta name="author" content="Active Inference Institute"' not in html
     # Unresolved cross-references and unhydrated variables must not survive.
     assert "{{" not in html

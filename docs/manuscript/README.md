@@ -1,5 +1,11 @@
 # Cognitive Active Inference manuscript
 
+## Reading the cover
+
+The [builder](../../code/scripts/build_manuscript.py) draws `cover.png` from the likelihood and transition tensors in [the experiment](config.yaml). Rows index observations in the left panel and next states in each action panel. Columns always index the current state. Action zero preserves it. Action one switches states with probability 0.9. The displayed matrix values are also present in the HTML image description.
+
+The cover precedes the abstract and stays outside the registry of numbered results. Keep it beside the HTML when copying a rendered edition.
+
 This directory is the publication source for the Cognitive Active Inference
 repository. It follows the numbered-section, configuration, bibliography,
 figure-registry, and cross-reference conventions used by the
