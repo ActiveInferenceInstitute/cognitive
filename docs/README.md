@@ -122,3 +122,11 @@ drift without writing.
 Code is MIT licensed under [`../LICENSE`](../LICENSE). Repository-owned knowledge-base
 content and graph exports are CC BY 4.0 under [`../LICENSE-KNOWLEDGE-BASE.md`](../LICENSE-KNOWLEDGE-BASE.md).
 Other documentation remains CC BY-NC-SA 4.0.
+
+## How should a discrete belief be compared with a continuous one?
+
+Select an observable common to both formulations in the
+[model methods](manuscript/02_methodology.md). Compare predicted probabilities for the
+same event using the [validation appendix](manuscript/09_appendix_validation.md). For a
+continuous model, integrate over the event before comparing with discrete probability
+mass.
