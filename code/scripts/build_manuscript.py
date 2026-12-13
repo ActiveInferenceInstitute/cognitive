@@ -488,6 +488,65 @@ def _byline(authors: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _illustrate_model(output: Path, config: dict[str, Any]) -> str:
+    """Draw the actual likelihood and action slices without changing the body figures."""
+    model = config["experiment"]["model"]
+    transition = np.asarray(model["B"], dtype=float)
+    panels = [("Observation A", np.asarray(model["A"], dtype=float))]
+    panels.extend((f"Action {i}", layer) for i, layer in enumerate(np.moveaxis(transition, 2, 0)))
+    figure = plt.figure(figsize=(11, 8), facecolor="#141414")
+    try:
+        figure.text(0.05, 0.90, "DISCRETE STATE SPACE", color="#ff7267", size=15, weight="bold")
+        figure.text(
+            0.05,
+            0.80,
+            "How a control changes the next state",
+            color="white",
+            size=29,
+            weight="bold",
+        )
+        for i, (title, matrix) in enumerate(panels):
+            width = 0.94 / len(panels)
+            ax = figure.add_axes((0.03 + i * width + 0.04, 0.30, width - 0.07, 0.39))
+            ax.imshow(matrix, cmap="gray", vmin=0, vmax=1)
+            ax.set_title(title, pad=12, color="white", size=17)
+            ax.set_xticks(range(matrix.shape[1]))
+            ax.set_yticks(range(matrix.shape[0]))
+            ax.tick_params(colors="white", labelsize=13)
+            for (row, column), value in np.ndenumerate(matrix):
+                ax.text(
+                    column,
+                    row,
+                    f"{value:.2f}",
+                    ha="center",
+                    va="center",
+                    color="white" if value < 0.5 else "black",
+                    size=16,
+                    weight="bold",
+                )
+        figure.text(
+            0.05,
+            0.17,
+            "Each column conditions on the current state.",
+            color="white",
+            size=19,
+            weight="bold",
+        )
+        figure.text(
+            0.05,
+            0.095,
+            "Rows index outcomes in A and next states in the action panels.",
+            color="white",
+            size=15,
+        )
+        figure.savefig(output / "cover.png", dpi=200)
+    finally:
+        plt.close(figure)
+    return "Observation and transition matrices with current states in columns. " + " ".join(
+        f"{name} rows {matrix.tolist()}." for name, matrix in panels
+    )
+
+
 def _render(
     output: Path,
     combined: Path,
@@ -517,6 +576,19 @@ def _render(
         crossref_document = json.loads(crossref_json.read_text(encoding="utf-8"))
         _strip_crossref_caption_prefix(crossref_document)
         crossref_document["meta"].update(_byline(config["authors"]))
+        description = _illustrate_model(output, config)
+        image = {
+            "t": "Image",
+            "c": [
+                ["", [], [["width", "100%"]]],
+                [{"t": "Str", "c": description}],
+                ["cover.png", ""],
+            ],
+        }
+        crossref_document["blocks"][:0] = [
+            {"t": "Para", "c": [image]},
+            {"t": "RawBlock", "c": ["latex", r"\clearpage"]},
+        ]
         crossref_json.write_text(json.dumps(crossref_document), encoding="utf-8")
         common = [
             "pandoc",
