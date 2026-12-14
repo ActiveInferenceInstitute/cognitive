@@ -13,3 +13,7 @@ The authored checks give the expected results below. Record any differences betw
 | Sensory precision 2, exact posterior | 1.333 | 0.577 | 0.000 |
 | Sensory precision 4, exact posterior | 1.600 | 0.447 | 0.000 |
 | Sensory precision 2, manual mean 1 | 1.000 | 0.577 | 0.167 |
+
+## Check whether inputs are variances or precisions
+
+With prior mean 0 and variance 4, observation 3 and variance 1, the precisions are 0.25 and 1. The posterior precision is 1.25, mean 2.4, and variance 0.8. Feeding the two variances into the precision slots reverses the intended weighting. Check the reported parameterization before comparing the inferred mean and variance.
