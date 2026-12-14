@@ -1,37 +1,37 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "548be297ed3a1ff3b7c0663e576ae3dec13f2e17",
   "host_repository": "ActiveInferenceInstitute/cognitive",
-  "host_baseline": "af76a6ce64d826e532825631a1b0bd0dfdae5bd2",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-discrete-perception",
     "aii-gaussian-perception"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/cognitive",
-    "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
-    "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md",
     "direct_skills": [
       "aii-discrete-perception",
       "aii-gaussian-perception"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/cognitive",
+    "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
     "routes": [
       {
-        "route_id": "repo-934362023",
+        "qualification": "reference",
         "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
-        "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md",
+        "route_id": "repo-934362023",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-gaussian-perception",
           "aii-discrete-perception"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
