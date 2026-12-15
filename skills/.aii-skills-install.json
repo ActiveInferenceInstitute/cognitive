@@ -3,13 +3,13 @@
   "skills": {
     "aii-discrete-perception": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "SKILL.md": "d50dd8d9209479f116a1d7292b8031c463913de94291093ec7337e4c085d90af",
-      "references/shaded-disc.md": "d4609003409759a414e4840681c8b8e24e27ab6e6128445a5f511b29603c055c"
+      "SKILL.md": "b4c8765023253c043cde05770b63ac293c10657d4fc0fca7fc4d65b9df7f3de8",
+      "references/shaded-disc.md": "bd12e9195beb9228a3be0e330ece5c28205edfc51c548dcf063f9e626af18714"
     },
     "aii-gaussian-perception": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "SKILL.md": "ac2cf6bf820e76d079f537873c21f6f7148422f91af13e915c4b6a723d1baf47",
-      "references/precision-fixture.md": "71e2c85af0798a02f9641e3d690a798dd95ff031fb312207f25a3edbbdb5897f"
+      "SKILL.md": "2ca4b8f8df3aa9ea5a8bcebc6fce8c855b00257d4c5b22a3ff8254574ea53941",
+      "references/precision-fixture.md": "899a4a40338ae673b5a6aea93fef2db408d933d7783eaa18531357035296a236"
     }
   },
   "target": "portable"

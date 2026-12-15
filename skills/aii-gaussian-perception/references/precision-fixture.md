@@ -17,3 +17,7 @@ The authored checks give the expected results below. Record any differences betw
 ## Check whether inputs are variances or precisions
 
 With prior mean 0 and variance 4, observation 3 and variance 1, the precisions are 0.25 and 1. The posterior precision is 1.25, mean 2.4, and variance 0.8. Feeding the two variances into the precision slots reverses the intended weighting. Check the reported parameterization before comparing the inferred mean and variance.
+
+## Change the units of the same likelihood declaration
+
+Represent the first sensory likelihood once with precision 2 and once with variance 1/2, following the interface's parameter convention in each calculation. With prior precision 1, the posterior precision is 3 in either parameterization. Treating the numeric value 2 as a variance would give posterior precision 3/2 and a different width. Compare the implied model parameters before comparing simulator output to the paper result.
