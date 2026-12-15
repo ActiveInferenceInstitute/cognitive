@@ -1,5 +1,5 @@
 {
-  "host_baseline": "548be297ed3a1ff3b7c0663e576ae3dec13f2e17",
+  "host_baseline": "568536bbc711540048052c9472d0a6ae3def15b7",
   "host_repository": "ActiveInferenceInstitute/cognitive",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -31,7 +31,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/docs/guides/agent_development.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
