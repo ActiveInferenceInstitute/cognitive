@@ -28,7 +28,7 @@ For each setting, record prior and observation values, both precisions, posterio
 
 ## First check
 
-Start with the fixture’s two sensory precision settings on the same observation. Record which mean is closer to the observation and which posterior is narrower. If the local lab is unavailable, compute the pair by hand and label the values as calculated from the authored fixture.
+For the two sensory precision settings in the reference, return the posterior means and standard deviations and state whether they were computed or observed. Repeat the first calculation using the reciprocal of the declared precision as a variance. If an implementation consumes variance, the two parameterizations should agree. If it consumes precision, passing the reciprocal changes the model.
 
 ## Choose a reference
 
