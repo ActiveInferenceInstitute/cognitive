@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/cognitive",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "pyproject.toml",
+    "CHANGELOG.md",
+    "docs/api/api_versioning.md",
+    "run.sh"
+  ],
+  "rationale": "The package changelog and public API compatibility policy use semantic versioning."
+}
