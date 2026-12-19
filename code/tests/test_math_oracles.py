@@ -9,10 +9,14 @@ this module exists to catch a result that is well-formed and wrong.
 
 from __future__ import annotations
 
+from dataclasses import replace
+from math import log
+
 import numpy as np
 import pytest
-from cognitive.models.active_inference.generative_model import DiscreteGenerativeModel
+from cognitive import DiscreteGenerativeModel, InferenceConfig
 from cognitive.models.matrices.matrix_ops import MatrixOps
+from cognitive.simulation import run_episode
 from cognitive.utils.matrix_utils import compute_entropy
 from cognitive.utils.matrix_utils import expected_free_energy as efe_from_matrices
 from Things.Continuous_Generic import ContinuousActiveInference
@@ -42,6 +46,120 @@ SHAPES = [(2, 2, 2), (3, 2, 2), (2, 3, 4), (4, 3, 2), (5, 4, 3)]
 def _entropy(distribution: np.ndarray) -> float:
     values = np.asarray(distribution, dtype=float)
     return float(-np.sum(np.where(values > 0, values * np.log(np.maximum(values, 1e-300)), 0.0)))
+
+
+def test_binary_objectives_separate_observations_predictions_and_preferences() -> None:
+    # Observe outcome 1 at a fixed state prior before scoring the next action.
+    likelihood = ((0.9, 0.3), (0.1, 0.7))
+    prior = (0.7, 0.3)
+    binary = range(2)
+    observed = 1
+    observed_joint = tuple(prior[s] * likelihood[observed][s] for s in binary)
+    evidence = sum(observed_joint)
+    posterior = tuple(mass / evidence for mass in observed_joint)
+    accuracy = sum(posterior[s] * log(likelihood[observed][s]) for s in binary)
+    complexity = sum(posterior[s] * log(posterior[s] / prior[s]) for s in binary)
+
+    transitions = np.stack([np.eye(2), np.fliplr(np.eye(2))], axis=2)
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    for preferences, best_action in [((0.75, 0.25), 1), ((0.25, 0.75), 0)]:
+        model = DiscreteGenerativeModel(
+            np.array(likelihood),
+            transitions,
+            np.log(preferences),
+            np.array(prior),
+            np.array([0.5, 0.5]),
+        )
+
+        # The observation is forced by a separate world, not by changing the
+        # agent's likelihood. An identity-only action holds the prior fixed.
+        observer = replace(model, B=transitions[:, :, :1], E=np.ones(1))
+        world = replace(observer, A=np.array([[0.0, 0.0], [1.0, 1.0]]))
+        episode = run_episode(observer, config, steps=1, seed=0, process=world)
+        assert episode.observations[0] == observed
+        assert episode.beliefs[1] == pytest.approx(posterior, abs=1e-9)
+        assert episode.accuracy[0] == pytest.approx(accuracy, abs=1e-9)
+        assert episode.complexity[0] == pytest.approx(complexity, abs=1e-9)
+        assert episode.free_energy[0] == pytest.approx(-log(evidence), abs=1e-9)
+
+        policy_scores = []
+        for action, predicted in enumerate((posterior, posterior[::-1])):
+            joint = {(o, s): likelihood[o][s] * predicted[s] for o in binary for s in binary}
+            outcomes = tuple(sum(joint[o, s] for s in binary) for o in binary)
+            risk = sum(outcomes[o] * log(outcomes[o] / preferences[o]) for o in binary)
+            ambiguity = gain = total = 0.0
+            for (o, s), mass in joint.items():
+                conditional = mass / outcomes[o]
+                ambiguity -= mass * log(likelihood[o][s])
+                gain += mass * log(conditional / predicted[s])
+                total += mass * log(predicted[s] / (preferences[o] * conditional))
+            assert model.expected_free_energy(episode.beliefs[1], action) == pytest.approx(
+                (total, risk, ambiguity, gain), abs=1e-9
+            )
+            score = model.evaluate_policy(episode.beliefs[1], (action,), discount_factor=1.0)
+            assert score == pytest.approx(total, abs=1e-9)
+            policy_scores.append(score)
+        assert policy_scores[best_action] < policy_scores[1 - best_action]
+
+
+def test_episode_vfe_floors_the_observed_likelihood() -> None:
+    rare_likelihood = 1e-15
+    model = DiscreteGenerativeModel(
+        A=np.array([[1.0 - rare_likelihood], [rare_likelihood]]),
+        B=np.ones((1, 1, 1)),
+        C=np.zeros(2),
+        D=np.ones(1),
+        E=np.ones(1),
+    )
+    world = replace(model, A=np.array([[0.0], [1.0]]))
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    episode = run_episode(model, config, steps=1, seed=0, process=world)
+
+    # With only one state the complexity vanishes; the exact VFE is 15 ln(10).
+    recorded_surprise = 12 * log(10.0)
+    assert episode.observations[0] == 1
+    assert episode.complexity[0] == 0.0
+    assert episode.accuracy[0] == pytest.approx(-recorded_surprise, abs=1e-12)
+    assert episode.free_energy[0] == pytest.approx(recorded_surprise, abs=1e-12)
+
+
+def test_episode_vfe_adds_epsilon_inside_the_kl_log_ratio() -> None:
+    rare_prior = 1e-15
+    identity = np.eye(2)
+    model = DiscreteGenerativeModel(
+        A=identity,
+        B=identity[:, :, None],
+        C=np.zeros(2),
+        D=np.array([1.0 - rare_prior, rare_prior]),
+        E=np.ones(1),
+    )
+    world = replace(model, D=np.array([0.0, 1.0]))
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    episode = run_episode(model, config, steps=1, seed=0, process=world)
+
+    # Observing state 1 collapses the posterior onto it, with zero inaccuracy.
+    # Only state 1 contributes to the KL; resolve the offset in the numerator too.
+    complexity = log((1.0 + 1e-12) / (rare_prior + 1e-12))
+    assert episode.beliefs[1] == pytest.approx([0.0, 1.0])
+    assert episode.accuracy[0] == 0.0
+    assert episode.complexity[0] == pytest.approx(complexity, abs=1e-13)
+    assert episode.free_energy[0] == pytest.approx(complexity, abs=1e-13)
+
+
+def test_efe_extreme_log_preference_uses_floored_risk() -> None:
+    identity = np.eye(2)
+    beliefs = np.array([0.0, 1.0])
+    model = DiscreteGenerativeModel(
+        identity, identity[:, :, None], np.array([0.0, -1000.0]), beliefs, np.ones(1)
+    )
+
+    # A certain outcome has zero ambiguity and information gain. Its exact
+    # log-preference cost is about 1000, but the softmax probability underflows.
+    floored_risk = log(1.0 + 1e12)
+    assert model.expected_free_energy(beliefs, 0) == pytest.approx(
+        (floored_risk, floored_risk, 0.0, 0.0)
+    )
+    assert efe_from_matrices(model.A, model.B, model.C, beliefs, 0) == pytest.approx(floored_risk)
 
 
 @pytest.mark.parametrize("shape", SHAPES)
