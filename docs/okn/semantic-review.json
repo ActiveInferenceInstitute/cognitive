@@ -33625,7 +33625,7 @@
           "\"2025-02-06\"^^<http://www.w3.org/2001/XMLSchema#date>"
         ],
         "http://purl.org/dc/terms/references": [
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/free_energy_principle/biology/neural_systems>",
+          "<https://purl.org/okn/frink/kg/cognitive-kb/page/free_energy_principle/mathematics/variational_free_energy>",
           "<https://purl.org/okn/frink/kg/cognitive-kb/page/mathematics/expected_free_energy>"
         ],
         "http://purl.org/dc/terms/source": [
@@ -33679,7 +33679,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "e3cb723197c7c97cfe56f8eaca481b5fb6d8fe48f6789db2b1f82a78cfc38686",
+      "source_sha256": "be0f420fd557647f56ec03cff3dc2986b8e7018ffc947484ac54118cceeab8d9",
       "source_type_terms": [
         "\"mathematical_concept\""
       ],
@@ -33930,7 +33930,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "7e21c0f8b4686459c80e4716bf8f7fe3837080092ce45db678b8a08eda76c33d",
+      "source_sha256": "2c2e14ddf054da1ff6e56e3cab77c075126f96a2d7f751da4b04073dec84745e",
       "source_type_terms": [
         "\"mathematical_concept\""
       ],
@@ -38073,12 +38073,8 @@
           "\"2024-03-20\"^^<http://www.w3.org/2001/XMLSchema#date>"
         ],
         "http://purl.org/dc/terms/references": [
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/cognitive/decision_making>",
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/cognitive/policy_evaluation>",
           "<https://purl.org/okn/frink/kg/cognitive-kb/page/free_energy_principle/mathematics/expected_free_energy>",
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/mathematics/action_selection>",
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/mathematics/active_sensing>",
-          "<https://purl.org/okn/frink/kg/cognitive-kb/page/mathematics/exploration_exploitation>",
+          "<https://purl.org/okn/frink/kg/cognitive-kb/page/free_energy_principle/mathematics/variational_free_energy>",
           "<https://purl.org/okn/frink/kg/cognitive-kb/page/mathematics/free_energy_principle>"
         ],
         "http://purl.org/dc/terms/source": [
@@ -38122,7 +38118,7 @@
         "title": "Expected Free Energy",
         "type": "mathematical_concept"
       },
-      "source_sha256": "c14b782dc680570682c9fa2e6a65a67e2256fa25c91bbc1cd97e3041350b60f5",
+      "source_sha256": "04521b1842340857aa26a24dd38c6345224237d9efb5b76545bf8162eadbd011",
       "source_type_terms": [
         "\"mathematical_concept\""
       ],
@@ -52311,7 +52307,7 @@
     }
   },
   "export_omissions": {
-    "links_outside_graph": 725,
+    "links_outside_graph": 723,
     "self_loops_dropped": 71,
     "unresolved_links": 0
   },
