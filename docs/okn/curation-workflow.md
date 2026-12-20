@@ -95,3 +95,106 @@ generation time or Git revision.
 See [[docs/okn/entity-model|Document and topic concept model]] and
 [[docs/okn/vocabulary|Export vocabulary]] for the authoritative role and
 relation policies.
+
+## Work through a review batch
+
+Run the following commands from the repository root in the locked development
+environment. The commands read the same RDF export and write JSON to stdout.
+They neither retrieve external definitions nor apply editorial decisions.
+
+```bash
+uv run --no-sync python -m scripts.curation_queue --check
+uv run --no-sync python -m scripts.curation_queue relations --batch 1
+uv run --no-sync python -m scripts.curation_queue alignments --batch 1
+```
+
+Each report shows `batch_sizes` and `progress` across the whole queue.
+Only `records` is filtered by `--batch`. Each record has a stable `id`,
+a SHA-256 `version` of its evidence, source paths and byte digests, and a
+`decision` that stays null until a reviewer records a disposition. Compare
+the recorded bytes with the source checkout before using a link to `main`.
+Use IDs and versions in review notes. Batch numbers may change when priorities
+shift.
+
+| Queue | How to choose the next records |
+|---|---|
+| `relations` | Start with the [highest-ranked endpoint groups](semantic-review.md#document-only-endpoint-groups). Each batch takes three consecutive groups, skipping assertions already assigned to an earlier batch and dropping empty batches. Each row retains all group memberships, declaration links, observed roles, original direction and routing reason. A final batch holds any ungrouped relation-policy cases. Ordinary document assertions remain outside this queue. |
+| `alignments` | Start with the [highest-use pages](alignment-review.md#most-frequently-referenced-pages). Keep every candidate on a page together. Later batches take up to 25 candidate pages ranked by incoming links with document IRI as the tiebreaker. The report identifies priority pages without a target separately. |
+
+For the initial relation review, inspect the [neural networks implementation](../../knowledge_base/free_energy_principle/implementations/neural_networks.md),
+[Friston citation](../../knowledge_base/citations/friston_2010.md) and
+[numerical methods guide](../../knowledge_base/mathematics/numerical_methods.md).
+Follow each declaration to its source and read both endpoints. An intentional
+citation, guide or implementation role may be worth retaining. Record the
+scientific question separately from any navigation correction.
+
+For identifiers, the queue joins the document's discovery link and its
+topic's reviewed mappings on the **same document and exact target IRI**.
+See the [source inventory](curation-scope.json) for the counts and overlap.
+A pair appearing in both has one row with `discovery: true` and a non-null
+`mapping`. A shared target on different pages requires separate reviews.
+`mapping` records existing source evidence, including the original rationale
+and date. Recheck it against the target definition just as you would for a
+discovery-only record. Consult the
+[dated review](mapping-curation-2026-10-20.md) for earlier deferrals.
+A missing source definition in frontmatter calls for reading the full page.
+A document without an exported topic cannot receive a SKOS mapping.
+
+## Record a maintainer decision
+
+Print an editable template for pending rows. Save it separately from the
+[maintained decisions](curation-decisions.json) and remove rows you are
+leaving pending. Blank fields deliberately fail validation.
+
+```bash
+uv run --no-sync python -m scripts.curation_queue alignments --batch 1 --template
+```
+
+The file is a JSON object keyed by the exact review ID. Keep `version`
+unchanged and fill in `reviewed_on` (YYYY-MM-DD), `reviewer_role`, `rationale`
+and `disposition`. Cite the source passages that support the decision in the
+rationale. For external targets also supply `source_scope`, `target_scope`
+and an HTTP(S) `evidence` URL. Identify the target definition, version and
+scope differences. Use the same standard for Wikidata, MeSH, and specialist
+mathematics and physics ontologies.
+
+| Disposition | When to use it |
+|---|---|
+| `retain_document`, `propose_source_change`, `request_policy_review` | Preserve the current relation, recommend a source edit or refer an uncertain interpretation for policy review. |
+| `discovery_only`, `reject` | Retain a discovery link already present or reject the external correspondence. |
+| `exactMatch`, `closeMatch`, `relatedMatch` | Record a supported topic mapping. Reserve exact matches for independently supported equivalence. Explain differences for close or associative matches. |
+| `broadMatch`, `narrowMatch` | Also add `direction` with `target_broader` or `target_narrower`, respectively. Compare the target's scope to the local topic. |
+| `defer` | In either queue, state what remains uncertain and what evidence would resolve it. |
+
+Validate a separate file by adding `--decisions PATH` to the check or batch
+command. This reads that file in place of the tracked decisions. Reconcile
+accepted entries with existing records by ID in a reviewed change, then run
+the check without the override. Duplicate keys, unknown IDs, stale versions,
+missing evidence and inconsistent directions fail validation. Passing
+validates record structure and source binding. Maintainers assess the
+substance of each judgment and approve any source edits separately.
+
+## Reconcile inventory changes
+
+The documentation gate checks the tracked inventory and decisions.
+Exit status 1 reports added, removed and changed IDs for a stale inventory.
+Invalid input returns 2. Inspect the changes and preserve the previous
+inventory and decisions in revision history. Generate the proposed inventory
+to a separate file for comparison before updating `curation-scope.json`.
+
+```bash
+uv run --no-sync python -m scripts.curation_queue --scope
+```
+
+The inventory tracks IDs and evidence versions independently of review
+outcomes. A text change can invalidate a decision while leaving its ID
+unchanged. Reopen affected decisions for review, retaining previous evidence
+with its original source revision. Treat removed IDs as scope changes and
+explain them in the change record. Reconcile pending, deferred and reviewed
+records against the original scope across revisions.
+
+For accepted page or routing changes follow the
+[knowledge base change procedure](../development/contribution_guide.md#knowledge-base-changes).
+Regenerate affected reports and run the graph and documentation checks.
+If the graph or query bytes change, prepare a fresh capture and explanation
+and retain all earlier evidence.
