@@ -261,3 +261,55 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     manifest = json.loads((output / "build_manifest.json").read_text(encoding="utf-8"))
     assert manifest["rendered_documents"] is True
     assert manifest["rendered_pdf"] is False
+
+
+@pytest.mark.parametrize(
+    ("key", "bad"),
+    [
+        ("seed", True),
+        ("horizon", True),
+        ("continuous_steps", True),
+        ("observations", [False]),
+        ("observations", [0.5]),
+        ("observations", ["1"]),
+        ("observations", [-1]),
+        ("observations", [2]),
+    ],
+)
+def test_invalid_experiment_is_rejected_before_output(
+    tmp_path: Path, key: str, bad: object
+) -> None:
+    config = yaml.safe_load((REPO_ROOT / "docs/manuscript/config.yaml").read_text())
+    config["experiment"][key] = bad
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml.safe_dump(config))
+    with pytest.raises(ValueError, match=key):
+        build_manuscript.build(path, tmp_path / "result", render_documents=False)
+    assert not (tmp_path / "result").exists()
+
+
+def test_manuscript_preserves_real_build_and_added_files(tmp_path: Path) -> None:
+    source = REPO_ROOT / "docs/manuscript/config.yaml"
+    output = build_manuscript.build(source, tmp_path / "previous", render_documents=False)
+    manifest = (output / "build_manifest.json").read_bytes()
+    extra = output / "notes.txt"
+    extra.write_text("keep")
+    with pytest.raises(ValueError, match="Refusing"):
+        build_manuscript.build(source, output, render_documents=False)
+    assert extra.read_text() == "keep"
+    extra.unlink()
+    link = tmp_path / "alias"
+    link.symlink_to(output, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlink"):
+        build_manuscript.build(source, link, render_documents=False)
+    # A config without the manuscript sources fails after computation, during staging.
+    incomplete = tmp_path / "config.yaml"
+    shutil.copyfile(source, incomplete)
+    with pytest.raises(FileNotFoundError):
+        build_manuscript.build(incomplete, output, render_documents=False)
+    assert (output / "build_manifest.json").read_bytes() == manifest
+    assert build_manuscript._is_build_output(output)
+    (output / "references.bib").write_text("author annotations")
+    with pytest.raises(ValueError, match="modified"):
+        build_manuscript.build(source, output, render_documents=False)
+    assert (output / "references.bib").read_text() == "author annotations"

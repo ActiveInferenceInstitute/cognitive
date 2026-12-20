@@ -46,6 +46,9 @@ a computed result are marked **behaviour change** and say what moved and why.
   reading. Consumers of the education bundle should use the path-derived
   identifier `free_energy_principle.cognitive.perception` in place of
   `cognitive.perception`. The definition and exercises are unchanged.
+- The manuscript builder rejects fractional and boolean observation
+  indices and preserves previous outputs on failed builds. The PDF evidence
+  table now describes what each test measures and fits the page.
 - The gallery publisher copies only the ten documented images and the
   generated page. Gate evidence now tracks the documentation validators,
   parser pin and model declaration.
