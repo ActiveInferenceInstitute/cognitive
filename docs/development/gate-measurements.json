@@ -1,13 +1,13 @@
 {
   "schema": "cognitive-gate-measurements/v1",
-  "baseline_revision": "3338ddaac0bdfa25021ed6cc342796145f2ffebe",
+  "baseline_revision": "e7ff520182d7b3775ed77c829218c808216bb765",
   "host": "Darwin 27.3.0 arm64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
-    "pyproject.toml": "e7757fbeeb057c06ce23a4435f075faa9db86b7feae04818312d2a5a9ee7ae3a",
-    "uv.lock": "50a66c8cde97e910eac73754b162dcb7ecf44b32f9e68db1d1588e6dbf2df397",
-    ".github/workflows/quality.yml": "958be0909c58fab7fa884f0844550b41f1ac159c7bbbd81de510f7e9bd602e7a",
+    "pyproject.toml": "83300fa6afa78ebf135e593137851d1673f615b52daa133a91ebde8c991ece8b",
+    "uv.lock": "d263f6fdc92966f445a2c14b2aafa3d181775ebd8af3dfece8db6b7403101000",
+    ".github/workflows/quality.yml": "52a57026193beab8580c25e5041beb864efd4eb006ac0ab1a5a0e5b4dc9201e3",
     "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
     "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
@@ -35,7 +35,7 @@
   },
   "before": {
     "lint": {
-      "seconds": 0.994,
+      "seconds": 0.186,
       "exit_code": 0,
       "commands": [
         [
@@ -63,7 +63,7 @@
       ]
     },
     "types": {
-      "seconds": 3.566,
+      "seconds": 0.222,
       "exit_code": 0,
       "commands": [
         [
@@ -77,70 +77,7 @@
       ]
     },
     "test": {
-      "seconds": 16.911,
-      "exit_code": 0,
-      "commands": [
-        [
-          "python",
-          "-m",
-          "pytest",
-          "-q",
-          "-m",
-          "not visualization",
-          "code/tests/test_active_inference_api.py",
-          "code/tests/test_dispatcher_semantics.py",
-          "code/tests/test_simple_pomdp.py",
-          "code/tests/test_math_oracles.py"
-        ]
-      ],
-      "passed": 98
-    }
-  },
-  "after": {
-    "lint": {
-      "seconds": 0.356,
-      "exit_code": 0,
-      "commands": [
-        [
-          "python",
-          "-m",
-          "ruff",
-          "check",
-          "."
-        ],
-        [
-          "python",
-          "-m",
-          "ruff",
-          "format",
-          "--check",
-          "code"
-        ],
-        [
-          "python",
-          "-m",
-          "compileall",
-          "-q",
-          "code"
-        ]
-      ]
-    },
-    "types": {
-      "seconds": 0.579,
-      "exit_code": 0,
-      "commands": [
-        [
-          "python",
-          "-m",
-          "mypy",
-          "code/tools/src",
-          "code/Things",
-          "code/scripts"
-        ]
-      ]
-    },
-    "test": {
-      "seconds": 70.844,
+      "seconds": 3.845,
       "exit_code": 0,
       "commands": [
         [
@@ -159,7 +96,70 @@
       "passed": 162
     }
   },
+  "after": {
+    "lint": {
+      "seconds": 0.236,
+      "exit_code": 0,
+      "commands": [
+        [
+          "python",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        [
+          "python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "code"
+        ],
+        [
+          "python",
+          "-m",
+          "compileall",
+          "-q",
+          "code"
+        ]
+      ]
+    },
+    "types": {
+      "seconds": 0.817,
+      "exit_code": 0,
+      "commands": [
+        [
+          "python",
+          "-m",
+          "mypy",
+          "code/tools/src",
+          "code/Things",
+          "code/scripts"
+        ]
+      ]
+    },
+    "test": {
+      "seconds": 3.781,
+      "exit_code": 0,
+      "commands": [
+        [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-m",
+          "not visualization",
+          "code/tests/test_active_inference_api.py",
+          "code/tests/test_dispatcher_semantics.py",
+          "code/tests/test_simple_pomdp.py",
+          "code/tests/test_math_oracles.py"
+        ]
+      ],
+      "passed": 164
+    }
+  },
   "notes": [
-    "Both phases used the same host and their respective lockfiles. The after phase includes the upstream Ruff and types-PyYAML updates at 8f450f6 and more regression cases. Other workloads and cache state varied."
+    "Each phase used its own locked environment on the same host. The after phase includes two additional core cases for infinite policy costs. Cache state and other workloads may differ."
   ]
 }

@@ -7,7 +7,15 @@ updated: 2026-11-12
 
 # `.github/workflows/`
 
-[quality.yml](quality.yml) is available through manual dispatch.
+[quality.yml](quality.yml) runs only on manual dispatch. Check the workflow
+state before dispatching. When enabled, run it on the integrated branch with
+`gh workflow run quality.yml --ref main`. Verify the run's head SHA against
+the intended commit.
+
+The quality job verifies the SHA-256 digests of the pinned Pandoc and
+pandoc-crossref releases before installation. Update each version and its
+digest together. Installing both tools before pytest exercises the HTML
+render test. The log lists skipped tests and the ten slowest test phases.
 
 | Job key | Display name / scope |
 |---|---|

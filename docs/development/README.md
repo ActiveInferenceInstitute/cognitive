@@ -70,8 +70,8 @@ It runs `gate_evidence.py --check` and fails, naming each changed gate source,
 until the measurements are re-recorded with `gate_evidence.py --refresh` (see
 below). Any change to a bound source (`uv.lock`, `pyproject.toml`, `run.sh`,
 the quality workflow or a gate script) makes the evidence stale by design.
-Hosted Actions is currently unavailable for the organization, so this release
-check is local.
+Run this release check locally. The optional hosted workflow does not
+publish the required pull request status.
 
 ### Provisioned tools
 
