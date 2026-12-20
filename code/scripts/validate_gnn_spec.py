@@ -300,8 +300,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gnn-root", help="checkout of the pinned GNN revision")
     parser.add_argument("--gnn-python", help="interpreter to run the probe for --gnn-root")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
+    parser.add_argument("--report", type=Path, help="Save the validation result as JSON")
     args = parser.parse_args(argv)
     report = validate(args.spec, args.gnn_runtime, args.gnn_root, args.gnn_python)
+    if args.report:
+        args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
     else:

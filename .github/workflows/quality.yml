@@ -52,7 +52,7 @@ jobs:
           PYTEST_ADDOPTS: "-ra --durations=10"
         run: |
           google-chrome --version
-          ./run.sh test-full
+          ./run.sh test-full --reports "$RUNNER_TEMP/quality-reports"
       - name: Documentation, links and graph checks
         run: ./run.sh docs
 
@@ -105,9 +105,14 @@ jobs:
             --query docs/okn/queries/cross_graph_obo.rq \
             --capture docs/okn/evidence/2026-12-20-navigation \
             --output docs/okn/explanations/2026-12-20-navigation --check
+          cp output/okn/cognitive-kb.nq "$RUNNER_TEMP/quality-reports/"
+          cp docs/okn/queries/cross_graph_obo.rq "$RUNNER_TEMP/quality-reports/join-query.rq"
+          cp "$RUNNER_TEMP/cognitive-okn-replay"/join-results.{json,md} "$RUNNER_TEMP/quality-reports/"
+      - name: Retain and verify job evidence
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/quality-evidence
 
-  # Preserve the required GNN context and keep the pinned parser's dependency
-  # environment separate from the locked importer environment.
+  # The optional hosted job requires the pinned parser in a separate environment.
   gnn-conformance:
     name: gnn conformance (pinned)
     timeout-minutes: 30
@@ -118,4 +123,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Provision, validate and require pinned parser conformance
-        run: ./run.sh gnn --provision --runtime "$RUNNER_TEMP/gnn-runtime/bin/python"
+        run: ./run.sh gnn --provision --runtime "$RUNNER_TEMP/gnn-runtime/bin/python" --reports "$RUNNER_TEMP/quality-reports"
+      - name: Retain and verify job evidence
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/quality-evidence
