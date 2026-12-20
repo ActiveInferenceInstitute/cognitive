@@ -267,12 +267,37 @@ def test_efe_components_match_their_definitions(shape: tuple[int, int, int]) -> 
 
 @pytest.mark.parametrize("shape", SHAPES)
 def test_matrix_utils_efe_matches_generative_model(shape: tuple[int, int, int]) -> None:
-    """The standalone helper and the model class compute the same objective."""
+    """The helper and model agree for normalized likelihood and transition columns."""
     model = random_model(np.random.default_rng(100 + sum(shape)), shape)
     for action in range(model.num_actions):
         assert efe_from_matrices(model.A, model.B, model.C, model.D, action) == pytest.approx(
             model.expected_free_energy(model.D, action)[0], abs=1e-9
         )
+
+
+@pytest.mark.parametrize("scaled", ["neither", "A", "B"])
+def test_efe_normalization_order_for_near_unit_columns(scaled: str) -> None:
+    """Column scaling disappears before mixing but can reweight the mixed prediction."""
+    scale = 1.0 - 9e-9
+    model = DiscreteGenerativeModel(
+        A=np.diag([1.0, scale if scaled == "A" else 1.0]),
+        B=np.diag([1.0, scale if scaled == "B" else 1.0])[:, :, None],
+        C=np.array([0.0, -1000.0]),
+        D=np.array([0.5, 0.5]),
+        E=np.ones(1),
+    )
+
+    def score(p: float) -> float:
+        # The log normalizer log(1 + exp(-1000)) rounds to zero.
+        return 1000 * p + p * log(p) + (1 - p) * log(1 - p)
+
+    mass = 0.5 if scaled == "neither" else scale / (1.0 + scale)
+    total, risk, ambiguity, _ = model.expected_free_energy(model.D, 0)
+    assert (total, risk, ambiguity) == pytest.approx(
+        (score(mass), score(mass), 0.0), rel=0, abs=1e-12
+    )
+    helper = efe_from_matrices(model.A, model.B, model.C, model.D, 0)
+    assert helper == pytest.approx(score(0.5), rel=0, abs=1e-12)
 
 
 def test_ambiguity_is_zero_for_a_noiseless_likelihood() -> None:

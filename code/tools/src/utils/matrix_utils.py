@@ -225,9 +225,11 @@ def expected_free_energy(
     Entropy ignores zero mass and takes the log of each positive probability
     without adding an offset.
 
-    This returns the same value as
-    ``DiscreteGenerativeModel.expected_free_energy(...)[0]`` for the same
-    ``A``, ``B``, ``C``, beliefs, and action.
+    With unit-sum columns in ``A`` and the selected transition matrix,
+    this agrees with ``DiscreteGenerativeModel.expected_free_energy(...)[0]``
+    up to roundoff. This helper normalizes columns before mixing them.
+    The model accepts column sums within 1e-8 of one and normalizes each
+    mixed prediction, so small column errors can change the two scores.
     """
     likelihood = _probability(A, "A", axis=0)
     if likelihood.ndim != 2:
