@@ -214,11 +214,17 @@ def expected_free_energy(
 ) -> float:
     """Compute the one-step expected free energy ``risk + ambiguity``.
 
-    ``risk`` is ``D_KL(q(o) || softmax(C))`` and ``ambiguity`` is the expected
-    likelihood entropy ``E_q(s)[H(P(o | s))]`` -- the entropy of each *column*
+    In the exact objective, ``risk`` is ``D_KL(q(o) || softmax(C))`` and
+    ``ambiguity`` is the expected likelihood entropy ``E_q(s)[H(P(o | s))]``,
+    the entropy of each *column*
     of ``A`` weighted by the predicted state distribution.  The entropy of the
     predicted observation ``H[q(o)]`` is a different quantity and is not the
     ambiguity term: it equals ``ambiguity + I(s; o)``.
+
+    The runtime adds ``1e-12`` to both probabilities inside the risk log
+    ratio and floors positive probabilities at ``1e-12`` inside entropy
+    logarithms, so very small probabilities can change the score relative
+    to the exact formula.
 
     This returns the same value as
     ``DiscreteGenerativeModel.expected_free_energy(...)[0]`` for the same

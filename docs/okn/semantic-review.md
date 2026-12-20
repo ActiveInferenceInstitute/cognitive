@@ -28,7 +28,7 @@ Counts distinguish declaration occurrences, unique source assertions (exact labe
 
 Scope: Report.document_relation_routes only; omissions and other RDF routes remain outside this view.
 
-Exporter omission counters (not conceptual ambiguity): `{"links_outside_graph": 725, "self_loops_dropped": 71, "unresolved_links": 0}`.
+Exporter omission counters (not conceptual ambiguity): `{"links_outside_graph": 723, "self_loops_dropped": 71, "unresolved_links": 0}`.
 
 ## Document-only endpoint groups
 
@@ -6707,7 +6707,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `e3cb723197c7c97cfe56f8eaca481b5fb6d8fe48f6789db2b1f82a78cfc38686`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `be0f420fd557647f56ec03cff3dc2986b8e7018ffc947484ac54118cceeab8d9`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6785,7 +6785,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `7e21c0f8b4686459c80e4716bf8f7fe3837080092ce45db678b8a08eda76c33d`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `2c2e14ddf054da1ff6e56e3cab77c075126f96a2d7f751da4b04073dec84745e`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7993,7 +7993,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `c14b782dc680570682c9fa2e6a65a67e2256fa25c91bbc1cd97e3041350b60f5`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `04521b1842340857aa26a24dd38c6345224237d9efb5b76545bf8162eadbd011`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 

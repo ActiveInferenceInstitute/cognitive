@@ -26,9 +26,9 @@ pages, then regenerate; never edit this file.
 | Reviewed associative matches | 4 |
 | Typed edges from `semantic_relations` | 10770 |
 | Untyped edges from body links (`dcterms:references`) | 23924 |
-| Triples | 79558 |
+| Triples | 79554 |
 | Links to concepts that have no page yet (not exported) | 0 |
-| Links to files outside the knowledge base (not exported) | 725 |
+| Links to files outside the knowledge base (not exported) | 723 |
 | Self-links dropped | 71 |
 | Latest page update | 2026-11-15 |
 

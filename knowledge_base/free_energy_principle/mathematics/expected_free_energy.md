@@ -34,192 +34,143 @@ semantic_relations:
 
 While variational free energy (VFE) governs perception (what the agent believes now), **expected free energy** (EFE) governs planning and action selection (what the agent expects to happen under different courses of action). EFE is the quantity that active inference agents minimize when selecting policies -- sequences of actions extending into the future.
 
-The EFE is remarkable because it naturally decomposes into two components:
-1. **Epistemic value** (information gain) -- driving exploration and curiosity
-2. **Pragmatic value** (expected utility) -- driving exploitation and goal-directed behavior
-
-This decomposition dissolves the exploration-exploitation dilemma: there is no separate exploration strategy needed. Exploration and exploitation emerge from minimizing a single objective.
+The objective trades off expected information gain against expected log preference.
+[[knowledge_base/free_energy_principle/mathematics/variational_free_energy|Variational free energy]]
+instead conditions on observations already seen. The
+[[knowledge_base/mathematics/expected_free_energy|mathematics reference]] maps this convention to
+the executable policy score.
 
 ## Definition
 
 ### The Expected Free Energy
 
-For a policy `pi` (a sequence of actions) and a future time step `tau`, the expected free energy is:
+For a policy $\pi$, propagate the current belief using its actions. At future time $\tau$,
+the predictive joint is $J_\pi(o,s)=q(s_\tau=s\mid\pi)A(o\mid s)$, where $A$ is the observation
+likelihood and the already observed history is implicit. In the equations below $q_\pi(s)$,
+$q_\pi(o)$, and $q_\pi(s\mid o)$ come from this same joint. The normalized outcome preference
+$p^*(o)$ is not the predicted outcome distribution. Define the *target* joint
+$\widetilde p_\pi(o,s)=p^*(o)q_\pi(s\mid o)$ and the score
 
+```math
+G(\pi,\tau)=\mathbb E_{J_\pi}\big[\ln q_\pi(s)-\ln\widetilde p_\pi(o,s)\big],
+\qquad G(\pi)=\sum_\tau G(\pi,\tau).
 ```
-G(pi) = sum_tau G(pi, tau)
-```
 
-Where for each time step:
-
-```
-G(pi, tau) = E_{q(o_tau, s_tau | pi)}[ln q(s_tau | pi) - ln p~(o_tau, s_tau | pi)]
-```
-
-This is the free energy expected under the agent's predictions about future observations `o_tau` and states `s_tau` given policy `pi`. Here `p~(o_tau, s_tau | pi) = p(o_tau) q(s_tau | o_tau, pi)` is a target joint distribution in which `p(o_tau)` encodes the agent's prior preferences over outcomes, and `q(s_tau | o_tau, pi)` is the posterior over states implied by the predictive joint `q(o_tau, s_tau | pi)`. Both decompositions below follow from this definition.
-
-**Crucially**: Unlike VFE, where observations `o` are given (fixed), in EFE the observations are **predicted** -- they are random variables drawn from the agent's model of the future. The agent imagines what it would observe and what states it would encounter under each policy, then evaluates the expected free energy of those imagined futures.
+Future observations are averaged over, not fixed at measured values. The first log term
+uses the predicted state distribution, not the posterior conditioned on each imagined
+observation. This is not an expectation of ordinary observed-data VFE.
 
 ### Policy Selection
 
-Policies are selected via a softmax function over negative EFE:
-
-```
-P(pi) = sigma(-gamma * G(pi)) = exp(-gamma * G(pi)) / sum_{pi'} exp(-gamma * G(pi'))
-```
-
-Where `gamma > 0` is an inverse temperature (precision) parameter:
-- `gamma -> 0`: Random policy selection (maximum exploration)
-- `gamma -> infinity`: Greedy policy selection (minimum EFE policy deterministically chosen)
-
-The precision `gamma` can itself be inferred as a hidden state, implementing adaptive exploration-exploitation balance.
+A common policy distribution is proportional to $P_0(\pi)e^{-\beta G(\pi)}$, where
+$P_0$ is the policy prior and $\beta$ is inverse temperature. For a uniform prior, the
+distribution approaches uniformity as $\beta\to0$ and concentrates on policies of minimum
+EFE as $\beta\to\infty$. The runtime can also discount the sum and aggregate policies that
+share a first action; see the mathematics reference above.
 
 ## Primary Decompositions
 
 ### Decomposition 1: Epistemic and Pragmatic Value
 
-The most important decomposition of EFE separates what a policy is expected to teach the agent from what it is expected to deliver.
+Substituting the target factorization gives:
 
-**Derivation.** Start from the definition above, with target joint `p~(o_tau, s_tau | pi) = p(o_tau) q(s_tau | o_tau, pi)`. Then
-
-```
-G(pi, tau) = E_{q(o_tau, s_tau | pi)}[ln q(s_tau | pi) - ln p(o_tau) - ln q(s_tau | o_tau, pi)]
-           = E_q[ln q(s_tau | pi) - ln q(s_tau | o_tau, pi)] - E_{q(o_tau | pi)}[ln p(o_tau)]
+```math
+G = -\mathbb E_{q_\pi(o)}[\ln p^*(o)] -
+     \mathbb E_{q_\pi(o)}[D_{\rm KL}(q_\pi(s\mid o)\,\|\,q_\pi(s))].
 ```
 
-and, because `E_{q(o,s)}[ln q(s|o) - ln q(s)]` is the expected Kullback-Leibler divergence between the posterior and prior over states,
-
-```
-E_q[ln q(s_tau | pi) - ln q(s_tau | o_tau, pi)] = -E_{q(o_tau | pi)}[D_KL[q(s_tau | o_tau, pi) || q(s_tau | pi)]]
-```
-
-The first term is the **negative expected information gain**: the expected reduction in uncertainty about states once `o_tau` is observed. Because G is minimized, a large information gain lowers G. The second term is the **negative expected log preference** (negative expected utility, taking utility to be `ln p(o_tau)`). Applying Bayes' rule, `ln q(s) - ln q(s|o) = ln q(o) - ln q(o|s)`, to the same expression gives risk plus ambiguity (Decomposition 2), so the two decompositions are algebraically identical.
-
-**Final decomposition**:
-
-```
-G(pi, tau) = -E_{q(o_tau|pi)}[D_KL[q(s_tau|o_tau,pi) || q(s_tau|pi)]]  -  E_{q(o_tau|pi)}[ln p(o_tau)]
-              \_________________________________________/                    \____________________/
-                        Epistemic Value                                        Pragmatic Value
-                   (negative information gain)                              (negative expected utility)
-```
-
-**Epistemic value** (information gain / salience):
-```
--E_{q(o|pi)}[D_KL[q(s|o,pi) || q(s|pi)]]
-```
-- Always negative or zero (reduces G)
-- Large when the policy leads to observations that are highly informative about hidden states
-- Drives **exploration**: policies that resolve uncertainty are preferred
-- This IS curiosity -- formalized as expected information gain
-- Also called **salience** or **epistemic affordance**
-
-**Pragmatic value** (expected utility / preference satisfaction):
-```
--E_{q(o|pi)}[ln p(o)]
-```
-- This is the negative of the expected utility `E_{q(o|pi)}[ln p(o)]`, where the utility of an observation is its log preference `ln p(o)`
-- Small (low G) when expected observations are ones the agent prefers, i.e. have high `p(o)`
-- Large (high G) when expected observations deviate from preferences, i.e. have low `p(o)`
-- Drives **exploitation**: policies leading to preferred observations are preferred
-- `p(o)` encodes the agent's goals as a probability distribution over desired observations
-- Also called **extrinsic value** or **pragmatic affordance**
+The first term is the cross-entropy (negative expected log preference). The second is
+negative expected information gain: at equal expected log preference, more informative
+observations lower the score. High state uncertainty alone does not imply information
+gain; the predicted observations must distinguish among those states.
 
 ### Decomposition 2: Risk and Ambiguity
 
-An alternative decomposition reveals different aspects:
+Bayes' rule gives $\ln q_\pi(s)-\ln q_\pi(s\mid o)=\ln q_\pi(o)-\ln A(o\mid s)$
+on the support of $J_\pi$. Hence
 
+```math
+G = \underbrace{D_{\rm KL}(q_\pi(o)\,\|\,p^*(o))}_{\text{risk}}
+    + \underbrace{\mathbb E_{q_\pi(s)}[H(A(\cdot\mid s))]}_{\text{ambiguity}}.
 ```
-G(pi, tau) = D_KL[q(o_tau|pi) || p(o_tau)]
-             + E_{q(s_tau|pi)}[H[p(o_tau|s_tau)]]
-```
 
-This follows from Decomposition 1 via `ln q(s) - ln q(s|o) = ln q(o) - ln q(o|s)`: the term `E_q[ln q(o) - ln p(o)]` is the risk, and `-E_q[ln q(o|s)]` is the ambiguity (taking `q(o|s) = p(o|s)`).
-
-**Risk**: `D_KL[q(o|pi) || p(o)]`
-- KL divergence between the predicted outcome distribution under the policy and the preferred outcome distribution
-- Measures deviation of predicted outcomes from preferred outcomes
-- Drives goal-directed behavior (minimizing risk = satisfying preferences)
-
-**Ambiguity**: `E_{q(s|pi)}[H[p(o|s)]]`
-- Expected conditional entropy of observations given states
-- Measures expected uncertainty in the observation mapping
-- High ambiguity means the agent cannot reliably predict what it will observe even if it knows the state
-- Drives **epistemic foraging**: seeking states where observations are precise and informative
-
-**Interpretation**: Agents minimize both the risk of not achieving goals AND the ambiguity of their sensory evidence. An agent prefers policies that lead to both preferred outcomes (low risk) and reliable observations (low ambiguity).
+Risk compares predicted and preferred *outcome* distributions, not state distributions.
+Ambiguity is the conditional entropy of observations given states. At fixed $J_\pi$,
+changing preferences changes risk but not ambiguity.
 
 ### Decomposition 3: Mutual Information and Cross-Entropy (Alternative)
 
-Because the expected information gain equals the mutual information between states and observations under the policy, Decomposition 1 can be written as
-
-```
-G(pi, tau) = -I_{q(.|pi)}[o_tau; s_tau]  -  E_{q(o|pi)}[ln p(o)]
-           =  H[o_tau | s_tau]  -  H[o_tau]  +  CE[q(o_tau|pi), p(o_tau)]
-```
-
-Where:
-- `I[o;s]` is the mutual information between observations and states under the policy
-- `H[o|s]` is the ambiguity and `H[o]` is the marginal entropy of predicted observations, so `I[o;s] = H[o] - H[o|s]`
-- `CE[q(o|pi), p(o)] = -E_{q(o|pi)}[ln p(o)]` is the cross-entropy between predicted and preferred observations, which equals the risk plus `H[o]`
-
-## The Exploration-Exploitation Balance
-
-### Natural Resolution
-
-Traditional approaches to exploration-exploitation (e.g., epsilon-greedy, UCB, Thompson sampling) require explicit mechanisms to balance information seeking against reward seeking. Under active inference, this balance emerges naturally:
-
-**When uncertainty is high** (agent does not know the environment):
-- Epistemic value dominates: many policies yield large information gain
-- Agent explores to reduce uncertainty
-- This is **curiosity-driven behavior**
-
-**When uncertainty is low** (agent has learned the environment):
-- Epistemic value diminishes: information gain becomes negligible
-- Pragmatic value dominates: agent pursues preferred observations
-- This is **goal-directed behavior**
-
-**The transition is smooth and automatic** -- no switching mechanism needed. As the agent learns (uncertainty decreases), it naturally transitions from exploration to exploitation.
-
-### Precision Modulation
-
-The inverse temperature `gamma` modulates the overall exploration-exploitation tradeoff:
-
-```
-P(pi) = sigma(-gamma * G(pi))
-```
-
-- Higher `gamma`: More deterministic policy selection (exploit the best policy)
-- Lower `gamma`: More stochastic policy selection (explore alternatives)
-
-`gamma` can be inferred as a hidden state, creating a meta-exploration mechanism: the agent infers how confident it should be in its policy selection.
-
-This connects to **dopaminergic modulation** in the brain, where dopamine signals encode precision over policies. See [[knowledge_base/free_energy_principle/biology/neural_systems]].
+$G=\mathrm{CE}(q_\pi(o),p^*)-I_{J_\pi}(s;o)$. The marginal entropy cancels between
+$\mathrm{CE}=\text{risk}+H(q_\pi(o))$ and $I_{J_\pi}=H(q_\pi(o))-\text{ambiguity}$.
+Information gain is a diagnostic, not a third term to subtract from risk plus ambiguity.
 
 ## EFE in Discrete State Spaces
 
 ### Practical Computation
 
-For discrete state spaces with finite actions, the EFE can be computed exactly:
+Use `B[s_next, s_prev, action]` to propagate a state belief and `A[o, s]` to predict
+outcomes. Interpret `softmax(C)` as the preferred outcome law $p^*$. The exact
+decomposition gives the two finite sums:
 
+```text
+risk      = sum_o q(o|pi) [ln q(o|pi) - ln p*(o)]
+ambiguity = -sum_s q(s|pi) sum_o A(o|s) ln A(o|s)
 ```
-G(pi, tau) = o_tau^T * (ln(o_tau) - C)  -  diag(A^T * ln(A))^T * s_tau_pi
+
+Zero-mass terms contribute zero. These sums define the mathematical objective, not
+the package's numerical score at tiny probabilities. See the
+[[knowledge_base/mathematics/expected_free_energy#Implementation|runtime scoring conventions]]
+for the logarithm adjustments and an extreme-preference example.
+
+### Binary worked example
+
+Let $s_0,s_1,o_0,o_1\in\{0,1\}$. The prior over $s_0$ is $(0.7,0.3)$ and the likelihood
+(rows are outcomes, columns are states) is $A=\begin{pmatrix}0.9&0.3\\0.1&0.7\end{pmatrix}$.
+Observe $o_0=1$ before choosing the next action. Its joint masses are $0.07$ and $0.21$,
+so $p(o_0=1)=0.28$ and the posterior is $(0.25,0.75)$.
+
+**VFE:** For a belief $r$ over $s_0$, the fixed-observation objective is
+$F(r;1)=\sum_s r(s)\ln[r(s)/(A(1\mid s)p(s))]$. At the posterior both ratios are
+$1/0.28$, giving $F=-\ln(0.28)$, the surprise of what was actually observed. Neither a
+future policy nor an outcome preference appears in this calculation.
+
+**EFE:** For the one-step policies `stay` (identity) and `swap` (exchange the states),
+propagate $(0.25,0.75)$ and enumerate $J_\pi(o,s)=A(o\mid s)q_\pi(s)$:
+
+| Policy | $J(0,0)$ | $J(0,1)$ | $J(1,0)$ | $J(1,1)$ | $q_\pi(o_1)$ |
+|---|---:|---:|---:|---:|---|
+| stay | 0.225 | 0.225 | 0.025 | 0.525 | (0.45, 0.55) |
+| swap | 0.675 | 0.075 | 0.075 | 0.175 | (0.75, 0.25) |
+
+For `swap`, when $p^*=(0.75,0.25)$, risk is zero. With
+$h(x)=-x\ln x-(1-x)\ln(1-x)$, ambiguity is $0.75h(0.1)+0.25h(0.7)$ and information
+gain is $h(0.25)$ minus this ambiguity. Both EFE decompositions give the ambiguity.
+Changing only the preference to $(0.25,0.75)$ gives `swap` a risk of $0.5\ln 3$; its
+ambiguity, information gain, and the original VFE stay the same. `swap` has lower EFE
+before the change; `stay` has lower EFE afterwards.
+
+**GFE:** Generalized free energy includes future outcomes among the latent variables of
+a variational objective (Parr & Friston, 2019). To illustrate this in a finite model,
+use $p^*(o_1)$ as the likelihood of an auxiliary observed indicator $y=1$ given $o_1$.
+The resulting objective for a trial joint $R(o_1,s_1)$, with $o_0=1$ and $y=1$ fixed, is
+
+```math
+\mathcal F(R,\pi)
+= -\ln 0.28 + \sum_{o,s} R(o,s)\ln\frac{R(o,s)}{J_\pi(o,s)p^*(o)}
+= -\ln 0.28-\ln Z_\pi+D_{\rm KL}\!\left[R\,\middle\|\,J_\pi p^*/Z_\pi\right],
+\qquad Z_\pi=\sum_{o,s}J_\pi(o,s)p^*(o).
 ```
 
-Where:
-- `A` is the likelihood matrix: `A_{ij} = p(o=i | s=j)`
-- `s_tau_pi = B(pi) * s_{tau-1|pi}` is the predicted state at time tau under policy pi
-- `C` is the log-preference vector: `C_i = ln p(o=i)`
-- `o_tau = A * s_tau_pi` is the predicted observation
-- The first term is the risk `D_KL[q(o|pi) || p(o)]` and the second term is the ambiguity `E_{q(s|pi)}[H[p(o|s)]]`
+Here $\pi$ enters through $J_\pi$. Preferences change both $Z_\pi$ and the optimal
+future joint $R=J_\pi p^*/Z_\pi$. For `swap`, $Z_\pi$ changes from $0.625$ to $0.375$.
+Even at the fixed trial joint $R=J_\pi$, the future term is cross-entropy, not the
+cross-entropy minus information gain of EFE. This is one explicit preference-factor
+model, not an identification of GFE with either EFE or an average of observed-data VFE.
 
-**Step-by-step computation**:
-
-1. **Predict states**: `s_tau_pi = B_{a_{tau}} * s_{tau-1|pi}` (apply transition under policy action)
-2. **Predict observations**: `o_tau_pi = A * s_tau_pi` (apply likelihood mapping)
-3. **Compute risk**: `sum_o o_tau_pi(o) * (ln o_tau_pi(o) - C(o))`
-4. **Compute ambiguity**: `-sum_s s_tau_pi(s) * sum_o A(o,s) * ln A(o,s)`
-5. **Sum**: `G(pi, tau) = risk + ambiguity`
+The [binary regression](../../../code/tests/test_math_oracles.py) enumerates the cells
+independently for both preferences and checks observed VFE and the executable policy
+score. The package does not provide a generalized free energy solver for this joint
+inference over states and future outcomes; the GFE calculation here is analytical.
 
 ### Example: T-Maze Task
 
@@ -248,7 +199,7 @@ This reproduces the simulated behavior reported by Friston et al. (2015) and ill
 For continuous states and observations:
 
 ```
-G(pi, tau) = integral integral q(o_tau, s_tau | pi) [ln q(s_tau | pi) - ln p(o_tau, s_tau | pi)] do ds
+G(pi, tau) = integral integral q(o, s | pi) [ln q(s | pi) - ln (p*(o) q(s | o, pi))] do ds
 ```
 
 Under linear-Gaussian assumptions, with predicted outcomes `N(mu_o, Sigma_o)` under the policy, preferred outcomes `N(mu_C, Sigma_C)` with precision `Pi_C = Sigma_C^{-1}`, and likelihood covariance `Sigma_{o|s}`:
@@ -259,8 +210,10 @@ G(pi, tau) = 1/2 * [tr(Pi_C * Sigma_o) + (mu_o - mu_C)^T * Pi_C * (mu_o - mu_C)]
 ```
 
 Where:
-- The bracketed terms (together with constants) are the risk: the predicted outcome distribution versus the preferred one
-- `-1/2 ln|Sigma_o| + 1/2 ln|Sigma_{o|s}|` equals `-I[o;s]`, the negative information gain (a more informative policy has a larger predictive covariance relative to the likelihood covariance)
+- The bracketed terms plus the preference normalization constant give the cross-entropy.
+- The two log determinants together give `-I[o;s]`. To read the formula as risk plus
+  ambiguity instead, include `-1/2 ln|Sigma_o|` in the risk and `1/2 ln|Sigma_{o|s}|`
+  in the ambiguity, with their respective constants.
 
 ### Connection to KL Control
 
@@ -280,10 +233,10 @@ Where `tau` denotes trajectories and `p(tau)` encodes the desired trajectory dis
 |--------|-----------------|-------------------|
 | Objective | `min_pi G(pi)` | `max_pi E[sum_t R_t]` |
 | Information seeking | Intrinsic (epistemic value) | Requires explicit bonus |
-| Goal specification | Prior preferences `p(o)` | Reward function `R(s,a)` |
-| Special case | EFE = -E[R] when uncertainty = 0 | - |
+| Goal specification | Prior preferences `p*(o)` | Reward function `R(s,a)` |
+| Special case | Negative expected log preference if information gain is zero | - |
 | Temporal horizon | Finite (planning horizon) | Can be infinite |
-| Discount factor | Implicit in model structure | Explicit gamma |
+| Discount factor | Optional in the runtime's policy sum | Can be explicit |
 
 ### EFE vs. Information-Theoretic Exploration
 
@@ -379,6 +332,7 @@ This corresponds to the transition from **model-based** to **model-free** contro
 - Millidge, B., Tschantz, A., & Buckley, C. L. (2021). Whence the expected free energy? *Neural Computation*, 33(2), 447-482.
 - Lindley, D. V. (1956). On a measure of the information provided by an experiment. *The Annals of Mathematical Statistics*, 27(4), 986-1005.
 - Todorov, E. (2009). Efficient computation of optimal actions. *Proceedings of the National Academy of Sciences*, 106(28), 11478-11483.
+- Parr, T., & Friston, K. J. (2019). Generalised free energy and active inference. *Biological Cybernetics*, 113(5-6), 495-513.
 - Parr, T., Pezzulo, G., & Friston, K. J. (2022). *Active Inference: The Free Energy Principle in Mind, Brain, and Behavior*. MIT Press.
 - Sajid, N., Ball, P. J., Parr, T., & Friston, K. J. (2021). Active inference: demystified and compared. *Neural Computation*, 33(3), 674-712.
 - Tschantz, A., Baltieri, M., Seth, A. K., & Buckley, C. L. (2020). Scaling active inference. In *2020 International Joint Conference on Neural Networks (IJCNN)* (pp. 1-8). IEEE.
