@@ -3,7 +3,7 @@ title: Open Knowledge Network export
 description: The cognitive-kb RDF graph exported from the knowledge base for the Open Knowledge Network registry, with its description, vocabulary mapping, sample and registry entry.
 type: reference
 status: stable
-updated: 2026-11-17
+updated: 2026-12-20
 semantic_relations:
   - type: documents
     links:
@@ -47,7 +47,7 @@ flowchart LR
 | [`registry_entry.md`](registry_entry.md) | The accepted registry entry and proposed updates for the current graph. |
 | [`submission_criteria.md`](submission_criteria.md) | Jim Balhoff's supplied requirements, evidence, and acceptance boundaries. |
 | [`interoperability.md`](interoperability.md) | Existing identifier mappings, local query examples, and mapping review rules. |
-| [`evidence/2026-12-20-current-corpus/join-results.md`](evidence/2026-12-20-current-corpus/join-results.md) | December 20 join evidence for the export before the navigation fix. See [replay compatibility](interoperability.md). |
+| [`evidence/2026-12-20-navigation/join-results.md`](evidence/2026-12-20-navigation/join-results.md) | Join evidence for the corrected Cognitive science links. See [replay compatibility](interoperability.md). |
 | [`landing_zone.md`](landing_zone.md) | Prepare the release bundle, stage it on lakeFS, and verify processing and deployment. |
 
 ## Generate the graph
