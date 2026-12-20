@@ -17,6 +17,7 @@ import sys
 import uuid
 from collections import defaultdict, deque
 from contextlib import suppress
+from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -199,6 +200,18 @@ def _endpoint(root: Path, node: str, path: Path, index: GraphIndex) -> dict[str,
     }
 
 
+@dataclass(frozen=True)
+class ReviewContext:
+    """A single export shared by endpoint and mapping review."""
+
+    root: Path
+    queue: dict[str, Any]
+    graph: rdf.Graph
+    index: GraphIndex
+    report: rdf.Report
+    sources: dict[str, str]
+
+
 def build_review_queue(root: Path) -> dict[str, Any]:
     """Build a deterministic queue from authoritative Graph and Report, without writes.
 
@@ -206,6 +219,11 @@ def build_review_queue(root: Path) -> dict[str, Any]:
     source/predicate/target triples. Repeated declarations remain separate occurrences.
     Only Report.document_relation_routes are in scope, not all document-valued edges.
     """
+    return build_review_context(root).queue
+
+
+def build_review_context(root: Path) -> ReviewContext:
+    """Keep the graph and source digests that produced the semantic view."""
     root = Path(root).absolute()
     _real_chain(root)
     root = root.resolve()
@@ -312,7 +330,7 @@ def build_review_queue(root: Path) -> dict[str, Any]:
     rdf._require_stable_sources(root, hashes)
     if rdf._resolution_files(root) != inventory:
         raise ValueError("resolution inputs changed during review build")
-    return {
+    queue = {
         "schema_version": 1,
         "generator": GENERATOR,
         "scope": (
@@ -345,6 +363,7 @@ def build_review_queue(root: Path) -> dict[str, Any]:
         "relation_policy_review": unassigned,
         "ordinary_document_relations": ordinary_ids,
     }
+    return ReviewContext(root, queue, graph, index, report, hashes)
 
 
 def _cell(value: object) -> str:

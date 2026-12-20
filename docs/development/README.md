@@ -2,7 +2,7 @@
 title: Development resources
 type: documentation
 status: stable
-updated: 2026-11-12
+updated: 2026-12-20
 ---
 
 # Development resources
@@ -34,7 +34,7 @@ Run from the repository root:
 | `types` | mypy over the configured package, agents, and repository scripts. |
 | `test` | Selected core-model test files listed below, with `-m 'not visualization'`, without coverage. |
 | `test-full` | The entire suite, including visualization, with branch coverage over the configured source tree and its configured floor. |
-| `docs` | `validate_docs.py`, documentation-index freshness, OKN submission and quality checks, and semantic-review freshness. |
+| `docs` | `validate_docs.py`, documentation-index freshness, OKN submission and quality checks, semantic review and editorial queue freshness. |
 | `gnn` | The GNN validator and conformance tests using the separately provisioned pinned parser interpreter. |
 | `manuscript` | The no-render pipeline followed by HTML rendering; add `--pdf` to include PDF rendering. |
 
@@ -101,6 +101,12 @@ Heading-anchor mismatches reported by the link tools remain advisory.
 To check bare concept names as well as explicit paths, run
 `cognitive-verify-links . --strict-wiki-links --strict-paths --json`.
 Both link scanners omit the generated root `build/` tree.
+
+The docs gate also checks the [semantic and alignment queues](../okn/curation-workflow.md)
+and the [scholarship review inventory](scholarship-review.md). Regenerate the
+affected inventories after changing source pages. Maintainers record scientific
+judgments separately. Passing these checks establishes that the review data
+matches its sources.
 
 The [documentation hub](../README.md) is curated navigation; the separate
 [documentation index](../documentation-index.md) is generated recursively from
@@ -169,7 +175,8 @@ is manually dispatched. It defines `Hosted quality (optional)` under the `tests`
 job key and an independent `gnn-conformance` job with display name
 `gnn conformance (pinned)`. Both use the locked project environment
 and the shared setup action; the parser keeps its separate interpreter.
-See [CI tools](../tools/ci_tools.md) for the job contract.
+See [CI tools](../tools/ci_tools.md) for the job contract, the conditional
+parser test and the per-attempt evidence bundles.
 
 The [contribution guide](contribution_guide.md#publish-the-local-gate-result)
 describes how exact-commit local results satisfy the required `tests` status.

@@ -36,6 +36,7 @@ are excluded. Regenerate from the repository root with
 - [development/README.md](development/README.md)
 - [development/contribution_guide.md](development/contribution_guide.md)
 - [development/gate-measurements.md](development/gate-measurements.md)
+- [development/scholarship-review.md](development/scholarship-review.md)
 - [examples/README.md](examples/README.md)
 - [examples/advanced_api_patterns.md](examples/advanced_api_patterns.md)
 - [examples/agent_examples.md](examples/agent_examples.md)

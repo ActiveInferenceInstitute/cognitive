@@ -2,7 +2,7 @@
 title: CI tools
 type: tool
 status: stable
-updated: 2026-11-12
+updated: 2026-12-20
 created: 2026-08-02
 tags:
   - ci
@@ -69,6 +69,62 @@ to its commit, and provisions the parser in a separate runtime. With
 digests are verified before accepting its verdict. Missing provisioning fails
 rather than counting as a pass. See [GNN conformance](../../.github/GNN.md) for
 the exact pin and scope.
+
+## How the two test reports fit together
+
+The two jobs run in parallel. Each checks its own JUnit report against the
+same required test ID,
+`code.tests.test_gnn_conformance::test_pinned_parser_agrees_with_the_reader`.
+In the full suite the only permitted skip is that test with the exact
+reason `no pinned GNN runtime named for this run` when neither runtime
+variable names a parser. A configured runtime requires a pass. The separate
+pinned job requires this case to pass, checks the parser result against
+the pinned commit and version, and accepts no skips. An absent case,
+unexpected skip or digest mismatch fails verification.
+
+To reconcile one run and attempt, match the repository, commit and tree,
+then take the union of passed `classname::name` IDs. Most GNN cases occur
+in both reports. Adding both job totals double counts those cases.
+Only the full suite measures coverage. Its denominator includes statements
+and branch exits. The pinned job contributes no coverage data. The same
+conditional paths can yield different local coverage with a runtime named.
+
+## Downloadable evidence
+
+Open the manual workflow run and choose its `quality-JOB-RUN-ATTEMPT`
+artifacts. Each job requests 14 days of retention and downloads its own
+upload. It checks the original manifest against the download, verifies the
+SHA-256 of each expected file and reports the result in the job summary.
+The artifact and manifest checks also run after a preceding failure when
+the runner can still collect reports. A partial bundle is diagnostic only.
+
+| Report | Contents |
+|---|---|
+| Both jobs | Source commit and tree, run and attempt, tool versions, per-file digests, runtime presence and JUnit case results. Captured streams and tracebacks stay out of the artifact. |
+| Full suite | Branch coverage JSON, exported N-Quads, join query and replay results checked against the reviewed capture. |
+| Pinned parser | Validator result including pin, digest checks, agreement and orientation. |
+
+For local diagnostics, choose fresh output paths outside the checkout.
+These options add reports without changing test selection or the coverage floor.
+
+```bash
+./run.sh test-full --reports "$RUN_DIR/full"
+GNN_RUNTIME_PYTHON="$PARSER_PYTHON" ./run.sh gnn --reports "$RUN_DIR/pinned"
+```
+
+To recheck a downloaded bundle from the matching checkout, set the five
+standard GitHub environment values from the trusted run record. For example,
+with `BUNDLE` pointing at the unpacked full-suite artifact, run
+
+```bash
+GITHUB_REPOSITORY=ActiveInferenceInstitute/cognitive GITHUB_JOB=tests \
+GITHUB_SHA="$COMMIT" GITHUB_RUN_ID="$RUN_ID" GITHUB_RUN_ATTEMPT="$ATTEMPT" \
+python3.12 code/scripts/hosted_evidence.py verify "$BUNDLE"
+```
+
+Use `GITHUB_JOB=gnn-conformance` for the pinned artifact. Check the archive
+digest against the run record before unpacking. A manifest stored alongside
+its files can detect corruption but cannot establish their origin on its own.
 
 ## Execution evidence
 

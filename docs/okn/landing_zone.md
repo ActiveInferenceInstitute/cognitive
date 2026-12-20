@@ -2,7 +2,7 @@
 title: Cognitive graph landing-zone handoff
 type: guide
 status: stable
-updated: 2026-11-17
+updated: 2026-12-20
 ---
 
 # Cognitive graph landing-zone handoff
@@ -33,6 +33,13 @@ daf-okn bundle-rdf --output output/okn-submission --check
 `bundle.json` records the source commit and file hashes. The bundle includes an
 attribution notice and the `registry/` submission tree, including queries with
 the upstream [YAML metadata headers](https://registry.okn.us/help/update-queries/).
+Use the [registry update instructions](registry_entry.md#update-the-evidence-link)
+to compare the bundled entry with the live file. Keep upstream service configuration
+and any newer fields intact. The [December navigation capture](evidence/2026-12-20-navigation/join-results.md)
+records an offline replay against the local graph. Verify that its
+[manifest](evidence/2026-12-20-navigation/manifest.json) identifies the same
+N-Quads and query before citing it for a release.
+
 The ingestion object is the root `cognitive-kb.nq` file. Keep the Turtle export,
 JSON manifests, documentation and captured remote responses with the local bundle.
 
@@ -46,7 +53,7 @@ remote repository before staging.
 daf-okn lakefs-cognitive --bundle output/okn-submission --config "$LAKECTL_CONFIG_FILE"
 ```
 
-Once the preflight reports a clean `develop` branch, stage the reviewed bundle.
+Stage only with separate maintainer authorization and a clean `develop` preflight.
 The staging command uploads and commits `cognitive-kb.nq` on `develop`. Save the
 JSON receipt with the bundle and verify the remote bytes again at the lakeFS
 commit ID reported by the command.
@@ -64,6 +71,11 @@ daf-okn lakefs-cognitive --bundle output/okn-submission --config "$LAKECTL_CONFI
    the [OKN update workflow](https://registry.okn.us/help/update/) for tagging and
    deployment. Keep the source commit, lakeFS object hash and commit ID,
    processing result, stable branch and deployment tag together.
-3. Verify the deployed dataset's license, named graph and example queries.
-   Re-run `cross_graph_obo.rq` on the federation endpoint. RENCI adds the
-   `sparql` and `tpf` registry fields when the endpoints are ready.
+3. Verify the deployed dataset's license and named graph. Run the
+   [cross-graph query](queries/cross_graph_obo.rq) on the federation endpoint
+   and retain the endpoint, timestamp, query and response with the release receipt.
+   Verify that the service configuration agrees with the registry.
+4. Claim deployment of the December graph only when the receipt ties that
+   release to the reviewed graph digest through the verified lakeFS object,
+   conversion, deployment tag and endpoint checks. A successful replay, a
+   registry edit or an upload to `develop` alone cannot establish this.
