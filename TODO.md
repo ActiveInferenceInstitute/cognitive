@@ -3,13 +3,22 @@ title: Cognitive Active Inference — Backlog
 type: backlog
 status: active
 owner: Active Inference Institute
-updated: 2026-11-12
+updated: 2026-12-20
 ---
 
 # Backlog
 
 Open work only. Finished work is in [`CHANGELOG.md`](CHANGELOG.md) and git
-history; this file is not a log. Remove an item when it is done.
+history. Remove an item when it is done.
+
+For the documentation, manuscript and pinned GNN prerequisites, see the
+[development guide](docs/development/README.md). The
+[contribution guide](docs/development/contribution_guide.md#publish-the-local-gate-result)
+explains the required local `tests` status for the exact PR head. The optional
+[quality workflow](.github/workflows/quality.yml) requires manual dispatch
+while enabled. [Run 119](https://github.com/ActiveInferenceInstitute/cognitive/actions/runs/50675134344)
+passed on `84e7893` on December 20, 2026. The workflow was then restored to
+its prior disabled state. Check current availability before planning another run.
 
 ## Knowledge base
 
@@ -55,34 +64,3 @@ history; this file is not a log. Remove an item when it is done.
   links rather than promoting them automatically. The other concept pages,
   and MeSH or an ontology for mathematics and physics, require the same
   explicit review.
-
-## Environment prerequisites
-
-- **Documentation gate dependencies.** Use the shared root gate: `./run.sh docs`
-  runs in the locked environment (`uv run --locked --extra dev --python 3.12`)
-  and prepares PyYAML and the RDF modules without a separate editable install
-  (`docs/development/README.md`). Invoking `code/scripts/validate_docs.py`
-  directly in a checkout whose environment lacks them stops at the import;
-  `code/tests/test_docs_sync.py` also imports the installed `cognitive` package.
-  The arm covers frontmatter, link and manuscript checks, the generated
-  documentation index, OKN submission and quality checks, and semantic-review
-  freshness. The recorded gate evidence is checked separately at release time
-  by `./run.sh evidence`.
-- **Manuscript toolchain.** `./run.sh manuscript` builds the no-render pipeline
-  and HTML; `--pdf` adds the PDF. HTML needs Pandoc and `pandoc-crossref` on
-  `PATH`, and the PDF also needs XeLaTeX. `cognitive-build-manuscript
-  --no-render` builds figures and hydrated source without either, and
-  `--no-pdf` skips only the PDF.
-- **GNN conformance.** The canonical pin is `specs/gnn-pin.json`
-  (`gnn-importer-pin/v1`, tag `v6.0.0`, commit `574a43e`) with SHA-256 digests
-  for eight parser and validator files. This repository keeps its own reader and the pinned parser probe
-  (`docs/config/gnn.md`, pattern D). `./run.sh gnn --provision` checks the tag and
-  provisions the parser; without a runtime, `code/scripts/validate_gnn_spec.py`
-  exits 2 and reports the parser as not run, which the gate treats as a
-  failure. A moved tag or mismatched digest is a failure, not permission to use
-  another revision.
-- **Hosted Actions are billing-locked.** Run `43246633657` on `main` at
-  `bfa9468` failed in 3 s per job with "The job was not started because your
-  account is locked due to a billing issue"; the workflow files and the local
-  `./run.sh` arms are the contract, not a hosted success. `.github/GNN.md` and
-  `docs/development/README.md` say the same.
