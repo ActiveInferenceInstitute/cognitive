@@ -33,8 +33,9 @@ the direct output of `dispatch_belief_update()`.
 ![Posterior trajectories for variational, mean-field, and sampling inference.](figures/belief_updates.png){#fig:belief_updates width=85%}
 
 The policy distributions in [@fig:policy_distributions] are normalized over
-the first action after sequence evaluation. They are distributions, not
-unnormalized scores, and their support is exactly the configured action set.
+the first action after sequence evaluation. For sampling, the bar heights show the
+observed frequencies. An action with positive probability can receive no
+draws in a finite sample.
 
 ![Policy distributions after horizon-based policy evaluation.](figures/policy_distributions.png){#fig:policy_distributions width=85%}
 
@@ -47,21 +48,19 @@ would show nothing: from a uniform prior both transition matrices in this
 experiment predict the same state distribution, so every action would carry an
 identical decomposition. Action {{EFE_MIN_ACTION}} carries the lowest total.
 
-Risk measures deviation from the softmax of $C$, and ambiguity is the
-expected entropy of the likelihood, $\mathbb{E}_{q(s)}[H(P(o\mid s))]$ — the
-uncertainty an observation leaves about the state, not the entropy of the
-predicted observation itself. Their sum is the total in
-[@eq:efe_decomposition]. The epistemic gain is plotted alongside them as a
-diagnostic, and is not subtracted a second time: it is already inside the
-ambiguity term, as [@eq:efe_surprise] makes explicit.
+Risk measures deviation from the softmax of $C$. Ambiguity measures
+uncertainty about the observation given the state, averaged over the predicted
+states: $\mathbb{E}_{q(s)}[H(P(o\mid s))]$. Their sum gives the total in
+[@eq:efe_decomposition]. Subtracting ambiguity from the entropy of the
+predicted observations gives the information gain in [@eq:efe_surprise].
 
-![Expected free energy per action: risk and ambiguity stacked to their total, with the epistemic gain shown separately because it is contained within the ambiguity term rather than added to it.](figures/efe_decomposition.png){#fig:efe_decomposition width=85%}
+![Risk and ambiguity sum to expected free energy. The separate gray bar shows information gain.](figures/efe_decomposition.png){#fig:efe_decomposition width=85%}
 
 ## Continuous dynamics and matrix structure
 
 The continuous trajectory in [@fig:continuous_trajectory] uses the same seed
-and observation schedule as the discrete experiment, with one-hot observation
-vectors mapped through the validated observation matrix. [@fig:model_matrices]
+and cycles through the discrete observation sequence as one-hot vectors.
+Each plotted point records the belief before the corresponding update. [@fig:model_matrices]
 shows the matrices used by the discrete generative model and makes the
 stochastic orientation visually inspectable.
 
@@ -71,13 +70,15 @@ stochastic orientation visually inspectable.
 
 ## Evidence table
 
-| Path | Observable contract | Regression evidence |
-| --- | --- | --- |
-| Variational | normalized posterior and policy | `test_all_dispatcher_methods_return_valid_distributions` |
-| Mean-field | finite log-space update | `test_all_dispatcher_methods_return_valid_distributions` |
-| Sampling | seeded particle mean | `test_sampling_seed_is_reproducible` |
-| Simple POMDP | one-state matrices and round trip | `test_simple_pomdp_one_state_and_state_round_trip` |
-| Continuous | multi-frame history and shape checks | `test_continuous_animation_has_multiple_frames` |
-| Utilities | entropy, KL, softmax, and constraint checks | `test_invalid_distributions_and_one_state_initializer_are_rejected_or_valid` |
+The tests in `code/tests/test_truth_audit.py` check the following observable
+properties. Each row describes a check on a particular input.
+
+| Inference path | What the regression test checks |
+| :---------------- | :---------------------------------------------------------- |
+| Variational and mean-field | Beliefs and action probabilities are nonnegative and sum to one. |
+| Sampling | Two independently initialized dispatchers with the same seed produce the same belief update. |
+| Simple POMDP | Saving and restoring the one-state model preserves the step count and beliefs. |
+| Continuous | The saved animation has one frame for each of four recorded states. |
+| Matrix operations | Entropy and KL divergence reject invalid distributions. Softmax normalizes along the requested axis. |
 
 : Runtime evidence mapped to public behaviors {#tbl:evidence}

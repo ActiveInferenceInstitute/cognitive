@@ -2,7 +2,7 @@
 title: Continuous Generic active inference
 type: reference
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: related_to
     links:
@@ -51,6 +51,10 @@ precisions. `step(observation)` moves the beliefs by `dt * alpha * (-dF/dmu)`,
 optionally adapts the observation precision, advances `state.time` by `dt`, and
 returns `(action, free_energy)`. The returned action is the precision-weighted
 prediction error projected through `G.T`, an array of shape `(n_states,)`.
+It uses the residual before the step and the observation precision after
+learning. The reported energy uses the updated beliefs and precision.
+If arithmetic overflows or the update produces a nonfinite value, `step`
+raises `ValueError` and leaves beliefs, precisions, and time unchanged.
 
 ## Constructor arguments
 
@@ -67,8 +71,13 @@ prediction error projected through `G.T`, an array of shape `(n_states,)`.
 | `seed` | 0 | non-negative integer or `None` |
 | `precision_min`, `precision_max` | 1e-3, 1e3 | clip range for learned precision |
 
-Invalid values raise `ValueError`. `reset(belief_means=None)` restores beliefs
-and time. `state` is a `ContinuousState` with `belief_means`,
+The default observation mapping is `np.eye(n_obs, n_states)`. For more
+observations than states, the extra rows predict zero. Supply a custom
+matrix to couple these channels to latent states.
+
+Invalid values raise `ValueError`. `reset(belief_means=None)` restores beliefs,
+time, and the initial observation and state precisions. `state` is a
+`ContinuousState` with `belief_means`,
 `belief_precisions`, and `time`.
 
 ## Example

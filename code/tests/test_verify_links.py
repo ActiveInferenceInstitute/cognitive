@@ -271,3 +271,51 @@ def test_alias_names_ignore_case_hyphens_and_underscores(tmp_path):
 
     assert report.resolved_links == 3
     assert report.skipped_concept_links == 0
+
+
+def test_strict_paths_checks_paths_independently_of_bare_concepts(tmp_path, capsys):
+    import json
+
+    write_markdown(tmp_path / "docs/readme.md", "---\naliases: [Manual]\n---\n# Docs")
+    write_markdown(
+        tmp_path / "notes/index.md",
+        "[[../docs/readme]] [[docs/README]] [[readme]] [[Manual]] [[missing/readme]] [[idea]]",
+    )
+
+    assert verify_link_report(tmp_path).broken_links == []
+    assert main([str(tmp_path), "--strict-paths", "--json"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert [item["target"] for item in result["broken_links"]] == ["missing/readme"]
+    assert result["resolved_links"] == 4
+    assert result["skipped_concept_links"] == 1
+
+    strict = verify_link_report(tmp_path, strict_paths=True, strict_wiki_links=True)
+    assert [item["target"] for item in strict.broken_links] == ["missing/readme", "idea"]
+
+
+def test_dotted_names_and_same_page_heading_fragments(tmp_path):
+    write_markdown(tmp_path / "notes.md", "# Older")
+    write_markdown(tmp_path / "notes.v2.md", "# Current")
+    write_markdown(
+        tmp_path / "index.md", "# Home\n[[#Home]] [[#Missing|jump]] [[notes.v2#Current]]"
+    )
+
+    report = verify_link_report(tmp_path)
+    assert report.checked_links == report.resolved_links == 3
+    assert [item["fragment"] for item in report.anchor_warnings] == ["Missing"]
+
+
+def test_cli_rejects_missing_scan_root(tmp_path, capsys):
+    import json
+
+    assert main([str(tmp_path / "missing"), "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["unreadable_files"]
+
+
+def test_strict_paths_honors_vault_root_only_for_pages_in_the_vault(tmp_path):
+    write_markdown(tmp_path / "knowledge_base/math/theory.md", "# Theory")
+    write_markdown(tmp_path / "knowledge_base/biology/overview.md", "[[math/theory]]")
+    write_markdown(tmp_path / "docs/help.md", "[[math/theory]]")
+    report = verify_link_report(tmp_path, strict_paths=True)
+    assert report.resolved_links == 1
+    assert [item["source"] for item in report.broken_links] == ["docs/help.md"]

@@ -11,6 +11,8 @@ calls one function of :mod:`cognitive.simulation`, and writes files:
 ``cognitive sweep``
     Vary one inference parameter over several values and seeds; write the
     per-episode rows, the per-value summary and a figure.
+``cognitive inspect`` and ``cognitive plot``
+    Validate and summarize or redraw an existing episode without rerunning it.
 ``cognitive benchmark``
     Time the runtime components (see :mod:`cognitive.benchmarks`).
 
@@ -30,7 +32,6 @@ from typing import Any
 from .settings import Settings, load_settings
 from .simulation import (
     SWEEPABLE,
-    Trajectory,
     corridor_model,
     example_model,
     load_model,
@@ -87,11 +88,17 @@ def build_parser() -> argparse.ArgumentParser:
     sweeping.add_argument("--seeds", type=int, default=5, help="episodes per value (default 5)")
     sweeping.add_argument("--steps", type=int, help="override simulation.steps")
 
-    plotting = commands.add_parser("plot", help="redraw a saved discrete trajectory")
+    inspect = commands.add_parser("inspect", help="validate and summarize a saved trajectory")
+    inspect.add_argument("trajectory", type=Path, help="saved trajectory.json or hierarchy.json")
+    inspect.add_argument("--json", action="store_true", help="print summary as JSON")
+
+    plotting = commands.add_parser("plot", help="redraw a saved trajectory")
     _common(plotting)
-    plotting.add_argument("trajectory", type=Path, help="saved trajectory.json")
+    plotting.add_argument("trajectory", type=Path, help="saved trajectory.json or hierarchy.json")
     plotting.add_argument("--output", type=Path, help="output directory")
-    plotting.add_argument("--step", type=int, default=0, help="step for expected free energy bars")
+    plotting.add_argument(
+        "--step", type=int, help="discrete step for expected free energy bars (default 0)"
+    )
     plotting.add_argument("--json", action="store_true", help="print written files as JSON")
 
     for name in ("continuous", "hierarchical"):
@@ -105,6 +112,12 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "continuous":
             episode.add_argument("--dt", type=float, default=0.01, help="world time step")
             episode.add_argument("--alpha", type=float, default=0.1, help="belief update rate")
+            episode.add_argument(
+                "--process-noise", type=float, default=0.0, help="world noise scale"
+            )
+            episode.add_argument(
+                "--control-gain", type=float, default=1.0, help="residual action gain"
+            )
             episode.add_argument(
                 "--sensor-noise",
                 type=float,
@@ -224,9 +237,11 @@ def _sweep_command(args: argparse.Namespace) -> int:
     model, _ = _model(args)
     if args.seeds < 1:
         raise ValueError("--seeds must be at least one")
-    values: list[Any] = [item.strip() for item in args.values.split(",") if item.strip()]
-    if not values:
+    values: list[Any] = [item.strip() for item in args.values.split(",")]
+    if not any(values):
         raise ValueError("--values must list at least one value")
+    if not all(values):
+        raise ValueError("--values contains an empty entry")
     rows = sweep(
         model,
         settings.inference_config(),
@@ -267,23 +282,58 @@ def _sweep_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _inspect_command(args: argparse.Namespace) -> int:
+    """Validate an existing run without reading settings or writing output."""
+    from .recordings import load_trajectory, summarize_trajectory
+
+    summary = summarize_trajectory(load_trajectory(args.trajectory))
+    if args.json:
+        print(json.dumps(summary, indent=2, allow_nan=False))
+    else:
+        for key, value in summary.items():
+            print(f"{key}: {value}")
+    return 0
+
+
 def _plot_command(args: argparse.Namespace) -> int:
     """Load recorded data and render it without running inference again."""
+    from .episodes import ContinuousTrajectory, HierarchicalTrajectory
+    from .recordings import load_trajectory
+
     settings = _resolve(args)
-    trajectory = Trajectory.load_json(args.trajectory)
-    if not 0 <= args.step < trajectory.steps:
-        raise ValueError(f"step must be in [0, {trajectory.steps - 1}]")
+    trajectory = load_trajectory(args.trajectory)
+    step = args.step if args.step is not None else 0
+    if isinstance(trajectory, ContinuousTrajectory):
+        if args.step is not None:
+            raise ValueError("--step applies only to discrete actions")
+        lower = None
+    else:
+        lower = trajectory.lower if isinstance(trajectory, HierarchicalTrajectory) else trajectory
+        if not 0 <= step < lower.steps:
+            raise ValueError(f"step must be in [0, {lower.steps - 1}]")
+
     _use_agg()
-    from .visualization.trajectory_plots import plot_efe_components, plot_trajectory, save_figure
+    from .visualization.trajectory_plots import (
+        plot_continuous_trajectory,
+        plot_efe_components,
+        plot_hierarchical_trajectory,
+        plot_trajectory,
+        save_figure,
+    )
 
     out = _output(args, settings)
     suffix, dpi = settings.output.figure_format, settings.output.dpi
-    files = [
-        save_figure(plot_trajectory(trajectory), out / f"episode.{suffix}", dpi),
-        save_figure(
-            plot_efe_components(trajectory, args.step), out / f"efe_step{args.step}.{suffix}", dpi
-        ),
-    ]
+    if isinstance(trajectory, ContinuousTrajectory):
+        figure = plot_continuous_trajectory(trajectory)
+    elif isinstance(trajectory, HierarchicalTrajectory):
+        figure = plot_hierarchical_trajectory(trajectory)
+    else:
+        figure = plot_trajectory(trajectory)
+    files = [save_figure(figure, out / f"episode.{suffix}", dpi)]
+    if lower is not None:
+        files.append(
+            save_figure(plot_efe_components(lower, step), out / f"efe_step{step}.{suffix}", dpi)
+        )
     paths = [str(path) for path in files]
     print(json.dumps({"files": paths}, indent=2) if args.json else "\n".join(paths))
     return 0
@@ -303,6 +353,8 @@ def _episode_command(args: argparse.Namespace) -> int:
             settings.simulation.steps,
             seed=settings.simulation.seed,
             sensor_noise=args.sensor_noise,
+            process_noise=args.process_noise,
+            control_gain=args.control_gain,
         )
         written = [
             continuous.save_json(out / "trajectory.json"),
@@ -362,6 +414,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "simulate": _simulate_command,
             "sweep": _sweep_command,
             "plot": _plot_command,
+            "inspect": _inspect_command,
             "continuous": _episode_command,
             "hierarchical": _episode_command,
         }

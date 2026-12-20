@@ -3,7 +3,7 @@ title: Command-line reference
 description: Every command, option, output file and exit status of the cognitive command, plus the report and export commands.
 type: reference
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: documents
     links:
@@ -15,10 +15,10 @@ semantic_relations:
 # Command-line reference
 
 `uv sync --extra dev` installs the `cognitive` command. `python -m cognitive` runs
-the same program, which is useful in a checkout that is not installed.
+the same program in the installed environment.
 
 ```text
-cognitive {settings,simulate,sweep,plot,continuous,hierarchical,benchmark} ...
+cognitive {settings,simulate,sweep,inspect,plot,continuous,hierarchical,benchmark} ...
 ```
 
 Every option that sets a value is resolved through the layers described in the
@@ -134,24 +134,51 @@ identical results at every value; sweep `temperature` or another parameter, or
 use `--builtin corridor` or a model with asymmetric actions (see
 [`examples/02_compare_aggregation.py`](../../examples/README.md)).
 
+## `cognitive inspect`
+
+```bash
+cognitive inspect output/episode/trajectory.json --json
+cognitive inspect output/continuous/trajectory.json --json
+cognitive inspect output/hierarchy/hierarchy.json --json
+```
+
+Supply one saved JSON file. The command validates the recording, recomputes
+statistics from the arrays and prints them as text or, with `--json`, as one
+JSON object. It reads no settings, runs no inference and writes no files.
+Invalid records and unreadable files return exit status 2.
+
+| Record | Report |
+|---|---|
+| Discrete | The episode summary with `kind` set to `discrete`. The saved `summary` is ignored. |
+| Continuous | Step count, seed, elapsed time, mean free energy and final world state. |
+| Hierarchical | Decision count, step count, seed, `goal_match_rate` and the `lower` summary. |
+
+`goal_match_rate` counts each step whose observation has maximal log preference
+under the selected goal. Tied maxima count equally. A short final interval
+contributes only its actual steps. In the 30-step hierarchy below, 11 observations
+match the active goal, while 12 match the fixed right endpoint used by
+`lower.preference_rate`.
+
 ## `cognitive plot`
 
 ```bash
 cognitive plot output/episode/trajectory.json --step 2 --output output/redrawn
+cognitive plot output/continuous/trajectory.json --output output/redrawn-continuous
+cognitive plot output/hierarchy/hierarchy.json --step 2 --output output/redrawn-hierarchy
 ```
 
-Loads a discrete schema 1 record through `Trajectory.load_json`; malformed arrays,
-indices, probabilities, energy identities and schema versions are rejected before
-rendering. The saved summary is recomputed. No inference is rerun and the source
-JSON is not modified. Writes `episode.<format>` and `efe_step<step>.<format>`.
+Loads the same schema 1 records as `inspect` and leaves the source file intact.
+All runs produce `episode.<format>`. Discrete and hierarchical runs also produce
+`efe_step<step>.<format>` for the selected discrete action step. In a hierarchy,
+the bars show the lower agent's one-step scores under the goal then in effect.
 Choice ticks preserve saved observation names and include the preferred observation.
 Sparse indices are drawn as categories rather than allocating every intermediate index.
 The model matrices are not stored in a trajectory, so `plot_model` needs the model.
 
 | Option | Meaning |
 |---|---|
-| `trajectory` | Required path to a discrete `trajectory.json`. |
-| `--step STEP` | Recorded step for the expected-free-energy bars; default 0. |
+| `trajectory` | Required path to `trajectory.json` or `hierarchy.json`. |
+| `--step STEP` | Zero-based step for the bars. Defaults to 0 and is rejected for continuous data. |
 | `--config`, `--set` | Resolve output settings through the standard layers. |
 | `--output` | Figure directory; defaults to `output.directory`. |
 | `--json` | Print the written file paths as JSON. |
@@ -159,7 +186,7 @@ The model matrices are not stored in a trajectory, so `plot_model` needs the mod
 ## `cognitive continuous`
 
 ```bash
-cognitive continuous --steps 100 --seed 7 --sensor-noise 0.05 --output output/continuous
+cognitive continuous --steps 100 --seed 7 --sensor-noise 0.05 --process-noise 0.02 --control-gain 0.8 --output output/continuous
 ```
 
 Runs the existing two-state, three-order continuous agent with a default initial
@@ -172,6 +199,8 @@ action. This command does not optimize expected free energy over continuous acti
 | `--steps`, `--seed` | Override `simulation.steps` and `simulation.seed`. |
 | `--dt DT` | Positive world time step; default 0.01. |
 | `--alpha ALPHA` | Positive belief gradient rate; default 0.1. |
+| `--process-noise SCALE` | Adds Gaussian world noise with standard deviation `SCALE * sqrt(dt)`. Non-negative and finite, default 0.0. |
+| `--control-gain GAIN` | Scales the previous residual action in the world update. Non-negative and finite, default 1.0. |
 | `--sensor-noise SD` | Finite, non-negative observation noise standard deviation; default 0.0. |
 | `--config`, `--set` | Resolve simulation and output settings. Discrete inference settings do not configure this agent. |
 | `--output`, `--json`, `--no-figures` | Output directory, JSON file list, or data without figures. |
@@ -187,7 +216,7 @@ lower four-cell corridor agent. Both controllers use the resolved discrete infer
 configuration. The last lower observation of each interval updates the upper belief.
 The final interval may be shorter. Writes `hierarchy.json` with both levels and the
 cross-level mapping, a discrete lower `trajectory.json`, `trajectory.csv` and
-`episode.<format>`. The lower record can be passed to `cognitive plot`.
+`episode.<format>`. Pass `hierarchy.json` to `inspect` or `plot` for both levels.
 
 | Option | Meaning |
 |---|---|

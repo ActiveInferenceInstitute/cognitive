@@ -273,3 +273,34 @@ def test_the_real_knowledge_base_is_one_connected_graph_with_its_exported_pages(
     assert result["links"] <= export.typed_edges + export.link_edges
     assert result["largest_component"] > 0.99 * result["pages"]
     assert {"cognitive", "mathematics"} <= {row["domain"] for row in result["domains"]}
+
+
+def test_even_median_and_share_of_all_pages(vault: Path) -> None:
+    graph = report_module.knowledge_graph(vault)
+    graph.add_node("another", title="Another", domain="", kind="concept")
+    result = report_module.compute_report(graph)
+    # Incoming links sorted by page count: 0, 0, 0, 0, 1, 1, 2, 2.
+    assert result["median_in_degree"] == 0.5
+    assert report_module._in_degree_survival(result) == ([1, 2], [0.5, 0.25])
+
+    # A saved histogram can arrive in lexicographic key order.
+    saved = {"pages": 5, "in_degree_histogram": {"0": 1, "10": 1, "2": 3}}
+    assert report_module._in_degree_survival(saved) == ([2, 10], [0.8, 0.2])
+
+
+def test_top_level_only_vault_draws_figures_without_edges(tmp_path: Path) -> None:
+    page(tmp_path / "knowledge_base" / "a.md", {"title": "A", "type": "concept"})
+    assert report_module.main([str(tmp_path), "--output", "results", "--format", "svg"]) == 0
+    out = tmp_path / "results"
+    assert "(top level)" in (out / "domain_links.svg").read_text()
+    assert len(list(out.glob("*.svg"))) == 4
+
+
+def test_cli_rejects_invalid_dpi_or_empty_graph_before_writing(tmp_path: Path, capsys) -> None:
+    (tmp_path / "knowledge_base").mkdir()
+    for args, message in [(["--dpi", "0"], "--dpi"), ([], "no pages")]:
+        with pytest.raises(SystemExit) as error:
+            report_module.main([str(tmp_path), *args])
+        assert error.value.code == 2
+        assert message in capsys.readouterr().err
+    assert not (tmp_path / "output").exists()

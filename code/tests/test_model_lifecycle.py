@@ -445,3 +445,60 @@ def test_control_mode_constructors_validate_their_parameters() -> None:
         AdaptiveControl(learning_rate=0.0)
     with pytest.raises(ValueError, match="exploration_weight"):
         AdaptiveControl(exploration_weight=1.5)
+
+
+@pytest.mark.parametrize(
+    "field, invalid",
+    [
+        ("beliefs", [1.0]),
+        ("policies", [0.25] * 4),
+        ("schema_version", True),
+        ("precision", None),
+    ],
+)
+def test_incompatible_state_is_rejected_without_replacing_live_state(tmp_path, field, invalid):
+    model = DispatcherModel({})
+    saved = model.save_state(tmp_path / "state.yaml")
+    initial = model.state
+    payload = yaml.safe_load(saved.read_text())
+    payload[field] = invalid
+    saved.write_text(yaml.safe_dump(payload))
+    with pytest.raises(ValueError):
+        model.load_state(saved)
+    assert model.state is initial
+
+
+def test_invalid_state_save_preserves_last_good_document_and_sibling(tmp_path):
+    model = DispatcherModel({})
+    sibling = tmp_path / ".state.yaml.tmp"
+    sibling.write_text("owned by another writer")
+    saved = model.save_state(tmp_path / "state.yaml")
+    good = saved.read_bytes()
+    model.state.beliefs = np.zeros(2)
+    with pytest.raises(ValueError, match="normalized"):
+        model.save_state(saved)
+    assert saved.read_bytes() == good
+    assert sibling.read_text() == "owned by another writer"
+
+
+def test_homeostatic_dispatcher_respects_planner_settings_without_rounding() -> None:
+    config = homeostatic_config()
+    config["inference"].update(policy_aggregation="min")
+    model = HomeostaticFactory.create_basic(config)
+    assert model.dispatcher.config.policy_aggregation == "min"
+    config["inference"].update(temporal_horizon=1.9)
+    with pytest.raises(ValueError, match="temporal_horizon"):
+        HomeostaticFactory.create_basic(config)
+
+
+def test_homeostatic_run_owns_its_likelihood_and_target():
+    config = homeostatic_config()
+    matrix = np.eye(3)
+    config["observation_model"]["likelihood_matrix"] = matrix
+    config["target_state"] = np.array([1.0, 0.0, 0.0])
+    model = HomeostaticFactory.create_basic(config)
+    matrix.fill(0)
+    config["target_state"].fill(1)
+    np.testing.assert_array_equal(model.observation_model.likelihood_matrix, np.eye(3))
+    np.testing.assert_array_equal(model._target_vector(), [1, 0, 0])
+    assert np.isfinite(model.step(0)[1])

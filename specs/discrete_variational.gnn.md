@@ -106,8 +106,13 @@ Transition (every column sums to 1 over next states, for each action):
 Hidden-state prediction before the next observation:
   q(s) = B[:, :, a] q(s_prev)
 
-Expected free energy of an action, as the runtime evaluates it:
-  G(a) = risk(a) - epistemic(a)
+One-step expected free energy before the optional exploration bias in policy evaluation:
+  G(a) = risk(a) + ambiguity(a)
+
+Risk is the KL divergence of predicted observations from normalized preferences.
+Ambiguity is the expected conditional entropy of observations given the next state.
+The equivalent surprise decomposition subtracts information gain from expected
+surprise. Subtracting it from risk would give a different objective.
 
 ## Time
 

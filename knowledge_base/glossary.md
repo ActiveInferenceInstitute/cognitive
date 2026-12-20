@@ -34,7 +34,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Systems that can modify their behavior or structure in response to environmental changes to improve performance.
 
 **Domains**: Systems Theory, Biology, Engineering
-**Related Terms**: [[systems/self_organization|Self-Organization]], Evolutionary Adaptation, Feedback Loops
+**Related Terms**: [[docs/research/complex_systems/self_organization|Self-Organization]], Evolutionary Adaptation, Feedback Loops
 
 ### Agent-Based Modeling
 **Definition**: Computational method for simulating complex systems by representing individual agents and their interactions.
@@ -60,7 +60,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Algorithm for computing marginal probabilities in graphical models through iterative message passing.
 
 **Domains**: Mathematics, Computer Science, Cognitive Science
-**Related Terms**: [[mathematics/graphical_models|Graphical Models]], [[cognitive/message_passing|Message Passing]], [[mathematics/factor_graphs|Factor Graphs]]
+**Related Terms**: [[mathematics/graphical_models|Graphical Models]], [[docs/implementation/rxinfer/message_passing|Message Passing in RxInfer]], [[mathematics/factor_graphs|Factor Graphs]]
 
 ### Biological Network
 **Definition**: Complex interconnected system of biological entities (genes, proteins, cells) that interact to perform functions.
@@ -80,7 +80,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Discrete model of computation consisting of a grid of cells that evolve according to simple rules.
 
 **Domains**: Mathematics, Computer Science, Physics
-**Related Terms**: [[systems/complex_systems|Complex Systems]], [[mathematics/emergence|Emergence]], [[systems/self_organization|Self-Organization]]
+**Related Terms**: [[systems/complex_systems|Complex Systems]], [[docs/research/complex_systems/emergence|Emergence]], [[docs/research/complex_systems/self_organization|Self-Organization]]
 
 ### Cognitive Architecture
 **Definition**: Theoretical framework specifying the structure and functioning of the mind, including memory, perception, and reasoning systems.
@@ -142,7 +142,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Framework for inferring hidden neuronal states and their connectivity from observed brain activity.
 
 **Domains**: Neuroscience, Cognitive Science, Mathematics
-**Related Terms**: Neural Modeling, Causal Inference, [[systems/network_dynamics|Network Dynamics]]
+**Related Terms**: Neural Modeling, Causal Inference, [[knowledge_base/free_energy_principle/systems/network_dynamics|Network Dynamics]]
 
 ## E
 
@@ -194,7 +194,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Graphical representation of factorization in probability distributions, used for efficient inference.
 
 **Domains**: Mathematics, Computer Science, Statistics
-**Related Terms**: [[mathematics/graphical_models|Graphical Models]], [[cognitive/message_passing|Message Passing]], [[mathematics/probabilistic_graphical_models|Probabilistic Graphical Models]]
+**Related Terms**: [[mathematics/graphical_models|Graphical Models]], [[docs/implementation/rxinfer/message_passing|Message Passing in RxInfer]], [[mathematics/probabilistic_graphical_models|Probabilistic Graphical Models]]
 
 ### Feedback Loop
 **Definition**: Circular causal connection where a system's output affects its input, either amplifying (positive) or dampening (negative) change.
@@ -212,7 +212,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Statistical dependence between different brain regions based on correlated activity.
 
 **Domains**: Neuroscience, Cognitive Science, Mathematics
-**Related Terms**: [[knowledge_base/free_energy_principle/implementations/neural_networks|Neural Networks]], Correlation Analysis, [[systems/network_analysis|Network Analysis]]
+**Related Terms**: [[knowledge_base/free_energy_principle/implementations/neural_networks|Neural Networks]], Correlation Analysis, [[docs/tools/network_analysis|Knowledge Graph Analysis]]
 
 ## G
 
@@ -340,7 +340,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Computational model inspired by biological neural networks, consisting of interconnected nodes that process information.
 
 **Domains**: Computer Science, Neuroscience, Mathematics
-**Related Terms**: [[knowledge_base/free_energy_principle/implementations/neural_networks|Neural Networks]], [[biology/neural_systems|Neural Systems]], Optimization
+**Related Terms**: [[knowledge_base/free_energy_principle/implementations/neural_networks|Neural Networks]], [[knowledge_base/free_energy_principle/biology/neural_systems|Neural Systems]], Optimization
 
 ### Neuromodulation
 **Definition**: Alteration of nerve activity through chemical or electrical means, affecting neural excitability and synaptic transmission.
@@ -354,7 +354,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Formal representation of knowledge within a domain, defining concepts and relationships between them.
 
 **Domains**: Philosophy, Computer Science, Cognitive Science
-**Related Terms**: [[philosophy/metaphysics|Metaphysics]], [[cognitive/knowledge_organization|Knowledge Organization]], Knowledge Engineering
+**Related Terms**: [[knowledge_base/free_energy_principle/philosophy/metaphysics|Metaphysics]], [[cognitive/knowledge_organization|Knowledge Organization]], Knowledge Engineering
 
 ### Optimization
 **Definition**: Process of finding the best solution from a set of possible solutions according to some criterion.
@@ -374,7 +374,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Process of recognizing and interpreting sensory information to understand the environment.
 
 **Domains**: Cognitive Science, Neuroscience, Psychology
-**Related Terms**: [[cognitive/perception|Perception]], [[cognitive/sensory_processing|Sensory Processing]], Sensory Systems
+**Related Terms**: [[knowledge_base/free_energy_principle/cognitive/perception|Perception]], [[cognitive/sensory_processing|Sensory Processing]], Sensory Systems
 
 ### Policy
 **Definition**: Strategy or set of rules that defines how an agent should behave in different situations.
@@ -412,7 +412,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Capacity of a system to absorb disturbance and reorganize while maintaining its essential functions.
 
 **Domains**: Systems Theory, Ecology, Engineering
-**Related Terms**: [[systems/resilience|Resilience]], Ecological Resilience, Adaptive Capacity
+**Related Terms**: [[knowledge_base/free_energy_principle/systems/resilience|Resilience]], Ecological Resilience, Adaptive Capacity
 
 ## S
 
@@ -420,7 +420,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Process where global order emerges from local interactions without central control.
 
 **Domains**: Systems Theory, Physics, Biology
-**Related Terms**: [[systems/self_organization|Self-Organization]], [[mathematics/emergence|Emergence]], Autopoiesis
+**Related Terms**: [[docs/research/complex_systems/self_organization|Self-Organization]], [[docs/research/complex_systems/emergence|Emergence]], Autopoiesis
 
 ### Semantic Memory
 **Definition**: Long-term memory for facts, concepts, and knowledge about the world, independent of personal experience.
@@ -500,7 +500,7 @@ This comprehensive glossary provides definitions and cross-references for key te
 **Definition**: Cognitive process where higher-level knowledge influences the interpretation of lower-level sensory information.
 
 **Domains**: Cognitive Science, Neuroscience, Psychology
-**Related Terms**: Top-Down Processing, [[cognitive/attention|Attention]], Expectations
+**Related Terms**: Top-Down Processing, [[knowledge_base/free_energy_principle/cognitive/attention|Attention]], Expectations
 
 ### Turing Machine
 **Definition**: Abstract mathematical model of computation that can simulate any computer algorithm.

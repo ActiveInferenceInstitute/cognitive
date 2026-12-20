@@ -176,3 +176,15 @@ def test_stale_evidence_names_the_changed_source(
         error = capsys.readouterr().err
         assert "changed gate source: uv.lock" in error
         assert "run.sh" not in error
+
+
+def test_documentation_gate_inputs_are_bound_to_the_measurements() -> None:
+    sources = gate_evidence.source_hashes()
+    for command in gate.COMMANDS["docs"]:
+        path = command[1] if command[1] != "-m" else "code/" + command[2].replace(".", "/") + ".py"
+        assert path in sources
+    assert {
+        "code/scripts/check_markdown_links.py",
+        "code/scripts/kb_index.py",
+        "docs/policy/documentation_terms.yaml",
+    } <= sources.keys()

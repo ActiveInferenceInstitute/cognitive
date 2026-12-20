@@ -98,6 +98,15 @@ def semantic_conformance(text: str | None = None) -> dict[str, Any]:
     """Compare the declaration with the canonical runtime configuration."""
     body = gnn_spec.read_spec_text() if text is None else text
     differences = [f"missing section: {name}" for name in gnn_spec.missing_sections(body)]
+    # Bind the one-step objective independently of the optional policy bias.
+    equations = gnn_spec.parse_sections(body).get("Equations", "")
+    objectives = [
+        compact
+        for line in equations.splitlines()
+        if (compact := "".join(line.split())).startswith("G(a)=")
+    ]
+    if objectives != ["G(a)=risk(a)+ambiguity(a)"]:
+        differences.append("Equations must declare G(a) = risk(a) + ambiguity(a) exactly once")
     declared = gnn_spec.declared_matrices(body)
     declared_dims = gnn_spec.matrix_dimensions(body)
     parameters = gnn_spec.parse_model_parameters(body)

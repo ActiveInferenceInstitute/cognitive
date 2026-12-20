@@ -63,6 +63,10 @@ def test_gallery_cli_publishes_only_with_the_flag(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"---\ntitle: {name}\ntype: concept\n---\n[[{link}]]\n")
     output = tmp_path / "generated"
+    (output / "figures").mkdir(parents=True)
+    earlier = output / "figures" / "unrelated.png"
+    earlier.write_bytes(b"previous run")
+    (output / "notes.md").write_text("Keep me")
     assert (
         main(
             [
@@ -81,6 +85,13 @@ def test_gallery_cli_publishes_only_with_the_flag(
     )
     result = json.loads(capsys.readouterr().out)
     assert result["figures"] == len(FIGURES)
+    assert earlier.read_bytes() == b"previous run"
+    receipt = json.loads((output / "receipt.json").read_text())
+    assert (output / "notes.md").read_text() == "Keep me"
+    assert "notes.md" not in receipt["outputs"]
+    assert "figures/unrelated.png" not in receipt["outputs"]
+    assert len(receipt["outputs"]) == 20
+    assert "hierarchy.json" in (root / "docs/visualization/gallery.md").read_text()
     assert (root / "docs/visualization/gallery.md").read_bytes() == (
         output / "gallery.md"
     ).read_bytes()

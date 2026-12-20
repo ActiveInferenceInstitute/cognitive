@@ -14,7 +14,7 @@ semantic_relations:
       - "[[network_dynamics|Network Dynamics under the Free Energy Principle]]"
       - "[[resilience|Resilience and Robustness under the Free Energy Principle]]"
       - "[[self_organization|Self-Organization Through Free Energy Minimization]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP and Systems

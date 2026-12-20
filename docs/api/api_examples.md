@@ -2,7 +2,7 @@
 title: API examples
 type: reference
 status: stable
-updated: 2026-10-09
+updated: 2026-12-19
 ---
 
 # API examples
@@ -48,6 +48,29 @@ with tempfile.TemporaryDirectory() as tmp:
     restored = SimplePOMDP(config)
     restored.load_state(saved)
     assert restored.state.time_step == 5
+    assert restored.run(5) == agent.run(5)
+```
+
+## Inspect a saved run
+
+The last decision in this run applies to just two world steps.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from cognitive.episodes import corridor_hierarchy, run_hierarchical_episode
+from cognitive.recordings import load_trajectory, summarize_trajectory
+from cognitive.settings import Settings
+
+config = Settings().inference_config(temporal_horizon=1)
+run = run_hierarchical_episode(corridor_hierarchy(), config, config, 12, seed=7)
+with TemporaryDirectory() as tmp:
+    path = run.save_json(Path(tmp) / "hierarchy.json")
+    report = summarize_trajectory(load_trajectory(path))
+    assert report["decisions"] == 3
+    assert report["steps"] == 12
+    assert 0 <= report["goal_match_rate"] <= 1
 ```
 
 ## Continuous agent and animation

@@ -350,4 +350,4 @@ def test_goal_prior_shifts_the_energy_by_temperature_times_its_log() -> None:
     prior = np.array([0.8, 0.2])
     shifted = engine.calculate_expected_free_energy(state, prior)
     plain = engine.calculate_expected_free_energy(state)
-    assert shifted == pytest.approx(plain - temperature * np.log(prior + 1e-12), abs=1e-9)
+    assert shifted == pytest.approx(plain - temperature * np.log(prior), abs=1e-9)

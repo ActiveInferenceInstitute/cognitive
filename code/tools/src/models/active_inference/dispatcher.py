@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from ...utils.matrix_utils import normalize_mass
+from ...utils.matrix_utils import as_integer, normalize_mass, softmax
 from .base import ModelState
 from .generative_model import DiscreteGenerativeModel
 
@@ -73,6 +73,26 @@ class InferenceConfig:
         self.policy_aggregation = PolicyAggregation(self.policy_aggregation)
         if self.policy_type is not PolicyType.DISCRETE:
             raise ValueError("Only discrete policies are implemented by this dispatcher")
+        self.temporal_horizon = as_integer(self.temporal_horizon, "temporal_horizon")
+        self.num_samples = as_integer(self.num_samples, "num_samples")
+        self.policy_limit = as_integer(self.policy_limit, "policy_limit")
+        if self.seed is not None:
+            self.seed = as_integer(self.seed, "seed")
+            if self.seed < 0:
+                raise ValueError("seed must be a non-negative integer or None")
+        for name in (
+            "learning_rate",
+            "precision_init",
+            "temperature",
+            "discount_factor",
+            "exploration_weight",
+        ):
+            value = getattr(self, name)
+            if isinstance(value, (bool, np.bool_)) or not isinstance(
+                value, (float, int, np.integer, np.floating)
+            ):
+                raise ValueError(f"{name} must be a number")
+            setattr(self, name, float(value))
         if self.temporal_horizon < 1:
             raise ValueError("temporal_horizon must be at least one")
         if not 0.0 < self.learning_rate <= 1.0:
@@ -127,7 +147,7 @@ class ActiveInferenceDispatcher:
         update_fn = {
             InferenceMethod.VARIATIONAL: self._variational_policy_inference,
             InferenceMethod.SAMPLING: self._sampling_policy_inference,
-            InferenceMethod.MEAN_FIELD: self._mean_field_policy_inference,
+            InferenceMethod.MEAN_FIELD: self._variational_policy_inference,
         }[self.config.method]
         policies = update_fn(state, goal_prior)
         return self._normalize(policies, self.model.num_actions)
@@ -142,10 +162,19 @@ class ActiveInferenceDispatcher:
         self, observation: int | np.ndarray, state: ModelState
     ) -> np.ndarray:
         posterior = self.model.posterior(observation, state.beliefs)
-        log_q = np.log(np.maximum(self._normalize(state.beliefs, self.model.num_states), 1e-12))
-        log_posterior = np.log(np.maximum(posterior, 1e-12))
-        logits = log_q + self.config.learning_rate * state.precision * (log_posterior - log_q)
-        return self._softmax(logits)
+        if not np.isfinite(state.precision) or state.precision <= 0:
+            raise ValueError("precision must be finite and positive")
+        support = posterior > 0
+        log_q = np.log(self._normalize(state.beliefs, self.model.num_states)[support])
+        log_ratio = np.log(posterior[support]) - log_q
+        # A constant logit shift keeps even very high precision from producing +inf.
+        with np.errstate(over="ignore"):
+            logits = log_q + self.config.learning_rate * state.precision * (
+                log_ratio - log_ratio.max()
+            )
+        beliefs = np.zeros_like(posterior)
+        beliefs[support] = self._softmax(logits)
+        return beliefs
 
     def _sampling_belief_update(
         self, observation: int | np.ndarray, state: ModelState
@@ -165,22 +194,20 @@ class ActiveInferenceDispatcher:
     def _variational_policy_inference(
         self, state: ModelState, goal_prior: np.ndarray | None
     ) -> np.ndarray:
-        energies = self.calculate_expected_free_energy(
-            state, self.model.E if goal_prior is None else goal_prior
-        )
-        return self._softmax(-energies / self.config.temperature)
-
-    def _mean_field_policy_inference(
-        self, state: ModelState, goal_prior: np.ndarray | None
-    ) -> np.ndarray:
-        # Compute the expected free energy without baking the action prior into
-        # it, then apply the prior exactly once through the mean-field logits.
-        # Passing goal_prior into calculate_expected_free_energy as well would
-        # double-count it (the prior would enter the softmax twice).
-        energies = self.calculate_expected_free_energy(state)
+        # Both exact policies use prior(a) * exp(-G(a)/T). Keep the prior
+        # and continuation weights outside the temperature scaling so they
+        # survive ties at very low T. Excluded actions stay exactly at zero.
         prior = self._action_prior(goal_prior)
-        logits = np.log(prior + 1e-12) - energies / self.config.temperature
-        return self._softmax(logits)
+        support = prior > 0
+        minima, log_weights = self._policy_scores(state)
+        energies = minima[support]
+        with np.errstate(over="ignore"):
+            scaled = (energies.min() - energies) / self.config.temperature
+        probabilities = np.zeros_like(prior)
+        probabilities[support] = self._softmax(
+            np.log(prior[support]) + log_weights[support] + scaled
+        )
+        return probabilities
 
     def _sampling_policy_inference(
         self, state: ModelState, goal_prior: np.ndarray | None
@@ -192,7 +219,7 @@ class ActiveInferenceDispatcher:
             p=target,
         )
         counts = np.bincount(samples, minlength=self.model.num_actions).astype(float)
-        return self._normalize(counts + 1e-6, self.model.num_actions)
+        return self._normalize(counts, self.model.num_actions)
 
     def calculate_expected_free_energy(
         self, state: ModelState, goal_prior: np.ndarray | None = None
@@ -207,54 +234,54 @@ class ActiveInferenceDispatcher:
         ``softmax(-value / T)`` is ``prior * exp(-G / T)`` normalized, the same
         distribution the mean-field method computes from ``ln(prior) - G / T``.
         """
-        policies = self.model.enumerate_policies(
-            self.config.temporal_horizon,
-            self.config.policy_limit,
-        )
-        values = np.zeros(len(policies), dtype=float)
-        for index, policy in enumerate(policies):
-            values[index] = self.model.evaluate_policy(
+        prior = None if goal_prior is None else self._action_prior(goal_prior)
+        minima, log_weights = self._policy_scores(state)
+        # Combine tied-continuation weights with the prior before scaling.
+        # Their logs may cancel even if either product with T would overflow.
+        with np.errstate(divide="ignore", over="ignore"):
+            if prior is not None:
+                log_weights += np.log(prior)
+            return minima - self.config.temperature * log_weights
+
+    def _policy_scores(self, state: ModelState) -> tuple[np.ndarray, np.ndarray]:
+        """Return best costs and log weights of continuations by first action."""
+        actions = self.model.num_actions
+        horizon = self.config.temporal_horizon
+        limit = self.config.policy_limit
+        # Lexicographic enumeration reaches the last first action at index
+        # (actions - 1) * actions ** (horizon - 1). Stop as soon as the cap
+        # is exceeded, before allocating policies or computing a huge power.
+        last_start = actions - 1
+        if actions > 1:
+            for _ in range(horizon - 1):
+                if last_start >= limit:
+                    break
+                last_start *= actions
+        if last_start >= limit:
+            raise ValueError(
+                f"policy_limit={limit} is too low to enumerate a policy that starts with "
+                f"action {actions - 1}. Raise policy_limit or reduce temporal_horizon."
+            )
+
+        groups: list[list[float]] = [[] for _ in range(actions)]
+        for policy in self.model.enumerate_policies(horizon, limit):
+            cost = self.model.evaluate_policy(
                 state.beliefs,
                 policy,
                 self.config.discount_factor,
                 self.config.exploration_weight,
             )
-        first_action_values = np.full(self.model.num_actions, np.inf, dtype=float)
-        for action in range(self.model.num_actions):
-            candidates = [
-                value
-                for policy, value in zip(policies, values, strict=False)
-                if policy[0] == action
-            ]
-            if not candidates:
-                raise ValueError(
-                    f"policy_limit={self.config.policy_limit} is too low to enumerate a "
-                    f"policy that starts with action {action}. Raise policy_limit or reduce "
-                    "temporal_horizon; leaving this action implicit would silently give it "
-                    "zero policy probability."
-                )
-            if self.config.policy_aggregation is PolicyAggregation.MIN:
-                first_action_values[action] = min(candidates)
-            else:
-                # Soft minimum: passing this through softmax(-value / temperature)
-                # reproduces the marginal exactly, because
-                # exp(-value / tau) == sum(exp(-G / tau)) by construction.
-                scaled = -np.asarray(candidates, dtype=float) / self.config.temperature
-                shifted = float(np.max(scaled))
-                total = float(np.sum(np.exp(np.clip(scaled - shifted, -745.0, 709.0))))
-                first_action_values[action] = -self.config.temperature * (
-                    shifted + float(np.log(total))
-                )
-        if goal_prior is not None:
-            prior = self._action_prior(goal_prior)
-            # The policy posterior is q(a) proportional to E(a) * exp(-G(a) / T):
-            # the prior multiplies the tempered likelihood and is not itself
-            # tempered. Folding it into the energy as -T * ln(E) makes
-            # softmax(-energy / T) equal that product for every temperature,
-            # and matches the mean-field logits ln(E) - G / T. A bare
-            # -ln(E) would reach the softmax as ln(E) / T.
-            first_action_values -= self.config.temperature * np.log(prior + 1e-12)
-        return first_action_values
+            groups[policy[0]].append(cost)
+        minima = np.empty(actions)
+        log_weights = np.zeros(actions)
+        for action, candidates in enumerate(groups):
+            minima[action] = min(candidates)
+            if self.config.policy_aggregation is PolicyAggregation.MARGINAL:
+                # Shift before dividing to keep at least one unit weight.
+                with np.errstate(over="ignore", under="ignore"):
+                    scaled = (minima[action] - np.asarray(candidates)) / self.config.temperature
+                    log_weights[action] = np.log(np.exp(scaled).sum())
+        return minima, log_weights
 
     def update_precision(self, prediction_error: float) -> float:
         """Update precision using a bounded reciprocal prediction error."""
@@ -279,10 +306,14 @@ class ActiveInferenceDispatcher:
     def _action_prior(self, goal_prior: np.ndarray | None) -> np.ndarray:
         if goal_prior is None:
             return self.model.E.copy()
-        candidate = np.asarray(goal_prior, dtype=float).reshape(-1)
+        candidate = np.asarray(goal_prior, dtype=float)
         if candidate.shape != (self.model.num_actions,):
             raise ValueError(f"goal_prior must have shape {(self.model.num_actions,)}")
-        return self._normalize(candidate, self.model.num_actions)
+        if not np.all(np.isfinite(candidate)) or np.any(candidate < 0) or not np.any(candidate > 0):
+            raise ValueError(
+                "goal_prior must contain finite, non-negative values and positive mass"
+            )
+        return normalize_mass(candidate)
 
     @staticmethod
     def _normalize(values: np.ndarray, size: int) -> np.ndarray:
@@ -294,9 +325,11 @@ class ActiveInferenceDispatcher:
     @staticmethod
     def _softmax(values: np.ndarray) -> np.ndarray:
         logits = np.asarray(values, dtype=float)
-        shifted = logits - np.max(logits)
-        exp_values = np.exp(np.clip(shifted, -745.0, 709.0))
-        return exp_values / exp_values.sum()
+        # At tiny temperatures some centered logits can overflow to -inf.
+        finite = ~np.isneginf(logits)
+        result = np.zeros_like(logits)
+        result[finite] = softmax(logits[finite])
+        return result
 
 
 class ActiveInferenceFactory:

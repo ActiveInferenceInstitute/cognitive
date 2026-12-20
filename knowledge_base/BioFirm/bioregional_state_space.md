@@ -12,11 +12,13 @@ status: stable
 
 ## Overview
 
-The [[knowledge_base/BioFirm/bioregional_state_space|Bioregional State Space]] represents a comprehensive framework for modeling complex [[knowledge_base/systems/Social-Ecological Systems|social-ecological systems]] through [[knowledge_base/cognitive/free_energy_principle|active inference]]. It proposes a [[knowledge_base/cognitive/active_inference/Hierarchical_Models|heterarchical]] nested structure of federated [[knowledge_base/mathematics/markov_blankets|Markov Blankets]], enabling multi-scale representation and inference across interconnected ecological, climatic, social, and economic domains.
+The [[knowledge_base/BioFirm/bioregional_state_space|Bioregional State Space]] represents a comprehensive framework for modeling complex [[knowledge_base/systems/Social-Ecological Systems|social-ecological systems]] through [[knowledge_base/cognitive/free_energy_principle|active inference]]. It proposes a heterarchical [[knowledge_base/cognitive/hierarchical_models|nested structure]] of federated [[knowledge_base/mathematics/markov_blankets|Markov Blankets]], enabling multi-scale representation and inference across interconnected ecological, climatic, social, and economic domains.
 
 ## Theoretical Framework
 
-### [[knowledge_base/cognitive/active_inference/Hierarchical_Models|Heterarchical Structure]]
+### Heterarchical Structure
+
+For comparison, see [[knowledge_base/cognitive/hierarchical_models|hierarchical models]].
 
 The state space is organized as a heterarchical network of [[knowledge_base/mathematics/markov_blankets|Markov Blankets]], allowing for:
 

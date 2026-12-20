@@ -531,7 +531,7 @@ class EvolutionaryGame:
 - [[knowledge_base/cognitive/decision_making|Decision Making]] - Evolutionary choice
 
 ### Agent Architecture Applications
-- [[tools/src/models/active_inference|Evolutionary Active Inference]]
+- [[knowledge_base/cognitive/active_inference#Mathematical Framework|Active inference models]] and their [discrete implementation](../../code/tools/src/models/active_inference/README.md)
 - [[docs/examples|Evolutionary Agent Examples]]
 - [[docs/implementation/README|Evolutionary Computation]]
 

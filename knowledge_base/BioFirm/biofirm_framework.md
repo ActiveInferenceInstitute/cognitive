@@ -63,7 +63,7 @@ status: stable
 
 - **Error Minimization**: [[cognitive/prediction_error|Prediction Error]] (Minimization)
 
-- **Adaptation Process**: [[cognitive/neural_plasticity|Neural Plasticity]] ([[mathematics/adaptive_systems|Systems]])
+- **Adaptation Process**: [[cognitive/neural_plasticity|Neural Plasticity]] ([[knowledge_base/cognitive/adaptive_systems|Systems]])
 
 ### 2. Implementation Architecture
 
@@ -135,7 +135,7 @@ class BioFirmCore:
 
 - **Governance Models**: Governance
 
-- **Cultural Evolution**: [[knowledge_base/systems/cultural_evolution|Evolution]]
+- **Cultural Evolution**: [[knowledge_base/research/cultural_evolution|Evolution]]
 
 #### 3.3 Economic Systems
 
@@ -403,9 +403,9 @@ This repository's code is released under the MIT License and its knowledge-base 
 
 - **Emergence**: [[systems/emergence|Emergence Theory]]
 
-- **Self-Organization**: [[systems/self_organization|Organization]]
+- **Self-Organization**: [[docs/research/complex_systems/self_organization|Organization]]
 
-- **Network Dynamics**: [[systems/network_dynamics|Networks]]
+- **Network Dynamics**: [[knowledge_base/free_energy_principle/systems/network_dynamics|Networks]]
 
 - **Feedback Loops**: Feedback
 
@@ -427,7 +427,7 @@ This repository's code is released under the MIT License and its knowledge-base 
 
 - **Governance Models**: Governance
 
-- **Cultural Evolution**: [[knowledge_base/systems/cultural_evolution|Evolution]]
+- **Cultural Evolution**: [[knowledge_base/research/cultural_evolution|Evolution]]
 
 ## Implementation Extensions
 
@@ -987,7 +987,7 @@ class InterventionPlanner:
 
 - Adaptive Management
 
-- [[cognitive/active_inference_implementation|Active Inference Implementation]]
+- [[knowledge_base/research/active_inference_implementation|Active Inference Implementation]]
 
 - Advanced Variational Methods
 

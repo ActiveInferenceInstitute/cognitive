@@ -3,7 +3,7 @@ title: Ant Colony Usage Example
 type: documentation
 status: stable
 created: 2024-01-01
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - ant_colony
   - example
@@ -11,20 +11,22 @@ tags:
 semantic_relations:
   - type: documents
     links:
-      - "[[../../research/ant_colony_active_inference|Ant colony research]]"
-      - "[[../README|Examples index]]"
-      - "[[../../manuscript/README|Executable manuscript]]"
+      - "[[../research/ant_colony_active_inference|Ant colony research]]"
+      - "[[README|Examples index]]"
+      - "[[../manuscript/README|Executable manuscript]]"
 ---
 
 # Ant Colony Usage Example
 
-The Ant Colony folder (`code/Things/Ant_Colony/`) is documentation-only in
-this repository: it contains README and AGENTS pages but no runtime code.
-There is no importable `ant_colony` package here.
+The `code/Things/Ant_Colony/` folder contains design notes. The repository
+does not provide an importable `ant_colony` package.
 
 ## Runnable examples
 
-For runnable examples of the installed packages, use:
+The [[../research/ant_colony_active_inference#Single-ant sketch (runs)|single-ant sketch]]
+uses the discrete dispatcher to update a belief after one observation. The
+colony experiment on that page remains a proposal. The following pages cover
+other runnable examples.
 
 - The root `README.md` — the canonical discrete Active Inference dispatcher
   example.

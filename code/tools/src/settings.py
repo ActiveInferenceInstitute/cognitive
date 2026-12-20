@@ -91,15 +91,19 @@ class Settings:
     output: OutputSettings = field(default_factory=OutputSettings)
 
     def __post_init__(self) -> None:
+        if type(self.simulation.steps) is not int:
+            raise ValueError("simulation.steps must be an integer")
         if self.simulation.steps < 1:
             raise ValueError("simulation.steps must be at least one")
         if isinstance(self.simulation.seed, bool) or not isinstance(self.simulation.seed, int):
             raise ValueError("simulation.seed must be an integer")
+        if self.simulation.seed < 0:
+            raise ValueError("simulation.seed must be non-negative")
         if self.output.figure_format not in FIGURE_FORMATS:
             raise ValueError(f"output.figure_format must be one of {list(FIGURE_FORMATS)}")
-        if self.output.dpi < 1:
+        if type(self.output.dpi) is not int or self.output.dpi < 1:
             raise ValueError("output.dpi must be positive")
-        if not self.output.directory.strip():
+        if not isinstance(self.output.directory, str) or not self.output.directory.strip():
             raise ValueError("output.directory must not be empty")
         # Building the config runs InferenceConfig's own validation, so a bad
         # learning rate or an unknown method fails here, not mid-simulation.
@@ -166,7 +170,7 @@ def _coerce(section: str, key: str, value: Any, kind: Any) -> Any:
                 return int(value)
             except ValueError as error:
                 raise ValueError(f"{section}.{key} must be an integer, got {value!r}") from error
-        if isinstance(value, float) and value == int(value):
+        if isinstance(value, float) and value.is_integer():
             return int(value)
         if isinstance(value, int):
             return value
@@ -176,7 +180,7 @@ def _coerce(section: str, key: str, value: Any, kind: Any) -> Any:
             raise ValueError(f"{section}.{key} must be a number, got {value!r}")
         try:
             return float(value)
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, OverflowError) as error:
             raise ValueError(f"{section}.{key} must be a number, got {value!r}") from error
     if not isinstance(value, str):
         raise ValueError(f"{section}.{key} must be a string, got {value!r}")
@@ -188,6 +192,8 @@ def _apply(base: Settings, grouped: Mapping[str, Mapping[str, Any]]) -> Settings
     for section, values in grouped.items():
         current = getattr(base, section)
         known = {item.name: item.type for item in fields(current)}
+        if not all(isinstance(key, str) for key in values):
+            raise ValueError(f"{section} setting names must be strings")
         unknown = sorted(set(values).difference(known))
         if unknown:
             raise ValueError(
@@ -215,7 +221,9 @@ def read_config_file(path: str | Path) -> dict[str, dict[str, Any]]:
     """Return the sections of a YAML file that this module owns."""
     config_path = Path(path)
     try:
-        raw = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+        raw = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        if raw is None:
+            raw = {}
     except OSError as error:
         raise FileNotFoundError(f"Cannot read configuration {config_path}: {error}") from error
     except yaml.YAMLError as error:

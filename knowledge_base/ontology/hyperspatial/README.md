@@ -58,7 +58,7 @@ The hyperspatial ontology knowledge base provides frameworks for understanding h
 - [[knowledge_base/mathematics/category_theory|Category Theory]]
 
 ### Implementation Examples
-- [[tools/src/models/README|Advanced Model Implementations]]
+- [[code/tools/src/models/README|Model implementations]]
 - [[docs/templates/README|Ontology Templates]]
 
 ## 📈 Quality Metrics

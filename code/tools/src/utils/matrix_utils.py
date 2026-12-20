@@ -14,9 +14,13 @@ def as_integer(value: object, name: str) -> int:
 
     ``int(1.9)`` is ``1``, so converting an index with ``int`` alone silently
     selects a different action or observation than the caller named. Integral
-    floats such as ``1.0`` and NumPy integers are accepted; fractional,
+    floats such as ``1.0`` and NumPy integers are accepted; boolean, fractional,
     non-finite, and non-numeric values are rejected.
     """
+    if isinstance(value, np.ndarray) and value.ndim == 0:
+        value = value.item()
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError(f"{name} must be an integer, got {value!r}")
     try:
         index = int(value)
     except (TypeError, ValueError, OverflowError) as exc:
@@ -124,35 +128,81 @@ def compute_entropy(distribution: np.ndarray, axis: int = -1) -> np.ndarray:
     slightly below it.
     """
     probabilities = _probability(distribution, "distribution", axis=axis)
-    return -np.sum(
-        np.where(probabilities > 0, probabilities * np.log(np.maximum(probabilities, EPS)), 0.0),
-        axis=axis,
-    )
+    safe = np.where(probabilities > 0, probabilities, 1.0)
+    return -np.sum(probabilities * np.log(safe), axis=axis)
 
 
 def softmax(x: np.ndarray, temperature: float = 1.0, axis: int = -1) -> np.ndarray:
     """Compute a stable temperature-scaled softmax."""
-    if temperature <= 0 or not np.isfinite(temperature):
+    if (
+        isinstance(temperature, (bool, np.bool_))
+        or not isinstance(temperature, (float, int, np.integer, np.floating))
+        or temperature <= 0
+        or not np.isfinite(temperature)
+    ):
         raise ValueError("temperature must be finite and positive")
-    values = np.asarray(x, dtype=float) / temperature
-    if not np.all(np.isfinite(values)):
-        raise ValueError("x must be finite")
-    shifted = values - np.max(values, axis=axis, keepdims=True)
-    exponentials = np.exp(np.clip(shifted, -745.0, 709.0))
-    return exponentials / exponentials.sum(axis=axis, keepdims=True)
+    values = np.asarray(x, dtype=float)
+    if not values.size or not np.all(np.isfinite(values)):
+        raise ValueError("x must be finite and non-empty")
+    # Center first for cold distributions. Scale first at high temperature
+    # to avoid overflowing the difference between opposite finite extremes.
+    with np.errstate(over="ignore", under="ignore"):
+        if temperature > 1.0:
+            values = values / temperature
+        shifted = values - np.max(values, axis=axis, keepdims=True)
+        if temperature < 1.0:
+            shifted = shifted / temperature
+        exponentials = np.exp(shifted)
+        return exponentials / exponentials.sum(axis=axis, keepdims=True)
+
+
+def _preference_risk(predicted: np.ndarray, preferences: np.ndarray) -> float:
+    """Compute KL(predicted || softmax(preferences)) directly in log space.
+
+    A large preference gap can make a representable log probability round
+    to zero when exponentiated. Adding a probability floor would then cap
+    the surprise of a strongly disfavored outcome.
+    """
+    if preferences.shape != predicted.shape or not np.all(np.isfinite(preferences)):
+        raise ValueError("C must contain one finite log preference per observation")
+    support = predicted > 0
+    p = predicted[support]
+    with np.errstate(over="ignore", under="ignore"):
+        peak = np.max(preferences)
+        shifted = preferences - peak
+        log_normalizer = np.log(np.exp(shifted).sum())
+        log_preferences = shifted[support] - log_normalizer
+        terms = p * (np.log(p) - log_preferences)
+        # Opposite finite extremes can overflow when centered. Weight those
+        # gaps before subtracting, preserving the usual formula elsewhere.
+        overflow = np.isneginf(log_preferences)
+        if np.any(overflow):
+            weights = p[overflow]
+            terms[overflow] = (
+                weights * peak
+                - weights * preferences[support][overflow]
+                + weights * (np.log(weights) + log_normalizer)
+            )
+        return max(float(np.sum(terms)), 0.0)
 
 
 def kl_divergence(p: np.ndarray, q: np.ndarray) -> float:
-    """Compute KL divergence between same-shaped probability vectors."""
-    p_values = np.asarray(p, dtype=float).reshape(-1)
-    q_values = np.asarray(q, dtype=float).reshape(-1)
+    """Normalize over all entries and return KL(p || q) in nats.
+
+    Zero-mass events under p contribute zero. Positive p where q is zero
+    implies infinite divergence, even if the event is very unlikely.
+    """
+    p_values = np.asarray(p, dtype=float)
+    q_values = np.asarray(q, dtype=float)
     if p_values.shape != q_values.shape:
         raise ValueError("p and q must have the same shape")
-    p_values = _probability(p_values, "p")
-    q_values = _probability(q_values, "q")
-    return float(
-        np.sum(np.where(p_values > 0, p_values * np.log((p_values + EPS) / (q_values + EPS)), 0.0))
-    )
+    p_values = _probability(p_values.reshape(-1), "p")
+    q_values = _probability(q_values.reshape(-1), "q")
+    support = p_values > 0
+    if np.any(q_values[support] == 0):
+        return float("inf")
+    terms = p_values[support] * (np.log(p_values[support]) - np.log(q_values[support]))
+    return max(float(np.sum(terms)), 0.0)
 
 
 def expected_free_energy(
@@ -174,21 +224,21 @@ def expected_free_energy(
     ``DiscreteGenerativeModel.expected_free_energy(...)[0]`` for the same
     ``A``, ``B``, ``C``, beliefs, and action.
     """
-    likelihood = ensure_matrix_properties(
-        np.asarray(A, dtype=float), ["column_stochastic", "non_negative"]
-    )
+    likelihood = _probability(A, "A", axis=0)
+    if likelihood.ndim != 2:
+        raise ValueError("A must be (observations, states)")
     transition = np.asarray(B, dtype=float)
     action_index = as_integer(action, "action")
     if transition.ndim != 3 or not 0 <= action_index < transition.shape[2]:
         raise ValueError("B must be (states, states, actions) and action must be valid")
-    transitions = ensure_matrix_properties(
-        transition[:, :, action_index], ["column_stochastic", "non_negative"]
-    )
+    states = likelihood.shape[1]
+    if transition.shape[:2] != (states, states):
+        raise ValueError("B must be square and match the number of states in A")
+    transitions = _probability(transition[:, :, action_index], "B", axis=0)
     prior = _probability(np.asarray(beliefs, dtype=float).reshape(-1), "beliefs")
     predicted_states = transitions @ prior
     expected_obs = _probability(likelihood @ predicted_states, "expected observations").reshape(-1)
-    preferences = softmax(np.asarray(C, dtype=float).reshape(-1))
-    risk = kl_divergence(expected_obs, preferences)
+    risk = _preference_risk(expected_obs, np.asarray(C, dtype=float))
     ambiguity = float(np.sum(predicted_states * compute_entropy(likelihood, axis=0)))
     return float(risk + ambiguity)
 

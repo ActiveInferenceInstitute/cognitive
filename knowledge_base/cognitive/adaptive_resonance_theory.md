@@ -33,7 +33,7 @@ aliases:
 
 ## Overview
 
-[[cognitive/adaptive_resonance_theory|Adaptive Resonance Theory]] (ART) is a [[knowledge_base/free_energy_principle/implementations/neural_networks|neural network]] architecture and [[cognitive/learning_theory|learning theory]] that explains how biological and artificial neural systems can autonomously learn to categorize, recognize, and predict patterns in a changing environment while maintaining [[cognitive/stability_plasticity|stability-plasticity balance]]. Developed by Stephen Grossberg and Gail Carpenter, ART addresses fundamental questions in [[cognitive/pattern_recognition|pattern recognition]], [[memory|memory]], and [[cognitive/learning|learning]].
+[[cognitive/adaptive_resonance_theory|Adaptive Resonance Theory]] (ART) is a [[knowledge_base/free_energy_principle/implementations/neural_networks|neural network]] architecture and [[cognitive/learning_theory|learning theory]] that explains how biological and artificial neural systems can autonomously learn to categorize, recognize, and predict patterns in a changing environment while maintaining [[cognitive/stability_plasticity|stability-plasticity balance]]. Developed by Stephen Grossberg and Gail Carpenter, ART addresses fundamental questions in [[cognitive/pattern_recognition|pattern recognition]], [[memory|memory]], and [[knowledge_base/free_energy_principle/cognitive/learning|learning]].
 
 ## Core Principles
 
@@ -467,7 +467,7 @@ class ARTOptimization:
 
   - [[knowledge_base/mathematics/mutual_information|Mutual Information]] analysis
 
-  - [[cognitive/free_energy|Free Energy]] principles
+  - [[docs/implementation/rxinfer/free_energy|Free energy in RxInfer]]
 
   - [[cognitive/predictive_coding|Predictive Coding]] integration
 

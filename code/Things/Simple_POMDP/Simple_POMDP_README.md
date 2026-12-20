@@ -2,7 +2,7 @@
 title: SimplePOMDP
 type: reference
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: related_to
     links:
@@ -29,7 +29,9 @@ code/Things/Simple_POMDP/
 ```
 
 There is no bundled configuration file; configurations are a YAML path or a
-dict. Tests live in `code/tests/test_simple_pomdp.py`.
+dict. The agent takes a private copy of a supplied dictionary, so later edits
+by the caller do not change a running simulation. Tests live in
+`code/tests/test_simple_pomdp.py`.
 
 ## Configuration
 
@@ -52,7 +54,7 @@ Every `inference` field is either used or rejected with a `ValueError`:
 | Field | Effect |
 |---|---|
 | `learning_rate` | Finite real number, clipped to `[0, 1]` when blending the exact Bayesian posterior into the previous belief. Zero preserves the previous belief. Boolean, nonnumeric, and nonfinite values are rejected during construction. |
-| `temperature` | Positive number. `step()` samples the action from `softmax(-(G - ln E) / temperature)`, where `G` is the one-step expected free energy and `E` the action prior. Omit it for greedy selection, the zero-temperature limit. |
+| `temperature` | Positive number. `step()` samples the action from `softmax(-(G - ln E) / temperature)`, where `G` is the one-step expected free energy and `E` the action prior. Omit it for greedy selection, the zero-temperature limit. Both selection rules exclude actions with zero prior. An explicit action supplied by the caller bypasses selection. |
 | `seed` | Seeds the generator behind transitions, observations, and sampled actions. The root-level `seed` is equivalent; giving both with different values is an error. |
 | `time_horizon`, `temporal_horizon` | Must be 1 when present: the agent scores single actions. Use `ActiveInferenceDispatcher` for multi-step policies. |
 | `num_iterations`, `policy_learning_rate` | Rejected: the belief update is one exact Bayes step and `E` is never learned, so nothing would read them. |
@@ -65,6 +67,12 @@ Each accepts `shape`, `initialization` (`uniform`, `random`,
 Matrix-level `learning_rate` is rejected; `inference.learning_rate` controls
 the belief update.
 
+Supply positive integral dimensions for each space and a matching `shape`
+for each matrix. The optional `initialization_params` mapping accepts
+`description` for every initializer, `strength` in `[0, 1]` for
+`identity_based`, and `preferences` for `log_preferences`. Provide
+`visualization.output_dir` even when no plots are requested.
+
 ## Matrix conventions
 
 - `A[o, s]`: observation likelihood, shape `(observations, states)`, column
@@ -75,6 +83,9 @@ the belief update.
 - `D`: prior over states, normalised on construction.
 - `E`: prior over actions, normalised on construction.
 
+Both priors must have finite, non-negative entries with positive total mass
+after applying any requested constraints.
+
 ## Behaviour
 
 - `step(action=None)` samples the next state from `B`, samples an observation
@@ -83,10 +94,15 @@ the belief update.
   expected free energy minus the log action prior: greedy when `temperature` is
   absent, softmax-sampled when it is set.
 - `learning_rate` blends the Bayesian posterior into the previous belief.
-- `run(steps, actions=None)` calls `step` repeatedly; `reset()` restores the
-  prior, time, and history.
+- `run(steps, actions=None)` validates the step count and any supplied action
+  sequence before taking the first step. `reset()` restores the prior, time,
+  and history while leaving the random stream at its current position.
 - `save_state(path)` writes versioned YAML with integer `schema_version: 1`,
-  `current_state`, `beliefs`, `time_step`, and `history`.
+  `current_state`, `beliefs`, `time_step`, `history`, and `rng_state`.
+  Construct the receiving agent with the same configuration, seed, and NumPy
+  environment for exact continuation. The checkpoint stores the PCG64 stream
+  position. It does not store the matrices or configuration. Files written
+  before `rng_state` was added load without changing the receiving stream.
   `load_state(path)` validates the complete payload before replacing state.
   Time must be a non-negative integer value; state, observation, and action
   indices must be integral and within their respective spaces. Booleans are
@@ -96,9 +112,9 @@ the belief update.
   have one component per action. Numeric values must be finite.
   Current and historical belief vectors must be non-negative with positive
   mass and are normalized on load.
-  Invalid payloads raise `ValueError`; file-access errors remain ordinary
-  filesystem exceptions. Rejection leaves the previous state and history
-  unchanged.
+  Invalid payloads raise `ValueError`. File-access errors remain ordinary
+  filesystem exceptions. Rejection leaves the previous state, history,
+  and random stream unchanged.
 - The seed defaults to 7 when neither the root nor `inference` sets one.
 - `state.history` records `states`, `observations`, `actions`, `beliefs`,
   `free_energy`, `efe_total`, `efe_epistemic`, and `efe_pragmatic`.
@@ -141,14 +157,25 @@ with tempfile.TemporaryDirectory() as tmp:
     agent.run(4)
     assert agent.state.time_step == 5
 
+    checkpoint = agent.save_state(Path(tmp) / "episode.yaml")
+    resumed = SimplePOMDP(config)
+    resumed.load_state(checkpoint)
+    assert resumed.run(10) == agent.run(10)
+
     agent.visualize("belief_evolution")
     assert (Path(tmp) / "plots" / "belief_evolution.png").exists()
 ```
 
 ## Visualisation
 
-`visualize(plot_type)` saves `<output_dir>/<plot_type>.png` and returns the
-closed figure. Supported plot types:
+`visualize(plot_type)` saves the figure in each requested format under
+`output_dir` (PNG by default) and returns the closed figure.
+The free-energy landscape varies the first two beliefs and shares any
+remaining probability equally among the other states. Two states give
+a line with the second probability equal to one minus the first. One state
+gives a single point. Plots leave the live belief vector unchanged.
+
+Supported plot types:
 
 - `belief_evolution`
 - `free_energy_landscape`

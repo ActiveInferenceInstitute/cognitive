@@ -40,8 +40,8 @@ semantic_relations:
   - type: documented_by
     links:
       - "[[active_inference_agent]]"
-      - "[[knowledge_base/active_inference_integration]]"
-      - "[[knowledge_base/active_inference_implementation]]"
+      - "[[knowledge_base/research/active_inference_integration]]"
+      - "[[knowledge_base/research/active_inference_implementation]]"
   - type: relates
     links:
       - "[[predictive_coding]]"

@@ -156,3 +156,12 @@ def test_save_figure_closes_the_figure_even_when_saving_fails(tmp_path: Path) ->
     with pytest.raises(ValueError, match="format"):
         save_figure(fig, tmp_path / "plot.unknownformat")
     assert not plt.fignum_exists(number)
+
+
+def test_save_figure_closes_on_directory_creation_failure(tmp_path: Path) -> None:
+    occupied = tmp_path / "file"
+    occupied.write_text("occupied")
+    fig, _ = plt.subplots()
+    with pytest.raises(OSError):
+        save_figure(fig, occupied / "plot.png")
+    assert not plt.fignum_exists(fig.number)

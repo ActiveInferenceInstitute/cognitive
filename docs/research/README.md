@@ -2,7 +2,7 @@
 title: Research documentation index
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: organizes
     links:
@@ -27,8 +27,9 @@ described in [[docs/api/api_reference|the API reference]].
 
 - [[index]] and [[research_documentation_index]]: navigation pages.
 - [[research_documentation]]: where theory, code, and reproducibility checks live.
-- [[ant_colony_active_inference]]: a design proposal for modelling foraging
-  with the package (`status: proposal`; nothing in it has been run).
+- [[active_inference/hierarchical]] explains how to run a two-level corridor episode.
+- [[ant_colony_active_inference]] includes a runnable single-ant belief update
+  and a proposal for studying colony foraging.
 
 ## Subfolders
 

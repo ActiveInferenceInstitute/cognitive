@@ -188,8 +188,8 @@ def test_visualizer_without_history_uses_current_beliefs(tmp_path: Path) -> None
     plt.close(fig)
 
 
-def test_belief_grid_resizes_when_belief_dimension_differs(tmp_path: Path) -> None:
-    """The free-energy landscape resizes a 3-simplex grid onto 2 states."""
+def test_two_state_landscape_uses_complementary_beliefs(tmp_path: Path) -> None:
+    """Only one probability can vary independently for two states."""
     model = _model_with(
         tmp_path,
         lambda c: (
@@ -211,6 +211,10 @@ def test_belief_grid_resizes_when_belief_dimension_differs(tmp_path: Path) -> No
     )
     visualizer = _SimplePOMDPPlotter(model)
     fig = visualizer.visualize("free_energy_landscape")
+    assert len(fig.axes) == 3
+    values = visualizer._belief_grid_values()
+    np.testing.assert_allclose(values["x"] + values["y"], 1.0)
+    np.testing.assert_array_equal(fig.axes[0].lines[0].get_xdata(), values["x"])
     plt.close(fig)
 
 

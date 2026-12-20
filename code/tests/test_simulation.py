@@ -314,3 +314,44 @@ def test_load_model_reports_unreadable_input(tmp_path: Path) -> None:
 
 def test_replace_keeps_a_config_valid_for_a_run() -> None:
     assert run_episode(example_model(), replace(config(), temporal_horizon=1), 4, seed=0).steps == 4
+
+
+@pytest.mark.parametrize("bad", [True, 1.5, -1, np.nan, np.inf])
+@pytest.mark.parametrize("name", ["initial_state", "seed", "steps"])
+def test_invalid_integer_inputs_are_not_truncated(name: str, bad: object) -> None:
+    with pytest.raises(ValueError, match=name):
+        run_episode(example_model(), config(), **{"steps": 1, name: bad})
+
+
+def test_bad_labels_cannot_produce_an_unreadable_trajectory() -> None:
+    with pytest.raises(ValueError, match="states"):
+        run_episode(example_model(), config(), 1, labels={"states": "ab"})
+
+
+def test_mixed_sweeps_cannot_pool_distinct_parameters() -> None:
+    rows = [
+        *sweep(example_model(), config(), "learning_rate", [0.5], steps=1),
+        *sweep(example_model(), config(), "temperature", [0.5], steps=1),
+    ]
+    with pytest.raises(ValueError, match="one parameter"):
+        summarize_sweep(rows)
+    with pytest.raises(ValueError, match="temperature"):
+        sweep(example_model(), config(), "temperature", [True], steps=1)
+    with pytest.raises(ValueError, match="seed"):
+        sweep(example_model(), config(), "temperature", [1], steps=1, seeds=[2, 3.4])
+
+
+def test_invalid_table_preserves_previous_results(tmp_path: Path) -> None:
+    previous = tmp_path / "results.csv"
+    previous.write_text("original")
+    for bad in ({"a": 1}, {"a": 1, "b": 2, "c": 3}):
+        with pytest.raises(ValueError, match="same keys"):
+            save_table([{"a": 1, "b": 2}, bad], previous)
+        assert previous.read_text() == "original"
+
+
+@pytest.mark.parametrize("matrix", ["A", "B"])
+def test_model_rejects_columns_outside_sampling_tolerance(matrix: str) -> None:
+    model = example_model()
+    with pytest.raises(ValueError, match=matrix):
+        replace(model, **{matrix: getattr(model, matrix) * 1.000005})

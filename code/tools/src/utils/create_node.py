@@ -10,7 +10,7 @@ from typing import Any
 
 import click
 import yaml
-from jinja2 import Environment, FileSystemLoader, TemplateNotFound
+from jinja2 import Environment, FileSystemLoader, TemplateError, TemplateNotFound
 
 
 class NodeCreator:
@@ -44,8 +44,8 @@ class NodeCreator:
     def _load_config(config_path: Path) -> dict[str, Any]:
         try:
             with config_path.open(encoding="utf-8") as config_file:
-                config = yaml.safe_load(config_file) or {}
-        except OSError as exc:
+                config = yaml.safe_load(config_file)
+        except (OSError, yaml.YAMLError) as exc:
             raise ValueError(f"Unable to read configuration {config_path}: {exc}") from exc
         if not isinstance(config, dict):
             raise ValueError("Configuration must be a YAML mapping")
@@ -109,10 +109,23 @@ class NodeCreator:
             }
         )
         node_id = variables["node_id"]
-        variables.setdefault(f"{node_type}_id", node_id)
-        variables.setdefault(f"{node_type}_name", safe_name)
+        variables[f"{node_type}_id"] = node_id
+        variables[f"{node_type}_name"] = safe_name
         content = template.render(**variables)
+        if content.startswith("---\n"):
+            remainder = content[4:]
+            closing = re.search(r"^---[ \t]*$", remainder, re.MULTILINE)
+            if closing is None:
+                raise ValueError(f"Unclosed frontmatter in {template_name}")
+            try:
+                metadata = yaml.safe_load(remainder[: closing.start()])
+            except yaml.YAMLError as exc:
+                raise ValueError(f"Invalid YAML frontmatter in {template_name}: {exc}") from exc
+            if not isinstance(metadata, dict):
+                raise ValueError(f"Frontmatter in {template_name} must be a YAML mapping")
         output_dir = self.knowledge_base_path / self._PLURAL_TYPES.get(node_type, f"{node_type}s")
+        if output_dir.is_symlink():
+            raise ValueError(f"Node directory must not be a symlink: {output_dir}")
         output_dir.mkdir(parents=True, exist_ok=True)
         output_file = output_dir / f"{safe_name}.md"
         try:
@@ -141,7 +154,7 @@ def main(node_type: str, name: str, config: str, variables: tuple[str, ...]) -> 
         template_vars[key] = value.strip()
     try:
         output_file = NodeCreator(config).create_node(node_type, name, template_vars)
-    except (OSError, ValueError, FileExistsError) as exc:
+    except (OSError, ValueError, TemplateError) as exc:
         raise click.ClickException(str(exc)) from exc
     click.echo(str(output_file))
 

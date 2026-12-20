@@ -1987,7 +1987,7 @@ Source declaration context (YAML scalar origins; aliases may reuse an origin). E
 - `occurrence-5e4c4fa98df4e1d25464fcae4810bb7b44af8c56cd6bfa423e989308c3d5bd01` for `assertion-a1a5b03b233ea74f4fc95fbb6681a7252c008ba75941afabdf0dd339c57541e3`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/guides/AGENTS.md#L15); entry 0, links leaf 3; raw target: ` [[o_space_enthusiast|The Observation Space (O-Space)]] `; parsed target: ` o_space_enthusiast `.
 - `occurrence-26b881dbde487a774ef91dc2f45f61a95bd872c479114eff4f36927a24af2e9a` for `assertion-22d735bd354de986d2e4d01e8ae59bece270478cf8f5431a0a763a3bdcedba1c`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/guides/AGENTS.md#L16); entry 0, links leaf 4; raw target: ` [[s_space_enthusiast|The State Space (S-Space)]] `; parsed target: ` s_space_enthusiast `.
 - `occurrence-3f42e31f9ebe4cedd23648ac5739a168d460f6212cb7e58090ce413bb794d301` for `assertion-fac2d61ca19c845fd40b8ee3c742abdf8d4e4700eb72f1306a06212b2e00fe60`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L12); entry 0, links leaf 0; raw target: ` [[A_matrix|Perception Matrix (A)]] `; parsed target: ` A_matrix `.
-- `occurrence-eceeba5e12f8331319b438c810992ff0e35679c728922a99202f0301f1306236` for `assertion-6eb778a70a32fcd4153f61faf9d1be04635fa2daae4e5a1fc6e357198a5e9f14`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L13); entry 0, links leaf 1; raw target: ` [[B_matrix|Constraints]] `; parsed target: ` B_matrix `.
+- `occurrence-6b2063bdb3b6c19c469a6fe6f25d14dce4cc7ace8c93682f771f5bcff9956815` for `assertion-6eb778a70a32fcd4153f61faf9d1be04635fa2daae4e5a1fc6e357198a5e9f14`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L13); entry 0, links leaf 1; raw target: ` [[B_matrix|B-Matrix (State Transitions)]] `; parsed target: ` B_matrix `.
 - `occurrence-ddffc68384728e095083db176ee8a5af72a45cfe71d6857139779b4899d7c3d5` for `assertion-2555a2c784310b00c3cfac17e7bc240d7eb284e08c74c73826318da4eff0359b`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L14); entry 0, links leaf 2; raw target: ` [[C_matrix|Preference Matrix (C)]] `; parsed target: ` C_matrix `.
 - `occurrence-8a02f9ea8ac01837210c5b4ac9a3a20d00e0ea3ce57b1785fe6e76f034edf131` for `assertion-7852df755a6441874478036c2e20b0502d256d647e23b1c155bbc22ca4864fac`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L15); entry 0, links leaf 3; raw target: ` [[D_matrix|Prior Beliefs (D)]] `; parsed target: ` D_matrix `.
 - `occurrence-bb9a31c3d002d0174ee9e41a73ab80d6b9bda6f4616a2f622cea7d770012f56b` for `assertion-fb230d10b2bec18379bc064127987adeb7367acb29e102ee97f9c38ce822e0b5`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L16); entry 0, links leaf 4; raw target: ` [[E_matrix|E-Matrix (Action Distribution)]] `; parsed target: ` E_matrix `.
@@ -2030,11 +2030,11 @@ Source declaration context (YAML scalar origins; aliases may reuse an origin). E
 - `occurrence-ce8c3c2bfc1ba171ceee0f17820a1d91271ff82801324bf7ea6a89edb8d76941` for `assertion-05f39cceb9539969350450c94e2e424e610d2b8522e814b3f10fc43126e3095d`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/citations/AGENTS.md#L46); entry 0, links leaf 34; raw target: ` [[sutton_2018|Sutton & Barto (2018)]] `; parsed target: ` sutton_2018 `.
 - `occurrence-e422337cfc65c60e7141f3fdde6da1593d1ef790be0370ce2421efacab9c9efa` for `assertion-5f5146dfb315dde8ba7fd1705a57fc6f8e9996dc353378632a19ede01c26e18c`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/citations/AGENTS.md#L47); entry 0, links leaf 35; raw target: ` [[tschantz_2020|Reinforcement Learning through Active Inference]] `; parsed target: ` tschantz_2020 `.
 - `occurrence-0bd535be870c66d5c74b956d09221a72fdcf3e5131be4ff99d05518bb3fcb716` for `assertion-6955629f2c6cc1d4a7d0f10cf550591c77456f2893a1b5bf8214a37f6c6cd29a`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L42); entry 3, links leaf 0; raw target: ` [[active_inference_agent]] `; parsed target: ` active_inference_agent `.
-- `occurrence-7f517f2e6bfd0706b609578b1f9f2a8c1637a8ffceeb3c90531eb9e3c48cff8f` for `assertion-4119ce9be00924e2719b95f6cb0a2311348dcfe709747fadb51b19c67151422b`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L44); entry 3, links leaf 2; raw target: ` [[knowledge_base/active_inference_implementation]] `; parsed target: ` knowledge_base/active_inference_implementation `.
-- `occurrence-64d146fb6ae14c01b61237eb468ac3a8b805acdd44b146dafa3194a14348369e` for `assertion-3e8c3fae57954594fe7c3dfc5e413708ca48deb8dfb547c4ef64e47ad476d0fc`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L43); entry 3, links leaf 1; raw target: ` [[knowledge_base/active_inference_integration]] `; parsed target: ` knowledge_base/active_inference_integration `.
+- `occurrence-57835739fb127d17f55c217d4df8c11a4262aea00f4f0f31b48a34991e3362a4` for `assertion-4119ce9be00924e2719b95f6cb0a2311348dcfe709747fadb51b19c67151422b`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L44); entry 3, links leaf 2; raw target: ` [[knowledge_base/research/active_inference_implementation]] `; parsed target: ` knowledge_base/research/active_inference_implementation `.
+- `occurrence-3c248d4cefaa42260011aa7ab2368c0d5c55a659d63600b581ef37f8e0fd3a02` for `assertion-3e8c3fae57954594fe7c3dfc5e413708ca48deb8dfb547c4ef64e47ad476d0fc`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L43); entry 3, links leaf 1; raw target: ` [[knowledge_base/research/active_inference_integration]] `; parsed target: ` knowledge_base/research/active_inference_integration `.
 - `occurrence-9fd6ebf19120d21b28f1b0e9784498e7cf4af8541587ca2d91fbc2e90dd4cbf7` for `assertion-d3e0c2497900f03ce9ba8176fbebbecffe456c1a4ff02312f2ae390b8cfbb610`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference_agent.md#L26); entry 2, links leaf 2; raw target: ` [[knowledge_base/agents/Continuous_Time/README]] `; parsed target: ` knowledge_base/agents/Continuous_Time/README `.
 - `occurrence-b377166c39977a55b62b118749dbf743ae8995260c309777a87b7e0f29859076` for `assertion-374481613d12bf37a1949f0983ea21a8765237b7e282bc8b46fe69e548d1d068`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference_agent.md#L25); entry 2, links leaf 1; raw target: ` [[knowledge_base/agents/GenericPOMDP/README]] `; parsed target: ` knowledge_base/agents/GenericPOMDP/README `.
-- `occurrence-2c7692b5ce20d743e2111d46497ccd3d440651998b1e1f130013ea93a52b6fc8` for `assertion-3af6cb6704ddf2502c6653a6d7d52c02eb197665d71a01e7e1724cff4e7c941e`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference_agent.md#L24); entry 2, links leaf 0; raw target: ` [[knowledge_base/active_inference_implementation]] `; parsed target: ` knowledge_base/active_inference_implementation `.
+- `occurrence-1b3804c0882901157b4432265246dc27445fed9f5c5f31f2d61f9b8bee964522` for `assertion-3af6cb6704ddf2502c6653a6d7d52c02eb197665d71a01e7e1724cff4e7c941e`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference_agent.md#L24); entry 2, links leaf 0; raw target: ` [[knowledge_base/research/active_inference_implementation]] `; parsed target: ` knowledge_base/research/active_inference_implementation `.
 - `occurrence-d366716207d7b067caaa42329e48533d9ebe1af34183027ad3f236b3cf9512cc` for `assertion-2fa6bfa1f5574e5faecdcee79d34541fff5662a5b378250fdcbe7d5c9b613888`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/cognitive_science.md#L14); entry 0, links leaf 0; raw target: ` [[cognitive_modeling_concepts|Documentation Concepts]] `; parsed target: ` cognitive_modeling_concepts `.
 - `occurrence-8e39883ca7e360166ea54d0e418a8f092c7c69196a2f93380ce061bd32b8cf6b` for `assertion-9050ec81f9fef7eee16044b5f9e5a0bc48e8d7683659f6ec2482dfff2d5339b3`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/index.md#L13); entry 0, links leaf 0; raw target: ` [[cognitive_modeling_concepts|Documentation Concepts]] `; parsed target: ` cognitive_modeling_concepts `.
 - `occurrence-8683538fbac4af5afb93b24c6af50c8dab0736eff78da771870a55a6c26f5299` for `assertion-1d16be0a68b9fdb0834160d7a575e2d36738601e2a7d1239ebc81bf17ef979be`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/overview.md#L14); entry 0, links leaf 0; raw target: ` [[active_inference]] `; parsed target: ` active_inference `.
@@ -2090,8 +2090,8 @@ Source declaration context (YAML scalar origins; aliases may reuse an origin). E
 - `occurrence-2f3f3f6f2e38419c3003c20442c251c2d67ce31004237e358269cff2770433b9` for `assertion-95c72e0cc72ce6d0925ab3fdc1eb9df025c9a5b651896f7cc883456050e7801b`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L30); entry 2, links leaf 2; raw target: ` [[geometric_active_inference]] `; parsed target: ` geometric_active_inference `.
 - `occurrence-98d791ae05242c0df3b5fbe29d203f7da99736c2616bfa457a3f0c9c609953e3` for `assertion-bb608079d7f1b9e84930d5b1bded98fff48850919efecf20214b8bcd5c320c35`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L31); entry 2, links leaf 3; raw target: ` [[measure_theoretic_active_inference]] `; parsed target: ` measure_theoretic_active_inference `.
 - `occurrence-ec4a8d06927d907dc898d8c18297d36dde90a09f88b332c1192fe729dbd929de` for `assertion-ac98b7d0df908ab4eb1a531493c31516a336e950c6659e408573f67690c4b675`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L32); entry 2, links leaf 4; raw target: ` [[stochastic_active_inference]] `; parsed target: ` stochastic_active_inference `.
-- `occurrence-ae8ac6c0f3a7a26788d7117593d6337db1b04b9a976d49d25a4912081e8feba4` for `assertion-536031507b393d881bf168ecd6eac2817729a63a7a7b28d7c38ecc8304061c92`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L28); entry 2, links leaf 0; raw target: ` [[knowledge_base/active_inference_implementation]] `; parsed target: ` knowledge_base/active_inference_implementation `.
-- `occurrence-21d2f27c8c70252d3d52e647dd17a2aeee1af8b81ef1264e718bc36687649925` for `assertion-77d9d2b33546a84b683551dfe5298b51b386d5c4f2edd9ff2d1d1b4748b81023`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L29); entry 2, links leaf 1; raw target: ` [[knowledge_base/active_inference_integration]] `; parsed target: ` knowledge_base/active_inference_integration `.
+- `occurrence-35f9a7e3ada6552baf58f2cad89cf25d076dafa3ab04eca9845c18bb087da905` for `assertion-536031507b393d881bf168ecd6eac2817729a63a7a7b28d7c38ecc8304061c92`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L28); entry 2, links leaf 0; raw target: ` [[knowledge_base/research/active_inference_implementation]] `; parsed target: ` knowledge_base/research/active_inference_implementation `.
+- `occurrence-bfbf2b4b7f0300efeb754216467a6ebef9cb007374978a1254b794581dd3329e` for `assertion-77d9d2b33546a84b683551dfe5298b51b386d5c4f2edd9ff2d1d1b4748b81023`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L29); entry 2, links leaf 1; raw target: ` [[knowledge_base/research/active_inference_integration]] `; parsed target: ` knowledge_base/research/active_inference_integration `.
 - `occurrence-ee3d864d46aec82bddbf0b347285d91db72833a6caf1622e4e91d6303a7296a3` for `assertion-92bb8edd82f90707f90f118815695cab459d28b030f64cf9b683ac87e479042e`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/cross_reference_map.md#L14); entry 0, links leaf 0; raw target: ` [[README]] `; parsed target: ` README `.
 - `occurrence-948984d96d3baddac84c21aedd7a63d7b84e69e49608b98e654153c2771faf05` for `assertion-f3a08387298a4ec5ce3ae512cfdfdbde0296bc88d9688355c6364ad7f48b2aa1`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/cross_reference_map.md#L15); entry 0, links leaf 1; raw target: ` [[knowledge_base/ontology/cognitive_ontology]] `; parsed target: ` knowledge_base/ontology/cognitive_ontology `.
 - `occurrence-5a11afec8d71bfc478a3e5b4d5579c260f6b5a9dd4265ad2c94f857238b82e54` for `assertion-e9f60b0ccc0adcb61a7a34546d24eb1cd5db4ab1374e790490e6db3d1d5385a5`: [source](https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/mathematics_resources.md#L16); entry 0, links leaf 2; raw target: ` [[mathgloss_knowledge_graph]] `; parsed target: ` mathgloss_knowledge_graph `.
@@ -2218,7 +2218,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `c349ca9e77df09df7388c549a9299ae04177015679ae9923a4e0d57f061680f3`.
+Source types: ['agents']; topic=False. Source SHA-256: `ee50d26779a1ebd0a86f01a7991091240ffc5cc4a8dde25e9c8e7b9527ed5e51`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -2280,7 +2280,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `958586c60f3dcb0a600aa276bc5b3b47b453a175a1dd4090ba92df18a530fcaf`.
+Source types: ['agents']; topic=False. Source SHA-256: `f500a5c3764dc5ecf116567e6d7f5760860468b5e0aeb48bf2c0d23d3bae059d`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -2348,7 +2348,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `950abc20d6fb9417e9563dc883ae77a93f94a7ad17f4c590265b93bbeeadb4a8`.
+Source types: ['agents']; topic=False. Source SHA-256: `eaafb9d528eea6d406f1db55a2ed80a60085653cc1ae3d113a6726bd85fcb0c6`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -2456,7 +2456,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `10a0f7fdcf39e789ef672815d4a324dc24f524463fe62927f56b504cf7e681ad`.
+Source types: ['agents']; topic=False. Source SHA-256: `05f5f6aeb657a2e59b78c21900a7bb59e7ec31ddc309441adb3de774ce2ad587`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -2594,7 +2594,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `10d13d928755282c47243d56fc91c73723ee98b7bba25021398883c4f22f0fab`.
+Source types: ['agents']; topic=False. Source SHA-256: `b16bf07b91f05a897538b5528e93bab800baa5876f6fed729c0ec41c8c76962f`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -2885,7 +2885,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['concept']; topic=True. Source SHA-256: `15987ec0d57f07b1fe1cc428a1b5a224af044edfb9bd5ac4339f0353262d30ab`.
+Source types: ['concept']; topic=True. Source SHA-256: `f58999bf42a57bfcfe250028ebbd6c75724c434740954f87af6020853f85ac1b`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -3120,7 +3120,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['concept']; topic=True. Source SHA-256: `30c493f55967b4d01866f018b187cdb1c72dd6345e00d65f71c328c58ba21721`.
+Source types: ['concept']; topic=True. Source SHA-256: `0457baf511d50747b556b30827e3874dd38402faa01a03788b5290bbdbf6336b`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -3210,7 +3210,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['concept']; topic=True. Source SHA-256: `a8082f8418023f2fea956f912d10cdf689c0e28419b38eb5e5c1c716431cf9f9`.
+Source types: ['concept']; topic=True. Source SHA-256: `11aa3cb932968d56d98b111787aa1cd612dcb0b116fb31932c017654e22195de`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -4499,7 +4499,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['concept']; topic=True. Source SHA-256: `cae491817927cf56ec589c061d1f71065df18a4b012a68396168a0a863e210bc`.
+Source types: ['concept']; topic=True. Source SHA-256: `af2dc2f88896e673ea3ebe9c3b07b8cfb88aa97a082fedb5a8e12e65bbd358eb`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -4528,7 +4528,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Guide or implementation document role; typed links do not establish a topic.
 
-Source types: ['implementation']; topic=False. Source SHA-256: `3530a81252a7d115f19bb2b70022ac811a391f62fad94a3a021c0508a88ca87e`.
+Source types: ['implementation']; topic=False. Source SHA-256: `1078eb1e19acae1c703588b8c1435a1d87ab33647c6281979827960f08241de9`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -4584,7 +4584,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['concept']; topic=True. Source SHA-256: `2631615347031950534973c3616f4b0ee140e18ce4cadabb76e3d1fe566549fb`.
+Source types: ['concept']; topic=True. Source SHA-256: `8ad6747636c56b607a7898b0fca4ed28a865316df5f7c6b7d18317e798a6ee0c`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -5942,7 +5942,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `9c0cda32536baf21efc3eb2ecd1222f0dafe621018b3485e0deaf12c1c97ba2f`.
+Source types: ['agents']; topic=False. Source SHA-256: `cad1cbed75d0558fe9b2f5e7b444dad38676521bf748a87d0b7217b36bf3b9c2`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6122,7 +6122,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `cad758ded6961cd484325d8b161f906470b0c8c164a5dc24e429b0e6dda9dc71`.
+Source types: ['agents']; topic=False. Source SHA-256: `e29b2cd0debe4ab3494719594ed890dbfc902f377bc87ae3679d3d45e08aaebc`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6300,7 +6300,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `61c38774a9115b428615ee33e56c3229b732a0f296342c616d590203b3e17693`.
+Source types: ['agents']; topic=False. Source SHA-256: `c00666bb976f19e649804c443d046641b8230afdcbe14b240a264f6ff4aa70bc`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6478,7 +6478,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `4541fb64e385c3b529a0c645a1ef41e27457bfa4aa652e8ad39419e120a4ae2f`.
+Source types: ['agents']; topic=False. Source SHA-256: `dcfd8b613ba5e8eee47f926390ebf841241cde1c87399363210939ff8b7bc0d9`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6633,7 +6633,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `82824d67299cc29329cfdfc95daea9026c22f03780fbd6191dee13cab5ba6d21`.
+Source types: ['agents']; topic=False. Source SHA-256: `65c63dbe748fbeaef408fe8ee6391489a55ecd6a83f1a4d7713f24d509b71589`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6815,7 +6815,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `efd211ec8b5f0b2f1f4f827bed557b5919b8c958b5f1bd54e8d05721ff6bfea7`.
+Source types: ['agents']; topic=False. Source SHA-256: `5a858a3458a276492e3b88d0859b0d23006e9dfe04ca51602c2e84bfbe39e5e8`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6992,7 +6992,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `5f5b1111586d7420203f866c97f8727b6c3f81a30efb1ee65c0515ebba3d846c`.
+Source types: ['agents']; topic=False. Source SHA-256: `6f228dea8f84d8d6dad89b0e179028e46dfe9a19db14d941e0d5627508398c86`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7171,7 +7171,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document-only RDF role under current policy; this does not establish a missing concept.
 
-Source types: ['glossary']; topic=False. Source SHA-256: `92cbc9800b7fe06e9eb3bdb1db09171759a8aa4a575bb4793f60ff4d0b3f9c07`.
+Source types: ['glossary']; topic=False. Source SHA-256: `efab82a02f00ca9cc5963693badfbe7b2d3abb31388308def6419b62ecc0e314`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7197,7 +7197,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document-only RDF role under current policy; this does not establish a missing concept.
 
-Source types: ['roadmap']; topic=False. Source SHA-256: `68ecef366599bc3709bdb34e12ed9a533a4549096acc0067fdc9b8be12351c54`.
+Source types: ['roadmap']; topic=False. Source SHA-256: `3e2479bdfd68bf875682d1cabc9fee359e6c2c7836c2d26ff5e4822b386569c0`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7409,7 +7409,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `7485d556cc65d6242d389813132d745a4bc0dc2651bb0463f06cf69ec8fec9de`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `cb7232e01a798d744b4fea13912d8bc8bebe27475ff0458ff0bb22a016aa05db`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -9115,7 +9115,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Guide or implementation document role; typed links do not establish a topic.
 
-Source types: ['learning_path']; topic=False. Source SHA-256: `039965504a8ae3425a0deee40564b89cb1170478c4391f94cfd534d70285691d`.
+Source types: ['learning_path']; topic=False. Source SHA-256: `228d92060196a0c368d1bc4f8e4bb0b21b46e7c8ef64b4dce5a5276433f3db8f`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -10352,7 +10352,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `d53c0c29b97b90c8841348d3945af3e8e73951fc10c6f52894c88c9fcceabd66`.
+Source types: ['agents']; topic=False. Source SHA-256: `3a4245af471d62f9dcad745775a20bb1e88140dab60a192b4643ed0bf45c77ba`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
