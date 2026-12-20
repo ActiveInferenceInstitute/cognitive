@@ -86,7 +86,10 @@ assert total == risk == 1000.0
 assert ambiguity == gain == 0.0
 ```
 
-An infinite cost gives a policy zero weight. The dispatcher raises
+For discount `d` in `(0, 1]`, the cost at step `t` contributes `d**t * cost`.
+A very small power can round to zero before multiplication. For example,
+`(1e-200)**2` underflows, yet its product with `1e300` is `1e-100`. The model
+combines the logarithms in this range. An infinite cost gives a policy zero weight. The dispatcher raises
 `ValueError` if no action with positive prior has a finite-cost continuation.
 Here the second action predicts an observation whose preference gap exceeds
 the floating-point range. The first action still has a valid cost.

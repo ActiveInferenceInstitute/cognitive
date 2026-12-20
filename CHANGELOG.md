@@ -18,7 +18,8 @@ a computed result are marked **behaviour change** and say what moved and why.
   logarithm of positive likelihoods below `1e-12`. The finite reporting
   convention still applies to exact zeros. Infinite policy costs no longer
   invalidate finite alternatives. Inference raises `ValueError` if every
-  supported action has infinite cost.
+  supported action has infinite cost. A discount power that rounds to zero
+  no longer erases a representable weighted cost or turns infinity into NaN.
 
 - **Behaviour change.** Zero action priors exclude actions during selection.
   Sampled policies use empirical frequencies. The dispatcher keeps prior
