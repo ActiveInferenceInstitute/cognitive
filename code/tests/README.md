@@ -70,12 +70,13 @@ temporary directory), `temp_dir`, `sample_matrix_2d`, `sample_matrix_3d`,
 
 ## Continuous integration
 
-`.github/workflows/quality.yml` is the only workflow. On every push and pull
-request, four jobs run in parallel: `tests` (the suite with coverage on Python 3.10
-and 3.12), `checks` (ruff, mypy, `compileall`, `validate_docs.py`, the manuscript
-build and `cognitive-benchmark`, once on 3.12), `mutation-gate`
-(`python -m scripts.mutation_check --json`) and `build-package` (build and
-install the wheel). Details: [[docs/tools/ci_tools|CI tools]].
+The manually dispatched `quality.yml` workflow uses Python 3.12. The
+`tests` job runs the full suite with branch coverage, documentation checks,
+manuscript rendering, benchmarks, mutation tests, package checks and graph
+replay. The `gnn-conformance` job checks the pinned parser separately.
+See [[docs/tools/ci_tools|CI tools]] for details and the
+[[docs/development/contribution_guide|contribution guide]] for the required
+local checks.
 
 ## Related
 

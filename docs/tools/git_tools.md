@@ -35,19 +35,18 @@ LFS configuration, and no `.pre-commit-config.yaml`.
 
 ## Checks to run before committing
 
-The enforced gates live in `.github/workflows/quality.yml` and are run by
-hand with the commands in [[docs/development/README|Development resources]]:
+Run the shared gates from the repository root on the candidate commit.
 
 ```bash
-python -m pytest -q --cov
-ruff check .
-mypy code/tools/src code/Things code/scripts
-python code/scripts/validate_docs.py --json
-python code/scripts/verify_links.py . --json
+./run.sh lint
+./run.sh types
+./run.sh test-full
+./run.sh docs
 ```
 
-There is no commit hook that runs them; the `quality` workflow runs them on
-every push and pull request.
+See [[docs/development/contribution_guide|the contribution guide]] for the
+additional GNN and replay checks and how to publish the local `tests` status.
+The hosted `quality` workflow requires manual dispatch.
 
 ## Obsidian and Git
 
@@ -58,4 +57,4 @@ are made from the command line or another Git client.
 ## Related
 
 - [[docs/tools/git_workflow|Git workflow]] for branch and commit conventions.
-- [[docs/tools/ci_tools|CI tools]] for the workflow that gates pushes.
+- [[docs/tools/ci_tools|CI tools]] for the optional hosted workflow.

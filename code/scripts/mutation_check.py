@@ -226,11 +226,8 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="policy_evaluation_drops_the_discount",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original=(
-            "            total += float(discount_factor**step) * "
-            "(value - epistemic_weight * epistemic)\n"
-        ),
-        mutated="            total += (value - epistemic_weight * epistemic)\n",
+        original="            total += _discounted_cost(cost, float(discount_factor), step)\n",
+        mutated="            total += cost\n",
         rationale="A horizon longer than one step must discount later steps.",
         tests=("code/tests/test_math_oracles.py",),
     ),
@@ -534,10 +531,13 @@ def _run(tests: tuple[str, ...], root: Path, cache_prefix: Path) -> bool:
     a kill and silently converts an unkillable probe mutation into a killed
     one, which would defeat the survivor-detection tests.
     """
+    # Parent flags such as -k can exclude the probe and -rs can hide the
+    # failure summary that distinguishes a wrong answer from a collection error.
     environment = {
         key: value
         for key, value in os.environ.items()
-        if not key.startswith("COV_CORE") and key != "PYTEST_DISABLE_PLUGIN_AUTOLOAD"
+        if not key.startswith("COV_CORE")
+        and key not in {"PYTEST_DISABLE_PLUGIN_AUTOLOAD", "PYTEST_ADDOPTS"}
     }
     environment["PYTHONPYCACHEPREFIX"] = str(cache_prefix)
     # ``--no-cov`` requires the pytest-cov plugin to be loaded to be a
@@ -555,6 +555,7 @@ def _run(tests: tuple[str, ...], root: Path, cache_prefix: Path) -> bool:
             "pytest",
             "-x",
             "-q",
+            "-rf",
             "--no-header",
             "-p",
             "no:cacheprovider",

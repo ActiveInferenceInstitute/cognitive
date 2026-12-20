@@ -355,6 +355,59 @@ def test_cold_planner_preserves_prior_and_number_of_tied_continuations() -> None
         assert engine.dispatch_policy_inference(state(tied)) == pytest.approx([1 / 3, 2 / 3])
 
 
+@pytest.mark.parametrize("aggregation", ["min", "marginal"])
+@pytest.mark.parametrize(("horizon", "discount"), [(2, 1.0), (3, 1e-200)])
+def test_overflowing_policy_costs_cannot_poison_finite_alternatives(
+    aggregation: str, horizon: int, discount: float
+) -> None:
+    # Only the all-zero policy has representable cost. Every action 1
+    # incurs a preference gap of 2e308, even if its discount rounds to zero.
+    generative = DiscreteGenerativeModel(
+        A=np.eye(2),
+        B=np.stack([[[1, 1], [0, 0]], [[0, 0], [1, 1]]], axis=2),
+        C=np.array([1e308, -1e308]),
+        D=np.ones(2),
+        E=np.ones(2),
+    )
+    engine = ActiveInferenceDispatcher(
+        InferenceConfig(
+            "variational",
+            "discrete",
+            horizon,
+            1.0,
+            1.0,
+            discount_factor=discount,
+            policy_aggregation=aggregation,
+        ),
+        generative,
+    )
+    current = state(generative)
+    with np.errstate(over="raise", invalid="raise"):
+        last_bad = (0,) * (horizon - 1) + (1,)
+        assert generative.evaluate_policy(current.beliefs, last_bad, discount) == np.inf
+        np.testing.assert_array_equal(engine.calculate_expected_free_energy(current), [0, np.inf])
+        np.testing.assert_array_equal(engine.dispatch_policy_inference(current), [1, 0])
+        # Excluding action 0 must not allow the dispatcher to sample it anyway.
+        with pytest.raises(ValueError, match="finite.*cost"):
+            engine.dispatch_policy_inference(current, goal_prior=np.array([0, 1]))
+
+
+def test_discount_power_can_underflow_while_its_weighted_term_is_representable() -> None:
+    model = DiscreteGenerativeModel(
+        A=np.eye(2),
+        B=np.stack([[[1, 1], [0, 0]], [[0, 0], [1, 1]]], axis=2),
+        C=np.array([0.0, -1e300]),
+        D=np.ones(2),
+        E=np.ones(2),
+    )
+    # First two steps cost zero. The last contributes 1e300 * (1e-200)^2.
+    assert model.evaluate_policy(model.D, (0, 0, 1), 1e-200) == pytest.approx(
+        1e-100, rel=1e-12, abs=0.0
+    )
+    with pytest.raises(ValueError, match="Action out of range"):
+        model.evaluate_policy(model.D, (0, 0, 1, 9), 1e-200)
+
+
 def test_unreachable_first_action_fails_before_evaluating_any_policy() -> None:
     engine = dispatcher(temporal_horizon=4, policy_limit=8)
     current = state(engine.model)

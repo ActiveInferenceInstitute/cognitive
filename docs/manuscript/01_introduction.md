@@ -39,10 +39,10 @@ $$
 q(s\mid o) = \frac{P(o\mid s)q(s)}{\sum_j P(o\mid j)q(j)}.
 $$ {#eq:posterior}
 
-When an observation has zero likelihood under the model, the implementation
-retains the normalized prior rather than manufacturing a non-probability.
-This behavior makes the failure mode explicit and preserves a valid state for
-the next update.
+When the evidence is zero, the posterior update retains the normalized
+prior. For the episode accuracy diagnostic alone, a zero likelihood
+contributes $\log(10^{-12})$ per unit of posterior mass. Every positive
+likelihood contributes its actual logarithm, however small.
 
 ## Decision problem
 
