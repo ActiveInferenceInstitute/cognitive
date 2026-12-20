@@ -10,7 +10,7 @@
     ".github/workflows/quality.yml": "2dcb707ba9b66ff3f9a293a46607f9385d095d10bb5be297f888018512438ccb",
     ".github/actions/quality-evidence/action.yml": "b284e0271d2f3c8985fd2aeec56e32f7fcc7e02d205d095a1eeded7ffd0d447f",
     "code/scripts/hosted_evidence.py": "b30cea9a97484b8000d856655d6c78bf1e40ea279c9399146a68d1bd9beb7134",
-    "code/scripts/curation_queue.py": "91480aab8bb01083398352aabd2a3d1139f8e39979b46a282837d778421b1586",
+    "code/scripts/curation_queue.py": "eaca09770722cd7b1e27a709b88acb506e5417d0085618086cfd9ade6dba4a9d",
     "code/scripts/scholarship_review.py": "9cb2108a59b1fd3203af9f8e24fc82b3ba00a85f594041e77a87104b44e1cfaf",
     "code/scripts/gate.py": "2bd3ea5f808a20390811cc84d0b1775c88a1069a6df18e7367c88a3bbaa87472",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
@@ -23,7 +23,7 @@
     "code/scripts/markdown_fences.py": "2ffbfa1fc3077b28390233caadcc8392cc67b944f43b293bb1cb6bb637986d0a",
     "code/scripts/normalize_frontmatter.py": "25213301eb43fd86f33beb98eb177d54ea5b01ff27b3065ca35659122e880a5b",
     "code/scripts/kb_index.py": "b1671db3c2061bb078d15ae8391462b52ac14923a63a7c7aa38295f2d2dd9a37",
-    "code/scripts/semantic_review.py": "91a73e05e03377fdc233a16783f81b6675b20b7715112ea32e91cde8bc00f788",
+    "code/scripts/semantic_review.py": "884465ed42b9ef972ffee2635a7447dab57644a6cec62a791131ef4098a864ad",
     "code/scripts/rdf_alignment.py": "5fdfe84576db99d8766f5ceb9cc46755287f4ec743ddb3c151af003c986378d7",
     "code/scripts/rdf_keywords.py": "f0479ac138078bea1a2ea04bc3393d6b386914b74176e716d30da8b0ffe9b8d7",
     "code/scripts/rdf_quality.py": "f89d9c29a7ba8b54497d14d6f10991356f70fc552dd210fdf94266a20fe4173a",
@@ -102,7 +102,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 1.253,
+      "seconds": 1.238,
       "exit_code": 0,
       "commands": [
         [
@@ -130,7 +130,7 @@
       ]
     },
     "types": {
-      "seconds": 3.447,
+      "seconds": 3.372,
       "exit_code": 0,
       "commands": [
         [
@@ -144,7 +144,7 @@
       ]
     },
     "test": {
-      "seconds": 44.714,
+      "seconds": 36.077,
       "exit_code": 0,
       "commands": [
         [
@@ -164,6 +164,6 @@
     }
   },
   "notes": [
-    "The baseline and revision c10695f143526272dd8aa85d98d9f3e0885ab063 used separate worktrees, the same provisioned Python environment and the same core test selection. Concurrent workloads varied substantially. These timings cover the selected arms only."
+    "The baseline and revision 0147189e23333477220d266b53b33d676f6ae1b2 used separate worktrees, the same provisioned Python environment and the same core test selection. Concurrent workloads varied substantially. These timings cover the selected arms only."
   ]
 }
