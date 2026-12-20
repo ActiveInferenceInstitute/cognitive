@@ -67,12 +67,11 @@ Anchor mismatches in either link checker are warnings and do not fail the gate.
 
 ## Where the gates run
 
-CI (`.github/workflows/quality.yml`, the only workflow) runs
-`validate_docs.py --json` (which includes the link checks) on every push and pull
-request, in the `checks` job. Locally, run the same commands from
-the repository root; the full development loop is in
-[`docs/development/README.md`](../development/README.md). The repository has no
-pre-commit hook configuration.
+The local `./run.sh docs` gate calls `validate_docs.py --json` and checks
+the generated index, RDF export and semantic review. The optional hosted
+`quality` workflow runs the same gate in its `tests` job on manual dispatch.
+See the [development guide](../development/README.md) for the full
+validation sequence.
 
 ## Fixing a failure
 

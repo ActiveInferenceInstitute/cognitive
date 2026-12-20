@@ -136,6 +136,18 @@ def test_a_mismatched_world_is_allowed_when_the_shapes_agree() -> None:
     assert wrong.belief_accuracy < right.belief_accuracy
 
 
+@pytest.mark.parametrize("likelihood", [1e-90, 0.0])
+def test_rare_observation_retains_its_log_likelihood(likelihood: float) -> None:
+    # Force the same rare observation in every state. The posterior equals
+    # the prediction, so free energy is exactly the reported surprise.
+    model = replace(example_model(), A=np.array([[likelihood] * 2, [1.0] * 2]))
+    world = replace(model, A=np.array([[1.0, 1.0], [0.0, 0.0]]))
+    run = run_episode(model, config(learning_rate=1.0, temporal_horizon=1), 1, process=world)
+    expected = np.log(likelihood if likelihood > 0 else 1e-12)
+    assert run.accuracy[0] == pytest.approx(expected)
+    assert run.free_energy[0] == pytest.approx(-expected)
+
+
 @pytest.mark.parametrize(
     ("kwargs", "message"),
     [

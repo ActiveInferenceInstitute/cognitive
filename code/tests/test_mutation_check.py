@@ -142,8 +142,15 @@ def test_collection_failure_is_rejected_and_the_source_is_restored(tmp_path: Pat
     assert source.read_text() == original
 
 
-def test_wrong_answer_is_a_kill_when_a_real_test_body_fails(tmp_path: Path) -> None:
+@pytest.mark.parametrize("parent_options", ["", "-rs --durations=10", "-k unrelated_selection"])
+def test_wrong_answer_is_a_kill_when_a_real_test_body_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, parent_options: str
+) -> None:
     import scripts.mutation_check as harness
+
+    # The outer pytest invocation can select tests or hide the failure summary.
+    # Neither choice should change the verdict of a standalone mutation run.
+    monkeypatch.setenv("PYTEST_ADDOPTS", parent_options)
 
     source = tmp_path / "probe.py"
     original = "VALUE = 1\n"

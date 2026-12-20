@@ -36,7 +36,10 @@ into the project environment.
 The consolidated job runs the `lint`, `types`, `test-full`, `docs`, and
 `manuscript` arms. These cover Ruff lint and formatting checks, compileall,
 mypy, the entire pytest suite with branch coverage, documentation and OKN
-checks, and the no-render and HTML manuscript builds. PDF rendering is opt-in
+checks, and the no-render and HTML manuscript builds. The job verifies the
+pinned Pandoc and pandoc-crossref downloads and installs both before pytest
+so that the HTML regression runs with coverage. The log includes skip reasons
+and the slowest test phases. PDF rendering is opt-in
 with `./run.sh manuscript --pdf` and requires XeLaTeX.
 
 The job also retains benchmark, captured OKN evidence replay and assertion-path

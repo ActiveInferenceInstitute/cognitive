@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+import sys
 from dataclasses import dataclass
 from itertools import islice, product
 
@@ -30,6 +32,21 @@ def _as_probability_vector(values: np.ndarray, *, name: str) -> np.ndarray:
 def _normalize(values: np.ndarray) -> np.ndarray:
     array = np.maximum(np.asarray(values, dtype=float), 0.0)
     return normalize_mass(array.reshape(-1)).reshape(array.shape)
+
+
+def _discounted_cost(cost: float, discount: float, step: int) -> float:
+    """Weight one cost without mistaking an underflowed power for an exact zero."""
+    # The discount is strictly positive. In particular, an infinite step
+    # cost stays infinite even when discount**step rounds to zero.
+    if cost == 0.0 or not math.isfinite(cost):
+        return cost
+    weight = discount**step
+    if weight >= sys.float_info.min:
+        return weight * cost
+    # A large cost can bring the product back into range. Combine the
+    # exponents before rounding and preserve a possible exploration bonus.
+    magnitude = math.exp(math.log(abs(cost)) + step * math.log(discount))
+    return math.copysign(magnitude, cost)
 
 
 def _entropy(distribution: np.ndarray) -> float:
@@ -257,7 +274,8 @@ class DiscreteGenerativeModel:
         total = 0.0
         for step, action in enumerate(policy):
             value, _risk, _ambiguity, epistemic = self.expected_free_energy(predicted, action)
-            total += float(discount_factor**step) * (value - epistemic_weight * epistemic)
+            cost = value - float(epistemic_weight) * epistemic
+            total += _discounted_cost(cost, float(discount_factor), step)
             predicted = self.predict_states(predicted, action)
         return float(total)
 

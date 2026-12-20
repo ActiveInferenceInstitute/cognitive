@@ -143,7 +143,11 @@ class ActiveInferenceDispatcher:
         state: ModelState,
         goal_prior: np.ndarray | None = None,
     ) -> np.ndarray:
-        """Infer first-action probabilities using ``goal_prior`` or, by default, ``E``."""
+        """Infer first-action probabilities using ``goal_prior`` or, by default, ``E``.
+
+        A policy with infinite cost has zero weight. At least one action
+        with positive prior must admit a finite-cost policy.
+        """
         update_fn = {
             InferenceMethod.VARIATIONAL: self._variational_policy_inference,
             InferenceMethod.SAMPLING: self._sampling_policy_inference,
@@ -201,6 +205,8 @@ class ActiveInferenceDispatcher:
         support = prior > 0
         minima, log_weights = self._policy_scores(state)
         energies = minima[support]
+        if not np.any(np.isfinite(energies)):
+            raise ValueError("No action with positive prior has a finite policy cost")
         with np.errstate(over="ignore"):
             scaled = (energies.min() - energies) / self.config.temperature
         probabilities = np.zeros_like(prior)
@@ -276,6 +282,10 @@ class ActiveInferenceDispatcher:
         log_weights = np.zeros(actions)
         for action, candidates in enumerate(groups):
             minima[action] = min(candidates)
+            # All continuations carry zero weight. Keep the infinite cost
+            # and skip centering, which would subtract infinity from itself.
+            if np.isposinf(minima[action]):
+                continue
             if self.config.policy_aggregation is PolicyAggregation.MARGINAL:
                 # Shift before dividing to keep at least one unit weight.
                 with np.errstate(over="ignore", under="ignore"):

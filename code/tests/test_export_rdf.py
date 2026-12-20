@@ -9,10 +9,14 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Literal, assert_never
 
+import pyoxigraph as ox
 import pytest
 import rdflib
 import yaml
 from scripts import export_rdf as rdf
+
+# Fail on new deprecated API calls, including those made by a parser or query engine.
+pytestmark = pytest.mark.filterwarnings("error::DeprecationWarning")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SKOS = rdf.PREFIXES["skos"]
@@ -496,11 +500,21 @@ def test_real_graph_has_no_dangling_page_objects(corpus_graph):
 def test_serializations_parse_to_the_same_real_triples(tmp_path, format_name):
     graph, _ = rdf.build_graph(_vault(tmp_path))
     expected = rdflib.Graph().parse(data=rdf.to_turtle(graph), format="turtle")
-    text = rdf.to_turtle(graph) if format_name == "turtle" else rdf.to_nquads(graph)
-    parsed = rdflib.Dataset().parse(data=text, format=format_name)
-    assert {(s, p, o) for s, p, o, _ in parsed.quads()} == set(expected)
+    store = ox.Store()
     if format_name == "nquads":
-        assert {str(g) for _, _, _, g in parsed.quads()} == {rdf.GRAPH}
+        store.load(rdf.to_nquads(graph), format=ox.RdfFormat.N_QUADS)
+        source = ox.NamedNode(rdf.GRAPH)
+    else:
+        store.load(rdf.to_turtle(graph), format=ox.RdfFormat.TURTLE)
+        source = ox.DefaultGraph()
+
+    # Compare RDF terms across independent parsers, including literal types
+    # and languages. No statement may leak into a second or unnamed graph.
+    assert {quad.graph_name for quad in store} == {source}
+    data = store.dump(format=ox.RdfFormat.N_TRIPLES, from_graph=source)
+    parsed = rdflib.Graph().parse(data=data, format="nt")
+    assert set(parsed) == set(expected)
+    assert len(store) == len(graph.triples)
 
 
 @pytest.mark.parametrize(
@@ -743,7 +757,11 @@ def test_export_subprocess_manifest_covers_every_exporter_runtime_source(tmp_pat
 
 def test_real_graph_queries_have_results(corpus_graph):
     graph, _ = corpus_graph
-    parsed = rdflib.Dataset().parse(data=rdf.to_nquads(graph), format="nquads")
+    parsed = ox.Store()
+    parsed.load(rdf.to_nquads(graph), format=ox.RdfFormat.N_QUADS)
+    assert set(parsed.named_graphs()) == {ox.NamedNode(rdf.GRAPH)}
+    assert not any(parsed.quads_for_pattern(None, None, None, ox.DefaultGraph()))
+    assert len(parsed) == len(graph.triples)
     queries = [
         REPO_ROOT / "docs/okn/queries" / name
         for name in (
@@ -761,25 +779,34 @@ def test_real_graph_queries_have_results(corpus_graph):
 
     # Exercise the actual cross-graph query with explicit synthetic named-graph
     # data. This verifies the join syntax, not a claim about remote mappings.
-    mapping_graph = parsed.graph(rdflib.URIRef("https://purl.org/okn/frink/kg/identifier-mappings"))
-    ontology_graph = parsed.graph(rdflib.URIRef("https://purl.org/okn/frink/kg/ubergraph"))
-    target = rdflib.URIRef("http://purl.obolibrary.org/obo/TEST_0001")
+    mapping_graph = ox.NamedNode("https://purl.org/okn/frink/kg/identifier-mappings")
+    ontology_graph = ox.NamedNode("https://purl.org/okn/frink/kg/ubergraph")
+    target = ox.NamedNode("http://purl.obolibrary.org/obo/TEST_0001")
     wikidata = sorted(
         o[1:-1]
         for _, p, o in graph.triples
         if p in {rdf.iri(SKOS + r) for r in ("exactMatch", "closeMatch")}
         and o.startswith("<http://www.wikidata.org/entity/")
     )[0]
-    mapping_graph.add((rdflib.URIRef(wikidata), rdflib.URIRef(SKOS + "exactMatch"), target))
-    ontology_graph.add((target, rdflib.RDFS.label, rdflib.Literal("Synthetic test term")))
-    rows = list(parsed.query((REPO_ROOT / "docs/okn/queries/cross_graph_obo.rq").read_text()))
+    mapping = ox.Quad(
+        ox.NamedNode(wikidata), ox.NamedNode(SKOS + "exactMatch"), target, mapping_graph
+    )
+    label = ox.Literal("Synthetic test term")
+    parsed.add(mapping)
+    parsed.add(ox.Quad(target, ox.NamedNode(str(rdflib.RDFS.label)), label, ontology_graph))
+    query = (REPO_ROOT / "docs/okn/queries/cross_graph_obo.rq").read_text(encoding="utf-8")
+    rows = list(parsed.query(query))
     assert rows
     assert all(
-        str(row.concept).startswith(rdf.CONCEPT) and str(row.page).startswith(rdf.PAGE)
+        row["concept"].value.startswith(rdf.CONCEPT)
+        and row["page"].value.startswith(rdf.PAGE)
+        and row["wikidata"] == mapping.subject
+        and row["external"] == target
+        and row["externalLabel"] == label
         for row in rows
     )
-    mapping_graph.remove((None, None, None))
-    assert not list(parsed.query((REPO_ROOT / "docs/okn/queries/cross_graph_obo.rq").read_text()))
+    parsed.remove(mapping)
+    assert not list(parsed.query(query))
 
 
 def test_real_reviewed_mapping_meanings_and_evidence_move_intact_to_topics(corpus_graph):
