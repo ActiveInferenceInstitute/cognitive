@@ -1,13 +1,13 @@
 {
   "schema": "cognitive-gate-measurements/v1",
-  "baseline_revision": "424448cc671690119f1f934648980c3eb6880f6e",
+  "baseline_revision": "ddd1c89dbcece807893d7e98b6866e015bf8eaf9",
   "host": "Darwin 27.3.0 arm64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "a6e796038bbc979ee18ed0b11d8d8f3c1bf357881435468ab29cf62ec324d2a8",
     "uv.lock": "d263f6fdc92966f445a2c14b2aafa3d181775ebd8af3dfece8db6b7403101000",
-    ".github/workflows/quality.yml": "98e9f218fc19c28358b8ce65f0a4eb402515977240f85787c12309474c50df88",
+    ".github/workflows/quality.yml": "273ed321b9098fd1e30101ac6d43999667daadbcc2b0392fa4113e0edb4c6768",
     "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
     "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
@@ -35,7 +35,7 @@
   },
   "before": {
     "lint": {
-      "seconds": 0.559,
+      "seconds": 0.441,
       "exit_code": 0,
       "commands": [
         [
@@ -63,7 +63,7 @@
       ]
     },
     "types": {
-      "seconds": 0.951,
+      "seconds": 0.774,
       "exit_code": 0,
       "commands": [
         [
@@ -77,8 +77,8 @@
       ]
     },
     "test": {
-      "seconds": 12.486,
-      "exit_code": 1,
+      "seconds": 10.493,
+      "exit_code": 0,
       "commands": [
         [
           "python",
@@ -93,12 +93,12 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 168
+      "passed": 174
     }
   },
   "after": {
     "lint": {
-      "seconds": 0.553,
+      "seconds": 0.527,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.287,
+      "seconds": 0.878,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 3.375,
+      "seconds": 11.933,
       "exit_code": 0,
       "commands": [
         [
@@ -160,6 +160,6 @@
     }
   },
   "notes": [
-    "Both phases used the same provisioned Python environment on this host. The baseline failed three numerical assertions. The corrected source at `19684a140e7bc9967b8eef1a2661876128b95a81` includes additional boundary cases. These timings compare different test selections and do not measure a speedup."
+    "The baseline and the evidence update at `243bde83f3db3f504d299753fc8244d3002f9bd2` used separate checkouts and the same provisioned Python environment. Both used the same selected core tests. Cache state and other activity varied."
   ]
 }
