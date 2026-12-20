@@ -443,6 +443,94 @@ def test_statistics_come_from_the_report(tmp_path):
     assert text.startswith("---\ntitle: cognitive-kb graph statistics")
 
 
+def test_statistics_count_each_reviewed_mapping_predicate(tmp_path):
+    labels = {
+        "exactMatch": "exact",
+        "closeMatch": "close",
+        "broadMatch": "broad",
+        "narrowMatch": "narrow",
+        "relatedMatch": "associative",
+    }
+    assert labels.keys() == rdf.RELATIONS
+    root = _vault(tmp_path)
+    _page(root / "knowledge_base/math/discovery.md", {"wikidata": "Q45003"})
+    empty = rdf.statistics_markdown(rdf.build_graph(root)[1])
+    assert "| Reviewed mappings (all predicates) | 0 |" in empty
+    for label in labels.values():
+        assert f"| Reviewed {label} matches | 0 |" in empty
+
+    # Two broader targets and one narrower target catch reversed direction labels.
+    mappings = [
+        {**_mapping(), "relation": relation, "target": f"https://example.org/concept/{i}"}
+        for i, relation in enumerate([*labels, "broadMatch"])
+    ]
+    _page(root / "knowledge_base/math/reviewed.md", {"external_mappings": mappings})
+    graph, report = rdf.build_graph(root)
+    stats = rdf.statistics_markdown(report)
+    assert "| Documents whose topics have reviewed external mappings | 1 |" in stats
+    assert "| Wikidata discovery links (`rdfs:seeAlso`, not mappings) | 1 |" in stats
+    assert f"| Reviewed mappings (all predicates) | {len(mappings)} |" in stats
+    reviewed = rdf.alignment_markdown(graph).split("## Reviewed correspondences\n")[1]
+    for relation, label in labels.items():
+        predicate = rdf.iri(SKOS + relation)
+        direct = sum(p == predicate for _, p, _ in graph.triples)
+        reified = sum(
+            p == rdf.iri(rdf.PREFIXES["rdf"] + "predicate") and obj == predicate
+            for _, p, obj in graph.triples
+        )
+        assert direct == reified == sum(m["relation"] == relation for m in mappings)
+        assert direct == reviewed.count(f"| `{relation}` |")
+        assert f"| Reviewed {label} matches | {direct} |" in stats
+
+
+def test_registry_update_preserves_upstream_metadata(tmp_path):
+    # daf-okn bundle-rdf extracts the single four-backtick Markdown block.
+    guide = (REPO_ROOT / "docs/okn/registry_entry.md").read_text(encoding="utf-8")
+    _, block = guide.split("````markdown\n")
+    candidate = block.split("\n````", 1)[0].encode() + b"\n"
+    patch = guide.split("```diff\n")[1].split("\n```", 1)[0].encode() + b"\n"
+    path = Path("docs/registry/kgs/cognitive-kb.md")
+    entry = tmp_path / path
+    entry.parent.mkdir(parents=True)
+    entry.write_bytes(candidate)
+
+    def apply_patch(*options):
+        subprocess.run(
+            ["git", "apply", "--no-index", f"--include={path.as_posix()}", *options],
+            cwd=tmp_path,
+            input=patch,
+            check=True,
+        )
+
+    apply_patch("--reverse")
+    upstream = entry.read_bytes()
+    # Bind the complete reference bytes, including service URLs, semantics and comments.
+    blob = b"blob " + str(len(upstream)).encode() + b"\0" + upstream
+    digest = hashlib.sha1(blob, usedforsecurity=False).hexdigest()
+    assert digest == "23979f56144beceadca2043ee7fc36014c540f3e"
+    changes = [
+        (old, new)
+        for old, new in zip(upstream.splitlines(), candidate.splitlines(), strict=True)
+        if old != new
+    ]
+    assert len(changes) == 2
+    assert b"offline replay" in changes[0][1]
+    assert b"2026-11-16-current-corpus" in changes[1][0]
+    assert b"2026-12-20-navigation" in changes[1][1]
+    before, after = upstream.split(b"\n---\n", 1)
+    assert candidate.split(b"\n---\n", 1)[0] == before
+
+    # Future additions on either side of the prose edit must survive byte-for-byte.
+    new_header = before.replace(
+        b"frink-options:\n", b"additional: field\nfrink-options:\n  new-key: true\n"
+    )
+    suffix = b"\nAnother upstream paragraph.\n"
+    entry.write_bytes(new_header + b"\n---\n" + after + suffix)
+    apply_patch("--check")
+    apply_patch()
+    assert entry.read_bytes() == candidate.replace(before, new_header, 1) + suffix
+
+
 def test_docs_are_written_checked_and_detected_when_stale(tmp_path, capsys):
     root = _vault(tmp_path)
     assert rdf.main([str(root), "--write-docs"]) == 0

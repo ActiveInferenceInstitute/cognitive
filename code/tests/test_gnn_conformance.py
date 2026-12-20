@@ -5,8 +5,8 @@ statement of the model and the configuration in
 ``config_examples/discrete_variational.yaml`` is what the factory builds. These
 tests bind the two together, so editing one side alone fails the suite, and they
 run the declaration through the revision pinned in ``specs/gnn-pin.json`` when a
-runtime for it is available. The required CI job provisions that runtime; a
-skipped parser check in a local run is a reported *not run*, never a pass.
+runtime for it is available. The optional hosted workflow provisions that
+runtime in its pinned job. A local skip records that the parser did not run.
 """
 
 from __future__ import annotations

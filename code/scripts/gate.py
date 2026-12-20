@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
 import os
+import platform
 import subprocess
 import sys
 import time
@@ -39,6 +41,8 @@ COMMANDS = {
         [PYTHON, "-m", "scripts.export_rdf", "--check-submission"],
         [PYTHON, "-m", "scripts.export_rdf", "--quality-report"],
         [PYTHON, "-m", "scripts.semantic_review", "--root", ".", "--output", "docs/okn", "--check"],
+        [PYTHON, "-m", "scripts.curation_queue", "--check"],
+        [PYTHON, "-m", "scripts.scholarship_review", "--check"],
     ],
     # Release-time only: any lock bump or gate-source edit makes the evidence stale by design.
     "evidence": [[PYTHON, "code/scripts/gate_evidence.py", "--check"]],
@@ -134,6 +138,33 @@ def verify_render(output: Path, pdf: bool) -> None:
         raise ValueError("The PDF renderer did not produce a PDF")
 
 
+def report_commands(
+    steps: list[list[str]], arm: str, reports: Path, env: dict[str, str]
+) -> list[list[str]]:
+    """Capture the environment seen by pytest and request reports from that exact execution."""
+    reports.mkdir(parents=True)
+    metadata = {
+        "runtime_named": bool(env.get("GNN_RUNTIME_PYTHON") or env.get("GNN_ROOT")),
+        "tools": {
+            "python": platform.python_version(),
+            **{
+                name: importlib.metadata.version(name)
+                for name in ("pytest", "pytest-cov", "coverage")
+            },
+        },
+    }
+    (reports / "environment.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    commands = [step.copy() for step in steps]
+    commands[-1].append(f"--junitxml={reports / 'tests.xml'}")
+    if arm == "test-full":
+        commands[-1].extend(
+            ["--cov-report=term-missing", f"--cov-report=json:{reports / 'coverage.json'}"]
+        )
+    else:
+        commands[0].extend(["--report", str(reports / "parser.json")])
+    return commands
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arm", nargs="?", default="test", choices=[*COMMANDS, "gnn", "manuscript"])
@@ -148,7 +179,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=Path("build/manuscript"))
     parser.add_argument("--pdf", action="store_true", help="Also render PDF; requires XeLaTeX")
     parser.add_argument("--record", type=Path, help="Record wall time and exit code as JSON")
+    parser.add_argument("--reports", type=Path, help="New report directory for test-full or gnn")
     args = parser.parse_args(argv)
+    if args.reports and args.arm not in {"test-full", "gnn"}:
+        parser.error("--reports applies only to test-full or gnn")
     if args.provision and args.arm != "gnn":
         parser.error("--provision applies only to gnn")
     args.runtime = args.runtime.absolute()
@@ -159,6 +193,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.arm == "gnn":
         env["GNN_RUNTIME_PYTHON"] = str(args.runtime)
     try:
+        if args.reports:
+            steps = report_commands(steps, args.arm, args.reports.absolute(), env)
         if args.provision:
             provision(args.runtime)
         for command in steps:
