@@ -191,6 +191,17 @@ def test_measurements_match_a_hand_count(vault: Path) -> None:
     assert result["in_degree_histogram"] == {0: 3, 1: 2, 2: 2}
 
 
+def test_domain_matrix_keeps_links_to_and_from_top_level_pages(vault: Path) -> None:
+    graph = report_module.knowledge_graph(vault)
+    graph.add_edge("top", "math/kl", relations=["references"])
+    graph.add_edge("bio/lonely", "top", relations=["references"])
+    result = report_module.compute_report(graph)
+    matrix = report_module._domain_matrix(result)
+    assert [row["domain"] for row in result["domains"]] == ["math", "bio", "(top level)"]
+    assert matrix.tolist() == [[4, 1, 0], [1, 0, 1], [1, 0, 0]]
+    assert matrix.sum() == result["links"]
+
+
 def test_markdown_summary_names_the_domains_hubs_and_relations(vault: Path) -> None:
     result = report_module.compute_report(report_module.knowledge_graph(vault))
     text = report_module.report_markdown(result)
@@ -293,6 +304,9 @@ def test_top_level_only_vault_draws_figures_without_edges(tmp_path: Path) -> Non
     assert report_module.main([str(tmp_path), "--output", "results", "--format", "svg"]) == 0
     out = tmp_path / "results"
     assert "(top level)" in (out / "domain_links.svg").read_text()
+    assert "No outgoing links" in (out / "domain_sizes.svg").read_text()
+    for name in ("in_degree_distribution", "relations"):
+        assert "No links between pages" in (out / f"{name}.svg").read_text()
     assert len(list(out.glob("*.svg"))) == 4
 
 
