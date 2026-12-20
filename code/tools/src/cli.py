@@ -1,45 +1,19 @@
-"""The ``cognitive`` command line: settings, simulation, sweeps and benchmarks.
+"""Simulate, explain and compare Active Inference experiments.
 
-Each subcommand is a thin wrapper that resolves :mod:`cognitive.settings`,
-calls one function of :mod:`cognitive.simulation`, and writes files:
-
-``cognitive settings``
-    Print the settings that would be used, after the YAML file, environment
-    variables and ``--set`` overrides are applied.
-``cognitive simulate``
-    Run one episode; write ``trajectory.json``, ``trajectory.csv`` and figures.
-``cognitive sweep``
-    Vary one inference parameter over several values and seeds; write the
-    per-episode rows, the per-value summary and a figure.
-``cognitive inspect`` and ``cognitive plot``
-    Validate and summarize or redraw an existing episode without rerunning it.
-``cognitive benchmark``
-    Time the runtime components (see :mod:`cognitive.benchmarks`).
-
-Exit status is ``0`` on success and ``2`` when the input is rejected (bad
-settings, unreadable files, an unknown parameter); the reason goes to stderr.
+Run cognitive COMMAND --help for options. Invalid input exits with code 2.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
 
-from .settings import Settings, load_settings
-from .simulation import (
-    SWEEPABLE,
-    corridor_model,
-    example_model,
-    load_model,
-    run_episode,
-    save_table,
-    summarize_sweep,
-    sweep,
-)
+from . import _commands as runners
+from ._analysis_cli import explain_command, report_command
+from ._sweep_cli import compare_command
+from .sweeps import SWEEP_METRICS, SWEEPABLE
 
 
 def _common(parser: argparse.ArgumentParser) -> None:
@@ -53,7 +27,7 @@ def _common(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _simulation_arguments(parser: argparse.ArgumentParser) -> None:
+def _model_arguments(parser: argparse.ArgumentParser) -> None:
     _common(parser)
     models = parser.add_mutually_exclusive_group()
     models.add_argument("--model", type=Path, help="YAML generative model")
@@ -63,6 +37,10 @@ def _simulation_arguments(parser: argparse.ArgumentParser) -> None:
         default="two_state",
         help="built-in generative model (default: two_state)",
     )
+
+
+def _simulation_arguments(parser: argparse.ArgumentParser) -> None:
+    _model_arguments(parser)
     parser.add_argument("--output", type=Path, help="output directory (default: output.directory)")
     parser.add_argument("--no-figures", action="store_true", help="write tables and JSON only")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
@@ -86,10 +64,52 @@ def build_parser() -> argparse.ArgumentParser:
     sweeping.add_argument("--parameter", required=True, choices=sorted(SWEEPABLE))
     sweeping.add_argument("--values", required=True, help="comma-separated values to try")
     sweeping.add_argument("--seeds", type=int, default=5, help="episodes per value (default 5)")
+    sweeping.add_argument(
+        "--diagnostics",
+        action="store_true",
+        help="also score state accuracy, Brier score and calibration error",
+    )
     sweeping.add_argument("--steps", type=int, help="override simulation.steps")
+
+    compare = commands.add_parser("compare", help="compare saved sweep values by paired seed")
+    compare.add_argument("sweep", type=Path, help="saved sweep.json")
+    compare.add_argument("--baseline", required=True, help="reference parameter value")
+    compare.add_argument("--metric", choices=SWEEP_METRICS, default="mean_free_energy")
+    compare.add_argument(
+        "--confidence", type=float, default=0.95, help="interval level (default 0.95)"
+    )
+    compare.add_argument(
+        "--resamples", type=int, default=10000, help="paired bootstrap draws (default 10000)"
+    )
+    compare.add_argument("--seed", type=int, default=0, help="resampling seed (default 0)")
+    compare.add_argument(
+        "--output", type=Path, help="directory for comparison.json and comparison.csv"
+    )
+    compare.add_argument("--figure", type=Path, help="save the paired comparison plot to this path")
+    compare.add_argument("--json", action="store_true", help="print comparison as JSON")
+
+    explain = commands.add_parser("explain", help="explain action probabilities without sampling")
+    _model_arguments(explain)
+    explain.add_argument("--beliefs", help="comma-separated state weights (default model D)")
+    explain.add_argument("--prior", help="comma-separated action weights (default model E)")
+    explain.add_argument("--json", action="store_true", help="print the complete plan as JSON")
+
+    report = commands.add_parser("report", help="build an interactive offline episode explorer")
+    report.add_argument(
+        "trajectories", type=Path, nargs="*", help="one or more saved trajectory files"
+    )
+    report.add_argument(
+        "--demo", action="store_true", help="use four built-in examples instead of files"
+    )
+    report.add_argument("--title", default="Episode explorer", help="page heading")
+    report.add_argument("--output", type=Path, required=True, help="destination .html file")
+    report.add_argument("--json", action="store_true", help="print report metadata as JSON")
 
     inspect = commands.add_parser("inspect", help="validate and summarize a saved trajectory")
     inspect.add_argument("trajectory", type=Path, help="saved trajectory.json or hierarchy.json")
+    inspect.add_argument(
+        "--diagnostics", action="store_true", help="include calibration or tracking errors"
+    )
     inspect.add_argument("--json", action="store_true", help="print summary as JSON")
 
     plotting = commands.add_parser("plot", help="redraw a saved trajectory")
@@ -137,270 +157,6 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _overrides(pairs: Sequence[str]) -> dict[str, str]:
-    parsed: dict[str, str] = {}
-    for pair in pairs:
-        key, separator, value = pair.partition("=")
-        if not separator or not key.strip():
-            raise ValueError(f"--set expects SECTION.KEY=VALUE, got {pair!r}")
-        parsed[key.strip()] = value.strip()
-    return parsed
-
-
-def _resolve(args: argparse.Namespace) -> Settings:
-    overrides = _overrides(args.set)
-    for option, key in (("steps", "simulation.steps"), ("seed", "simulation.seed")):
-        value = getattr(args, option, None)
-        if value is not None:
-            overrides[key] = str(value)
-    return load_settings(args.config, overrides=overrides)
-
-
-def _model(args: argparse.Namespace) -> tuple[Any, dict[str, list[str]]]:
-    if args.model:
-        return load_model(args.model)
-    if args.builtin == "corridor":
-        return corridor_model(), {
-            "states": [f"cell {i}" for i in range(4)],
-            "observations": [f"cell {i}" for i in range(4)],
-            "actions": ["left", "stay", "right"],
-        }
-    return example_model(), {
-        "states": ["dark", "light"],
-        "actions": ["stay", "flip"],
-        "observations": ["dim", "bright"],
-    }
-
-
-def _output(args: argparse.Namespace, settings: Settings) -> Path:
-    return args.output or Path(settings.output.directory)
-
-
-def _use_agg() -> None:
-    import matplotlib
-
-    matplotlib.use("Agg")
-
-
-def _settings_command(args: argparse.Namespace) -> int:
-    settings = _resolve(args)
-    if args.json:
-        print(json.dumps(settings.to_dict(), indent=2))
-    else:
-        for section, values in settings.to_dict().items():
-            print(f"{section}:")
-            for key, value in values.items():
-                print(f"  {key}: {value}")
-    return 0
-
-
-def _simulate_command(args: argparse.Namespace) -> int:
-    settings = _resolve(args)
-    model, labels = _model(args)
-    config = settings.inference_config()
-    trajectory = run_episode(
-        model, config, settings.simulation.steps, seed=settings.simulation.seed, labels=labels
-    )
-    out = _output(args, settings)
-    written = [
-        trajectory.save_json(out / "trajectory.json"),
-        trajectory.save_csv(out / "trajectory.csv"),
-    ]
-    if not args.no_figures:
-        _use_agg()
-        from .visualization.trajectory_plots import (
-            plot_efe_components,
-            plot_model,
-            plot_trajectory,
-            save_figure,
-        )
-
-        suffix, dpi = settings.output.figure_format, settings.output.dpi
-        written += [
-            save_figure(plot_trajectory(trajectory), out / f"episode.{suffix}", dpi),
-            save_figure(plot_efe_components(trajectory, 0), out / f"efe_step0.{suffix}", dpi),
-            save_figure(plot_model(model), out / f"model.{suffix}", dpi),
-        ]
-    result = {"summary": trajectory.summary(), "files": [str(path) for path in written]}
-    if args.json:
-        print(json.dumps(result, indent=2))
-    else:
-        for key, value in result["summary"].items():
-            print(f"{key}: {value}")
-        for path in result["files"]:
-            print(path)
-    return 0
-
-
-def _sweep_command(args: argparse.Namespace) -> int:
-    settings = _resolve(args)
-    model, _ = _model(args)
-    if args.seeds < 1:
-        raise ValueError("--seeds must be at least one")
-    values: list[Any] = [item.strip() for item in args.values.split(",")]
-    if not any(values):
-        raise ValueError("--values must list at least one value")
-    if not all(values):
-        raise ValueError("--values contains an empty entry")
-    rows = sweep(
-        model,
-        settings.inference_config(),
-        args.parameter,
-        values,
-        steps=settings.simulation.steps,
-        seeds=range(settings.simulation.seed, settings.simulation.seed + args.seeds),
-    )
-    summary = summarize_sweep(rows)
-    out = _output(args, settings)
-    written = [
-        save_table([row.flat() for row in rows], out / "sweep_episodes.csv"),
-        save_table(summary, out / "sweep_summary.csv"),
-    ]
-    if not args.no_figures:
-        _use_agg()
-        from .visualization.trajectory_plots import plot_sweep, save_figure
-
-        written.append(
-            save_figure(
-                plot_sweep(summary),
-                out / f"sweep.{settings.output.figure_format}",
-                settings.output.dpi,
-            )
-        )
-    result = {"summary": summary, "files": [str(path) for path in written]}
-    if args.json:
-        print(json.dumps(result, indent=2))
-    else:
-        for row in summary:
-            print(
-                f"{row['parameter']}={row['value']}: preference_rate={row['preference_rate']:.3f} "
-                f"belief_accuracy={row['belief_accuracy']:.3f} "
-                f"mean_free_energy={row['mean_free_energy']:.3f}"
-            )
-        for path in result["files"]:
-            print(path)
-    return 0
-
-
-def _inspect_command(args: argparse.Namespace) -> int:
-    """Validate an existing run without reading settings or writing output."""
-    from .recordings import load_trajectory, summarize_trajectory
-
-    summary = summarize_trajectory(load_trajectory(args.trajectory))
-    if args.json:
-        print(json.dumps(summary, indent=2, allow_nan=False))
-    else:
-        for key, value in summary.items():
-            print(f"{key}: {value}")
-    return 0
-
-
-def _plot_command(args: argparse.Namespace) -> int:
-    """Load recorded data and render it without running inference again."""
-    from .episodes import ContinuousTrajectory, HierarchicalTrajectory
-    from .recordings import load_trajectory
-
-    settings = _resolve(args)
-    trajectory = load_trajectory(args.trajectory)
-    step = args.step if args.step is not None else 0
-    if isinstance(trajectory, ContinuousTrajectory):
-        if args.step is not None:
-            raise ValueError("--step applies only to discrete actions")
-        lower = None
-    else:
-        lower = trajectory.lower if isinstance(trajectory, HierarchicalTrajectory) else trajectory
-        if not 0 <= step < lower.steps:
-            raise ValueError(f"step must be in [0, {lower.steps - 1}]")
-
-    _use_agg()
-    from .visualization.trajectory_plots import (
-        plot_continuous_trajectory,
-        plot_efe_components,
-        plot_hierarchical_trajectory,
-        plot_trajectory,
-        save_figure,
-    )
-
-    out = _output(args, settings)
-    suffix, dpi = settings.output.figure_format, settings.output.dpi
-    if isinstance(trajectory, ContinuousTrajectory):
-        figure = plot_continuous_trajectory(trajectory)
-    elif isinstance(trajectory, HierarchicalTrajectory):
-        figure = plot_hierarchical_trajectory(trajectory)
-    else:
-        figure = plot_trajectory(trajectory)
-    files = [save_figure(figure, out / f"episode.{suffix}", dpi)]
-    if lower is not None:
-        files.append(
-            save_figure(plot_efe_components(lower, step), out / f"efe_step{step}.{suffix}", dpi)
-        )
-    paths = [str(path) for path in files]
-    print(json.dumps({"files": paths}, indent=2) if args.json else "\n".join(paths))
-    return 0
-
-
-def _episode_command(args: argparse.Namespace) -> int:
-    """Run the configured continuous or two-level corridor example."""
-    from Things.Continuous_Generic import ContinuousActiveInference
-
-    from .episodes import corridor_hierarchy, run_continuous_episode, run_hierarchical_episode
-
-    settings = _resolve(args)
-    out = _output(args, settings)
-    if args.command == "continuous":
-        continuous = run_continuous_episode(
-            ContinuousActiveInference(dt=args.dt, alpha=args.alpha),
-            settings.simulation.steps,
-            seed=settings.simulation.seed,
-            sensor_noise=args.sensor_noise,
-            process_noise=args.process_noise,
-            control_gain=args.control_gain,
-        )
-        written = [
-            continuous.save_json(out / "trajectory.json"),
-            continuous.save_csv(out / "trajectory.csv"),
-        ]
-        if not args.no_figures:
-            _use_agg()
-            from .visualization.trajectory_plots import plot_continuous_trajectory, save_figure
-
-            written.append(
-                save_figure(
-                    plot_continuous_trajectory(continuous),
-                    out / f"episode.{settings.output.figure_format}",
-                    settings.output.dpi,
-                )
-            )
-    else:
-        hierarchical = run_hierarchical_episode(
-            corridor_hierarchy(),
-            settings.inference_config(),
-            settings.inference_config(),
-            settings.simulation.steps,
-            seed=settings.simulation.seed,
-            decision_interval=args.decision_interval,
-        )
-        written = [
-            hierarchical.save_json(out / "hierarchy.json"),
-            hierarchical.lower.save_json(out / "trajectory.json"),
-            hierarchical.lower.save_csv(out / "trajectory.csv"),
-        ]
-        if not args.no_figures:
-            _use_agg()
-            from .visualization.trajectory_plots import plot_hierarchical_trajectory, save_figure
-
-            written.append(
-                save_figure(
-                    plot_hierarchical_trajectory(hierarchical),
-                    out / f"episode.{settings.output.figure_format}",
-                    settings.output.dpi,
-                )
-            )
-    paths = [str(path) for path in written]
-    print(json.dumps({"files": paths}, indent=2) if args.json else "\n".join(paths))
-    return 0
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
     try:
@@ -410,13 +166,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             return benchmark_main(arguments[1:])
         args = build_parser().parse_args(arguments)
         handlers = {
-            "settings": _settings_command,
-            "simulate": _simulate_command,
-            "sweep": _sweep_command,
-            "plot": _plot_command,
-            "inspect": _inspect_command,
-            "continuous": _episode_command,
-            "hierarchical": _episode_command,
+            "report": report_command,
+            "explain": explain_command,
+            "compare": compare_command,
+            "settings": runners._settings_command,
+            "simulate": runners._simulate_command,
+            "sweep": runners._sweep_command,
+            "plot": runners._plot_command,
+            "inspect": runners._inspect_command,
+            "continuous": runners._episode_command,
+            "hierarchical": runners._episode_command,
         }
         return handlers[args.command](args)
     except (ValueError, OSError) as error:
