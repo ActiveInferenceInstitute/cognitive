@@ -7,6 +7,7 @@ example scripts) and require each name to appear on the page that documents it.
 
 from __future__ import annotations
 
+import argparse
 import contextlib
 import io
 import re
@@ -14,7 +15,9 @@ from pathlib import Path
 
 import pytest
 from cognitive import settings
+from cognitive.cli import build_parser
 from cognitive.cli import main as cli_main
+from cognitive.sweeps import SWEEP_METRICS, SWEEPABLE
 from cognitive.visualization import trajectory_plots
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -26,8 +29,9 @@ def read(relative: str) -> str:
 
 def help_text(*arguments: str) -> str:
     buffer = io.StringIO()
-    with contextlib.redirect_stdout(buffer), pytest.raises(SystemExit):
+    with contextlib.redirect_stdout(buffer), pytest.raises(SystemExit) as result:
         cli_main([*arguments, "--help"])
+    assert result.value.code == 0
     return buffer.getvalue()
 
 
@@ -47,16 +51,48 @@ def test_settings_reference_states_the_environment_prefix_and_the_default_file()
     assert settings.ENV_PREFIX in page and settings.DEFAULT_CONFIG_NAME in page
 
 
-@pytest.mark.parametrize(
-    "command", ["settings", "simulate", "sweep", "inspect", "plot", "continuous", "hierarchical"]
-)
-def test_cli_reference_lists_every_subcommand_option(command: str) -> None:
+def _commands() -> tuple[str, ...]:
+    # Read the actual command names without depending on help wrapping or terminal width.
+    subcommands = next(
+        action
+        for action in build_parser()._actions
+        if isinstance(action, argparse._SubParsersAction)
+    )
+    return tuple(subcommands.choices)
+
+
+def _command_section(command: str) -> str:
+    heading = f"## `cognitive {command}`\n"
     page = read("docs/cli/reference.md")
-    assert f"cognitive {command}" in page
-    for option in sorted(set(re.findall(r"--[a-z][a-z-]*", help_text(command)))):
-        if option == "--help":
-            continue
-        assert option in page, f"docs/cli/reference.md does not mention {option} of {command}"
+    assert page.count(heading) == 1, f"Expected one CLI reference section for {command}"
+    return page.split(heading, 1)[1].split("\n## ", 1)[0]
+
+
+def test_cli_index_and_reference_cover_exactly_the_registered_commands() -> None:
+    index = read("docs/cli/README.md")
+    page = read("docs/cli/reference.md")
+    names = set(_commands())
+    assert set(re.findall(r"^\| `cognitive ([\w-]+)` \|", index, re.MULTILINE)) == names
+    assert set(re.findall(r"^## `cognitive ([\w-]+)`$", page, re.MULTILINE)) == names
+    usage = re.search(r"^cognitive \{([^}]+)\} \.\.\.$", page, re.MULTILINE)
+    assert usage and set(usage[1].split(",")) == names
+
+
+@pytest.mark.parametrize("command", _commands())
+def test_cli_reference_lists_every_subcommand_option(command: str) -> None:
+    # Exercise the real entry point, including the delegated benchmark parser.
+    # A flag in another command's section cannot cover a missing option here.
+    option = re.compile(r"--[a-z][a-z0-9_-]*")
+    actual = set(option.findall(help_text(command))) - {"--help"}
+    documented = set(option.findall(_command_section(command))) - {"--help"}
+    assert actual == documented, f"Options differ in docs/cli/reference.md for {command}"
+
+
+@pytest.mark.parametrize("command, names", [("sweep", SWEEPABLE), ("compare", SWEEP_METRICS)])
+def test_cli_reference_names_parameter_and_metric_choices(command: str, names) -> None:
+    section = _command_section(command)
+    for name in names:
+        assert f"`{name}`" in section, f"Expected {name} in the {command} reference"
 
 
 def test_cli_reference_covers_benchmark_and_the_report_and_export_commands() -> None:

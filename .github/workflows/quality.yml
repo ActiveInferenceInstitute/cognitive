@@ -50,7 +50,9 @@ jobs:
       - name: Full tests with whole-package branch coverage
         env:
           PYTEST_ADDOPTS: "-ra --durations=10"
-        run: ./run.sh test-full
+        run: |
+          google-chrome --version
+          ./run.sh test-full
       - name: Documentation, links and graph checks
         run: ./run.sh docs
 
@@ -75,12 +77,22 @@ jobs:
                          cognitive-kb-index cognitive-export-rdf cognitive-kb-report cognitive-benchmark cognitive-create-node cognitive-build-manuscript cognitive-mutation-check; do
             "$command" --help > /dev/null
           done
-          for command in settings simulate sweep inspect plot continuous hierarchical; do
+          for command in settings simulate sweep compare explain report inspect plot continuous hierarchical; do
             cognitive "$command" --help > /dev/null
           done
           cognitive hierarchical --steps 3 --decision-interval 2 --no-figures --output wheel-episode
           cognitive inspect wheel-episode/hierarchy.json --json > wheel-report.json
           python -c 'import json; r = json.load(open("wheel-report.json")); assert (r["kind"], r["steps"], r["decisions"]) == ("hierarchical", 3, 2)'
+          cognitive explain --builtin corridor --prior 0,1,1 --json > explanation.json
+          python -c 'import json; r = json.load(open("explanation.json")); assert r["probabilities"][0] == 0'
+          cognitive sweep --parameter temperature --values 0.5,1 --steps 3 --seeds 2 --diagnostics --no-figures --output grid
+          cognitive compare grid/sweep.json --baseline 1 --metric brier_score --figure effects.svg --output effects
+          test -s effects.svg
+          test -s effects/comparison.csv
+          test -s effects/comparison.json
+          cognitive report wheel-episode/hierarchy.json --output explorer.html
+          grep -q 'function drawTimeline' explorer.html
+          grep -q 'class="record"' explorer.html
       # The optional methods are part of the same lock; install them only for replay.
       - name: Export and replay captured cross-graph evidence
         run: |

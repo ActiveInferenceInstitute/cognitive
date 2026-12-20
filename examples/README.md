@@ -16,7 +16,7 @@ semantic_relations:
 
 # Examples
 
-Eight short scripts, each a complete run. Every script is a thin layer over the
+Nine short scripts, each a complete run. Every script is a thin layer over the
 package: it loads settings, calls the library and writes its results to
 `output/examples/<name>/` (change that with `--output`). Run them from the
 repository root after `pip install -e .`:
@@ -35,6 +35,7 @@ python examples/01_run_episode.py
 | [`06_export_rdf.py`](06_export_rdf.py) | The knowledge base as RDF (N-Quads and Turtle) for the Open Knowledge Network. | `cognitive-kb.nq`, `cognitive-kb.ttl` |
 | [`07_continuous_episode.py`](07_continuous_episode.py) | A finite generalized-coordinate agent controlling an Euler world with a noisy sensor. | `trajectory.json`, `trajectory.csv`, `episode.png` |
 | [`08_hierarchical_episode.py`](08_hierarchical_episode.py) | An upper goal selector and a lower corridor controller operating at different timescales. | `hierarchy.json`, `trajectory.json`, `episode.png` |
+| [`09_calibration.py`](09_calibration.py) | Compare two observation models on a fixed noisy process. The report explores seed 7 and the paired study defaults to 24 seeds. | `calibration.html`, `scores.json`, `matched.json`, `overconfident.json`, `sweep.json` |
 
 Scripts 05 and 06 take `--root` (default: this repository) and run on the real
 knowledge base.

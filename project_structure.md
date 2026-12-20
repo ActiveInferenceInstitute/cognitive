@@ -36,7 +36,10 @@ resolving.
 | `code/tools/src/models/active_inference/` | `ActiveInferenceModel` base class, `ActiveInferenceDispatcher`, `DiscreteGenerativeModel`, and the homeostatic module |
 | `code/tools/src/models/matrices/` | `MatrixOps`, `MatrixLoader`, `MatrixInitializer` |
 | `code/tools/src/utils/` | Matrix helpers, node creation, network visualization |
-| `code/tools/src/visualization/` | `MatrixPlotter`, `StateSpacePlotter`, `NetworkPlotter` |
+| `code/tools/src/analysis/` | State calibration, continuous tracking diagnostics and the offline episode explorer |
+| `code/tools/src/sweeps.py` | Repeated runs, validated sweep files and comparisons by matched seed |
+| `code/tools/src/recordings.py` | Validation and playback data for all three episode types |
+| `code/tools/src/visualization/` | `MatrixPlotter`, `StateSpacePlotter`, `NetworkPlotter`, trajectory figures and paired comparisons |
 | `code/tools/src/benchmarks.py` | The `cognitive-benchmark` runner |
 | `code/Things/` | Installed as the `Things` package. `Simple_POMDP` and `Continuous_Generic` are executable; the other folders hold documentation for agent designs (`Generic_Thing`, `Ant_Colony`, `BioFirm`, `Path_Network`, `KG_Multi_Agent`, and others) |
 | `code/scripts/` | Installed as `scripts`: `validate_docs`, `verify_links`, `check_markdown_links`, `normalize_frontmatter`, `kb_index`, `build_manuscript`, `mutation_check` |

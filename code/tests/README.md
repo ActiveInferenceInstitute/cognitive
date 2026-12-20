@@ -23,6 +23,16 @@ executable agents under `code/Things/` (`Simple_POMDP`, `Continuous_Generic`),
 and the repository tooling in `code/scripts/`. `pyproject.toml` sets
 `testpaths = ["code/tests"]`, so a bare `pytest` collects it.
 
+## Experiment checks
+
+| Files | What they verify |
+|---|---|
+| `test_planning.py` | Policy costs, best continuations, priors and independence from sampling |
+| `test_analysis.py` | Time alignment, calibration, goal intervals, tracking errors and record isolation |
+| `test_report.py`, `test_report_browser.py` | Standalone reports, escaping, downloads as embedded data and playback navigation. The browser test uses Chrome or Chromium when installed with a disposable profile. |
+| `test_sweep_comparison.py` | Matched seeds, bootstrap intervals, saved grids and comparison plots |
+| `test_plot_readability.py`, `test_gallery_regeneration.py` | Readable plot layouts and reproducible gallery output |
+
 ## Running
 
 ```bash

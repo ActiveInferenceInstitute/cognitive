@@ -16,6 +16,7 @@ vault is the explanation. Each side points at the other.
 | I want to | Go to |
 |---|---|
 | Run an agent in five minutes | [Quick start](#quick-start) |
+| Explain a decision and test it over repeated runs | [Experiment guide](docs/guides/experiments.md) |
 | Understand how an agent decides | [How one step works](#how-one-step-works) |
 | Learn the theory in order | [Reading path](#reading-path-through-the-theory) |
 | Find a concept page | [`knowledge_base/catalog.md`](knowledge_base/catalog.md) |
@@ -42,6 +43,28 @@ Python 3.11 or newer:
 ```bash
 python -m pip install -e ".[dev]"
 ```
+
+### Explore a recorded decision
+
+```bash
+cognitive report --demo --output output/explorer.html
+cognitive explain --builtin corridor --beliefs 1,0,0,0 --prior 1,1,1
+```
+
+Open `output/explorer.html` in a browser. Choose **Noisy sensor** and
+jump to the highest Brier score. At step 32 the agent puts 98.6% of its
+belief on **Light** while the world is **Dark**. Inspect the observation,
+switch to **Actions**, or download that run as JSON. All four examples
+are bundled in the file and work offline.
+
+The second command explains a new decision at the west end of a corridor.
+With the repository defaults, the planner evaluates 27 policies and gives
+the rightward action 52.46% probability. The
+[experiment guide](docs/guides/experiments.md) shows how to test a change
+across paired seeds and interpret the intervals in the
+[figure gallery](docs/visualization/gallery.md).
+
+### Build a model in Python
 
 Build a two-state model, infer beliefs after an observation, and infer a
 distribution over actions:
@@ -367,7 +390,7 @@ excluding agent instructions and the index itself.
 |---|---|
 | [`docs/api/`](docs/api/README.md) | Exports, signatures, executed examples, version policy |
 | [`docs/guides/`](docs/guides/README.md) | Application notes and learning paths |
-| [`docs/cli/`](docs/cli/README.md) | Settings, simulations, sweeps, inspection, plotting and benchmarks |
+| [`docs/cli/`](docs/cli/README.md) | Simulation, explanation, diagnostics, comparisons, reports and benchmarks |
 | [`docs/visualization/`](docs/visualization/README.md) | Figure gallery for simulations and the knowledge base |
 | [`docs/architecture/`](docs/architecture/README.md) | How settings, simulation, plots and the command fit together |
 | [`docs/config/settings.md`](docs/config/settings.md) | Every setting, its default and its layering |
