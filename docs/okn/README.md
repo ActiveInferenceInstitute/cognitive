@@ -47,7 +47,7 @@ flowchart LR
 | [`registry_entry.md`](registry_entry.md) | The accepted registry entry and proposed updates for the current graph. |
 | [`submission_criteria.md`](submission_criteria.md) | Jim Balhoff's supplied requirements, evidence, and acceptance boundaries. |
 | [`interoperability.md`](interoperability.md) | Existing identifier mappings, local query examples, and mapping review rules. |
-| [`evidence/2026-12-20-current-corpus/join-results.md`](evidence/2026-12-20-current-corpus/join-results.md) | Current join/replay evidence for separate documents and concepts; earlier captures remain preserved separately. |
+| [`evidence/2026-12-20-current-corpus/join-results.md`](evidence/2026-12-20-current-corpus/join-results.md) | December 20 join evidence for the export before the navigation fix. See [replay compatibility](interoperability.md). |
 | [`landing_zone.md`](landing_zone.md) | Prepare the release bundle, stage it on lakeFS, and verify processing and deployment. |
 
 ## Generate the graph

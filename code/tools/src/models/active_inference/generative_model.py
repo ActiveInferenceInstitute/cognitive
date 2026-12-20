@@ -217,10 +217,10 @@ class DiscreteGenerativeModel:
         epistemic gain ``I(s; o)`` is therefore already accounted for inside
         ``ambiguity`` and is returned only as a diagnostic component; adding it
         to the total a second time would weight information seeking twice.
-        The runtime adds ``1e-12`` to both probabilities inside the risk log
-        ratio, and floors positive probabilities at ``1e-12`` inside entropy
-        logarithms. The resulting score can differ from the exact objective,
-        notably when a predicted outcome has a very small preference.
+
+        Risk uses log preferences directly, so a preference that underflows
+        in ``self.preferences`` can still have a finite log cost. Entropy
+        includes every positive probability and skips zero-mass terms.
         """
         predicted_states = self.predict_states(beliefs, action)
         predicted_observations = self.predict_observations(predicted_states)

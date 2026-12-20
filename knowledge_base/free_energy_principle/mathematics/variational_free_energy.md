@@ -150,27 +150,31 @@ Where $F_l$ is free energy at level $l$ and $F_{l,l+1}$ represents inter-level m
 The [discrete episode](../../../examples/01_run_episode.py) calls
 [`run_episode`](../../../code/tools/src/simulation.py). For the received observation $o$,
 let $r(s)$ be the state prediction after the action but before observing $o$, and
-let $q(s)$ be the updated belief. With $\varepsilon=10^{-12}$, the trajectory
-records the following quantities in nats (using natural logarithms):
+let $q(s)$ be the updated belief. The trajectory records these quantities in nats.
+For a positive likelihood $x$ let $\ell(x)=\ln x$. Only for an exactly zero
+likelihood does the accuracy diagnostic use $\ell(0)=\ln(10^{-12})$.
 
 ```math
 \begin{aligned}
-\text{accuracy} &= \sum_s q(s)\ln\max\{p(o\mid s),\varepsilon\},\\
-\text{complexity} &= \sum_{s:q(s)>0} q(s)\ln\frac{q(s)+\varepsilon}{r(s)+\varepsilon},\\
+\text{accuracy} &= \sum_s q(s)\,\ell(p(o\mid s)),\\
+\text{complexity} &= \sum_{s:q(s)>0} q(s)\bigl[\ln q(s)-\ln r(s)\bigr],\\
 \text{free\_energy} &= \text{complexity} - \text{accuracy}.
 \end{aligned}
 ```
 
-Accuracy uses a lower bound on the likelihood *inside the logarithm*; it does
-not change the likelihood matrix. The
-[KL helper](../../../code/tools/src/utils/matrix_utils.py) instead adds
-$\varepsilon$ to both probabilities inside the log ratio, leaving the normalized
-belief weights unchanged. These adjustments make the recorded VFE differ from
-the exact objective above and can break its surprise bound. For example, if a
-one-state agent assigns likelihood $10^{-15}$ to outcome 1 and a separate process
-always emits it, the prior and updated belief are both $[1]$. Complexity is
-zero, and the episode records $-\ln(10^{-12})\approx27.63$ nats instead of the
-exact $-\ln(10^{-15})\approx34.54$ nats.
+The [KL helper](../../../code/tools/src/utils/matrix_utils.py) returns infinity
+if $q(s)>0$ where $r(s)=0$. It preserves arbitrarily small representable
+positive probabilities. Two forced observations illustrate the distinction.
+
+- With one state and likelihood $10^{-15}$, complexity is zero. Accuracy is
+  $-15\ln 10$, so free energy is $15\ln 10\approx34.54$ nats.
+- With a perfectly revealing observation of a state whose prior is $10^{-15}$,
+  accuracy is zero. The posterior puts all its mass on this state, so complexity
+  supplies the same $15\ln 10$ nats.
+
+If an observation is impossible on the entire prior support, the posterior
+stays at the prediction. The episode then records $12\ln 10$ nats as a finite
+diagnostic. The mathematical surprise of that observation is infinite.
 
 The separately recorded `efe` scores predicted outcomes before the action and
 observation. Preferences can change which actions and observations are

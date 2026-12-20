@@ -24,11 +24,11 @@ pages, then regenerate; never edit this file.
 | Reviewed exact matches | 40 |
 | Reviewed close matches | 6 |
 | Reviewed associative matches | 4 |
-| Typed edges from `semantic_relations` | 10770 |
+| Typed edges from `semantic_relations` | 10772 |
 | Untyped edges from body links (`dcterms:references`) | 23924 |
-| Triples | 79554 |
+| Triples | 79556 |
 | Links to concepts that have no page yet (not exported) | 0 |
-| Links to files outside the knowledge base (not exported) | 723 |
+| Links to files outside the knowledge base (not exported) | 721 |
 | Self-links dropped | 71 |
 | Latest page update | 2026-11-15 |
 
@@ -102,7 +102,7 @@ pages, then regenerate; never edit this file.
 | `relates_to` | 372 |
 | `documents` | 169 |
 | `extends` | 154 |
-| `organizes` | 147 |
+| `organizes` | 149 |
 | `foundation_for` | 58 |
 | `cited_by` | 57 |
 | `foundational_for` | 49 |
