@@ -6,7 +6,7 @@
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "e7757fbeeb057c06ce23a4435f075faa9db86b7feae04818312d2a5a9ee7ae3a",
-    "uv.lock": "0960b837f1572590367f20796f71aa1a76ba4f1179752abe5affd9471fd6e934",
+    "uv.lock": "50a66c8cde97e910eac73754b162dcb7ecf44b32f9e68db1d1588e6dbf2df397",
     ".github/workflows/quality.yml": "958be0909c58fab7fa884f0844550b41f1ac159c7bbbd81de510f7e9bd602e7a",
     "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
@@ -98,7 +98,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.409,
+      "seconds": 0.521,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 1.331,
+      "seconds": 0.621,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 19.85,
+      "seconds": 17.455,
       "exit_code": 0,
       "commands": [
         [
@@ -160,6 +160,6 @@
     }
   },
   "notes": [
-    "Both phases used the same host and locked environment. The test selection gained regression cases between runs. Other workloads and cache state varied."
+    "Both phases used the same host and their respective lockfiles. The after phase includes the upstream Ruff and types-PyYAML updates at 8f450f6 and more regression cases. Other workloads and cache state varied."
   ]
 }

@@ -14,13 +14,13 @@ Each duration is a local wall-clock measurement for the commands in the adjacent
 Dependency acquisition and supervisor admission are excluded. Cache state can vary.
 Single samples do not establish a general speedup.
 
-Both phases used the same host and locked environment. The test selection gained regression cases between runs. Other workloads and cache state varied.
+Both phases used the same host and their respective lockfiles. The after phase includes the upstream Ruff and types-PyYAML updates at 8f450f6 and more regression cases. Other workloads and cache state varied.
 
 | Arm | Before (s) | Before exit | After (s) | After exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.994 | 0 | 0.409 | 0 |
-| types | 3.566 | 0 | 1.331 | 0 |
-| test | 16.911 | 0 | 19.850 | 0 |
+| lint | 0.994 | 0 | 0.521 | 0 |
+| types | 3.566 | 0 | 0.621 | 0 |
+| test | 16.911 | 0 | 17.455 | 0 |
 
 ## Test observations
 
