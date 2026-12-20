@@ -124,6 +124,84 @@ unique temporary file beside the destination. Loading checks the state and
 action counts against the attached generative model before replacing the live
 state.
 
+## Explain a policy decision
+
+Call `dispatcher.explain_policy(state, goal_prior=None)` to inspect the exact
+first-action distribution at a given belief. The call leaves the state and
+the random stream unchanged. For the sampling method, the report describes
+the distribution used to draw samples. The empirical frequencies in
+`dispatch_policy_inference` can differ from those probabilities.
+
+The following example makes every two-step policy equally good. The limit
+admits `(0, 0)`, `(0, 1)` and `(1, 0)`. With two continuations for action 0
+and one for action 1, marginalization gives relative weights
+`2 × 0.2` and `1 × 0.8`. Increasing the limit to four restores equal counts.
+
+```python
+import json
+from dataclasses import replace
+
+import numpy as np
+from cognitive.models.active_inference import (
+    ActionExplanation,
+    ActiveInferenceDispatcher,
+    DiscreteGenerativeModel,
+    InferenceConfig,
+    ModelState,
+    PolicyExplanation,
+)
+
+model = DiscreteGenerativeModel(
+    A=np.ones((1, 1)),
+    B=np.ones((1, 1, 2)),
+    C=np.zeros(1),
+    D=np.ones(1),
+    E=np.array([0.2, 0.8]),
+)
+config = InferenceConfig("sampling", "discrete", 2, 1.0, 1.0, policy_limit=3)
+state = ModelState(model.D.copy(), model.E.copy(), 1.0, 0.0, 0.0)
+planner = ActiveInferenceDispatcher(config, model)
+report: PolicyExplanation = planner.explain_policy(state)
+first: ActionExplanation = report.actions[0]
+
+assert report.truncated and report.evaluated_policies == 3
+assert first.continuation_count == 2 and first.best_policy == (0, 0)
+np.testing.assert_allclose(report.probabilities, [1 / 3, 2 / 3])
+complete = ActiveInferenceDispatcher(replace(config, policy_limit=4), model)
+np.testing.assert_allclose(complete.explain_policy(state).probabilities, model.E)
+payload = json.dumps(report.to_dict(), allow_nan=False)
+```
+
+### Reading the report
+
+Each `ActionExplanation` gives the normalized first-action prior, the
+number of evaluated policies starting with that action, their minimum and
+aggregated costs, the best full policy and the final action probability.
+The report keeps the earliest lexicographic policy in an exact tie.
+A zero prior sets the action probability to zero and leaves the costs
+visible. If every continuation for an action has infinite cost, the count
+still includes those policies and `best_policy` is `None`.
+
+For a policy with actions at steps `t = 0, …, horizon - 1`, the model
+sums `discount_factor**t × (risk + ambiguity - exploration_weight × information_gain)`
+along the predicted states. Let `G` denote that sum, `T` the temperature and
+`m` the smallest finite cost for an action. Each finite continuation
+contributes `exp((m - G) / T)` to its centered weight `Z` under
+`marginal` aggregation. The `min` rule sets `Z = 1`. Both rules report
+`aggregated_cost = m - T × log(Z)` before applying the prior. The dispatcher
+normalizes `prior × Z × exp(-m / T)` across actions using centered log
+weights. This preserves tied continuation counts at very low temperatures.
+
+The planner enumerates policies in lexicographic order. When `truncated`
+is true, the probabilities cover only the evaluated prefix. A limit that
+omits an entire first action raises `ValueError`. Increase `policy_limit`
+to at least `num_actions ** temporal_horizon` to examine every policy.
+
+`PolicyExplanation` and `ActionExplanation` are immutable snapshots.
+`to_dict()` creates independent lists and dictionaries. It uses the strings
+`"Infinity"` and `"-Infinity"` for costs outside the finite number range,
+so the entire result can be encoded as strict JSON.
+
 ## Model declaration
 
 The canonical discrete model is also declared in Generalized Notation Notation in
