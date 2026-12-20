@@ -46,6 +46,15 @@ without invoking the document toolchain. Both paths validate the registry
 against regular nonempty generated files and manuscript figure labels,
 paths, and cross-references before any rendering.
 
+The builder validates integer experiment settings and observation indices
+before starting a run. It stages the new artifacts beside the requested
+directory and replaces a previous build only after the new one succeeds.
+A symlink, an unrelated manifest, extra files or changed artifact hashes
+block replacement. Choose another output directory to keep such files.
+Older schema 1 manifests have only the combined-source digest. The builder
+checks that digest, the figure registry and the file inventory for those
+builds. New manifests also record each generated file's SHA-256 digest.
+
 The manuscript source is intentionally split so that the lexicographic order
 is the publication order:
 

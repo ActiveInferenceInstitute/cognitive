@@ -134,7 +134,7 @@ def plot_efe_components(trajectory: Trajectory, step: int = 0) -> Figure:
             ("risk", trajectory.risk[step], RISK),
             ("ambiguity", trajectory.ambiguity[step], AMBIGUITY),
             ("expected free energy G", trajectory.efe[step], TOTAL),
-            ("information gain (included in ambiguity)", trajectory.epistemic[step], GAIN),
+            ("information gain (diagnostic)", trajectory.epistemic[step], GAIN),
         )
     ):
         ax.bar(positions + (offset - 1.5) * width, values, width, label=name, color=colour)

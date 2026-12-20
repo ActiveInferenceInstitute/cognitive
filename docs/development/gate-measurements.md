@@ -18,9 +18,9 @@ Both phases used the same host and their respective lockfiles. The after phase i
 
 | Arm | Before (s) | Before exit | After (s) | After exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.994 | 0 | 0.521 | 0 |
-| types | 3.566 | 0 | 0.621 | 0 |
-| test | 16.911 | 0 | 17.455 | 0 |
+| lint | 0.994 | 0 | 0.317 | 0 |
+| types | 3.566 | 0 | 0.745 | 0 |
+| test | 16.911 | 0 | 18.959 | 0 |
 
 ## Test observations
 
