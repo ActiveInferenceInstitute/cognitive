@@ -56,7 +56,10 @@ Policy evaluation sums discounted one-step scores over the configured
 horizon. The default marginal calculation in [@eq:policy_distribution]
 counts every enumerated continuation. The optional `min` mode retains only
 the lowest score per first action. The sampling method estimates the action
-distribution from draws from the variational target.
+distribution from draws from the variational target. A sequence with
+positive infinite cost contributes zero weight. If every sequence supported
+by the action prior has infinite cost, the normalizing denominator vanishes
+and the dispatcher raises an error.
 
 ## Continuous generalized coordinates
 

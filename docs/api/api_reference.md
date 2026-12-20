@@ -85,7 +85,9 @@ An action with zero prior has zero posterior probability and infinite
 prior-adjusted cost. Sampling returns empirical frequencies, which can
 include zeros even for allowed actions. The default marginal aggregation
 weights every enumerated continuation. With `policy_aggregation="min"` only
-the best continuation contributes to each first-action weight.
+the best continuation contributes to each first-action weight. A policy
+with positive infinite cost has zero weight. If no action with positive
+prior has a finite-cost continuation, policy inference raises `ValueError`.
 
 `ActiveInferenceFactory.create` and `create_from_yaml` build a dispatcher from
 objects or from a YAML mapping with a `generative_model` section;
@@ -101,7 +103,9 @@ unknown or missing keys raise `ValueError`.
 - `cognitive.simulation` provides `example_model`, `corridor_model`,
   `load_model`, `run_episode`, `Trajectory`, `sweep`, `sweep_model` and
   `summarize_sweep`. Use one parameter per summary. The sweep validates
-  all seeds before running its first episode.
+  all seeds before running its first episode. Episode accuracy uses the log of
+  every positive likelihood, including values below `1e-12`. Only an exact
+  zero uses `log(1e-12)` to keep the recorded diagnostic finite.
 - `cognitive.episodes` provides `run_continuous_episode`,
   `run_hierarchical_episode`, `corridor_hierarchy`, `Hierarchy`,
   `ContinuousTrajectory` and `HierarchicalTrajectory`.
