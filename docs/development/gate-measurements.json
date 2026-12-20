@@ -1,25 +1,29 @@
 {
   "schema": "cognitive-gate-measurements/v1",
-  "baseline_revision": "ddd1c89dbcece807893d7e98b6866e015bf8eaf9",
+  "baseline_revision": "84e789335401207ff2538979cfd382db52988f5d",
   "host": "Darwin 27.3.0 arm64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "a6e796038bbc979ee18ed0b11d8d8f3c1bf357881435468ab29cf62ec324d2a8",
     "uv.lock": "d263f6fdc92966f445a2c14b2aafa3d181775ebd8af3dfece8db6b7403101000",
-    ".github/workflows/quality.yml": "273ed321b9098fd1e30101ac6d43999667daadbcc2b0392fa4113e0edb4c6768",
-    "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
+    ".github/workflows/quality.yml": "2dcb707ba9b66ff3f9a293a46607f9385d095d10bb5be297f888018512438ccb",
+    ".github/actions/quality-evidence/action.yml": "b284e0271d2f3c8985fd2aeec56e32f7fcc7e02d205d095a1eeded7ffd0d447f",
+    "code/scripts/hosted_evidence.py": "b30cea9a97484b8000d856655d6c78bf1e40ea279c9399146a68d1bd9beb7134",
+    "code/scripts/curation_queue.py": "91480aab8bb01083398352aabd2a3d1139f8e39979b46a282837d778421b1586",
+    "code/scripts/scholarship_review.py": "9cb2108a59b1fd3203af9f8e24fc82b3ba00a85f594041e77a87104b44e1cfaf",
+    "code/scripts/gate.py": "2bd3ea5f808a20390811cc84d0b1775c88a1069a6df18e7367c88a3bbaa87472",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
-    "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
+    "code/scripts/gate_evidence.py": "0e9cf9fc547ce5081f8a668ec39c69ea5b28c91485efd7ef244a897c311c8cce",
     "code/scripts/build_manuscript.py": "d0c9cdcfc777998d5ff366b550a339a7a230f860155ddef6397aea4fa88ed098",
-    "code/scripts/validate_gnn_spec.py": "18a36133c591d2fd755dc227971bf70b14d37899bdb408e6a42c77ff13b393ea",
+    "code/scripts/validate_gnn_spec.py": "ab93d396c00a6eb6ee13c460023038c3fcdc22000fc2912d96d45ef72edbdc8c",
     "code/scripts/validate_docs.py": "0e38e0970918ba8b8a7768b94b82bdc09d32a2e8759c143fc0d924fc12bce2e4",
     "code/scripts/verify_links.py": "2670ff9d28a5acac28c34bd60bec01ad16666f6dd2e191255dfe7f7555aa5467",
     "code/scripts/check_markdown_links.py": "033d2e3374189a2b1885189ca571d3e0232159bca505120c806e23d118ad02c1",
     "code/scripts/markdown_fences.py": "2ffbfa1fc3077b28390233caadcc8392cc67b944f43b293bb1cb6bb637986d0a",
     "code/scripts/normalize_frontmatter.py": "25213301eb43fd86f33beb98eb177d54ea5b01ff27b3065ca35659122e880a5b",
     "code/scripts/kb_index.py": "b1671db3c2061bb078d15ae8391462b52ac14923a63a7c7aa38295f2d2dd9a37",
-    "code/scripts/semantic_review.py": "21ffefb32d5f9814848729d7f5c82d9f90f2ac67317d38fba42e47c80b07aec8",
+    "code/scripts/semantic_review.py": "91a73e05e03377fdc233a16783f81b6675b20b7715112ea32e91cde8bc00f788",
     "code/scripts/rdf_alignment.py": "5fdfe84576db99d8766f5ceb9cc46755287f4ec743ddb3c151af003c986378d7",
     "code/scripts/rdf_keywords.py": "f0479ac138078bea1a2ea04bc3393d6b386914b74176e716d30da8b0ffe9b8d7",
     "code/scripts/rdf_quality.py": "f89d9c29a7ba8b54497d14d6f10991356f70fc552dd210fdf94266a20fe4173a",
@@ -30,12 +34,12 @@
     "code/tools/src/models/active_inference/gnn_spec.py": "c07d66c6a04ec8e88d4905a71286cf6784f57f242e29fc14419be91d3d2246d8",
     "code/tools/src/models/active_inference/config_examples/discrete_variational.yaml": "abf4cc137006d1ccb66c50ff69aa9d4b2f6f0eb35d5913c762f7984dfa7d7c18",
     "code/tests/gnn_parser_probe.py": "21c0b8f3b85d627d70de6536f0d142045f8656cad4ae84c3c27157a931347e80",
-    "code/scripts/export_rdf.py": "4abded14a9a39c7fe055c5f496623c482bc38e0f6932629ccd6c148f5e4168d7",
+    "code/scripts/export_rdf.py": "2647210a4dbea9ba9bbf1f1d823d236784dd059a1904d837aa617d134df1602b",
     "code/scripts/mutation_check.py": "4e9306c2d17d36bcb5e64c35ca9caa48468390fd77af998e655f1d0a2fd98342"
   },
   "before": {
     "lint": {
-      "seconds": 0.441,
+      "seconds": 0.536,
       "exit_code": 0,
       "commands": [
         [
@@ -63,7 +67,7 @@
       ]
     },
     "types": {
-      "seconds": 0.774,
+      "seconds": 0.919,
       "exit_code": 0,
       "commands": [
         [
@@ -77,7 +81,7 @@
       ]
     },
     "test": {
-      "seconds": 10.493,
+      "seconds": 13.201,
       "exit_code": 0,
       "commands": [
         [
@@ -93,12 +97,12 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 174
+      "passed": 180
     }
   },
   "after": {
     "lint": {
-      "seconds": 0.527,
+      "seconds": 1.253,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +130,7 @@
       ]
     },
     "types": {
-      "seconds": 0.878,
+      "seconds": 3.447,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +144,7 @@
       ]
     },
     "test": {
-      "seconds": 11.933,
+      "seconds": 44.714,
       "exit_code": 0,
       "commands": [
         [
@@ -156,10 +160,10 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 174
+      "passed": 180
     }
   },
   "notes": [
-    "The baseline and the evidence update at `243bde83f3db3f504d299753fc8244d3002f9bd2` used separate checkouts and the same provisioned Python environment. Both used the same selected core tests. Cache state and other activity varied."
+    "The baseline and revision c10695f143526272dd8aa85d98d9f3e0885ab063 used separate worktrees, the same provisioned Python environment and the same core test selection. Concurrent workloads varied substantially. These timings cover the selected arms only."
   ]
 }
