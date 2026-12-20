@@ -1,0 +1,8 @@
+{
+  "explanation_schema_version": 1,
+  "files": {
+    "join-support.json": "2131b2dadf098506c98e45de2108d5ae681b40e59bbbe00f6f0aacbc15b040d7",
+    "join-support.md": "8f65562f1c7e71be8534ef7f3362bf92f69b8c0a10b68a6f1712ebf080a0d533"
+  },
+  "profile": "cognitive-obo-join-support-1"
+}
