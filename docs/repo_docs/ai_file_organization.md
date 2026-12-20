@@ -26,8 +26,7 @@ agents, and four conventions make them machine-navigable.
 
 `README.md` is the overview and navigation page for a folder. `AGENTS.md` holds
 the technical notes and rules for anyone (human or agent) changing that
-folder. The root [`AGENTS.md`](../../AGENTS.md) and
-[`CLAUDE.md`](../../CLAUDE.md) are the entry points; the root
+folder. The root [`AGENTS.md`](../../AGENTS.md) is the agent entry point. The root
 [`project_structure.md`](../../project_structure.md) maps the directories.
 Most folders carry both files; a few leaf folders carry one or neither.
 
