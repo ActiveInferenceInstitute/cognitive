@@ -24,7 +24,7 @@ resolving.
 | `pyproject.toml` | Package metadata, entry points, ruff, mypy, pytest, and coverage configuration |
 | `CHANGELOG.md` | Release notes; entries that change a computed result are marked **behaviour change** |
 | tracked backlog file | Open work only; the documentation policy forbids work markers elsewhere |
-| `AGENTS.md`, `CLAUDE.md` | Operating guidance for AI agents working in the repository |
+| `AGENTS.md` | Operating guidance for AI agents working in the repository |
 | `.github/workflows/quality.yml` | CI: tests, static checks, documentation gates, manuscript build, mutation gate, packaging |
 | `.obsidian/` | Vault settings so the Markdown opens as a graph |
 

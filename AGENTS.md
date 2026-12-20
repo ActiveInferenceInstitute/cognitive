@@ -18,6 +18,8 @@ semantic_relations:
 
 # Cognitive Agents Index
 
+Use [the repository map](project_structure.md) to find the owning component. Distinguish an implemented agent from a design document before promising that a workflow runs. Validate changed documentation with `./run.sh docs` and record the checked commit.
+
 Entry point for the agent material in this repository. It separates what can
 be imported and run from what is design documentation only. The authoritative
 list of importable agents is [[docs/agents/agent_docs_readme|the agent documentation clearinghouse]].
