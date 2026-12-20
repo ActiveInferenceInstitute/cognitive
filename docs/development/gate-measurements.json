@@ -1,13 +1,13 @@
 {
   "schema": "cognitive-gate-measurements/v1",
-  "baseline_revision": "b860506cf386df6e6d1f783a4c6a09efb4efe5d9",
+  "baseline_revision": "424448cc671690119f1f934648980c3eb6880f6e",
   "host": "Darwin 27.3.0 arm64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "a6e796038bbc979ee18ed0b11d8d8f3c1bf357881435468ab29cf62ec324d2a8",
     "uv.lock": "d263f6fdc92966f445a2c14b2aafa3d181775ebd8af3dfece8db6b7403101000",
-    ".github/workflows/quality.yml": "18d3323fa7e6b7fcd2ce493c1ce01435ed92980430c73a6580fa8e920ee4b19e",
+    ".github/workflows/quality.yml": "98e9f218fc19c28358b8ce65f0a4eb402515977240f85787c12309474c50df88",
     "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
     "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
@@ -35,7 +35,7 @@
   },
   "before": {
     "lint": {
-      "seconds": 0.178,
+      "seconds": 0.559,
       "exit_code": 0,
       "commands": [
         [
@@ -63,7 +63,7 @@
       ]
     },
     "types": {
-      "seconds": 0.194,
+      "seconds": 0.951,
       "exit_code": 0,
       "commands": [
         [
@@ -77,8 +77,8 @@
       ]
     },
     "test": {
-      "seconds": 4.303,
-      "exit_code": 0,
+      "seconds": 12.486,
+      "exit_code": 1,
       "commands": [
         [
           "python",
@@ -93,12 +93,12 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 167
+      "passed": 168
     }
   },
   "after": {
     "lint": {
-      "seconds": 0.141,
+      "seconds": 0.553,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.112,
+      "seconds": 0.287,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 7.728,
+      "seconds": 3.375,
       "exit_code": 0,
       "commands": [
         [
@@ -156,10 +156,10 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 167
+      "passed": 174
     }
   },
   "notes": [
-    "Each phase used its own locked environment on the same host. The after phase includes the shared planner and sweep modules. Both runs use the same selected core tests. Cache state and other workloads may differ."
+    "Both phases used the same provisioned Python environment on this host. The baseline failed three numerical assertions. The corrected source at `19684a140e7bc9967b8eef1a2661876128b95a81` includes additional boundary cases. These timings compare different test selections and do not measure a speedup."
   ]
 }
