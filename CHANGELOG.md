@@ -14,6 +14,12 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Simulation and inference
 
+- **Behaviour change.** Episode accuracy and free energy preserve the true
+  logarithm of positive likelihoods below `1e-12`. The finite reporting
+  convention still applies to exact zeros. Infinite policy costs no longer
+  invalidate finite alternatives. Inference raises `ValueError` if every
+  supported action has infinite cost.
+
 - **Behaviour change.** Zero action priors exclude actions during selection.
   Sampled policies use empirical frequencies. The dispatcher keeps prior
   weights and tied continuations at very low temperatures.
@@ -37,6 +43,12 @@ a computed result are marked **behaviour change** and say what moved and why.
   incomplete sweeps and malformed model files before writing results.
 
 ### Documentation and knowledge tools
+
+- Compare Turtle and N-Quads with independent RDF engines and treat
+  deprecations as errors in the export tests. Keep the recorded graph
+  replay on RDFLib 7.6.0. Reuse a clean vault snapshot for diagnostic tests.
+- Verify both document tool downloads and install them before the hosted
+  test suite so the HTML rendering regression runs under coverage.
 
 - Correct the one-step energy equation in the GNN declaration and check it
   alongside the canonical matrices. Align the manuscript with action priors,

@@ -26,28 +26,34 @@ jobs:
         run: ./run.sh lint
       - name: Types
         run: ./run.sh types
-      - name: Full tests with whole-package branch coverage
-        run: ./run.sh test-full
-      - name: Documentation, links and graph checks
-        run: ./run.sh docs
-
-      # The archive lacks crossref. Install the compatible pinned release pair.
+      # Provision both tools before pytest so its HTML regression runs on Linux.
       - name: Install document toolchain
         env:
           PANDOC_VERSION: "3.12.1"
           CROSSREF_VERSION: "0.3.26"
+          PANDOC_SHA256: "b4217ac7c54067c442f9d4cd38bcd0c184a43f3e7053431a12263a6f92a33ba2"
+          CROSSREF_SHA256: "83d09646629234dfcd3d267e28184f46b9d468e98508efb3542b014634bfe999"
         run: |
           set -euo pipefail
-          curl -fsSL -o "$RUNNER_TEMP/pandoc.deb" \
+          curl --retry 3 -fsSL -o "$RUNNER_TEMP/pandoc.deb" \
             "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          echo "$PANDOC_SHA256  $RUNNER_TEMP/pandoc.deb" | sha256sum --check
           sudo apt-get install -y "$RUNNER_TEMP/pandoc.deb"
-          curl -fsSL -o "$RUNNER_TEMP/crossref.tar.xz" \
+          curl --retry 3 -fsSL -o "$RUNNER_TEMP/crossref.tar.xz" \
             "https://github.com/lierdakil/pandoc-crossref/releases/download/v${CROSSREF_VERSION}/pandoc-crossref-Linux-X64.tar.xz"
+          echo "$CROSSREF_SHA256  $RUNNER_TEMP/crossref.tar.xz" | sha256sum --check
           mkdir "$RUNNER_TEMP/crossref"
           tar -xJf "$RUNNER_TEMP/crossref.tar.xz" -C "$RUNNER_TEMP/crossref"
           sudo install -m 0755 "$RUNNER_TEMP/crossref/pandoc-crossref" /usr/local/bin/pandoc-crossref
-          pandoc --version | head -1
+          pandoc --version
           pandoc-crossref --version
+      - name: Full tests with whole-package branch coverage
+        env:
+          PYTEST_ADDOPTS: "-rs --durations=10"
+        run: ./run.sh test-full
+      - name: Documentation, links and graph checks
+        run: ./run.sh docs
+
       - name: Manuscript source and HTML (runner has no XeLaTeX)
         run: ./run.sh manuscript --output "$RUNNER_TEMP/manuscript"
       - name: Benchmarks
