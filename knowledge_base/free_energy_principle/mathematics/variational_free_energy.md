@@ -150,7 +150,8 @@ Where $F_l$ is free energy at level $l$ and $F_{l,l+1}$ represents inter-level m
 The [discrete episode](../../../examples/01_run_episode.py) calls
 [`run_episode`](../../../code/tools/src/simulation.py). For the received observation $o$,
 let $r(s)$ be the state prediction after the action but before observing $o$, and
-let $q(s)$ be the updated belief. The trajectory records these quantities in nats.
+let $q(s)$ be the belief returned by the inference method. The trajectory
+uses this belief to compute three diagnostics in nats.
 For a positive likelihood $x$ let $\ell(x)=\ln x$. Only for an exactly zero
 likelihood does the accuracy diagnostic use $\ell(0)=\ln(10^{-12})$.
 
@@ -164,17 +165,40 @@ likelihood does the accuracy diagnostic use $\ell(0)=\ln(10^{-12})$.
 
 The [KL helper](../../../code/tools/src/utils/matrix_utils.py) returns infinity
 if $q(s)>0$ where $r(s)=0$. It preserves arbitrarily small representable
-positive probabilities. Two forced observations illustrate the distinction.
+positive probabilities. With one state and likelihood $10^{-15}$, complexity
+is zero and accuracy is $-15\ln 10$. The recorded VFE is $15\ln 10$ nats.
 
-- With one state and likelihood $10^{-15}$, complexity is zero. Accuracy is
-  $-15\ln 10$, so free energy is $15\ln 10\approx34.54$ nats.
-- With a perfectly revealing observation of a state whose prior is $10^{-15}$,
-  accuracy is zero. The posterior puts all its mass on this state, so complexity
-  supplies the same $15\ln 10$ nats.
+### A rare state under two learning rates
 
-If an observation is impossible on the entire prior support, the posterior
-stays at the prediction. The episode then records $12\ln 10$ nats as a finite
-diagnostic. The mathematical surprise of that observation is infinite.
+Now take a two-state model with identity transitions, perfectly revealing
+observations and prediction $r=(1-10^{-15},10^{-15})$. Observing state 1
+gives the Bayesian posterior $b=(0,1)$. The variational dispatcher records
+$q=(1-\alpha)r+\alpha b$, where $\alpha$ is the learning rate.
+The full update uses $\alpha=1$. The discrete example sets $\alpha=0.6$
+in `examples/configs/settings.yaml`. Applying each rate to this same forced
+observation gives the following values, rounded to four decimal places.
+
+| Learning rate | Recorded $q(1)$ | Accuracy | Complexity | Recorded VFE |
+|---:|---:|---:|---:|---:|
+| 1.0 | 1.0000 | 0.0000 | 34.5388 | 34.5388 |
+| 0.6 | 0.6000 | -11.0524 | 20.0503 | 31.1027 |
+
+At full rate, complexity alone supplies $15\ln 10$ nats. At the example
+rate, state 0 retains about 40% of the mass despite its zero likelihood.
+The accuracy contribution is then about $0.4\ln(10^{-12})$. The finite
+diagnostic can fall below the surprise because it substitutes a finite
+log value for $\ln 0$. The mathematical VFE for that partial belief is
+infinite.
+
+### An impossible observation
+
+If the observation has zero probability on the entire predicted support,
+Bayes' rule has a zero denominator. The model returns $r$ as a fallback.
+The variational update therefore leaves $q=r$, giving zero complexity and
+a recorded VFE of $12\ln 10$. When several states have positive mass,
+sampling can return a different $q$. The recorded VFE then includes
+$D_{\rm KL}(q\,\|\,r)$ in addition to $12\ln 10$. The mathematical
+surprise remains infinite in both cases.
 
 The separately recorded `efe` scores predicted outcomes before the action and
 observation. Preferences can change which actions and observations are

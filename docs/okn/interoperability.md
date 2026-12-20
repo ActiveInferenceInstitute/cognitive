@@ -62,11 +62,17 @@ export and live OKN responses; cognitive-kb is not yet hosted in the federation.
 
 Capture/replay and submission methods live in
 [daf-okn](https://github.com/docxology/daf-okn), not in this graph repository.
-The December 20 navigation capture includes the corrected Cognitive science
-links in the mathematics and systems indexes. They add document-level
-`dcterms:hasPart` statements. The [earlier December 20 capture](evidence/2026-12-20-current-corpus/join-results.md)
-binds the graph before those links were corrected. The endpoint responses
-match byte for byte, but the graph digests differ.
+The December 20 navigation manifest identifies the complete local N-Quads
+export by its SHA-256 digest. Two new `dcterms:hasPart` statements connect
+the mathematics and systems indexes to the Cognitive science README.
+They change the digest relative to the [earlier December 20 capture](evidence/2026-12-20-current-corpus/join-results.md).
+The endpoint responses are identical across the two captures.
+
+The [join query](queries/cross_graph_obo.rq) follows concept mappings through
+Wikidata to OBO identifiers and labels. Removing the navigation statements
+leaves those query results unchanged. The [RDF tests](../../code/tests/test_export_rdf.py)
+check each navigation destination directly and exercise the query with and
+without those statements in an in-memory copy of the graph.
 
 In the provisioned development environment with the replay extra installed,
 regenerate the graph and use the matching capture for offline replay.

@@ -47,7 +47,7 @@ flowchart LR
 | [`registry_entry.md`](registry_entry.md) | The accepted registry entry and proposed updates for the current graph. |
 | [`submission_criteria.md`](submission_criteria.md) | Jim Balhoff's supplied requirements, evidence, and acceptance boundaries. |
 | [`interoperability.md`](interoperability.md) | Existing identifier mappings, local query examples, and mapping review rules. |
-| [`evidence/2026-12-20-navigation/join-results.md`](evidence/2026-12-20-navigation/join-results.md) | Join evidence for the corrected Cognitive science links. See [replay compatibility](interoperability.md). |
+| [`evidence/2026-12-20-navigation/join-results.md`](evidence/2026-12-20-navigation/join-results.md) | Wikidata-to-OBO matches for cortisol and symbiosis. See [how replay and navigation checks differ](interoperability.md). |
 | [`landing_zone.md`](landing_zone.md) | Prepare the release bundle, stage it on lakeFS, and verify processing and deployment. |
 
 ## Generate the graph
