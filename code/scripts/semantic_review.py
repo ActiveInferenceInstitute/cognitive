@@ -204,6 +204,7 @@ def _endpoint(root: Path, node: str, path: Path, index: GraphIndex) -> dict[str,
 class ReviewContext:
     """A single export shared by endpoint and mapping review."""
 
+    root: Path
     queue: dict[str, Any]
     graph: rdf.Graph
     index: GraphIndex
@@ -362,7 +363,7 @@ def build_review_context(root: Path) -> ReviewContext:
         "relation_policy_review": unassigned,
         "ordinary_document_relations": ordinary_ids,
     }
-    return ReviewContext(queue, graph, index, report, hashes)
+    return ReviewContext(root, queue, graph, index, report, hashes)
 
 
 def _cell(value: object) -> str:
