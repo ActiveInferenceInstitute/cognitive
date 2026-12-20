@@ -2,7 +2,7 @@
 title: OKN submission criteria and evidence
 type: reference
 status: stable
-updated: 2026-11-17
+updated: 2026-12-20
 ---
 
 # OKN submission criteria and evidence
@@ -19,7 +19,7 @@ RENCI decides whether to accept the graph. The
 | Clear public research, education or public-good innovation use case | [Graph description](graph_description.md): concept discovery, reading paths and literature links | RENCI assesses thematic fit |
 | CC-BY or CC0 graph license | [CC BY 4.0 notice](../../LICENSE-KNOWLEDGE-BASE.md); `dcterms:license` on dataset and concept scheme | Maintainer approved the change and reported no known third-party content exceptions; checks cannot establish ownership |
 | Recommended domain standards and identifiers | SKOS, Dublin Core, schema.org, PROV-O, DCAT, VoID; existing Wikidata and DOI links | Apply domain identifiers only when a page denotes the appropriate entity |
-| Good-faith evidence of mapping and meshing with OKN graphs | [Interoperability](interoperability.md), [captured join results](evidence/2026-12-20-current-corpus/join-results.md), runnable cross-graph query | Local export joined with live identifier-mappings and Ubergraph responses; hosting cognitive-kb and server-side execution remain separate steps |
+| Good-faith evidence of mapping and meshing with OKN graphs | [Interoperability](interoperability.md), [captured join results](evidence/2026-12-20-navigation/join-results.md), runnable cross-graph query | Local export joined with live identifier-mappings and Ubergraph responses; hosting cognitive-kb and server-side execution remain separate steps |
 | Federal-program alignment is encouraged, not required | Existing description reports volunteer maintenance without external grant support | Do not claim an NSF or NIH award for this graph |
 
 ## Before upload
@@ -63,10 +63,10 @@ connect the matching declared resources; metadata/citations remain on documents;
 domain collections and conceptual relations have concept endpoints. Reviewed
 mapping evidence must describe the migrated concept subject. Inspect the generated
 document-scoped assertion table for ambiguous source labels and mixed-role links.
-The [December 20 capture](evidence/2026-12-20-current-corpus/join-results.md)
-binds the export before the navigation correction. A fresh capture, replay and
-explanation are still required for the corrected graph. See the
-[replay instructions](interoperability.md).
+The [December 20 navigation capture](evidence/2026-12-20-navigation/join-results.md)
+binds the corrected export and join query. The [replay](interoperability.md)
+checks the saved responses and result bytes. The [explanation](join-support.md)
+connects each result to its local mapping review and captured remote bindings.
 
 The repository's automated check is a necessary technical check, not a full
 submission certification. Generated exports, registry acceptance, upload,

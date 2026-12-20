@@ -2,38 +2,40 @@
 title: Inspecting captured cross-graph assertion paths
 type: reference
 status: stable
-updated: 2026-11-16
+updated: 2026-12-20
 ---
 
 # Inspecting captured cross-graph assertion paths
 
-The [captured result](evidence/2026-12-20-current-corpus/join-results.md) connects a
+The [captured result](evidence/2026-12-20-navigation/join-results.md) connects a
 document, its topic, a reviewed Wikidata mapping and returned external ontology
 mapping/label assertions. The optional `daf-okn explain-join` workflow makes the supporting
 predicates, review records and raw response locations inspectable for each path.
 It produces a separately versioned report beside the capture.
 
 The current offline example includes the complete
-[support report](explanations/2026-12-20-current-corpus/join-support.md),
-[machine-readable evidence](explanations/2026-12-20-current-corpus/join-support.json)
-and [support manifest](explanations/2026-12-20-current-corpus/support-manifest.json).
-The workflow checks these bytes against the graph digest recorded at capture
-time. The [navigation correction](interoperability.md) changed that digest.
-The December 20 support report applies only to the earlier export.
+[support report](explanations/2026-12-20-navigation/join-support.md),
+[machine-readable evidence](explanations/2026-12-20-navigation/join-support.json)
+and [support manifest](explanations/2026-12-20-navigation/support-manifest.json).
+The navigation capture and its explanation bind the graph after the
+[Cognitive science links were corrected](interoperability.md). The earlier
+[December 20 report](explanations/2026-12-20-current-corpus/join-support.md)
+remains paired with the previous graph.
 
 Use the compatible daf-okn revision pinned in
-[`uv.lock`](../../uv.lock). To explain this capture offline, use the original
+[`uv.lock`](../../uv.lock). To explain this capture offline, use the matching
 Resource Description Framework (RDF) export at `output/okn/cognitive-kb.nq`.
 Check its SHA-256 against `local_sha256` in the capture manifest first.
+Use a new output directory when generating a report.
 
 ```bash
 daf-okn explain-join --source output/okn/cognitive-kb.nq \
   --query docs/okn/queries/cross_graph_obo.rq \
-  --capture docs/okn/evidence/2026-12-20-current-corpus \
+  --capture docs/okn/evidence/2026-12-20-navigation \
   --output output/okn-join-support
 daf-okn explain-join --source output/okn/cognitive-kb.nq \
   --query docs/okn/queries/cross_graph_obo.rq \
-  --capture docs/okn/evidence/2026-12-20-current-corpus \
+  --capture docs/okn/evidence/2026-12-20-navigation \
   --output output/okn-join-support --check
 ```
 

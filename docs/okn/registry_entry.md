@@ -3,7 +3,7 @@ title: OKN registry entry for cognitive-kb
 description: The accepted cognitive-kb registry entry, its proposed update, and the handoff to lakeFS.
 type: guide
 status: stable
-updated: 2026-11-17
+updated: 2026-12-20
 ---
 
 # Registry entry for cognitive-kb
@@ -20,7 +20,7 @@ them until the graph has been uploaded and converted, and RENCI adds them once t
 endpoints exist. `funding` is left out because no grant funds the graph (see
 [`graph_description.md`](graph_description.md)).
 
-The [December 20 capture and replay results](evidence/2026-12-20-current-corpus/join-results.md)
+The [December 20 navigation capture and replay results](evidence/2026-12-20-navigation/join-results.md)
 are available in this checkout.
 
 ````markdown
@@ -61,8 +61,8 @@ identity or clinical equivalence. No external grant funding is claimed.
 
 A cross-graph query follows reviewed Wikidata mappings through the OKN
 identifier-mappings graph to labeled OBO identifiers in Ubergraph. The query,
-captured responses and replay evidence for the December 20 export are in
-`docs/okn/evidence/2026-12-20-current-corpus` in the source repository.
+captured responses and replay evidence for the corrected navigation export are in
+`docs/okn/evidence/2026-12-20-navigation` in the source repository.
 The join demonstrates identifier-based discovery while preserving the stated
 mapping predicates. The reusable capture and submission methods are maintained
 in `docxology/daf-okn`.

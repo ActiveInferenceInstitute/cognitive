@@ -2,7 +2,7 @@
 title: Cognitive graph interoperability
 type: reference
 status: stable
-updated: 2026-10-23
+updated: 2026-12-20
 ---
 
 # Cognitive graph interoperability
@@ -55,27 +55,29 @@ uv run --extra dev python -m pytest code/tests/test_export_rdf.py -q
 
 The [captured cross-graph query](queries/cross_graph_obo.rq) joins those keys to
 the OKN identifier-mappings graph and then to OBO labels in Ubergraph.
-[Generated results and linked source pages](evidence/2026-12-20-current-corpus/join-results.md)
+[Generated results and linked source pages](evidence/2026-12-20-navigation/join-results.md)
 record the actual live-response join. Raw responses, queries and hashes are
 preserved beside that report. The join was executed locally against cognitive's
 export and live OKN responses; cognitive-kb is not yet hosted in the federation.
 
 Capture/replay and submission methods live in
 [daf-okn](https://github.com/docxology/daf-okn), not in this graph repository.
-The December 20 capture predates the corrected Cognitive science links in
-the mathematics and systems indexes. Those links add document-level
-`dcterms:hasPart` statements to the graph. Even with the same join query,
-the corrected N-Quads have a different digest. The workflow's replay step
-will reject them until a fresh capture and explanation are available.
-Keep the earlier capture intact.
+The December 20 navigation capture includes the corrected Cognitive science
+links in the mathematics and systems indexes. They add document-level
+`dcterms:hasPart` statements. The [earlier December 20 capture](evidence/2026-12-20-current-corpus/join-results.md)
+binds the graph before those links were corrected. The endpoint responses
+match byte for byte, but the graph digests differ.
 
-To replay offline, supply the original export whose SHA-256 matches
-`local_sha256` in the capture manifest.
+In the provisioned development environment with the replay extra installed,
+regenerate the graph and use the matching capture for offline replay.
+The replay checks the graph and query digests before recomputing the results.
+Choose a fresh output directory for each run.
 
 ```bash
+python -m scripts.export_rdf
 daf-okn join --source output/okn/cognitive-kb.nq \
   --query docs/okn/queries/cross_graph_obo.rq \
-  --replay docs/okn/evidence/2026-12-20-current-corpus --output output/okn-replay
+  --replay docs/okn/evidence/2026-12-20-navigation --output output/okn-replay
 ```
 
 The cross-graph query is ready for the server-side federation after cognitive-kb
@@ -95,7 +97,7 @@ page/concept model. They cannot replay against this revised export and query.
 The [October 23 entity-model capture](evidence/2026-10-23-entity-model/join-results.md)
 likewise remains unchanged: its local graph hash predates subsequent corpus additions.
 The [November 16 capture](evidence/2026-11-16-current-corpus/join-results.md)
-remains unchanged and binds the corpus as it stood then. The December 20
+remains unchanged and binds the corpus as it stood then. The first December 20
 capture binds its original local export, stored join query, result bytes and
 structured provenance. Its endpoint requests and remote responses match the
 November 16 capture byte for byte. Replay checks the complete stage and file inventory.
