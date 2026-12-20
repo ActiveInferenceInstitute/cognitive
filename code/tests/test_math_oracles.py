@@ -9,10 +9,14 @@ this module exists to catch a result that is well-formed and wrong.
 
 from __future__ import annotations
 
+from dataclasses import replace
+from math import log
+
 import numpy as np
 import pytest
-from cognitive.models.active_inference.generative_model import DiscreteGenerativeModel
+from cognitive import DiscreteGenerativeModel, InferenceConfig
 from cognitive.models.matrices.matrix_ops import MatrixOps
+from cognitive.simulation import run_episode
 from cognitive.utils.matrix_utils import compute_entropy
 from cognitive.utils.matrix_utils import expected_free_energy as efe_from_matrices
 from Things.Continuous_Generic import ContinuousActiveInference
@@ -42,6 +46,165 @@ SHAPES = [(2, 2, 2), (3, 2, 2), (2, 3, 4), (4, 3, 2), (5, 4, 3)]
 def _entropy(distribution: np.ndarray) -> float:
     values = np.asarray(distribution, dtype=float)
     return float(-np.sum(np.where(values > 0, values * np.log(np.maximum(values, 1e-300)), 0.0)))
+
+
+def test_binary_objectives_separate_observations_predictions_and_preferences() -> None:
+    # Observe outcome 1 at a fixed state prior before scoring the next action.
+    likelihood = ((0.9, 0.3), (0.1, 0.7))
+    prior = (0.7, 0.3)
+    binary = range(2)
+    observed = 1
+    observed_joint = tuple(prior[s] * likelihood[observed][s] for s in binary)
+    evidence = sum(observed_joint)
+    posterior = tuple(mass / evidence for mass in observed_joint)
+    accuracy = sum(posterior[s] * log(likelihood[observed][s]) for s in binary)
+    complexity = sum(posterior[s] * log(posterior[s] / prior[s]) for s in binary)
+
+    transitions = np.stack([np.eye(2), np.fliplr(np.eye(2))], axis=2)
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    for preferences, best_action in [((0.75, 0.25), 1), ((0.25, 0.75), 0)]:
+        model = DiscreteGenerativeModel(
+            np.array(likelihood),
+            transitions,
+            np.log(preferences),
+            np.array(prior),
+            np.array([0.5, 0.5]),
+        )
+
+        # The observation is forced by a separate world, not by changing the
+        # agent's likelihood. An identity-only action holds the prior fixed.
+        observer = replace(model, B=transitions[:, :, :1], E=np.ones(1))
+        world = replace(observer, A=np.array([[0.0, 0.0], [1.0, 1.0]]))
+        episode = run_episode(observer, config, steps=1, seed=0, process=world)
+        assert episode.observations[0] == observed
+        assert episode.beliefs[1] == pytest.approx(posterior, abs=1e-9)
+        assert episode.accuracy[0] == pytest.approx(accuracy, abs=1e-9)
+        assert episode.complexity[0] == pytest.approx(complexity, abs=1e-9)
+        assert episode.free_energy[0] == pytest.approx(-log(evidence), abs=1e-9)
+
+        policy_scores = []
+        for action, predicted in enumerate((posterior, posterior[::-1])):
+            joint = {(o, s): likelihood[o][s] * predicted[s] for o in binary for s in binary}
+            outcomes = tuple(sum(joint[o, s] for s in binary) for o in binary)
+            risk = sum(outcomes[o] * log(outcomes[o] / preferences[o]) for o in binary)
+            ambiguity = gain = total = 0.0
+            for (o, s), mass in joint.items():
+                conditional = mass / outcomes[o]
+                ambiguity -= mass * log(likelihood[o][s])
+                gain += mass * log(conditional / predicted[s])
+                total += mass * log(predicted[s] / (preferences[o] * conditional))
+            assert model.expected_free_energy(episode.beliefs[1], action) == pytest.approx(
+                (total, risk, ambiguity, gain), abs=1e-9
+            )
+            score = model.evaluate_policy(episode.beliefs[1], (action,), discount_factor=1.0)
+            assert score == pytest.approx(total, abs=1e-9)
+            policy_scores.append(score)
+        assert policy_scores[best_action] < policy_scores[1 - best_action]
+
+
+@pytest.mark.parametrize(("rare_likelihood", "decades"), [(1e-15, 15), (0.0, 12)])
+def test_episode_vfe_uses_fallback_only_for_zero_likelihood(
+    rare_likelihood: float, decades: int
+) -> None:
+    model = DiscreteGenerativeModel(
+        A=np.array([[1.0 - rare_likelihood], [rare_likelihood]]),
+        B=np.ones((1, 1, 1)),
+        C=np.zeros(2),
+        D=np.ones(1),
+        E=np.ones(1),
+    )
+    world = replace(model, A=np.array([[0.0], [1.0]]))
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    episode = run_episode(model, config, steps=1, seed=0, process=world)
+
+    # A positive likelihood gives the true surprise. For an impossible event
+    # the finite trajectory diagnostic uses log(1e-12) and retains the prior.
+    recorded_surprise = decades * log(10.0)
+    assert episode.beliefs[1] == pytest.approx([1.0])
+    assert episode.observations[0] == 1
+    assert episode.complexity[0] == 0.0
+    assert episode.accuracy[0] == pytest.approx(-recorded_surprise, abs=1e-12)
+    assert episode.free_energy[0] == pytest.approx(recorded_surprise, abs=1e-12)
+
+
+@pytest.mark.parametrize("decades", [15, 200])
+def test_episode_vfe_preserves_rare_prior_mass_in_kl(decades: int) -> None:
+    rare_prior = 10.0**-decades
+    identity = np.eye(2)
+    model = DiscreteGenerativeModel(
+        A=identity,
+        B=identity[:, :, None],
+        C=np.zeros(2),
+        D=np.array([1.0 - rare_prior, rare_prior]),
+        E=np.ones(1),
+    )
+    world = replace(model, D=np.array([0.0, 1.0]))
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    episode = run_episode(model, config, steps=1, seed=0, process=world)
+
+    # Observing state 1 collapses the posterior onto it, with zero inaccuracy.
+    # The sole nonzero KL term is log(1 / prior[1]), also the surprise.
+    complexity = decades * log(10.0)
+    assert episode.beliefs[1] == pytest.approx([0.0, 1.0])
+    assert episode.accuracy[0] == 0.0
+    assert episode.complexity[0] == pytest.approx(complexity, abs=1e-13)
+    assert episode.free_energy[0] == pytest.approx(complexity, abs=1e-13)
+
+
+def test_impossible_observation_separates_posterior_fallback_from_sampled_belief() -> None:
+    prior = np.array([0.5, 0.5])
+    model = DiscreteGenerativeModel(
+        A=np.array([[1.0, 1.0], [0.0, 0.0]]),
+        B=np.eye(2)[:, :, None],
+        C=np.zeros(2),
+        D=prior,
+        E=np.ones(1),
+    )
+    world = replace(model, A=model.A[::-1])
+    assert model.posterior(1, prior) == pytest.approx(prior)
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    direct = run_episode(model, config, steps=1, seed=0, process=world)
+    sampled = run_episode(
+        model, replace(config, method="sampling", num_samples=4), steps=1, seed=0, process=world
+    )
+
+    # Both observations are impossible under the model. Only the sampled
+    # update moves away from the uniform prediction for this seed.
+    penalty = 12 * log(10.0)
+    for episode in (direct, sampled):
+        assert episode.observations[0] == 1
+        assert episode.accuracy[0] == pytest.approx(-penalty)
+    assert direct.beliefs[1] == pytest.approx(prior)
+    assert direct.complexity[0] == 0.0
+    assert direct.free_energy[0] == pytest.approx(penalty)
+    # KL(q || uniform) = log(2) - H(q), independent of the particular draw.
+    kl = log(2.0) + sum(p * log(p) for p in sampled.beliefs[1] if p > 0)
+    assert kl > 0
+    assert sampled.complexity[0] == pytest.approx(kl, abs=1e-13)
+    assert sampled.free_energy[0] == pytest.approx(penalty + kl, abs=1e-13)
+
+
+@pytest.mark.parametrize("mass", [0.0, 1e-15, 0.25, 1.0])
+def test_efe_weights_extreme_log_preferences_on_predicted_support(mass: float) -> None:
+    identity = np.eye(2)
+    beliefs = np.array([1.0 - mass, mass])
+    model = DiscreteGenerativeModel(
+        identity, identity[:, :, None], np.array([0.0, -1000.0]), beliefs, np.ones(1)
+    )
+
+    # Identity observations reveal the state. Expected surprise is 1000 * mass
+    # up to log(1 + exp(-1000)), far below floating-point resolution here.
+    gain = -sum(p * log(p) for p in beliefs if p > 0)
+    risk = 1000.0 * mass - gain
+    assert model.preferences[1] == 0.0
+    # A fixed 1e-12 tolerance would also accept zero for the tiny positive mass.
+    with np.errstate(all="raise"):
+        assert model.expected_free_energy(beliefs, 0) == pytest.approx(
+            (risk, risk, 0.0, gain), rel=1e-13, abs=0.0
+        )
+        assert efe_from_matrices(model.A, model.B, model.C, beliefs, 0) == pytest.approx(
+            risk, rel=1e-13, abs=0.0
+        )
 
 
 @pytest.mark.parametrize("shape", SHAPES)
@@ -104,12 +267,37 @@ def test_efe_components_match_their_definitions(shape: tuple[int, int, int]) -> 
 
 @pytest.mark.parametrize("shape", SHAPES)
 def test_matrix_utils_efe_matches_generative_model(shape: tuple[int, int, int]) -> None:
-    """The standalone helper and the model class compute the same objective."""
+    """The helper and model agree for normalized likelihood and transition columns."""
     model = random_model(np.random.default_rng(100 + sum(shape)), shape)
     for action in range(model.num_actions):
         assert efe_from_matrices(model.A, model.B, model.C, model.D, action) == pytest.approx(
             model.expected_free_energy(model.D, action)[0], abs=1e-9
         )
+
+
+@pytest.mark.parametrize("scaled", ["neither", "A", "B"])
+def test_efe_normalization_order_for_near_unit_columns(scaled: str) -> None:
+    """Column scaling disappears before mixing but can reweight the mixed prediction."""
+    scale = 1.0 - 9e-9
+    model = DiscreteGenerativeModel(
+        A=np.diag([1.0, scale if scaled == "A" else 1.0]),
+        B=np.diag([1.0, scale if scaled == "B" else 1.0])[:, :, None],
+        C=np.array([0.0, -1000.0]),
+        D=np.array([0.5, 0.5]),
+        E=np.ones(1),
+    )
+
+    def score(p: float) -> float:
+        # The log normalizer log(1 + exp(-1000)) rounds to zero.
+        return 1000 * p + p * log(p) + (1 - p) * log(1 - p)
+
+    mass = 0.5 if scaled == "neither" else scale / (1.0 + scale)
+    total, risk, ambiguity, _ = model.expected_free_energy(model.D, 0)
+    assert (total, risk, ambiguity) == pytest.approx(
+        (score(mass), score(mass), 0.0), rel=0, abs=1e-12
+    )
+    helper = efe_from_matrices(model.A, model.B, model.C, model.D, 0)
+    assert helper == pytest.approx(score(0.5), rel=0, abs=1e-12)
 
 
 def test_ambiguity_is_zero_for_a_noiseless_likelihood() -> None:

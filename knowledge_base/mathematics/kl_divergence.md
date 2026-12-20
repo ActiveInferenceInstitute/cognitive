@@ -56,7 +56,7 @@ D_{\mathrm{KL}}(p\,\|\,q) = \int_X p(x)\,\log\frac{p(x)}{q(x)}\,dx
 
 - Use log-sum-exp stabilization in discrete sums
 
-- Guard zeros with small epsilons when computing logs
+- Skip terms with zero numerator mass. Positive mass over a zero denominator gives infinite KL. Adding an epsilon changes the distributions being compared.
 
 ### See also
 

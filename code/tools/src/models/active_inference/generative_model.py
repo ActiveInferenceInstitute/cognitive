@@ -206,7 +206,7 @@ class DiscreteGenerativeModel:
     ) -> tuple[float, float, float, float]:
         """Return total EFE, risk, ambiguity, and epistemic information gain.
 
-        The total is the canonical risk-plus-ambiguity decomposition
+        The exact objective has the canonical risk-plus-ambiguity decomposition
 
         .. math::
             G = \\underbrace{D_{KL}[q(o) \\| p^*(o)]}_{\\text{risk}}
@@ -217,7 +217,10 @@ class DiscreteGenerativeModel:
         epistemic gain ``I(s; o)`` is therefore already accounted for inside
         ``ambiguity`` and is returned only as a diagnostic component; adding it
         to the total a second time would weight information seeking twice.
-        ``test_efe_decompositions_agree`` pins this identity.
+
+        Risk uses log preferences directly, so a preference that underflows
+        in ``self.preferences`` can still have a finite log cost. Entropy
+        includes every positive probability and skips zero-mass terms.
         """
         predicted_states = self.predict_states(beliefs, action)
         predicted_observations = self.predict_observations(predicted_states)

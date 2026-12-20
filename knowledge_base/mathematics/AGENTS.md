@@ -14,7 +14,7 @@ semantic_relations:
       - "[[active_inference_pomdp|POMDP active inference]]"
       - "[[active_inference_loop|Active inference loop]]"
       - "[[bayes_theorem|Bayes theorem]]"
-      - "[[../../cognitive/README|Cognitive science]]"
+      - "[[../cognitive/README|Cognitive science]]"
 ---
 
 # Mathematical Knowledge Base Agents

@@ -21,8 +21,8 @@ Only explicit source-reviewed records become SKOS mappings. Wikidata discovery l
 | `cognitive/predictive_coding` | 158 | exactMatch <http://www.wikidata.org/entity/Q1315146> |
 | `cognitive/predictive_processing` | 156 | No reviewed equivalent asserted |
 | `cognitive/attention_mechanisms` | 145 | relatedMatch <http://www.wikidata.org/entity/Q6501338> |
-| `cognitive/decision_making` | 136 | exactMatch <http://www.wikidata.org/entity/Q1331926> |
 | `mathematics/free_energy_principle` | 136 | closeMatch <http://www.wikidata.org/entity/Q17014702> |
+| `cognitive/decision_making` | 135 | exactMatch <http://www.wikidata.org/entity/Q1331926> |
 | `cognitive/social_cognition` | 135 | exactMatch <http://www.wikidata.org/entity/Q1432778> |
 | `cognitive/working_memory` | 135 | exactMatch <http://www.wikidata.org/entity/Q11337567> |
 | `cognitive/bayesian_inference` | 133 | closeMatch <http://purl.obolibrary.org/obo/STATO_0000706>; exactMatch <http://www.wikidata.org/entity/Q812535> |

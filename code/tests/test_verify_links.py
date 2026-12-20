@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 from scripts.verify_links import main, verify_link_report
 
 
@@ -39,6 +40,36 @@ def test_existing_wiki_targets_resolve_by_path_directory_and_alias(tmp_path):
 
     assert report.broken_links == []
     assert report.resolved_links == 3
+
+
+@pytest.mark.parametrize("checkout", ["cognitive", "renamed"])
+@pytest.mark.parametrize("domain", ["mathematics", "systems"])
+def test_cognitive_science_navigation_resolves_inside_vault(tmp_path, checkout, domain):
+    from scripts.verify_links import (
+        WIKI_LINK_PATTERN,
+        _build_index,
+        _extract_wiki_target,
+        _resolve_target_path,
+    )
+
+    root = tmp_path / checkout
+    relative = Path("knowledge_base") / domain / "AGENTS.md"
+    content = (Path(__file__).resolve().parents[2] / relative).read_text(encoding="utf-8")
+    # A checkout named cognitive can mask a broken link by resolving the
+    # repository README. Check the actual destination in both resolver modes.
+    write_markdown(root / "README.md", "# Repository")
+    expected = root / "knowledge_base" / "cognitive" / "README.md"
+    write_markdown(expected, "# Cognitive science")
+    write_markdown(root / relative, content)
+    index = _build_index(root)
+    (target,) = (
+        _extract_wiki_target(link)
+        for link in WIKI_LINK_PATTERN.findall(content)
+        if link.endswith("|Cognitive science")
+    )
+    for strict in (True, False):
+        resolved = _resolve_target_path(root, root / relative, target, index, strict_paths=strict)
+        assert resolved == expected
 
 
 def test_missing_explicit_markdown_file_is_broken(tmp_path):

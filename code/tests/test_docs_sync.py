@@ -11,12 +11,15 @@ import argparse
 import contextlib
 import io
 import re
+from math import log, log1p
 from pathlib import Path
 
+import numpy as np
 import pytest
-from cognitive import settings
+from cognitive import DiscreteGenerativeModel, expected_free_energy, settings
 from cognitive.cli import build_parser
 from cognitive.cli import main as cli_main
+from cognitive.simulation import run_episode
 from cognitive.sweeps import SWEEP_METRICS, SWEEPABLE
 from cognitive.visualization import trajectory_plots
 
@@ -49,6 +52,64 @@ def test_settings_reference_documents_every_key_with_its_default(section: str) -
 def test_settings_reference_states_the_environment_prefix_and_the_default_file() -> None:
     page = read("docs/config/settings.md")
     assert settings.ENV_PREFIX in page and settings.DEFAULT_CONFIG_NAME in page
+
+
+def test_base_complexity_table_compares_rare_and_absent_prior_mass() -> None:
+    page = read("knowledge_base/free_energy_principle/mathematics/variational_free_energy.md")
+    for mass in (1e-15, 0.0):
+        diagnostic = log1p(1e-12) - log(mass + 1e-12)
+        exact = f"{-log(mass):.4f}" if mass else "∞"
+        assert f"| {mass:g} | {diagnostic:.4f} | {exact} |" in page
+
+
+def test_efe_table_compares_column_and_prediction_normalization() -> None:
+    page = read("knowledge_base/mathematics/expected_free_energy.md")
+    for scale in (1.0, 1.0 - 9e-9):
+        model = DiscreteGenerativeModel(
+            A=np.diag([1.0, scale]),
+            B=np.eye(2)[:, :, None],
+            C=np.array([0.0, -1000.0]),
+            D=np.array([0.5, 0.5]),
+            E=np.ones(1),
+        )
+        total = model.expected_free_energy(model.D, 0)[0]
+        helper = expected_free_energy(model.A, model.B, model.C, model.D, 0)
+        assert f"| {scale:.9f} | {total:.9f} | {helper:.9f} |" in page
+
+
+def test_vfe_table_distinguishes_full_and_example_learning_rates() -> None:
+    page = read("knowledge_base/free_energy_principle/mathematics/variational_free_energy.md")
+    section = page.partition("### A rare state under two learning rates")[2].split("\n#")[0]
+    rows = [
+        [float(cell) for cell in line.strip("|").split("|")]
+        for line in section.splitlines()
+        if re.match(r"^\|\s*\d", line)
+    ]
+    settings_path = REPO_ROOT / "examples/configs/settings.yaml"
+    example = settings.load_settings(settings_path, environ={})
+    rates = [1.0, example.active_inference.learning_rate]
+    assert [row[0] for row in rows] == rates
+    prior = np.array([1.0 - 1e-15, 1e-15])
+    model = DiscreteGenerativeModel(
+        np.eye(2), np.eye(2)[:, :, None], np.zeros(2), prior, np.ones(1)
+    )
+    assert model.posterior(1, prior) == pytest.approx([0.0, 1.0])
+    for rate, row in zip(rates, rows, strict=True):
+        config = example.inference_config(learning_rate=rate)
+        episode = run_episode(model, config, steps=1, seed=0, initial_state=1)
+        q0 = (1 - rate) * prior[0]
+        q1 = 1 - q0
+        accuracy = q0 * log(1e-12)
+        kl = q1 * log(q1 / prior[1]) + (q0 * log(q0 / prior[0]) if q0 else 0.0)
+        expected = [q1, accuracy, kl, kl - accuracy]
+        actual = [
+            episode.beliefs[1, 1],
+            episode.accuracy[0],
+            episode.complexity[0],
+            episode.free_energy[0],
+        ]
+        assert actual == pytest.approx(expected, abs=1e-12)
+        assert row[1:] == pytest.approx(expected, abs=5e-5)
 
 
 def _commands() -> tuple[str, ...]:

@@ -135,7 +135,12 @@ class ActiveInferenceModel(ABC):
         return self.state.precision
 
     def calculate_free_energy(self) -> float:
-        """Calculate accuracy plus belief complexity relative to the model prior."""
+        """Store and return half the prediction error plus stabilized complexity.
+
+        For normalized beliefs q and prior r the complexity is
+        ``sum(q * log((q + EPS) / (r + EPS)))``. The offset affects only
+        the log ratio, keeping the diagnostic finite at zero prior mass.
+        """
         prior = np.asarray(self.config.get("prior_beliefs", self.state.beliefs.size), dtype=float)
         if prior.ndim == 0:
             prior = np.full(self.state.beliefs.shape, 1.0 / self.state.beliefs.size)
