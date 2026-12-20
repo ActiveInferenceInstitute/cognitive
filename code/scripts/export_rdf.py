@@ -963,8 +963,11 @@ def statistics_markdown(report: Report) -> str:
         f"| Redirect pages | {report.redirects} |",
         f"| Documents whose topics have reviewed external mappings | {report.aligned_pages} |",
         f"| Wikidata discovery links (`rdfs:seeAlso`, not mappings) | {report.discovery_pages} |",
+        f"| Reviewed mappings (all predicates) | {sum(report.mapping_relations.values())} |",
         f"| Reviewed exact matches | {report.mapping_relations['exactMatch']} |",
         f"| Reviewed close matches | {report.mapping_relations['closeMatch']} |",
+        f"| Reviewed broad matches | {report.mapping_relations['broadMatch']} |",
+        f"| Reviewed narrow matches | {report.mapping_relations['narrowMatch']} |",
         f"| Reviewed associative matches | {report.mapping_relations['relatedMatch']} |",
         f"| Typed edges from `semantic_relations` | {report.typed_edges} |",
         f"| Untyped edges from body links (`dcterms:references`) | {report.link_edges} |",
@@ -1009,15 +1012,12 @@ def statistics_markdown(report: Report) -> str:
     return "\n".join(lines) + "\n"
 
 
-def alignment_markdown(graph: Graph) -> str:
-    """Generate mapping coverage and an incoming-link review queue from RDF."""
+def alignment_counts(graph: Graph) -> tuple[Counter, dict[str, list[tuple[str, str]]]]:
+    """Return incoming counts and reviewed predicate-target pairs by document IRI."""
     title = iri(PREFIXES["dcterms"] + "title")
     labels = {s: o for s, p, o in graph.triples if p == title and s.startswith("<" + PAGE)}
     topic_pages = {o: s for s, p, o in graph.triples if p == iri(PREFIXES["schema"] + "about")}
-    predicates = {
-        iri(PREFIXES["skos"] + r)
-        for r in ("exactMatch", "closeMatch", "broadMatch", "narrowMatch", "relatedMatch")
-    }
+    predicates = {iri(PREFIXES["skos"] + r) for r in RELATIONS}
     mappings: dict[str, list[tuple[str, str]]] = {}
     incoming: Counter = Counter()
     for subject, predicate, target in graph.triples:
@@ -1027,6 +1027,12 @@ def alignment_markdown(graph: Graph) -> str:
             incoming[target_page] += 1
         if predicate in predicates:
             mappings.setdefault(topic_pages.get(subject, subject), []).append((predicate, target))
+    return incoming, mappings
+
+
+def alignment_markdown(graph: Graph) -> str:
+    """Generate mapping coverage and an incoming-link review queue from RDF."""
+    incoming, mappings = alignment_counts(graph)
     lines = [
         "---",
         "title: Mapping review and priority queue",

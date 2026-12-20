@@ -58,7 +58,8 @@ the OKN identifier-mappings graph and then to OBO labels in Ubergraph.
 [Generated results and linked source pages](evidence/2026-12-20-navigation/join-results.md)
 record the actual live-response join. Raw responses, queries and hashes are
 preserved beside that report. The join was executed locally against cognitive's
-export and live OKN responses; cognitive-kb is not yet hosted in the federation.
+export and live OKN responses. To identify the version served in the federation,
+check the [release-specific deployment receipt](landing_zone.md#processing-and-deployment).
 
 Capture/replay and submission methods live in
 [daf-okn](https://github.com/docxology/daf-okn), not in this graph repository.

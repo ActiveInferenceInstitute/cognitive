@@ -8,20 +8,62 @@ updated: 2026-12-20
 
 # Registry entry for cognitive-kb
 
-The initial FRINK registry entry for `cognitive-kb` was accepted through
-[pull request 535](https://github.com/frink-okn/okn-registry/pull/535), merged
-November 3, 2026. The block below is the proposed update for the current
-document and topic concept model. Submit it as an update to
-`docs/registry/kgs/cognitive-kb.md` through the
-[registry contribution workflow](https://registry.okn.us/registry/contribute/).
+FRINK accepted the initial registration through
+[pull request 535](https://github.com/frink-okn/okn-registry/pull/535) on
+November 3, 2026. For a new graph, follow the
+[registry contribution guide](https://registry.okn.us/registry/contribute/).
+For this existing graph, start from the [current upstream file](https://github.com/frink-okn/okn-registry/blob/main/docs/registry/kgs/cognitive-kb.md)
+and preserve its metadata.
 
-The `sparql` and `tpf` fields are left out on purpose. The registry asks contributors to omit
-them until the graph has been uploaded and converted, and RENCI adds them once the graph's own
-endpoints exist. `funding` is left out because no grant funds the graph (see
-[`graph_description.md`](graph_description.md)).
+## Update the evidence link
 
-The [December 20 navigation capture and replay results](evidence/2026-12-20-navigation/join-results.md)
-are available in this checkout.
+The [December 20 navigation results](evidence/2026-12-20-navigation/join-results.md)
+come from joining a **local** Cognitive export with live identifier-mappings and
+Ubergraph responses. [Offline replay](interoperability.md) checks the recorded
+inputs and results. The registry describes the graph. Its service URLs alone
+cannot identify the release behind them.
+
+| Field or content | Responsibility for this update |
+|---|---|
+| Title, description, contacts, homepage and evidence links | Cognitive maintainers propose factual changes for registry review. Only the evidence text and link change here. |
+| `shortname`, `template`, `stats`, `sparql`, `tpf`, `kgf` | Preserve the registry and service configuration. Coordinate any change with FRINK and RENCI. |
+| `frink-options` and other upstream fields | Preserve the lakeFS and documentation paths, KGF prefixes and authoritative namespaces, comments and any newly added fields. Route proposed changes to the corresponding registry maintainers. |
+
+1. Record the upstream commit. Check whether the evidence link already points
+   to the reviewed capture or to a newer release. Stop if it does.
+2. Compare the current text with the [reviewed upstream revision](https://github.com/frink-okn/okn-registry/blob/44e3c58a4524ef9878f928eecc30ec96c445a150/docs/registry/kgs/cognitive-kb.md).
+   For the November evidence link, save the following diff as
+   `evidence.patch` outside the registry checkout.
+
+```diff
+--- a/docs/registry/kgs/cognitive-kb.md
++++ b/docs/registry/kgs/cognitive-kb.md
+@@ -48,6 +48,6 @@
+ A cross-graph query follows reviewed Wikidata mappings through the OKN
+ identifier-mappings graph to labeled OBO identifiers in Ubergraph. The query,
+-captured responses and replayable join evidence for the current corpus are in
+-[`docs/okn/evidence/2026-11-16-current-corpus`](https://github.com/ActiveInferenceInstitute/cognitive/tree/main/docs/okn/evidence/2026-11-16-current-corpus).
++captured responses and offline replay of the December 20 local export are in
++[`docs/okn/evidence/2026-12-20-navigation`](https://github.com/ActiveInferenceInstitute/cognitive/tree/main/docs/okn/evidence/2026-12-20-navigation).
+ The join demonstrates identifier-based discovery while preserving the stated
+ mapping predicates. The reusable capture and submission methods are maintained
+```
+
+3. From a clean registry checkout, use `git apply --check /path/to/evidence.patch`
+   before `git apply /path/to/evidence.patch`. If the context has changed,
+   reconcile with the registry maintainers. Inspect the complete diff and
+   confirm that only the two evidence lines changed. Leave the YAML header
+   byte-for-byte intact.
+4. Submit only the reviewed change through the registry contribution
+   workflow when authorized. Follow the separate [landing-zone handoff](landing_zone.md)
+   for staging and deployment. A deployment claim requires the release receipt
+   linking the source, lakeFS object, processed release and endpoint checks.
+
+## Bundle reference
+
+`daf-okn bundle-rdf` reads the following Markdown block. It shows the result
+for the reviewed upstream revision. Use the diff above for updates to a newer
+checkout. Copying this snapshot over a live entry could discard upstream work.
 
 ````markdown
 ---
@@ -31,9 +73,21 @@ title: Cognitive Active Inference knowledge base
 description: Concept pages on Active Inference and related fields, with typed and untyped relations and citation records, as SKOS/Dublin Core/schema.org RDF.
 stats: https://registry.okn.us/kg-stats/cognitive-kb
 homepage: https://github.com/ActiveInferenceInstitute/cognitive
+sparql: https://apps.okn.us/cognitive-kb/sparql
+tpf: https://apps.okn.us/kgf/cognitive-kb/latest/tpf
+kgf: https://apps.okn.us/kgf/cognitive-kb
 frink-options:
   lakefs-repo: cognitive-kb
   documentation-path: cognitive-kb
+  kgf:
+    # No roles: the federation defaults already cover every naming predicate
+    # this graph uses (skos:prefLabel, dcterms:title, rdfs:label; skos:altLabel,
+    # schema:alternateName; dcterms:description, rdfs:comment, skos:definition).
+    semantics:
+      prefixes:
+        cognitive-kb: "https://purl.org/okn/frink/kg/cognitive-kb/"
+      authoritative_namespaces:
+        - cognitive-kb
 contacts:
   - email: daniel@activeinference.institute
     github: docxology
@@ -61,8 +115,8 @@ identity or clinical equivalence. No external grant funding is claimed.
 
 A cross-graph query follows reviewed Wikidata mappings through the OKN
 identifier-mappings graph to labeled OBO identifiers in Ubergraph. The query,
-captured responses and replay evidence for the corrected navigation export are in
-`docs/okn/evidence/2026-12-20-navigation` in the source repository.
+captured responses and offline replay of the December 20 local export are in
+[`docs/okn/evidence/2026-12-20-navigation`](https://github.com/ActiveInferenceInstitute/cognitive/tree/main/docs/okn/evidence/2026-12-20-navigation).
 The join demonstrates identifier-based discovery while preserving the stated
 mapping predicates. The reusable capture and submission methods are maintained
 in `docxology/daf-okn`.
@@ -75,9 +129,6 @@ The exporter, `code/scripts/export_rdf.py`, is in the same repository.
 
 ## Steps
 
-1. Follow the [landing-zone handoff](landing_zone.md) to prepare, stage and
-   verify the current graph against the [submission criteria](submission_criteria.md).
-2. Submit the updated description and current query examples through the
-   registry contribution workflow.
-3. Verify processing with RENCI. RENCI adds the `sparql` and `tpf` fields when
-   the endpoints are up. Keep the source revision and manifest with the lakeFS receipt.
+Before an authorized release, check the [submission criteria](submission_criteria.md)
+and verify the [release bundle](landing_zone.md#prepare-the-release-bundle).
+Preserve the earlier capture and release receipts with the source revisions they describe.

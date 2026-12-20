@@ -21,8 +21,11 @@ pages, then regenerate; never edit this file.
 | Redirect pages | 4 |
 | Documents whose topics have reviewed external mappings | 47 |
 | Wikidata discovery links (`rdfs:seeAlso`, not mappings) | 697 |
+| Reviewed mappings (all predicates) | 53 |
 | Reviewed exact matches | 40 |
 | Reviewed close matches | 6 |
+| Reviewed broad matches | 2 |
+| Reviewed narrow matches | 1 |
 | Reviewed associative matches | 4 |
 | Typed edges from `semantic_relations` | 10772 |
 | Untyped edges from body links (`dcterms:references`) | 23924 |
