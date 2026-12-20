@@ -120,3 +120,32 @@ def test_check_write_cycle_detects_staleness_and_new_pages(tmp_path, capsys):
 
     (root / "knowledge_base" / "bio" / "catalog.md").unlink()
     assert "knowledge_base/bio/catalog.md" in kb.stale_catalogs(root)
+
+
+def test_new_domain_has_a_resolving_backlink_and_skips_empty_top_level_files(tmp_path):
+    from scripts.verify_links import verify_link_report
+
+    base = tmp_path / "knowledge_base"
+    _page(base / "ideas" / "new.MD", "type: concept", "```py\n# comment\n```\n# New idea\n")
+    (base / "empty.md").touch()
+    assert kb.main([str(tmp_path), "--write"]) == 0
+    assert "empty" not in (base / "catalog.md").read_text()
+    assert "[[knowledge_base/ideas/new|New idea]]" in (base / "ideas/catalog.md").read_text()
+    assert verify_link_report(tmp_path, strict_paths=True).broken_links == []
+
+
+def test_index_rejects_wrong_root_and_symlink_writes_before_modifying_files(tmp_path):
+    import pytest
+
+    with pytest.raises(SystemExit) as error:
+        kb.main([str(tmp_path), "--check"])
+    assert error.value.code == 2
+    base = _tree(tmp_path) / "knowledge_base"
+    unrelated = tmp_path / "notes.md"
+    unrelated.write_text("Keep this.")
+    (base / "catalog.md").symlink_to(unrelated)
+    with pytest.raises(SystemExit) as error:
+        kb.main([str(tmp_path), "--write"])
+    assert error.value.code == 2
+    assert unrelated.read_text() == "Keep this."
+    assert not (base / "math/catalog.md").exists()

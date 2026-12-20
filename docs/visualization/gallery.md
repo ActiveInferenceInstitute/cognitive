@@ -2,7 +2,7 @@
 title: Figure gallery
 type: documentation
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: documents
     links:
@@ -39,7 +39,7 @@ The command writes recorded data and a hash receipt under `output/gallery`, then
 }
 ```
 
-The graph contains 2167 pages, 22347 links, 1 weak component(s) and 0 isolated page(s).
+The graph contains 2170 pages, 22365 links, 1 weak component(s) and 0 isolated page(s).
 
 The graph measurements describe documentation connectivity. They do not measure scientific validity or inferential performance.
 
@@ -117,6 +117,6 @@ The twenty most frequent edge relation names, on a log scale.
 
 ## Saved-data plots
 
-`cognitive plot trajectory.json --step 0` redraws a validated discrete data without rerunning inference. `plot_model` requires the original model.
+Use `cognitive plot` on a discrete or continuous `trajectory.json` or on `hierarchy.json`. The command redraws the recorded run without rerunning inference. The optional `--step` selects a discrete step for the energy bars. `plot_model` requires the original model.
 
 `cognitive-kb-report` writes the four knowledge-base figures separately.

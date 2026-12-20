@@ -2,7 +2,7 @@
 title: Link checker
 type: tool
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - links
   - tools
@@ -18,23 +18,32 @@ semantic_relations:
 `code/scripts/verify_links.py` validates Obsidian wiki links without treating
 every unresolved concept as a broken file reference.
 
-Default mode resolves existing wiki targets and reports only explicit file
-references that are missing, such as `[[missing.md]]`. Extensionless links such
-as `[[active_inference]]` or `[[systems/network_theory]]` are intentional graph
-edges in the knowledge base and are skipped when no matching file exists.
-
-Run the default gate:
+By default, a missing file such as `[[missing.md]]` fails the check. An
+unresolved bare name such as `[[active_inference]]` counts as a skipped
+concept. A path such as `[[systems/network_theory]]` can resolve by the
+final name alone, even when the directory is wrong.
 
 ```bash
-python code/scripts/verify_links.py .
+cognitive-verify-links .
+cognitive-verify-links . --strict-wiki-links
+cognitive-verify-links . --strict-paths --json
 ```
 
-Run a stricter audit when you want every wiki link to resolve to a file:
+Use `--strict-wiki-links` to require bare names to resolve. Use
+`--strict-paths` to require paths to match indexed files relative to the
+source page or scan root. For pages under `knowledge_base/`, the audit
+also tries paths relative to that vault. These checks can flag intentional
+Obsidian shortcuts.
+The repository documentation gate enables strict path matching. Both link
+scanners skip the root `build/` directory so the optional parser environment
+does not add third-party pages to a repository check.
 
-```bash
-python code/scripts/verify_links.py . --strict-wiki-links
-```
+Review the intended destination before changing a link. The flags can be
+combined and are also available as `strict_wiki_links=True` and
+`strict_paths=True` in `scripts.verify_links.verify_link_report`.
 
-Add `--json` for the complete machine-readable report. The installed command is
-`cognitive-verify-links`. Standard Markdown links and heading anchors are
-checked separately by `code/scripts/check_markdown_links.py`.
+In the JSON report, `broken_links` lists the source page, original link and
+target for each failure. Broken links and unreadable inputs cause exit 1.
+A missing heading, including a same-page reference like `[[#Overview]]`,
+appears in `anchor_warnings` and does not change the exit status.
+`code/scripts/check_markdown_links.py` checks standard Markdown links.

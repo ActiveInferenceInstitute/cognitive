@@ -3,7 +3,7 @@ title: Active inference for ant colony foraging (design proposal)
 type: research
 status: proposal
 created: 2024-02-07
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - active_inference
   - ant_colony
@@ -41,9 +41,10 @@ Background: [[knowledge_base/cognitive/collective_behavior_ants|ant colony behav
 
 ## Single-ant sketch (runs)
 
-One ant at a fork senses whether the pheromone is `weak` or `strong` and chooses
-`left` or `right`. The hidden state is which branch leads to food. This is only
-the individual decision, built from the existing discrete model.
+One ant at a fork senses whether the pheromone is `weak` or `strong`.
+The hidden state is which branch leads to food. The sketch updates beliefs
+after a strong signal. Both action matrices leave the hidden state unchanged,
+and the sketch stops before choosing a branch.
 
 ```python
 import numpy as np
@@ -84,8 +85,10 @@ manuscript build, which injects numbers into text rather than typing them
 
 ## Known limitations of the design
 
-- Each ant's model is a small discrete POMDP, so spatial navigation must be
-  encoded in the state space; the package has no spatial or hierarchical agent.
+- The sketch updates beliefs at a single fork. A colony simulation would
+  need to represent spatial navigation and interactions between ants.
+  The [[active_inference/hierarchical|two-level corridor example]] controls one
+  agent and supplies neither a pheromone field nor a population model.
 - Policy enumeration grows as `num_actions ** horizon`; keep the horizon short
   ([[docs/research/active_inference/scaling|scaling]]).
 

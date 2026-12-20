@@ -180,3 +180,23 @@ def test_to_dict_round_trips_through_overrides() -> None:
     }
     assert Settings().with_overrides(flat) == original
     assert OutputSettings().figure_format == "png"
+
+
+@pytest.mark.parametrize(
+    "raw", ["[]", "false", "0", "simulation: {1: 3, typo: 2}", "simulation: {steps: .inf}"]
+)
+def test_falsey_or_malformed_yaml_is_not_treated_as_defaults(tmp_path: Path, raw: str) -> None:
+    path = tmp_path / "config.yaml"
+    path.write_text(raw)
+    with pytest.raises(ValueError):
+        load_settings(path, environ={})
+
+
+@pytest.mark.parametrize("value", [1.5, True, float("inf")])
+def test_direct_construction_validates_steps_and_dpi(value: float) -> None:
+    with pytest.raises(ValueError, match="steps"):
+        Settings(simulation=SimulationSettings(steps=value))
+    with pytest.raises(ValueError, match="dpi"):
+        Settings(output=OutputSettings(dpi=value))
+    with pytest.raises(ValueError, match="seed"):
+        Settings(simulation=SimulationSettings(seed=-1))

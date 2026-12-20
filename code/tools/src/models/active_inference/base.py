@@ -5,12 +5,13 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 import numpy as np
 import yaml
 
-from ...utils.matrix_utils import as_integer, normalize_mass
+from ...utils.matrix_utils import as_integer, normalize_mass, softmax
 
 EPS = 1e-12
 
@@ -121,12 +122,7 @@ class ActiveInferenceModel(ABC):
 
     @staticmethod
     def _softmax(values: np.ndarray, temperature: float = 1.0) -> np.ndarray:
-        if temperature <= 0 or not np.isfinite(temperature):
-            raise ValueError("temperature must be finite and positive")
-        logits = np.asarray(values, dtype=float)
-        shifted = logits - np.max(logits)
-        exponentials = np.exp(np.clip(shifted / temperature, -745.0, 709.0))
-        return exponentials / exponentials.sum()
+        return softmax(values, temperature=temperature)
 
     def update_precision(self, beta: float = 0.9) -> float:
         """Update precision from the current prediction error."""
@@ -158,6 +154,7 @@ class ActiveInferenceModel(ABC):
 
     def save_state(self, path: str | Path) -> Path:
         """Atomically save a versioned, human-readable state document."""
+        self._validate_state(self.state)
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         payload = {
@@ -168,10 +165,17 @@ class ActiveInferenceModel(ABC):
             "free_energy": float(self.state.free_energy),
             "prediction_error": float(self.state.prediction_error),
         }
-        temporary = destination.with_name(f".{destination.name}.tmp")
-        with temporary.open("w", encoding="utf-8") as state_file:
-            yaml.safe_dump(payload, state_file, sort_keys=True)
-        temporary.replace(destination)
+        temporary: Path | None = None
+        try:
+            with NamedTemporaryFile(
+                "w", dir=destination.parent, encoding="utf-8", delete=False
+            ) as state_file:
+                temporary = Path(state_file.name)
+                yaml.safe_dump(payload, state_file, sort_keys=True)
+            temporary.replace(destination)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
         return destination
 
     def load_state(self, path: str | Path) -> None:
@@ -180,12 +184,16 @@ class ActiveInferenceModel(ABC):
             payload = yaml.safe_load(state_file)
         if (
             not isinstance(payload, dict)
-            or payload.get("schema_version") != self.STATE_SCHEMA_VERSION
+            or type(payload.get("schema_version")) is not int
+            or payload["schema_version"] != self.STATE_SCHEMA_VERSION
         ):
             raise ValueError("Unsupported or malformed model state")
         required = {"beliefs", "policies", "precision", "free_energy", "prediction_error"}
         if required.difference(payload):
             raise ValueError("Model state is missing required fields")
+        for name in ("precision", "free_energy", "prediction_error"):
+            if isinstance(payload[name], bool) or not isinstance(payload[name], (int, float)):
+                raise ValueError(f"{name} must be a number")
         candidate = ModelState(
             beliefs=np.asarray(payload["beliefs"], dtype=float),
             policies=np.asarray(payload["policies"], dtype=float),
@@ -202,6 +210,12 @@ class ActiveInferenceModel(ABC):
                 raise ValueError(f"{name} must be a finite, non-empty vector")
             if np.any(values < 0) or not np.isclose(values.sum(), 1.0):
                 raise ValueError(f"{name} must be a normalized probability vector")
+        model = getattr(self, "generative_model", None)
+        if model is not None:
+            if state.beliefs.shape != model.D.shape:
+                raise ValueError("beliefs must match the model's state count")
+            if state.policies.shape != model.E.shape:
+                raise ValueError("policies must match the model's action count")
         for name, value in (
             ("precision", state.precision),
             ("free_energy", state.free_energy),

@@ -56,6 +56,8 @@ canonical configuration, and the conformance test compares:
 - `num_hidden_states`, `num_obs`, `num_actions`, `num_timesteps`, and the
   `Time` section's `ModelTimeHorizon` against the model and the canonical
   dispatcher's `temporal_horizon`;
+- the single one-step equation `G(a) = risk(a) + ambiguity(a)` (ignoring whitespace)
+  and its numerical identity for both actions before applying any policy bias;
 - the declared ontology annotation of every declared variable.
 
 `DiscreteGenerativeModel` reads its `B` array as `B[s_next, s_prev, a]` and

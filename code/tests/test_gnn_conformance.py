@@ -117,6 +117,26 @@ def test_transition_axis_metadata_cannot_drift_at_equal_dimensions(order):
     assert "b_tensor_order" in report["differences"][0]
 
 
+def test_objective_matches_one_step_energies_before_exploration_bias():
+    dispatcher = _dispatcher()
+    model = dispatcher.model
+    for action in range(model.num_actions):
+        total, risk, ambiguity, information = model.expected_free_energy(model.D, action)
+        assert total == pytest.approx(risk + ambiguity)
+        assert total != pytest.approx(risk - information)
+        weight = dispatcher.config.exploration_weight
+        score = model.evaluate_policy(model.D, (action,), 1.0, weight)
+        assert score == pytest.approx(total - weight * information)
+
+
+@pytest.mark.parametrize("replacement", ["", "G(a) = risk(a) - epistemic(a)", "G(a) = risk(a)"])
+def test_validator_rejects_an_incorrect_objective_even_with_matching_arrays(replacement):
+    body = gnn_spec.read_spec_text().replace("G(a) = risk(a) + ambiguity(a)", replacement)
+    report = semantic_conformance(body)
+    assert not report["ok"]
+    assert "G(a)" in report["differences"][0]
+
+
 def test_stored_action_axis_matches_the_runtime_prediction():
     model = _dispatcher().model
     stored = gnn_spec.declared_matrices()["B"]

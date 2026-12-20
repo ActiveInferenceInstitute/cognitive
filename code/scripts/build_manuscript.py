@@ -93,17 +93,19 @@ def _load_config(path: Path) -> dict[str, Any]:
     unknown_experiment = set(experiment).difference(experiment_keys)
     if unknown_experiment:
         raise ValueError(f"Unknown experiment fields: {sorted(unknown_experiment)}")
-    if not isinstance(experiment.get("seed"), int) or experiment["seed"] < 0:
+    if type(experiment.get("seed")) is not int or experiment["seed"] < 0:
         raise ValueError("experiment.seed must be a non-negative integer")
-    if not isinstance(experiment.get("horizon"), int) or experiment["horizon"] < 1:
+    if type(experiment.get("horizon")) is not int or experiment["horizon"] < 1:
         raise ValueError("experiment.horizon must be positive")
     observations = experiment.get("observations")
     if not isinstance(observations, list) or not observations:
         raise ValueError("experiment.observations must be a non-empty list")
+    if any(type(value) is not int or value < 0 for value in observations):
+        raise ValueError("experiment.observations must contain non-negative integer indices")
     if not isinstance(experiment.get("model"), dict):
         raise ValueError("experiment.model must be a mapping")
     continuous_steps = experiment.get("continuous_steps")
-    if not isinstance(continuous_steps, int) or continuous_steps < 2:
+    if type(continuous_steps) is not int or continuous_steps < 2:
         raise ValueError("experiment.continuous_steps must be at least two")
     return config
 
@@ -111,7 +113,7 @@ def _load_config(path: Path) -> dict[str, Any]:
 def _model_and_results(config: dict[str, Any]) -> tuple[DiscreteGenerativeModel, dict[str, Any]]:
     experiment = config["experiment"]
     model = DiscreteGenerativeModel.from_config(experiment["model"])
-    observations = [int(value) for value in experiment["observations"]]
+    observations = experiment["observations"]
     if any(value < 0 or value >= model.num_observations for value in observations):
         raise ValueError("experiment.observations contains an out-of-range observation")
     methods = ("variational", "mean_field", "sampling")
@@ -243,7 +245,7 @@ def _save_figures(
         efe[:, 3],
         0.3,
         color="0.55",
-        label="epistemic gain (within ambiguity)",
+        label="information gain (diagnostic)",
     )
     ax.plot(x - 0.15, efe[:, 0], "k_", markersize=22, label="total $G$")
     ax.set_xlabel("Action")
@@ -622,32 +624,68 @@ def _render(
             subprocess.run(pdf_command, check=True, cwd=output)
 
 
+def _artifact_hashes(path: Path) -> dict[str, str]:
+    """Bind every generated file except the manifest itself."""
+    return {
+        item.relative_to(path).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
+        for item in sorted(path.rglob("*"))
+        if item.is_file() and item != path / "build_manifest.json"
+    }
+
+
 def _is_build_output(path: Path) -> bool:
-    """True when the path looks like an artifact produced by this builder."""
-    return (path / "build_manifest.json").is_file() or (path / "figure_registry.json").is_file()
+    """Recognize complete builds and protect unrelated files in reused directories."""
+    manifest = path / "build_manifest.json"
+    if path.is_symlink() or not manifest.is_file() or manifest.is_symlink():
+        return False
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("schema_version") != 1:
+            return False
+        for item in path.rglob("*"):
+            if item.is_symlink() or (not item.is_file() and item != path / "figures"):
+                return False
+        registry = json.loads((path / "figure_registry.json").read_text(encoding="utf-8"))
+        if not registry or registry != data.get("figures"):
+            return False
+        allowed = {
+            "combined.md",
+            "manuscript_variables.json",
+            "references.bib",
+            "figure_registry.json",
+        }
+        if data.get("rendered_documents"):
+            allowed.update({"cover.png", "manuscript.html", "preamble.tex"})
+        if data.get("rendered_pdf"):
+            allowed.add("manuscript.pdf")
+        for entry in registry:
+            name = entry["file"]
+            if not re.fullmatch(r"figures/[a-zA-Z0-9_-]+[.]png", name):
+                return False
+            allowed.add(name)
+        hashes = _artifact_hashes(path)
+        # Older schema 1 builds recorded only the combined manuscript digest.
+        return (
+            set(hashes) == allowed
+            and hashes["combined.md"] == data.get("combined_sha256")
+            and data.get("artifacts_sha256", hashes) == hashes
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 def _prepare_output(output: Path) -> None:
-    """Create the output directory, refusing to silently delete non-build dirs.
-
-    The builder replaces its own previous output (identified by the manifest it
-    writes), but must never recursively delete a directory the caller pointed
-    at by mistake (repo root, docs tree, a source directory).
-    """
+    """Admit a destination without deleting its previous build."""
+    if output.is_symlink() or Path.cwd().resolve().is_relative_to(output.resolve()):
+        raise ValueError(f"Refusing to replace working directory, ancestor or symlink: {output}")
     if output.exists():
-        if _is_build_output(output):
-            shutil.rmtree(output)
-        elif output == Path.cwd().resolve():
-            raise ValueError(f"Refusing to delete the working directory: {output}")
-        elif any(output.iterdir()):
+        if not output.is_dir() or (any(output.iterdir()) and not _is_build_output(output)):
             raise ValueError(
-                f"Refusing to delete non-build directory {output}: it is not empty and "
-                "contains no build_manifest.json / figure_registry.json. Choose an empty "
-                "or previously generated output path (or a path under build/)."
+                f"Refusing to delete non-build directory or modified artifacts: {output}. "
+                "Choose an empty or unmodified manuscript output directory."
             )
-        else:
-            output.rmdir()
-    output.mkdir(parents=True)
+    else:
+        output.mkdir(parents=True)
 
 
 def build(
@@ -669,15 +707,47 @@ def build(
         if config_path is not None
         else Path.cwd() / "docs" / "manuscript" / "config.yaml"
     )
-    manuscript_dir = config_file.parent
     config = _load_config(config_file)
     output = (
-        Path(output_path).expanduser().resolve()
+        Path(output_path).expanduser().absolute()
         if output_path is not None
         else Path.cwd() / "build" / "manuscript"
     )
-    _prepare_output(output)
     model, results = _model_and_results(config)
+    _prepare_output(output)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".cognitive-build-") as staging:
+        candidate = Path(staging) / "candidate"
+        candidate.mkdir()
+        _write_build(candidate, config_file, config, model, results, render_documents, render_pdf)
+        _prepare_output(output)
+        # Move the old build only after the complete replacement exists.
+        # Retain the backup outside the scratch directory if recovery itself fails.
+        previous = Path(tempfile.mkdtemp(dir=output.parent, prefix=".cognitive-previous-"))
+        try:
+            output.rename(previous / "build")
+        except OSError:
+            previous.rmdir()
+            raise
+        try:
+            candidate.rename(output)
+        except OSError:
+            (previous / "build").rename(output)
+            previous.rmdir()
+            raise
+        shutil.rmtree(previous)
+    return output.resolve()
+
+
+def _write_build(
+    output: Path,
+    config_file: Path,
+    config: dict[str, Any],
+    model: DiscreteGenerativeModel,
+    results: dict[str, Any],
+    render_documents: bool,
+    render_pdf: bool,
+) -> None:
+    manuscript_dir = config_file.parent
     registry = _save_figures(output, model, results)
     variables = _variables(config, model, results, len(registry))
     (output / "references.bib").write_text(
@@ -709,10 +779,10 @@ def build(
     (output / "manuscript_variables.json").write_text(
         json.dumps(variables, indent=2) + "\n", encoding="utf-8"
     )
+    manifest["artifacts_sha256"] = _artifact_hashes(output)
     (output / "build_manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
-    return output
 
 
 def main(argv: list[str] | None = None) -> int:

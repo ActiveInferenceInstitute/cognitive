@@ -101,3 +101,16 @@ def test_cli_json_exit_code_reflects_broken_links(tmp_path, capsys):
 
     assert exit_code == 1
     assert "broken_links" in capsys.readouterr().out
+
+
+def test_both_link_scans_ignore_only_the_generated_root_build(tmp_path):
+    from scripts.verify_links import verify_link_report
+
+    for scan in (verify_markdown_link_report, verify_link_report):
+        assert scan(tmp_path / "missing").unreadable_files
+    for base in (tmp_path, tmp_path / "docs"):
+        write_markdown(base / "build" / "page.md", "[missing](bad.md) [[bad.md]]")
+    for scan in (verify_markdown_link_report, verify_link_report):
+        report = scan(tmp_path)
+        assert report.indexed_markdown_files == 1
+        assert [error["source"] for error in report.broken_links] == ["docs/build/page.md"]

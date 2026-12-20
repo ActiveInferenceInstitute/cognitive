@@ -189,7 +189,7 @@ def test_goal_prior_enters_the_policy_posterior_exactly_once() -> None:
     prior = np.array([0.8, 0.2])
     without = engine.calculate_expected_free_energy(current)
     with_prior = engine.calculate_expected_free_energy(current, prior)
-    assert with_prior == pytest.approx(without - np.log(prior + 1e-12), abs=1e-9)
+    assert with_prior == pytest.approx(without - np.log(prior), abs=1e-9)
 
     mean_field = dispatcher(method="mean_field")
     variational = dispatcher(method="variational")
@@ -252,7 +252,7 @@ def test_action_prior_weights_policy_inference_once_without_changing_public_ener
 
     assert engine.calculate_expected_free_energy(current) == pytest.approx(energies, abs=1e-12)
     assert engine.calculate_expected_free_energy(current, prior) == pytest.approx(
-        energies - temperature * np.log(prior + 1e-12), abs=1e-12
+        energies - temperature * np.log(prior), abs=1e-12
     )
     actual = engine.dispatch_policy_inference(current, goal_prior)
     tolerance = 0.025 if method == "sampling" else 1e-10
@@ -314,3 +314,93 @@ def test_sampling_beliefs_preserve_exact_posterior_support(
     np.testing.assert_array_equal(current.beliefs, prior)
     if np.count_nonzero(expected_vector) == 1:
         np.testing.assert_array_equal(updated, expected_vector)
+
+
+@pytest.mark.parametrize("method", ["variational", "mean_field", "sampling"])
+def test_zero_prior_excludes_even_the_best_action(method: str) -> None:
+    base = model()
+    biased = DiscreteGenerativeModel(base.A, base.B, base.C, base.D, np.array([1.0, 0.0]))
+    engine = ActiveInferenceDispatcher(
+        InferenceConfig(method, "discrete", 1, 1.0, 1.0, temperature=1e-6),
+        biased,
+    )
+    current = state(biased)
+    costs = engine.calculate_expected_free_energy(current)
+    assert costs[0] > costs[1]
+    assert np.isposinf(engine.calculate_expected_free_energy(current, biased.E)[1])
+    np.testing.assert_array_equal(engine.dispatch_policy_inference(current), [1, 0])
+    np.testing.assert_array_equal(
+        engine.dispatch_policy_inference(current, np.array([0.0, 1.0])), [0, 1]
+    )
+
+
+@pytest.mark.parametrize("prior", [[0, 0], [-1, 2], [[0, 1]], [1, float("nan")]])
+def test_goal_prior_rejects_invalid_mass_or_shape(prior: list) -> None:
+    engine = dispatcher()
+    with pytest.raises(ValueError, match="goal_prior"):
+        engine.dispatch_policy_inference(state(engine.model), np.asarray(prior))
+
+
+def test_cold_planner_preserves_prior_and_number_of_tied_continuations() -> None:
+    # A prefix of three tied policies contains two starting with 0, one with 1.
+    base = model()
+    tied = DiscreteGenerativeModel(
+        base.A, np.stack([np.eye(2)] * 2, axis=2), base.C, base.D, np.array([0.2, 0.8])
+    )
+    engine = ActiveInferenceDispatcher(
+        InferenceConfig("variational", "discrete", 2, 1.0, 1.0, temperature=1e-320, policy_limit=3),
+        tied,
+    )
+    with np.errstate(over="raise", invalid="raise"):
+        assert engine.dispatch_policy_inference(state(tied)) == pytest.approx([1 / 3, 2 / 3])
+
+
+def test_unreachable_first_action_fails_before_evaluating_any_policy() -> None:
+    engine = dispatcher(temporal_horizon=4, policy_limit=8)
+    current = state(engine.model)
+    current.beliefs = np.zeros(2)
+    # Evaluating even one policy would fail on these beliefs.
+    with pytest.raises(ValueError, match="policy_limit=8 is too low"):
+        engine.calculate_expected_free_energy(current)
+
+
+def test_mean_field_preserves_posterior_support() -> None:
+    base = model()
+    exact = DiscreteGenerativeModel(np.eye(2), base.B, base.C, base.D, base.E)
+    engine = ActiveInferenceDispatcher(
+        InferenceConfig("mean_field", "discrete", 1, 0.25, 1.0), exact
+    )
+    np.testing.assert_array_equal(engine.dispatch_belief_update(0, state(exact)), [1, 0])
+
+
+@pytest.mark.parametrize(
+    "name, bad",
+    [
+        ("temporal_horizon", 2.5),
+        ("num_samples", 2.5),
+        ("policy_limit", True),
+        ("seed", -1),
+        ("seed", 1.5),
+        ("seed", True),
+        ("learning_rate", True),
+        ("precision_init", None),
+        ("temperature", "0.5"),
+        ("exploration_weight", False),
+    ],
+)
+def test_config_rejects_invalid_scalars_before_dispatch(name: str, bad: object) -> None:
+    with pytest.raises(ValueError, match=name):
+        dispatcher(**{name: bad})
+
+
+def test_large_temperature_cancels_uniform_prior_against_equal_continuations():
+    tied = DiscreteGenerativeModel(
+        np.ones((1, 1)), np.ones((1, 1, 4)), np.zeros(1), np.ones(1), np.full(4, 0.25)
+    )
+    engine = ActiveInferenceDispatcher(
+        InferenceConfig("variational", "discrete", 2, 1.0, 1.0, temperature=1.5e308), tied
+    )
+    current = ModelState(tied.D, tied.E, 1.0, 0.0, 0.0)
+    np.testing.assert_array_equal(
+        engine.calculate_expected_free_energy(current, tied.E), np.zeros(4)
+    )

@@ -2,7 +2,7 @@
 title: Cognitive utility modules
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 ---
 
 # Cognitive utility modules
@@ -21,8 +21,11 @@ probability vectors are rejected.
 
 `cognitive.utils.create_node.NodeCreator` loads a YAML configuration, resolves
 paths relative to that file, selects a template by node type, validates a safe
-single filename, and renders a complete Markdown node. Use the installed
-command:
+single filename, and renders Markdown. The generated ID, sanitized name, type
+and timestamp take precedence over template variables. Templates with YAML
+frontmatter must render a mapping. The tool rejects invalid frontmatter
+before writing, refuses symlinked node directories and preserves existing
+files. Use the installed command to see the available options.
 
 ```bash
 cognitive-create-node --help

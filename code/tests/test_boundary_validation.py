@@ -47,12 +47,15 @@ def two_state_model(likelihood: np.ndarray | None = None) -> DiscreteGenerativeM
 # --- as_integer -------------------------------------------------------------
 
 
-@pytest.mark.parametrize("value", [2, np.int64(2), 2.0, np.float64(2.0), True])
+@pytest.mark.parametrize("value", [2, np.int64(2), 2.0, np.float64(2.0), np.array(2)])
 def test_as_integer_accepts_integral_values(value: object) -> None:
     assert as_integer(value, "index") == int(value)
 
 
-@pytest.mark.parametrize("value", [1.9, -0.5, float("nan"), float("inf"), "a", None, [1]])
+@pytest.mark.parametrize(
+    "value",
+    [1.9, -0.5, float("nan"), float("inf"), "a", None, [1], True, np.bool_(False), np.array(True)],
+)
 def test_as_integer_rejects_everything_else(value: object) -> None:
     with pytest.raises(ValueError, match="index must be an integer"):
         as_integer(value, "index")

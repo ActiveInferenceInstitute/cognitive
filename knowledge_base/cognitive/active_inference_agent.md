@@ -21,7 +21,7 @@ semantic_relations:
       - "[[belief_updating]]"
   - type: documented_by
     links:
-      - "[[knowledge_base/active_inference_implementation]]"
+      - "[[knowledge_base/research/active_inference_implementation]]"
       - "[[knowledge_base/agents/GenericPOMDP/README]]"
       - "[[knowledge_base/agents/Continuous_Time/README]]"
 aliases:

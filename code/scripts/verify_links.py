@@ -95,6 +95,9 @@ def _iter_files(root_dir: Path):
     for dirpath, dirnames, filenames in os.walk(root_dir):
         dirnames[:] = sorted(name for name in dirnames if name not in IGNORED_DIRECTORIES)
         current_dir = Path(dirpath)
+        # The repository's pinned GNN interpreter lives in build/gnn-runtime.
+        if current_dir == root_dir and "build" in dirnames:
+            dirnames.remove("build")
         # Sorted, so a link whose name matches several pages resolves to the same
         # page on every filesystem instead of whichever one the OS lists first.
         for filename in sorted(filenames):
@@ -218,7 +221,9 @@ def _is_explicit_file_reference(target: str) -> bool:
     return target.endswith("/") or "/" in target or "\\" in target
 
 
-def _candidate_paths(root_dir: Path, source_path: Path, target: str) -> list[Path]:
+def _candidate_paths(
+    root_dir: Path, source_path: Path, target: str, *, include_vault: bool = False
+) -> list[Path]:
     current_dir = source_path.parent
     target = target.replace("\\", "/")
 
@@ -227,11 +232,15 @@ def _candidate_paths(root_dir: Path, source_path: Path, target: str) -> list[Pat
         root_dir / target,
     ]
 
+    vault = root_dir / "knowledge_base"
+    if include_vault and source_path.is_relative_to(vault) and "/" in target:
+        base_candidates.append(vault / target)
+
     candidates: list[Path] = []
     for base in base_candidates:
         candidates.append(base)
-        if not _has_file_suffix(target):
-            candidates.append(base.with_suffix(".md"))
+        if not _has_file_suffix(target) and base.name:
+            candidates.append(base.with_name(base.name + ".md"))
         candidates.append(base / "README.md")
         candidates.append(base / "index.md")
 
@@ -244,22 +253,7 @@ def _target_exists(
     target: str,
     index: LinkIndex,
 ) -> bool:
-    for candidate in _candidate_paths(root_dir, source_path, target):
-        if candidate.is_file():
-            return True
-
-    rel_key = _normalise_key(target)
-    if rel_key in index.all_files_by_rel:
-        return True
-
-    if _has_file_suffix(target):
-        return False
-
-    if rel_key in index.markdown_by_rel_no_suffix:
-        return True
-
-    basename_key = _normalise_key(Path(target).stem)
-    return basename_key in index.markdown_by_stem or _alias_key(target) in index.markdown_by_alias
+    return _resolve_target_path(root_dir, source_path, target, index) is not None
 
 
 def _resolve_target_path(
@@ -267,17 +261,15 @@ def _resolve_target_path(
     source_path: Path,
     target: str,
     index: LinkIndex,
+    *,
+    strict_paths: bool = False,
 ) -> Path | None:
-    """Resolve a wiki target to a file path, or ``None``.
-
-    Mirrors :func:`_target_exists` but returns the resolved file so
-    callers can inspect its headings for anchor validation.
-    """
+    """Resolve a wiki target, optionally requiring explicit paths to match the index."""
     # Exact path spelling must win before a case-insensitive filesystem can
     # redirect a document name to a same-named directory (or the reverse).
     candidates: list[tuple[Path, Path | None]] = []
     seen: set[Path] = set()
-    for candidate in _candidate_paths(root_dir, source_path, target):
+    for candidate in _candidate_paths(root_dir, source_path, target, include_vault=strict_paths):
         candidate = Path(os.path.normpath(candidate))
         if candidate in seen:
             continue
@@ -295,8 +287,11 @@ def _resolve_target_path(
     for candidate, canonical in candidates:
         if canonical is not None:
             return root_dir / canonical
-        if candidate.is_file():
+        if not strict_paths and candidate.is_file():
             return candidate
+
+    if strict_paths and _is_explicit_file_reference(target):
+        return None
 
     rel_key = _normalise_key(target)
     if rel_key in index.all_files_by_rel:
@@ -310,7 +305,7 @@ def _resolve_target_path(
     if _has_file_suffix(target):
         return None
 
-    basename_key = _normalise_key(Path(target).stem)
+    basename_key = _normalise_key(Path(target).name)
     matches = index.markdown_by_stem.get(basename_key, [])
     if matches:
         return root_dir / matches[0]
@@ -322,8 +317,12 @@ def verify_link_report(
     root_dir: str | Path,
     *,
     strict_wiki_links: bool = False,
+    strict_paths: bool = False,
 ) -> LinkReport:
+    """Check wiki links, with independent audits of bare names and explicit paths."""
     root_path = Path(root_dir).resolve()
+    if not root_path.is_dir():
+        return LinkReport(unreadable_files=[{"source": str(root_path), "error": "Not a directory"}])
     index = _build_index(root_path)
     report = LinkReport(indexed_markdown_files=len(index.markdown_by_rel_no_suffix))
 
@@ -345,14 +344,18 @@ def verify_link_report(
                 continue
 
             target = _extract_wiki_target(match)
-            if not target:
+            fragment = _extract_wiki_fragment(match)
+            if not target and not fragment:
                 continue
 
             report.checked_links += 1
-            resolved = _resolve_target_path(root_path, filepath, target, index)
+            resolved = (
+                _resolve_target_path(root_path, filepath, target, index, strict_paths=strict_paths)
+                if target
+                else filepath
+            )
             if resolved is not None:
                 report.resolved_links += 1
-                fragment = _extract_wiki_fragment(match)
                 if fragment:
                     slugs = _heading_slugs(resolved)
                     if _slugify(fragment) not in slugs:
@@ -400,6 +403,11 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--strict-paths",
+        action="store_true",
+        help="Require paths relative to the source, scan root or enclosing knowledge_base.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emit the complete machine-readable report as JSON.",
@@ -412,6 +420,7 @@ def main(argv: list[str] | None = None) -> int:
     report = verify_link_report(
         args.root,
         strict_wiki_links=args.strict_wiki_links,
+        strict_paths=args.strict_paths,
     )
 
     if args.json:

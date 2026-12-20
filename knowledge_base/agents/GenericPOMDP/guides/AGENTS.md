@@ -14,7 +14,7 @@ semantic_relations:
       - "[[b_matrix_enthusiast|The B-Matrix]]"
       - "[[o_space_enthusiast|The Observation Space (O-Space)]]"
       - "[[s_space_enthusiast|The State Space (S-Space)]]"
-    parent: [[[../AGENTS|Generic POMDP]]]
+    parent: ["[[../AGENTS|Generic POMDP]]"]
 ---
 
 # Generic POMDP Learner Guides

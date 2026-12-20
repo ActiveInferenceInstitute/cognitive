@@ -9,9 +9,12 @@ $$
 v_i\geq 0,\qquad \sum_{i=1}^{n}v_i=1,
 $$ {#eq:normalization_invariant}
 
-up to floating-point tolerance. `compute_entropy`, `kl_divergence`, and the
-dispatcher's private normalization boundary reject malformed inputs or return
-a normalized result. For an N-dimensional tensor, the chosen axis is part of
+up to floating-point tolerance. The dispatcher normalizes probability
+vectors. `compute_entropy` and `kl_divergence` normalize their input
+distributions and return information measures in nats. The KL divergence
+is infinite when the reference assigns zero probability to an event with
+positive mass. The homeostatic controller smooths its target before computing
+a finite control penalty. For an N-dimensional tensor, the chosen axis is part of
 the operation, so a caller can distinguish row, column, and final-axis
 normalization.
 

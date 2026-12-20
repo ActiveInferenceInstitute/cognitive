@@ -2,7 +2,7 @@
 title: Continuous and hierarchical episodes
 type: reference
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: documents
     links:
@@ -42,8 +42,9 @@ stability for arbitrary matrices or precisions; a non-finite run raises `ValueEr
 
 Steps and seeds must be integers in range; initial states and dynamics must be
 finite with matching shapes; noise and control gain must be finite and non-negative.
-Input rejection occurs before advancing the agent. A failure during integration
-leaves the agent advanced through the failing step, so use a fresh agent for a retry.
+Input rejection occurs before advancing the agent. If an agent update fails a
+finite-value check, earlier completed updates remain in effect. The rejected
+update leaves the previous beliefs, precision and time intact.
 
 ## Hierarchical
 
@@ -70,8 +71,22 @@ models and configurations are not modified.
 `corridor_hierarchy()` provides a two-region upper model controlling a four-cell
 lower corridor. The upper transitions assume its selected endpoint can be
 reached within an interval; this is an explicit planning approximation, not a
-learned abstract dynamics model. Goal preferences change between intervals, so
-the lower free-energy trace measures the goal active at each step. The lower
-summary's preference rate refers to the original corridor's final endpoint.
+learned abstract dynamics model. The lower expected free energies reflect
+the goal active at each step. The variational free energy trace instead
+measures complexity minus accuracy after each observation.
+
+## Reading either kind of recording
+
+`cognitive.recordings.load_trajectory(path)` accepts schema 1 JSON from
+any of the three episode families. It checks dimensions, indices, numerical
+values and the relationships between arrays, including decision intervals,
+the lower and upper observation mapping and the continuous time grid.
+These are consistency checks. A recording alone cannot prove which physical
+process produced it.
+
+`cognitive.recordings.summarize_trajectory(record)` uses the active goal
+at each lower step to compute `goal_match_rate`. The lower summary's
+`preference_rate` refers to the original corridor's final endpoint.
+See the [inspection command](../cli/reference.md#cognitive-inspect).
 
 Runnable examples: [07 and 08](../../examples/README.md).

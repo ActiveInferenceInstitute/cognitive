@@ -317,3 +317,70 @@ def test_dynamics_weight_is_validated_and_scales_the_dynamic_term() -> None:
     assert energies[2.0] == pytest.approx(energies[0.0] + 2.0 * dynamic, abs=1e-12)
     with pytest.raises(ValueError):
         ContinuousActiveInference(dynamics_weight=-0.1)
+
+
+def test_risk_is_uncapped_when_log_preferences_are_far_apart() -> None:
+    model = DiscreteGenerativeModel(
+        A=np.eye(2),
+        B=np.eye(2)[:, :, None],
+        C=np.array([-1000.0, 0.0]),
+        D=np.array([1.0, 0.0]),
+        E=np.ones(1),
+    )
+    with np.errstate(all="raise"):
+        assert model.expected_free_energy(model.D, 0) == pytest.approx((1000, 1000, 0, 0))
+        assert efe_from_matrices(model.A, model.B, model.C, model.D, 0) == pytest.approx(1000)
+
+
+def test_underflowing_evidence_still_identifies_supported_state() -> None:
+    model = DiscreteGenerativeModel(
+        A=np.array([[0.0, 1e-220], [1.0, 1.0]]),
+        B=np.eye(2)[:, :, None],
+        C=np.zeros(2),
+        D=np.array([1.0, 1e-200]),
+        E=np.ones(1),
+    )
+    np.testing.assert_array_equal(model.posterior(0, model.D), [0, 1])
+
+
+def test_model_arrays_are_independent_read_only_snapshots() -> None:
+    original = np.eye(2)
+    model = DiscreteGenerativeModel(
+        original, original[:, :, None], np.zeros(2), np.ones(2), np.ones(1)
+    )
+    original[0, 0] = 0
+    np.testing.assert_array_equal(model.A, np.eye(2))
+    np.testing.assert_array_equal(model.B[:, :, 0], np.eye(2))
+    for array in (model.A, model.B, model.C, model.D, model.E):
+        with pytest.raises(ValueError, match="read-only"):
+            array.flat[0] = 9
+
+
+def test_soft_observation_retains_the_only_overlap_below_float_range():
+    model = DiscreteGenerativeModel(
+        np.array([[1e-220, 0], [0, 0], [1, 1]]),
+        np.eye(2)[:, :, None],
+        np.zeros(3),
+        np.full(2, 0.5),
+        np.ones(1),
+    )
+    posterior = model.posterior(np.array([1e-200, 1, 0]), model.D)
+    np.testing.assert_array_equal(posterior, [1, 0])
+
+
+def test_finite_weighted_risk_when_preference_gap_exceeds_float_range() -> None:
+    model = DiscreteGenerativeModel(
+        A=np.eye(2),
+        B=np.eye(2)[:, :, None],
+        C=np.array([1e308, -1e308]),
+        D=np.array([0.9, 0.1]),
+        E=np.ones(1),
+    )
+    # The gap is 2e308 nats. Its 0.1-weighted contribution is representable.
+    with np.errstate(over="raise", invalid="raise"):
+        total, risk, ambiguity, _ = model.expected_free_energy(model.D, 0)
+        assert total == risk == pytest.approx(2e307, rel=1e-14)
+        assert ambiguity == 0.0
+        assert efe_from_matrices(model.A, model.B, model.C, model.D, 0) == pytest.approx(risk)
+        # The same outcome with unit mass really does exceed the float range.
+        assert np.isposinf(model.expected_free_energy(np.array([0.0, 1.0]), 0)[1])

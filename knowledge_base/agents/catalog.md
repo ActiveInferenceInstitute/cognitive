@@ -32,8 +32,8 @@ All 16 pages under `knowledge_base/agents/`, with the opening line of each. Gene
 ## `GenericPOMDP/matrices/`
 
 - [[knowledge_base/agents/GenericPOMDP/matrices/A_matrix|A-Matrix (Perception/Likelihood)]] — The A-matrix defines the mapping between hidden states (sspace) and observations (ospace), representing the likelihood P(o|s).
+- [[knowledge_base/agents/GenericPOMDP/matrices/B_matrix|B Matrix]] — The B-matrix is a fundamental component in POMDPs and active inference frameworks, representing state transition probabilities under different actions.
 - [[knowledge_base/agents/GenericPOMDP/matrices/C_matrix|C-Matrix (Preferences/Goals)]] — The C-matrix defines the agent's preferences over observations, representing expected or desired observations at different time points in the future.
-- [[knowledge_base/agents/GenericPOMDP/matrices/B_matrix|Constraints]] — The B-matrix is a fundamental component in POMDPs and active inference frameworks, representing state transition probabilities under different actions.
 - [[knowledge_base/agents/GenericPOMDP/matrices/D_matrix|D-Matrix (Prior Beliefs)]] — The D-matrix encodes prior beliefs about hidden states, representing P(s₁) for the initial state and default beliefs.
 - [[knowledge_base/agents/GenericPOMDP/matrices/E_matrix|E-Matrix (Action Distribution)]] — The E-matrix represents the probability distribution over available actions at each time point, encoding the likelihood of selecting each possible action (affordance).
 

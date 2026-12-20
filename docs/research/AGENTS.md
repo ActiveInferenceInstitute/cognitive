@@ -3,7 +3,7 @@ title: Research documentation instructions
 type: agents
 status: stable
 created: 2024-01-01
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - research
   - agents
@@ -29,8 +29,9 @@ theory itself lives in `knowledge_base/`; the executable surface is listed in
 - Executable checks live in `code/tests/`, in `cognitive-benchmark`, and in the
   manuscript build (`cognitive-build-manuscript`, see
   [[docs/manuscript/06_reproducibility|the reproducibility chapter]]).
-- The package has no research-specific API and no ant colony, hierarchical, or
-  multi-agent implementation. Pages here say so rather than implying otherwise.
+- `cognitive.episodes.run_hierarchical_episode` composes two discrete
+  dispatchers. Both levels use `policy_type="discrete"`. The package has no
+  ant colony simulator, multi-agent runtime or separate research API.
 
 ## Rules
 

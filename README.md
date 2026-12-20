@@ -77,10 +77,31 @@ assert np.isclose(beliefs.sum(), 1.0)
 assert np.isclose(policies.sum(), 1.0)
 ```
 
-The editable install also provides these commands:
+### Save a run and inspect it later
+
+The two-level controller chooses a goal every five steps while the lower
+agent moves along a corridor. You can save the run on a machine without a
+display and draw the figures later.
+
+```bash
+cognitive hierarchical --steps 30 --seed 7 --decision-interval 5 --output output/hierarchy
+cognitive inspect output/hierarchy/hierarchy.json --json
+cognitive plot output/hierarchy/hierarchy.json --step 2 --output output/redrawn-hierarchy
+```
+
+The report distinguishes agreement with the goal currently in effect from
+the fraction of observations at the corridor's fixed endpoint. Use the
+combined `hierarchy.json` to study both levels. The separate `trajectory.json`
+contains just the lower episode. See the [command reference](docs/cli/reference.md)
+for the discrete and continuous examples.
+
+The editable install provides the following commands.
 
 | Command | Purpose |
 |---|---|
+| `cognitive` | Run, inspect and plot episodes or compare parameter settings |
+| `cognitive-kb-report` | Summarize and visualize the knowledge-base graph |
+| `cognitive-mutation-check` | Check that tests detect selected changes to the source |
 | `cognitive-benchmark` | Time the runtime components |
 | `cognitive-build-manuscript` | Build the executable [manuscript](#manuscript) |
 | `cognitive-validate-docs` | Run the documentation gate |
@@ -168,6 +189,8 @@ flowchart TB
         MATS["models/matrices<br/>MatrixOps, MatrixLoader"]
         UTILS["utils<br/>matrix_utils, create_node,<br/>network visualization"]
         VIZ["visualization<br/>MatrixPlotter, StateSpacePlotter"]
+        RUN["simulation and episodes"]
+        READ["recordings"]
         BENCH["benchmarks"]
     end
     subgraph things ["Things  (code/Things)"]
@@ -179,10 +202,14 @@ flowchart TB
         MS["build_manuscript"]
         MUT["mutation_check"]
     end
+    RUN --> MODELS
+    RUN --> CG
+    RUN --> JSON[("Saved episodes")]
+    JSON --> READ
+    READ --> VIZ
     MODELS --> MATS
     MODELS --> UTILS
     SP --> UTILS
-    CG --> UTILS
     VIZ --> UTILS
     GATES --> KB[("knowledge_base/")]
     MS --> MAN[("docs/manuscript/")]
@@ -340,7 +367,7 @@ excluding agent instructions and the index itself.
 |---|---|
 | [`docs/api/`](docs/api/README.md) | Exports, signatures, executed examples, version policy |
 | [`docs/guides/`](docs/guides/README.md) | Application notes and learning paths |
-| [`docs/cli/`](docs/cli/README.md) | The `cognitive` command: settings, simulate, sweep, benchmark |
+| [`docs/cli/`](docs/cli/README.md) | Settings, simulations, sweeps, inspection, plotting and benchmarks |
 | [`docs/visualization/`](docs/visualization/README.md) | Figure gallery for simulations and the knowledge base |
 | [`docs/architecture/`](docs/architecture/README.md) | How settings, simulation, plots and the command fit together |
 | [`docs/config/settings.md`](docs/config/settings.md) | Every setting, its default and its layering |

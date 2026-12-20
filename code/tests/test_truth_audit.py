@@ -370,15 +370,15 @@ def test_manuscript_output_directory_guards_against_recursive_deletion(tmp_path:
         _prepare_output(data_dir)
     assert (data_dir / "index.md").exists()
 
-    # A previous build output (has the manifest) is replaced.
+    # An unrelated manifest must never authorize removal.
     build_dir = tmp_path / "build" / "manuscript"
     build_dir.mkdir(parents=True)
     (build_dir / "build_manifest.json").write_text("{}", encoding="utf-8")
     (build_dir / "stale.png").write_bytes(b"stale")
-    assert _is_build_output(build_dir)
-    _prepare_output(build_dir)
-    assert build_dir.is_dir()
-    assert not (build_dir / "stale.png").exists()  # replaced, not the old content
+    assert not _is_build_output(build_dir)
+    with pytest.raises(ValueError, match="Refusing"):
+        _prepare_output(build_dir)
+    assert (build_dir / "stale.png").read_bytes() == b"stale"
 
     # An empty directory is recreated cleanly.
     empty_dir = tmp_path / "empty"

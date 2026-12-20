@@ -112,7 +112,7 @@
         }
       ],
       "glossary_terms": [
-        "cognitive.perception",
+        "free_energy_principle.cognitive.perception",
         "cognitive.consciousness"
       ],
       "prerequisites": [],
@@ -422,7 +422,7 @@
       "source": "knowledge_base/glossary.md"
     },
     {
-      "term_id": "cognitive.perception",
+      "term_id": "free_energy_principle.cognitive.perception",
       "term": "Perception",
       "definition": "Process of recognizing and interpreting sensory information to understand the environment.",
       "source": "knowledge_base/glossary.md"

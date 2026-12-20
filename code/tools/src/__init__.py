@@ -2,6 +2,8 @@
 Active Inference Framework for Cognitive Modeling.
 """
 
+from typing import TYPE_CHECKING
+
 from .models.active_inference import (
     ActiveInferenceDispatcher,
     ActiveInferenceFactory,
@@ -24,7 +26,24 @@ from .utils.matrix_utils import (
     kl_divergence,
     softmax,
 )
-from .visualization.matrix_plots import MatrixPlotter
+
+if TYPE_CHECKING:
+    from .visualization.matrix_plots import MatrixPlotter
+
+
+def __getattr__(name: str) -> type:
+    """Defer the graphical backend until a caller asks for the plotter."""
+    if name != "MatrixPlotter":
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    from .visualization.matrix_plots import MatrixPlotter
+
+    globals()[name] = MatrixPlotter
+    return MatrixPlotter
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))
+
 
 __version__ = "2.1.0"
 

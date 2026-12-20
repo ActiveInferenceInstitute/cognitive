@@ -11,7 +11,7 @@ semantic_relations:
     links:
       - "[[o_space|Observation Space]]"
       - "[[s_space|Hidden State Space (S)]]"
-    parent: [[[../AGENTS|Generic POMDP]]]
+    parent: ["[[../AGENTS|Generic POMDP]]"]
 ---
 
 # Generic POMDP State Spaces

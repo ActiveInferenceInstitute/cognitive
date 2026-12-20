@@ -14,7 +14,7 @@ semantic_relations:
       - "[[neuroscience|Neuroscience Applications of the Free Energy Principle]]"
       - "[[psychiatry|Psychiatric Applications of the Free Energy Principle]]"
       - "[[social_sciences|Social Science Applications of the Free Energy Principle]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP Applications

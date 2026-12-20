@@ -338,7 +338,7 @@ def test_matrix_validation(tmp_path, config_path):
         config = yaml.safe_load(f)
 
     # Test invalid A matrix
-    config_a = config.copy()
+    config_a = yaml.safe_load(config_path.read_text())
     config_a["matrices"]["A_matrix"]["initialization"] = "uniform"
     config_a["matrices"]["A_matrix"]["constraints"] = []  # Remove stochastic constraint
 
@@ -350,16 +350,16 @@ def test_matrix_validation(tmp_path, config_path):
         SimplePOMDP(invalid_config_file)
 
     # Test invalid B matrix
-    config_b = config.copy()
+    config_b = config
     config_b["matrices"]["B_matrix"]["initialization"] = "uniform"
+    del config_b["matrices"]["B_matrix"]["initialization_params"]
     config_b["matrices"]["B_matrix"]["constraints"] = []  # Remove stochastic constraint
 
     invalid_config_file = tmp_path / "invalid_b_matrix.yaml"
     with open(invalid_config_file, "w") as f:
         yaml.dump(config_b, f)
 
-    with pytest.raises(ValueError, match="A matrix must be column stochastic"):
-        # Note: The error will still be about A matrix since validation happens in order
+    with pytest.raises(ValueError, match="B matrix must be column stochastic"):
         SimplePOMDP(invalid_config_file)
 
 
@@ -641,3 +641,181 @@ def test_efe_visualization(model, output_dir):
 
     # Check that file was saved
     assert (output_dir / "efe_components_detailed.png").exists()
+
+
+def test_checkpoint_resumes_stochastic_run_including_random_matrices(config_path, tmp_path):
+    agent = SimplePOMDP(config_path)
+    agent.run(11)
+    path = tmp_path / "state.yaml"
+    unrelated = tmp_path / ".state.yaml.tmp"
+    unrelated.write_text("separate file")
+    agent.save_state(path)
+    assert unrelated.read_text() == "separate file"
+
+    resumed = SimplePOMDP(config_path)
+    resumed.run(3)
+    resumed.load_state(path)
+    assert agent.run(25) == resumed.run(25)
+    for column, values in agent.state.history.items():
+        np.testing.assert_array_equal(values, resumed.state.history[column])
+    assert agent.rng.bit_generator.state == resumed.rng.bit_generator.state
+
+
+def test_checkpoint_without_generator_keeps_live_stream(model, tmp_path):
+    model.run(2)
+    path = model.save_state(tmp_path / "state.yaml")
+    saved = yaml.safe_load(path.read_text())
+    saved.pop("rng_state")
+    path.write_text(yaml.safe_dump(saved))
+    model.run(5)
+    before = model.rng.bit_generator.state
+    model.load_state(path)
+    assert model.state.time_step == 2
+    assert model.rng.bit_generator.state == before
+
+
+@pytest.mark.parametrize("invalid", [None, {}, "PCG64", True, -1, 2**128, 4])
+def test_invalid_generator_state_preserves_episode_and_rng(model, tmp_path, invalid):
+    path = model.save_state(tmp_path / "state.yaml")
+    saved = yaml.safe_load(path.read_text())
+    if isinstance(invalid, int):
+        saved["rng_state"]["state"]["inc"] = invalid
+    else:
+        saved["rng_state"] = invalid
+    path.write_text(yaml.safe_dump(saved))
+    model.run(3)
+    state, stream = model.state, model.rng.bit_generator.state
+    with pytest.raises(ValueError, match="rng_state"):
+        model.load_state(path)
+    assert model.state is state
+    assert model.rng.bit_generator.state == stream
+
+
+@pytest.mark.parametrize(
+    ("steps", "actions"),
+    [(True, None), (1.25, None), (3, [1, 0, 2]), (2, [1, 0.5]), (2, [1, True])],
+)
+def test_invalid_run_request_consumes_no_draws(model, steps, actions):
+    stream = model.rng.bit_generator.state
+    with pytest.raises(ValueError):
+        model.run(steps, actions)
+    assert model.rng.bit_generator.state == stream
+    assert model.state.time_step == 0
+    assert not any(model.state.history.values())
+
+
+def test_configuration_is_owned_by_the_agent(config_path):
+    config = yaml.safe_load(config_path.read_text())
+    model = SimplePOMDP(config)
+    config["inference"]["temperature"] = 0
+    config["state_space"]["initial_state"] = 99
+    model.reset()
+    assert model.state.current_state == 0
+    assert model.run(4) == SimplePOMDP(config_path).run(4)
+
+
+@pytest.mark.parametrize(
+    ("section", "key", "value"),
+    [
+        ("state_space", "num_states", 3.5),
+        ("action_space", "num_actions", None),
+        ("observation_space", "num_observations", True),
+        ("matrices", "A_matrix", {}),
+        ("matrices", "A_matrix", {"shape": [True, 3]}),
+        ("matrices", "A_matrix", {"shape": [2.5, 3]}),
+        ("matrices", "A_matrix", {"shape": [2, 3], "initialization_params": None}),
+        ("matrices", "B_matrix", {"shape": [3, 3, 2], "constraints": None}),
+        ("matrices", "C_matrix", {"shape": [2], "constraints": ["row_stochastic"]}),
+        ("visualization", "output_dir", None),
+        ("visualization", "formats", [["png"]]),
+        ("visualization", "style", {"font_size": float("nan")}),
+    ],
+)
+def test_malformed_config_is_rejected_before_output(config_path, section, key, value):
+    config = yaml.safe_load(config_path.read_text())
+    config[section][key] = value
+    with pytest.raises(ValueError):
+        SimplePOMDP(config)
+    assert not (config_path.parent / "viz_output").exists()
+
+
+@pytest.mark.parametrize("shape", [(1, 1), (0, 0, 1), (1, 1, 0)])
+def test_efe_rejects_invalid_transition_tensor(shape):
+    with pytest.raises(ValueError, match="B"):
+        compute_expected_free_energy(np.eye(1), np.zeros(shape), np.zeros(1), np.ones(1), 0)
+
+
+def test_one_state_zero_strength_model_has_a_single_landscape_point(config_path):
+    config = yaml.safe_load(config_path.read_text())
+    config["state_space"] = {"num_states": 1}
+    config["matrices"]["A_matrix"]["shape"] = [2, 1]
+    config["matrices"]["B_matrix"]["shape"] = [1, 1, 2]
+    config["matrices"]["B_matrix"]["initialization_params"]["strength"] = 0
+    config["matrices"]["D_matrix"]["shape"] = [1]
+    agent = SimplePOMDP(config)
+    original = agent.state.beliefs
+    np.testing.assert_equal(agent.B, np.ones((1, 1, 2)))
+    values = agent.plotter._belief_grid_values()
+    assert agent.state.beliefs is original
+    np.testing.assert_array_equal(values["x"], [1.0])
+    np.testing.assert_array_equal(
+        values["Total Expected Free Energy"], [min(agent._expected_free_energy_components()[0])]
+    )
+
+
+def test_cold_action_sampling_preserves_equal_scores(config_path):
+    config = yaml.safe_load(config_path.read_text())
+    config["inference"]["temperature"] = 1e-320
+    agent = SimplePOMDP(config)
+    agent.B[:, :, 1] = agent.B[:, :, 0]
+    actions = {agent._select_action()[0] for _ in range(30)}
+    assert actions == {0, 1}
+
+
+def test_landscape_uses_reported_coordinates_and_preserves_live_beliefs(config_path):
+    config = yaml.safe_load(config_path.read_text())
+    config["state_space"] = {"num_states": 4}
+    config["matrices"]["A_matrix"]["shape"] = [2, 4]
+    config["matrices"]["B_matrix"]["shape"] = [4, 4, 2]
+    config["matrices"]["D_matrix"]["shape"] = [4]
+    agent = SimplePOMDP(config)
+    original = agent.state.beliefs
+    values = agent.plotter._belief_grid_values()
+    assert agent.state.beliefs is original
+    assert np.isnan(values["Total Expected Free Energy"][-1, -1])
+    # At the origin only the last two states have probability mass.
+    prior = np.array([0.0, 0.0, 0.5, 0.5])
+    expected = min(
+        compute_expected_free_energy(agent.A, agent.B, agent.C, prior, action)[0]
+        for action in range(2)
+    )
+    assert values["Total Expected Free Energy"][0, 0] == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(("name", "values"), [("D", [0, 0, 0]), ("E", [-1, 2])])
+def test_invalid_priors_are_rejected(config_path, name, values):
+    config = yaml.safe_load(config_path.read_text())
+    config["matrices"][name + "_matrix"].update(
+        initialization="log_preferences", initialization_params={"preferences": values}
+    )
+    with pytest.raises(ValueError, match=f"{name} prior"):
+        SimplePOMDP(config)
+
+
+@pytest.mark.parametrize("temperature", [None, 1.0, 1e6])
+def test_action_prior_can_exclude_an_otherwise_dominant_action(config_path, temperature):
+    config = yaml.safe_load(config_path.read_text())
+    if temperature is None:
+        del config["inference"]["temperature"]
+    else:
+        config["inference"]["temperature"] = temperature
+    agent = SimplePOMDP(config)
+    agent.A[:] = [[1, 0, 0], [0, 1, 1]]
+    agent.B.fill(0)
+    agent.B[0, :, 1] = agent.B[1, :, 0] = 1
+    agent.C[:] = [-1000, 0]
+    agent.E[:] = [0, 1]
+    for _ in range(5):
+        chosen, costs = agent._select_action()
+        np.testing.assert_allclose(costs, [0, 1000])
+        assert chosen == 1

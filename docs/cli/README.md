@@ -3,7 +3,7 @@ title: Command line
 description: Run a simulation, a parameter sweep or the benchmarks from the shell with the cognitive command.
 type: documentation
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: organizes
     links:
@@ -25,7 +25,8 @@ Python. It provides these subcommands:
 | `cognitive simulate` | Run one episode and write its trajectory and figures. |
 | `cognitive sweep` | Vary one inference parameter over several values and seeds. |
 | `cognitive benchmark` | Time the runtime components. |
-| `cognitive plot` | Redraw a saved discrete trajectory. |
+| `cognitive inspect` | Check a saved episode and recompute its summary. |
+| `cognitive plot` | Redraw a discrete, continuous or two-level run. |
 | `cognitive continuous` | Run a continuous agent in a controlled Euler world. |
 | `cognitive hierarchical` | Run upper goal selection and lower corridor control. |
 
@@ -35,6 +36,7 @@ From the repository root, after `pip install -e .`:
 
 ```bash
 cognitive simulate --steps 30 --seed 7 --output output/episode
+cognitive inspect output/episode/trajectory.json --json
 ```
 
 This prints the episode summary and writes `trajectory.json`, `trajectory.csv`

@@ -14,7 +14,7 @@ semantic_relations:
       - "[[learning|Learning as Model Parameter Optimization Under the FEP]]"
       - "[[perception|FEP and Perception]]"
       - "[[social_cognition|Social Cognition as Mutual Active Inference]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP and Cognition

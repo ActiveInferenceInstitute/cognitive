@@ -74,9 +74,8 @@ history; this file is not a log. Remove an item when it is done.
   --no-render` builds figures and hydrated source without either, and
   `--no-pdf` skips only the PDF.
 - **GNN conformance.** The canonical pin is `specs/gnn-pin.json`
-  (`gnn-importer-pin/v1`, tag `v5.1.0`, commit `75c834b`) with SHA-256 digests
-  for eight parser and validator files. `v5.1.0` ships `gnn.importers`;
-  this repository keeps its own reader and the pinned parser probe
+  (`gnn-importer-pin/v1`, tag `v6.0.0`, commit `574a43e`) with SHA-256 digests
+  for eight parser and validator files. This repository keeps its own reader and the pinned parser probe
   (`docs/config/gnn.md`, pattern D). `./run.sh gnn --provision` checks the tag and
   provisions the parser; without a runtime, `code/scripts/validate_gnn_spec.py`
   exits 2 and reports the parser as not run, which the gate treats as a

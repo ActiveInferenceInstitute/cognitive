@@ -2,7 +2,7 @@
 title: Agent architectures research
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: organizes
     links:
@@ -21,7 +21,7 @@ Which architectures the repository implements:
 |---|---|---|
 | Discrete POMDP | implemented | [[pomdp]] |
 | Continuous generalized coordinates | implemented | [[continuous]] |
-| Hierarchical | not built | [[hierarchical]] |
+| Hierarchical | two discrete controllers at different time scales | [[hierarchical]] |
 | Multi-agent | not built | [[multi_agent]] |
 
 The architecture theory notes are in `knowledge_base/agents/`; see

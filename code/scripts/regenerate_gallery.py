@@ -60,7 +60,7 @@ def gallery_markdown(parameters: dict, report: dict) -> str:
         "title: Figure gallery",
         "type: documentation",
         "status: stable",
-        "updated: 2026-10-13",
+        "updated: 2026-12-19",
         "semantic_relations:",
         "  - type: documents",
         "    links:",
@@ -133,8 +133,10 @@ def gallery_markdown(parameters: dict, report: dict) -> str:
         [
             "## Saved-data plots",
             "",
-            "`cognitive plot trajectory.json --step 0` redraws a validated "
-            "discrete data without rerunning inference. `plot_model` requires the original model.",
+            "Use `cognitive plot` on a discrete or continuous `trajectory.json` or on "
+            "`hierarchy.json`. The command redraws the recorded run without rerunning inference. "
+            "The optional `--step` selects a discrete step for the energy bars. "
+            "`plot_model` requires the original model.",
             "",
             "`cognitive-kb-report` writes the four knowledge-base figures separately.",
             "",
@@ -193,7 +195,8 @@ def regenerate_gallery(
     (output / "report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    for path in draw_figures(graph, report, output / "kb", image_format="png", dpi=150):
+    kb_figures = draw_figures(graph, report, output / "kb", image_format="png", dpi=150)
+    for path in kb_figures:
         target = {
             "in_degree_distribution": "kb_in_degree",
             "domain_sizes": "kb_domain_sizes",
@@ -236,6 +239,17 @@ def regenerate_gallery(
             for path in sorted((root / "knowledge_base").rglob("*.md"))
         }
     )
+    # A reused directory may also hold past runs and user-authored files.
+    artifacts = [
+        output / "trajectory.json",
+        output / "sweep_summary.csv",
+        output / "continuous.json",
+        output / "hierarchy.json",
+        output / "report.json",
+        output / "gallery.md",
+        *(figures / name for name in FIGURES),
+        *kb_figures,
+    ]
     receipt = {
         "schema_version": 1,
         "parameters": parameters,
@@ -255,8 +269,7 @@ def regenerate_gallery(
         "sources": source_hashes,
         "outputs": {
             str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted(output.rglob("*"))
-            if path.is_file() and path.name != "receipt.json"
+            for path in sorted(artifacts)
         },
     }
     (output / "receipt.json").write_text(
@@ -284,7 +297,10 @@ def main(argv: list[str] | None = None) -> int:
         destination = root / "docs/visualization"
         destination.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(output / "gallery.md", destination / "gallery.md")
-        shutil.copytree(output / "figures", destination / "figures", dirs_exist_ok=True)
+        # A reused output directory may contain unrelated files from an earlier run.
+        (destination / "figures").mkdir(exist_ok=True)
+        for filename in FIGURES:
+            shutil.copyfile(output / "figures" / filename, destination / "figures" / filename)
     print(
         json.dumps(
             {

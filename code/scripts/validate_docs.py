@@ -227,7 +227,7 @@ def validate(root: str | Path = ".") -> dict[str, Any]:
         if path.suffix.lower() == ".md":
             unclosed.extend(unterminated_fences(path.relative_to(root_path), content))
     errors.extend(unclosed)
-    links = verify_link_report(root_path, strict_wiki_links=False)
+    links = verify_link_report(root_path, strict_paths=True)
     if links.broken_links:
         errors.append(f"{len(links.broken_links)} explicit wiki links do not resolve")
     for unreadable in links.unreadable_files:
