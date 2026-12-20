@@ -12,6 +12,7 @@ import yaml
 from ...utils.matrix_utils import as_integer, normalize_mass, softmax
 from .base import ModelState
 from .generative_model import DiscreteGenerativeModel
+from .planning import PolicyAggregation, PolicyExplanation, _PolicyScores
 
 
 class InferenceMethod(StrEnum):
@@ -26,24 +27,6 @@ class PolicyType(StrEnum):
     """Policy representation supported by the discrete dispatcher."""
 
     DISCRETE = "discrete"
-
-
-class PolicyAggregation(StrEnum):
-    """How the energies of policies sharing a first action are combined.
-
-    ``MARGINAL`` (the default) is the Bayesian model average used in the
-    standard formulation, ``P(a) proportional to sum over policies starting
-    with a of exp(-G(policy) / temperature)``. An action reachable by many
-    adequate policies is preferred over one reachable by a single excellent
-    policy.
-
-    ``MIN`` scores each first action by its best continuation, which is an
-    optimistic planning assumption: the action is judged as if the agent will
-    follow the most favourable policy available after it.
-    """
-
-    MIN = "min"
-    MARGINAL = "marginal"
 
 
 @dataclass
@@ -153,8 +136,19 @@ class ActiveInferenceDispatcher:
             InferenceMethod.SAMPLING: self._sampling_policy_inference,
             InferenceMethod.MEAN_FIELD: self._variational_policy_inference,
         }[self.config.method]
-        policies = update_fn(state, goal_prior)
-        return self._normalize(policies, self.model.num_actions)
+        return update_fn(state, goal_prior)
+
+    def explain_policy(
+        self, state: ModelState, goal_prior: np.ndarray | None = None
+    ) -> PolicyExplanation:
+        """Explain the exact policy target without sampling or mutating the state.
+
+        Costs exclude the first-action prior. Probabilities include the
+        normalized ``goal_prior`` if supplied, otherwise the model's ``E``.
+        For the sampling method these are the probabilities used for draws.
+        """
+        prior = self._action_prior(goal_prior)
+        return self._policy_scores(state).explain(prior)
 
     def _variational_belief_update(
         self, observation: int | np.ndarray, state: ModelState
@@ -198,22 +192,8 @@ class ActiveInferenceDispatcher:
     def _variational_policy_inference(
         self, state: ModelState, goal_prior: np.ndarray | None
     ) -> np.ndarray:
-        # Both exact policies use prior(a) * exp(-G(a)/T). Keep the prior
-        # and continuation weights outside the temperature scaling so they
-        # survive ties at very low T. Excluded actions stay exactly at zero.
         prior = self._action_prior(goal_prior)
-        support = prior > 0
-        minima, log_weights = self._policy_scores(state)
-        energies = minima[support]
-        if not np.any(np.isfinite(energies)):
-            raise ValueError("No action with positive prior has a finite policy cost")
-        with np.errstate(over="ignore"):
-            scaled = (energies.min() - energies) / self.config.temperature
-        probabilities = np.zeros_like(prior)
-        probabilities[support] = self._softmax(
-            np.log(prior[support]) + log_weights[support] + scaled
-        )
-        return probabilities
+        return self._policy_scores(state).probabilities(prior)
 
     def _sampling_policy_inference(
         self, state: ModelState, goal_prior: np.ndarray | None
@@ -241,57 +221,10 @@ class ActiveInferenceDispatcher:
         distribution the mean-field method computes from ``ln(prior) - G / T``.
         """
         prior = None if goal_prior is None else self._action_prior(goal_prior)
-        minima, log_weights = self._policy_scores(state)
-        # Combine tied-continuation weights with the prior before scaling.
-        # Their logs may cancel even if either product with T would overflow.
-        with np.errstate(divide="ignore", over="ignore"):
-            if prior is not None:
-                log_weights += np.log(prior)
-            return minima - self.config.temperature * log_weights
+        return self._policy_scores(state).costs(prior)
 
-    def _policy_scores(self, state: ModelState) -> tuple[np.ndarray, np.ndarray]:
-        """Return best costs and log weights of continuations by first action."""
-        actions = self.model.num_actions
-        horizon = self.config.temporal_horizon
-        limit = self.config.policy_limit
-        # Lexicographic enumeration reaches the last first action at index
-        # (actions - 1) * actions ** (horizon - 1). Stop as soon as the cap
-        # is exceeded, before allocating policies or computing a huge power.
-        last_start = actions - 1
-        if actions > 1:
-            for _ in range(horizon - 1):
-                if last_start >= limit:
-                    break
-                last_start *= actions
-        if last_start >= limit:
-            raise ValueError(
-                f"policy_limit={limit} is too low to enumerate a policy that starts with "
-                f"action {actions - 1}. Raise policy_limit or reduce temporal_horizon."
-            )
-
-        groups: list[list[float]] = [[] for _ in range(actions)]
-        for policy in self.model.enumerate_policies(horizon, limit):
-            cost = self.model.evaluate_policy(
-                state.beliefs,
-                policy,
-                self.config.discount_factor,
-                self.config.exploration_weight,
-            )
-            groups[policy[0]].append(cost)
-        minima = np.empty(actions)
-        log_weights = np.zeros(actions)
-        for action, candidates in enumerate(groups):
-            minima[action] = min(candidates)
-            # All continuations carry zero weight. Keep the infinite cost
-            # and skip centering, which would subtract infinity from itself.
-            if np.isposinf(minima[action]):
-                continue
-            if self.config.policy_aggregation is PolicyAggregation.MARGINAL:
-                # Shift before dividing to keep at least one unit weight.
-                with np.errstate(over="ignore", under="ignore"):
-                    scaled = (minima[action] - np.asarray(candidates)) / self.config.temperature
-                    log_weights[action] = np.log(np.exp(scaled).sum())
-        return minima, log_weights
+    def _policy_scores(self, state: ModelState) -> _PolicyScores:
+        return _PolicyScores.evaluate(self.model, state.beliefs, self.config)
 
     def update_precision(self, prediction_error: float) -> float:
         """Update precision using a bounded reciprocal prediction error."""
@@ -323,7 +256,11 @@ class ActiveInferenceDispatcher:
             raise ValueError(
                 "goal_prior must contain finite, non-negative values and positive mass"
             )
-        return normalize_mass(candidate)
+        with np.errstate(under="ignore"):
+            normalized = normalize_mass(candidate)
+        if np.any((candidate > 0) & (normalized == 0)):
+            raise ValueError("goal_prior loses positive mass during normalization")
+        return normalized
 
     @staticmethod
     def _normalize(values: np.ndarray, size: int) -> np.ndarray:

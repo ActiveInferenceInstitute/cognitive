@@ -55,6 +55,7 @@ are excluded. Regenerate from the repository root with
 - [guides/application/guide_for_cognitive_modeling.md](guides/application/guide_for_cognitive_modeling.md)
 - [guides/application/parr_2022_chapter_6.md](guides/application/parr_2022_chapter_6.md)
 - [guides/best_practices.md](guides/best_practices.md)
+- [guides/experiments.md](guides/experiments.md)
 - [guides/learning_paths/README.md](guides/learning_paths/README.md)
 - [guides/learning_paths/active_inference_agi_learning_path.md](guides/learning_paths/active_inference_agi_learning_path.md)
 - [guides/learning_paths/active_inference_bio_inspired_cognitive_systems_path.md](guides/learning_paths/active_inference_bio_inspired_cognitive_systems_path.md)

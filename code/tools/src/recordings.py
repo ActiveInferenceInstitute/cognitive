@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import math
+from copy import deepcopy
 from dataclasses import fields
 from pathlib import Path
 from typing import Any, TypeAlias
 
 import numpy as np
 
-from ._records import check_rows, indices, numeric, read_record
+from ._records import check_rows, indices, numeric, read_record, record_mean
 from .episodes import ContinuousTrajectory, HierarchicalTrajectory
 from .models.active_inference.dispatcher import InferenceConfig
 from .models.active_inference.generative_model import DiscreteGenerativeModel
@@ -89,7 +90,7 @@ def _continuous(raw: dict[str, Any]) -> ContinuousTrajectory:
         numeric(raw["actions"], "actions", (steps, n)),
         numeric(raw["belief_means"], "belief_means", (steps + 1, n, orders)),
         energy,
-        cfg,
+        deepcopy(cfg),
     )
 
 
@@ -132,13 +133,19 @@ def _hierarchical(raw: dict[str, Any]) -> HierarchicalTrajectory:
     ):
         raise ValueError("Lower observation space conflicts with goal_preferences")
     return HierarchicalTrajectory(
-        lower, decisions, goals, beliefs, policies, cfg, prefs, mapping, model
+        lower, decisions, goals, beliefs, policies, deepcopy(cfg), prefs, mapping, deepcopy(model)
     )
 
 
 def load_trajectory(path: str | Path) -> Recording:
     """Load a schema 1 discrete, continuous or hierarchical recording from JSON."""
-    raw = read_record(path)
+    return parse_trajectory(read_record(path))
+
+
+def parse_trajectory(raw: dict[str, Any]) -> Recording:
+    """Validate a decoded schema 1 recording, recomputing all derived data."""
+    if not isinstance(raw, dict):
+        raise ValueError("A recording must be a mapping")
     if "kind" not in raw:
         return Trajectory.from_dict(raw)
     kind = raw["kind"]
@@ -157,9 +164,19 @@ def load_trajectory(path: str | Path) -> Recording:
         )
     try:
         json.dumps(raw, allow_nan=False)
-        return _continuous(raw) if kind == "continuous" else _hierarchical(raw)
-    except (TypeError, OverflowError) as error:
+        with np.errstate(over="raise", invalid="raise"):
+            return _continuous(raw) if kind == "continuous" else _hierarchical(raw)
+    except (TypeError, OverflowError, FloatingPointError) as error:
         raise ValueError(f"Invalid {kind} trajectory: {error}") from error
+
+
+def goal_outcomes(record: HierarchicalTrajectory) -> tuple[np.ndarray, np.ndarray]:
+    """Expand upper decisions to active goals and observed matches per lower step."""
+    lengths = np.diff(np.append(record.decision_steps, record.lower.steps))
+    active = np.repeat(record.goals, lengths)
+    scores = record.goal_preferences[active, record.lower.observations]
+    best = np.max(record.goal_preferences, axis=1)[active]
+    return active, scores == best
 
 
 def summarize_trajectory(record: Recording) -> dict[str, Any]:
@@ -172,18 +189,15 @@ def summarize_trajectory(record: Recording) -> dict[str, Any]:
             "steps": len(record.free_energy),
             "seed": record.seed,
             "duration": float(record.time[-1] - record.time[0]),
-            "mean_free_energy": float(np.mean(record.free_energy)),
+            "mean_free_energy": record_mean(record.free_energy),
             "final_state": record.states[-1].tolist(),
         }
-    lengths = np.diff(np.append(record.decision_steps, record.lower.steps))
-    active = np.repeat(record.goals, lengths)
-    scores = record.goal_preferences[active, record.lower.observations]
-    best = np.max(record.goal_preferences, axis=1)[active]
+    _, matched = goal_outcomes(record)
     return {
         "kind": "hierarchical",
         "steps": record.lower.steps,
         "seed": record.lower.seed,
         "decisions": len(record.goals),
-        "goal_match_rate": float(np.mean(scores == best)),
+        "goal_match_rate": float(np.mean(matched)),
         "lower": record.lower.summary(),
     }

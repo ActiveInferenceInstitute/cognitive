@@ -2,9 +2,11 @@
 Active Inference Framework for Cognitive Modeling.
 """
 
-from typing import TYPE_CHECKING
+from importlib import import_module
+from typing import TYPE_CHECKING, Any
 
 from .models.active_inference import (
+    ActionExplanation,
     ActiveInferenceDispatcher,
     ActiveInferenceFactory,
     ActiveInferenceModel,
@@ -17,6 +19,7 @@ from .models.active_inference import (
     InferenceMethod,
     ModelState,
     PolicyAggregation,
+    PolicyExplanation,
     PolicyType,
 )
 from .utils.matrix_utils import (
@@ -28,17 +31,29 @@ from .utils.matrix_utils import (
 )
 
 if TYPE_CHECKING:
+    from .analysis import analyze_trajectory, demo_recordings, write_report
+    from .sweeps import compare_sweep, load_sweep, save_sweep
     from .visualization.matrix_plots import MatrixPlotter
 
 
-def __getattr__(name: str) -> type:
-    """Defer the graphical backend until a caller asks for the plotter."""
-    if name != "MatrixPlotter":
+_LAZY = {
+    "MatrixPlotter": ".visualization.matrix_plots",
+    "analyze_trajectory": ".analysis",
+    "demo_recordings": ".analysis",
+    "write_report": ".analysis",
+    "compare_sweep": ".sweeps",
+    "load_sweep": ".sweeps",
+    "save_sweep": ".sweeps",
+}
+
+
+def __getattr__(name: str) -> Any:
+    """Load reporting and plotting dependencies only on demand."""
+    if name not in _LAZY:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    from .visualization.matrix_plots import MatrixPlotter
-
-    globals()[name] = MatrixPlotter
-    return MatrixPlotter
+    value = getattr(import_module(_LAZY[name], __name__), name)
+    globals()[name] = value
+    return value
 
 
 def __dir__() -> list[str]:
@@ -48,6 +63,7 @@ def __dir__() -> list[str]:
 __version__ = "2.1.0"
 
 __all__ = [
+    "ActionExplanation",
     "ActiveInferenceDispatcher",
     "ActiveInferenceFactory",
     "ActiveInferenceModel",
@@ -61,7 +77,14 @@ __all__ = [
     "MatrixPlotter",
     "ModelState",
     "PolicyAggregation",
+    "PolicyExplanation",
     "PolicyType",
+    "analyze_trajectory",
+    "compare_sweep",
+    "demo_recordings",
+    "load_sweep",
+    "save_sweep",
+    "write_report",
     "compute_entropy",
     "ensure_matrix_properties",
     "expected_free_energy",

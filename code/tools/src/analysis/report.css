@@ -1,0 +1,115 @@
+:root {
+  --ink:#162d42; --slate:#4d6676; --pale:#e7f5ef; --teal:#006f6b;
+  --paper:#f6f6f1; --line:#d9dfdc; --coral:#b94930;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p { margin:0 }
+.wrap { width:min(1240px,93%); margin:auto }
+header { background:var(--ink); color:white }
+.brand,.heading,.controls,.tools,nav,#views,#legend,.pair,.key { display:flex; align-items:center; gap:10px }
+.brand { min-height:70px }
+.brand strong { font-size:23px; letter-spacing:-.7px }
+.institute { color:#c7dadf; font-size:14px; border-left:1px solid #607485; padding-left:18px; margin-left:9px }
+.tools { margin-left:auto }
+button,summary { font:inherit; font-weight:550; cursor:pointer; color:inherit }
+button { border:1px solid var(--line); background:white; border-radius:7px; padding:7px 13px; font-size:14px }
+button:hover:not(:disabled) { background:var(--pale); color:var(--teal) }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #df8744; outline-offset:2px }
+button:disabled { opacity:.45; cursor:default }
+.tools button { border-color:#647887; background:transparent; font-size:13px }
+.heading,.pair { justify-content:space-between; flex-wrap:wrap }
+main>.heading { margin:27px 0 16px }
+h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; letter-spacing:-.03em }
+h1 { font-size:clamp(35px,4vw,54px) }
+h2 { font-size:26px }
+h3,.mono,th,.metric { font:600 11px/1.5 ui-monospace,"SFMono-Regular",Menlo,monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--slate) }
+#metadata { font-size:12px }
+nav { flex-wrap:wrap; gap:8px; padding-bottom:21px; border-bottom:1px solid #c7d0cd }
+nav button { border-radius:24px; display:flex; align-items:center; gap:9px; padding:7px 16px; max-width:100%; text-align:left }
+nav button span { font:12px ui-monospace,monospace; color:var(--teal) }
+nav button[aria-pressed=true],#play { background:var(--teal); color:white; border-color:var(--teal) }
+nav button[aria-pressed=true] span { color:#b0f0e2 }
+nav button[aria-pressed=true]:hover,#play:hover { background:#005b56; color:white }
+#stats { display:grid; grid-template-columns:repeat(4,1fr); margin:23px 0 25px }
+#stats>div { border-left:1px solid #c7d0cd; padding:0 10px 0 clamp(15px,2vw,32px) }
+#stats>div:first-child { border:0; padding-left:0 }
+#stats strong { display:block; font-size:32px; letter-spacing:-1px; font-weight:550; margin:1px 0; line-height:1.3 }
+#stats>div:first-child strong { color:var(--teal) }
+p,footer { color:var(--slate); font-size:13px }
+.layout { display:grid; grid-template-columns:minmax(0,2.12fr) minmax(310px,1fr); gap:18px; margin-bottom:18px }
+.panel { background:white; border:1px solid var(--line); border-radius:15px; padding:23px; min-width:0; box-shadow:0 2px 4px #162d4204 }
+.timeline { padding-bottom:16px }
+#views { flex-wrap:wrap; gap:3px; background:#edf1f1; padding:3px; border-radius:9px }
+#views button { background:none; color:var(--slate); border-color:transparent; font-size:13px; padding:5px 10px }
+#views button[aria-pressed=true] { color:var(--teal); background:white; border-color:#dce4e2; box-shadow:0 1px 3px #162d4210 }
+#legend { margin:12px 0 0; flex-wrap:wrap; font-size:13px; gap:6px 19px }
+.key { gap:6px; min-width:0 }
+.key i { display:inline-block; width:15px; flex-shrink:0; border-top:3px solid }
+.plot { height:264px; touch-action:pan-y; cursor:crosshair; user-select:none }
+#graph { display:block; width:100%; height:100%; font:11px ui-monospace,monospace; fill:var(--slate) }
+.controls { border-top:1px solid var(--line); padding-top:14px }
+.controls button { padding:0; height:35px; min-width:35px; font-size:22px }
+#play { min-width:80px; font-size:14px }
+#position { font-size:12px; letter-spacing:0; min-width:6ch; text-align:right }
+input { flex:1; min-width:0; accent-color:var(--teal); cursor:pointer }
+#chartNote { margin-top:11px }
+#jump { font-size:13px; color:var(--teal); border:none; padding:4px 0; margin-top:5px; text-align:left }
+#details td:first-child { min-width:7.5em }
+#details td { white-space:nowrap }
+#details td:first-child { white-space:normal }
+aside.panel { background:#f0f8f5; border-color:#c8ddd6 }
+#time { color:var(--teal); background:#d4ece4; padding:5px 8px; border-radius:6px }
+#inspector { margin-top:14px }
+.pair { padding:6px 0; gap:3px 10px; font-size:14px }
+.pair span { color:var(--slate) }
+.pair b { font-weight:600 }
+h3 { border-top:1px solid #cdddd8; padding-top:14px; margin:14px 0 8px }
+.bar { height:7px; background:#dce9e5; border-radius:5px; overflow:hidden }
+.bar i { height:100%; display:block; border-radius:5px }
+.scroll { overflow-x:auto; margin:16px 0 12px }
+table { border-spacing:0; font-size:14px; text-align:right; width:100% }
+td,th { padding:9px 10px; border-bottom:1px solid #e1e7e5 }
+td:first-child,th:first-child { text-align:left }
+th { letter-spacing:.03em; white-space:nowrap }
+tr.chosen { background:var(--pale); color:#005b56; font-weight:600 }
+#diagnostics td,#diagnostics th { padding:6px 4px; font-size:12px }
+#diagnostics th { font-size:10px }
+.panel>p { margin-top:10px }
+pre { overflow:auto; font-size:13px; max-height:420px }
+footer { padding:20px 0 34px }
+h1,h2,span,button,#inspector,td:first-child { overflow-wrap:anywhere }
+@media (max-width:930px) {
+  .layout { grid-template-columns:100% }
+  .institute { display:none }
+  .panel { padding:18px }
+  #stats strong { font-size:27px }
+}
+@media (max-width:620px) {
+  .brand { min-height:60px; gap:6px }
+  .brand strong { font-size:19px }
+  .brand svg { width:30px }
+  .tools,.controls { gap:5px }
+  button,.tools button,nav button { font-size:12px; padding:7px 9px }
+  main>.heading { margin-top:20px }
+  #stats { grid-template-columns:1fr 1fr; gap:16px 0; margin:19px 0 }
+  #stats>div:nth-child(3) { border:0; padding-left:0 }
+  #stats p { font-size:12px }
+  #views button { font-size:12px; padding:5px 8px }
+  #play { min-width:62px; font-size:12px }
+  .panel { padding:14px }
+  .plot { height:214px }
+  h2 { font-size:24px }
+  #position { font-size:11px }
+}
+@media print {
+  :root { background:white; print-color-adjust:exact }
+  .wrap { width:100% }
+  header,button:not([aria-pressed=true]),.controls,details,#chartNote { display:none }
+  .panel,#stats { break-inside:avoid }
+  .scroll { overflow:visible }
+  .layout { display:block }
+  .panel { margin:14px 0 }
+  td,th { white-space:normal; padding:5px }
+}

@@ -8,7 +8,6 @@ from .dispatcher import (
     ActiveInferenceFactory,
     InferenceConfig,
     InferenceMethod,
-    PolicyAggregation,
     PolicyType,
 )
 from .generative_model import DiscreteGenerativeModel
@@ -22,6 +21,7 @@ from .homeostatic import (
     StateSpace,
     TransitionModel,
 )
+from .planning import ActionExplanation, PolicyAggregation, PolicyExplanation
 
 __all__ = [
     "ActiveInferenceModel",
@@ -32,6 +32,8 @@ __all__ = [
     "InferenceConfig",
     "InferenceMethod",
     "PolicyAggregation",
+    "ActionExplanation",
+    "PolicyExplanation",
     "PolicyType",
     "AdaptiveControl",
     "ControlMode",

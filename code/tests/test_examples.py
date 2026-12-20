@@ -21,6 +21,13 @@ EXPECTED = {
     "05_knowledge_base_report.py": ["report.json", "report.md", "domain_sizes.png"],
     "06_export_rdf.py": ["cognitive-kb.nq", "cognitive-kb.ttl"],
     "07_continuous_episode.py": ["trajectory.json", "trajectory.csv", "episode.png"],
+    "09_calibration.py": [
+        "calibration.html",
+        "scores.json",
+        "sweep.json",
+        "matched.json",
+        "overconfident.json",
+    ],
     "08_hierarchical_episode.py": ["hierarchy.json", "trajectory.json", "episode.png"],
 }
 
@@ -31,6 +38,7 @@ EXPECTED = {
 FAST = {
     "02_compare_aggregation.py": ["--seeds", "2"],
     "03_sensor_noise_sweep.py": ["--seeds", "2"],
+    "09_calibration.py": ["--seeds", "2"],
 }
 VAULT_PAGES = {
     "a/one.md": "---\ntitle: One\ntype: concept\n---\n[[two]]\n",

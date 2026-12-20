@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
 from typing import TypeAlias
@@ -31,16 +32,24 @@ class ContinuousTrajectory:
     free_energy: np.ndarray
     config: dict[str, JSONValue]
 
+    def to_dict(self) -> dict[str, JSONValue]:
+        """Return the schema 1 recording, with arrays converted to lists."""
+        data = {}
+        for descriptor in fields(self):
+            value = getattr(self, descriptor.name)
+            data[descriptor.name] = (
+                value.tolist() if isinstance(value, np.ndarray) else deepcopy(value)
+            )
+        data.update(schema_version=1, kind="continuous")
+        return data
+
     def save_json(self, path: str | Path) -> Path:
         """Write the recorded arrays and reproduction parameters as JSON."""
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        data = {}
-        for descriptor in fields(self):
-            value = getattr(self, descriptor.name)
-            data[descriptor.name] = value.tolist() if isinstance(value, np.ndarray) else value
-        data.update(schema_version=1, kind="continuous")
-        destination.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        destination.write_text(
+            json.dumps(self.to_dict(), indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
         return destination
 
     def save_csv(self, path: str | Path) -> Path:
@@ -223,17 +232,25 @@ class HierarchicalTrajectory:
     observation_map: np.ndarray
     upper_model: dict[str, JSONValue]
 
-    def save_json(self, path: str | Path) -> Path:
-        """Write both levels, their mapping, preferences and upper model."""
-        destination = Path(path)
-        destination.parent.mkdir(parents=True, exist_ok=True)
+    def to_dict(self) -> dict[str, JSONValue]:
+        """Return the schema 1 recording, with arrays converted to lists."""
         data = {}
         for descriptor in fields(self):
             if descriptor.name != "lower":
                 value = getattr(self, descriptor.name)
-                data[descriptor.name] = value.tolist() if isinstance(value, np.ndarray) else value
+                data[descriptor.name] = (
+                    value.tolist() if isinstance(value, np.ndarray) else deepcopy(value)
+                )
         data.update(schema_version=1, kind="hierarchical", lower=self.lower.to_dict())
-        destination.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        return data
+
+    def save_json(self, path: str | Path) -> Path:
+        """Write both levels, their mapping, preferences and upper model."""
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(
+            json.dumps(self.to_dict(), indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
         return destination
 
 

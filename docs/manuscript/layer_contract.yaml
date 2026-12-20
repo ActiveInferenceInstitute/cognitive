@@ -1,6 +1,9 @@
 claim_sources:
   inference: code/tools/src/models/active_inference/generative_model.py
   dispatcher: code/tools/src/models/active_inference/dispatcher.py
+  planning: code/tools/src/models/active_inference/planning.py
+  diagnostics: code/tools/src/analysis/diagnostics.py
+  comparisons: code/tools/src/sweeps.py
   lifecycle: code/tools/src/models/active_inference/base.py
   homeostasis: code/tools/src/models/active_inference/homeostatic.py
   discrete_agent: code/Things/Simple_POMDP/simple_pomdp.py
