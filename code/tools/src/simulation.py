@@ -1,4 +1,6 @@
-"""Run discrete Active Inference episodes and parameter sweeps.
+"""Run discrete Active Inference episodes.
+
+Sweep helpers from :mod:`cognitive.sweeps` remain importable here.
 
 An *episode* closes the loop the rest of the package leaves open: a hidden
 world state evolves under the agent's actions and emits observations, and the
@@ -27,30 +29,24 @@ from __future__ import annotations
 
 import csv
 import json
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from ._records import check_rows, indices, numeric, read_record
+from ._records import check_rows, indices, numeric, read_record, record_mean
 from .models.active_inference.base import ModelState
 from .models.active_inference.dispatcher import ActiveInferenceDispatcher, InferenceConfig
 from .models.active_inference.generative_model import DiscreteGenerativeModel
+from .sweeps import SWEEPABLE as SWEEPABLE
+from .sweeps import SweepRow as SweepRow
+from .sweeps import save_table as save_table
+from .sweeps import summarize_sweep as summarize_sweep
+from .sweeps import sweep as sweep
+from .sweeps import sweep_model as sweep_model
 from .utils.matrix_utils import as_integer, kl_divergence
-
-# InferenceConfig fields a sweep may vary, with the type each value must have.
-SWEEPABLE = {
-    "temperature": float,
-    "learning_rate": float,
-    "precision_init": float,
-    "discount_factor": float,
-    "exploration_weight": float,
-    "temporal_horizon": int,
-    "policy_aggregation": str,
-    "method": str,
-}
 
 TRAJECTORY_SCHEMA_VERSION = 1
 
@@ -237,9 +233,9 @@ class Trajectory:
         return {
             "steps": self.steps,
             "seed": self.seed,
-            "mean_free_energy": float(np.mean(self.free_energy)),
-            "mean_complexity": float(np.mean(self.complexity)),
-            "mean_accuracy": float(np.mean(self.accuracy)),
+            "mean_free_energy": record_mean(self.free_energy),
+            "mean_complexity": record_mean(self.complexity),
+            "mean_accuracy": record_mean(self.accuracy),
             "belief_accuracy": self.belief_accuracy,
             "preference_rate": self.preference_rate,
             "mean_policy_entropy": float(np.mean(entropy)),
@@ -362,9 +358,15 @@ class Trajectory:
         if np.any(policies[np.arange(steps), arrays["actions"]] == 0):
             raise ValueError("A recorded action has zero probability under its policy")
         arrays["observations"] = indices(raw["observations"], "observations", steps)
-        if not np.allclose(arrays["free_energy"], arrays["complexity"] - arrays["accuracy"]):
+        with np.errstate(over="raise", invalid="raise"):
+            try:
+                observed = arrays["complexity"] - arrays["accuracy"]
+                expected = arrays["risk"] + arrays["ambiguity"]
+            except FloatingPointError as error:
+                raise ValueError("Energy decomposition exceeds the numeric range") from error
+        if not np.allclose(arrays["free_energy"], observed):
             raise ValueError("free_energy must equal complexity - accuracy")
-        if not np.allclose(arrays["efe"], arrays["risk"] + arrays["ambiguity"]):
+        if not np.allclose(arrays["efe"], expected):
             raise ValueError("efe must equal risk + ambiguity")
         for name in ("complexity", "epistemic", "risk", "ambiguity"):
             if np.any(arrays[name] < -1e-8):
@@ -572,140 +574,3 @@ def _config_record(config: InferenceConfig) -> dict[str, Any]:
         "policy_limit": config.policy_limit,
         "num_samples": config.num_samples,
     }
-
-
-@dataclass(frozen=True)
-class SweepRow:
-    """One episode of a sweep: the parameter value, the seed and the summary."""
-
-    parameter: str
-    value: float | int | str
-    seed: int
-    summary: Mapping[str, Any]
-
-    def flat(self) -> dict[str, Any]:
-        row: dict[str, Any] = {"parameter": self.parameter, "value": self.value, "seed": self.seed}
-        row.update({k: v for k, v in self.summary.items() if k not in ("seed", "action_counts")})
-        return row
-
-
-def sweep(
-    model: DiscreteGenerativeModel,
-    config: InferenceConfig,
-    parameter: str,
-    values: Sequence[float | int | str],
-    *,
-    steps: int,
-    seeds: Sequence[int] = (0,),
-    process: DiscreteGenerativeModel | None = None,
-) -> list[SweepRow]:
-    """Run one episode per ``(value, seed)`` and return their summaries.
-
-    ``parameter`` is an :class:`InferenceConfig` field from :data:`SWEEPABLE`.
-    Every value is validated by ``InferenceConfig`` before any episode runs, so
-    a bad value in the middle of the list fails immediately.
-    """
-    if parameter not in SWEEPABLE:
-        raise ValueError(f"Cannot sweep {parameter!r}; choose from {sorted(SWEEPABLE)}")
-    if not values:
-        raise ValueError("values must not be empty")
-    if not seeds:
-        raise ValueError("seeds must not be empty")
-    seeds = [_seed(seed) for seed in seeds]
-    kind = SWEEPABLE[parameter]
-    typed = [_typed(parameter, value, kind) for value in values]
-    configs = [replace(config, **{parameter: value}) for value in typed]
-    rows: list[SweepRow] = []
-    for value, varied in zip(typed, configs, strict=True):
-        for seed in seeds:
-            trajectory = run_episode(model, varied, steps, seed=seed, process=process)
-            rows.append(SweepRow(parameter, value, int(seed), trajectory.summary()))
-    return rows
-
-
-def sweep_model(
-    factory: Callable[[float], DiscreteGenerativeModel],
-    parameter: str,
-    values: Sequence[float],
-    config: InferenceConfig,
-    *,
-    steps: int,
-    seeds: Sequence[int] = (0,),
-) -> list[SweepRow]:
-    """Like :func:`sweep`, but vary the *world and agent model* instead of the config.
-
-    ``factory(value)`` builds the model for each value (for example
-    ``lambda noise: example_model(sensor_noise=noise)``); the agent has a
-    correct model of that world. ``parameter`` is only a label for the rows.
-    """
-    if not values:
-        raise ValueError("values must not be empty")
-    if not seeds:
-        raise ValueError("seeds must not be empty")
-    seeds = [_seed(seed) for seed in seeds]
-    rows: list[SweepRow] = []
-    for value in values:
-        model = factory(float(value))
-        for seed in seeds:
-            trajectory = run_episode(model, config, steps, seed=seed)
-            rows.append(SweepRow(parameter, float(value), int(seed), trajectory.summary()))
-    return rows
-
-
-def _typed(parameter: str, value: Any, kind: type) -> Any:
-    if kind is str:
-        return str(value)
-    try:
-        if kind is int:
-            return int(value) if isinstance(value, str) else as_integer(value, parameter)
-        if isinstance(value, (bool, np.bool_)):
-            raise ValueError
-        return float(value)
-    except (TypeError, ValueError, OverflowError) as error:
-        expected = "integer" if kind is int else "numeric"
-        raise ValueError(f"{parameter} needs {expected} values, got {value!r}") from error
-
-
-def summarize_sweep(rows: Sequence[SweepRow]) -> list[dict[str, Any]]:
-    """Mean and standard deviation over seeds of each numeric metric, per value."""
-    grouped: dict[Any, list[SweepRow]] = {}
-    for row in rows:
-        if row.parameter != rows[0].parameter:
-            raise ValueError("A sweep summary must contain only one parameter")
-        grouped.setdefault(row.value, []).append(row)
-    metrics = (
-        "mean_free_energy",
-        "mean_complexity",
-        "mean_accuracy",
-        "belief_accuracy",
-        "preference_rate",
-        "mean_policy_entropy",
-    )
-    table: list[dict[str, Any]] = []
-    for value, members in grouped.items():
-        entry: dict[str, Any] = {
-            "parameter": members[0].parameter,
-            "value": value,
-            "episodes": len(members),
-        }
-        for metric in metrics:
-            samples = np.array([float(member.summary[metric]) for member in members])
-            entry[metric] = float(np.mean(samples))
-            entry[f"{metric}_std"] = float(np.std(samples))
-        table.append(entry)
-    return table
-
-
-def save_table(rows: Sequence[Mapping[str, Any]], path: str | Path) -> Path:
-    """Write dictionaries with identical keys as CSV."""
-    if not rows:
-        raise ValueError("rows must not be empty")
-    if any(row.keys() != rows[0].keys() for row in rows):
-        raise ValueError("All table rows must have the same keys")
-    destination = Path(path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with destination.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    return destination

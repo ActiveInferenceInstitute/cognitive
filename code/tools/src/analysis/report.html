@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>{{ title }} · Cognitive</title>
+<style>{{ theme|safe }}</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true">
+      <g fill="none" stroke="#8ee3cc" stroke-width="1.7">
+        <path d="M21 3 38 13v16L21 39 4 29V13Z M4 13l17 10 17-10M21 23v16M21 3v10L12 18v6l9 5 9-5v-6l-9-5"/>
+        <circle cx="21" cy="23" r="3.6" fill="#8ee3cc"/>
+      </g>
+    </svg>
+    <strong>Cognitive</strong><span class="institute">Active Inference Institute</span>
+    <div class="tools"><button id="download">↓&nbsp; Run JSON</button><button id="print">Print</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to inspect the recordings embedded in this file.</noscript>
+  <div class="heading"><h1>{{ title }}</h1><span id="metadata" class="mono"></span></div>
+  <nav id="runs" aria-label="Recording"></nav>
+  <section id="stats" aria-label="Episode measures"></section>
+  <div class="layout">
+    <section class="panel timeline" aria-label="Timeline">
+      <div class="heading">
+        <h2 id="chartTitle"></h2>
+        <div id="views" role="group" aria-label="Series"></div>
+      </div>
+      <div id="legend"></div>
+      <div class="plot" id="plot">
+        <svg id="graph" role="img" aria-labelledby="chartTitle chartNote"></svg>
+      </div>
+      <div class="controls">
+        <button id="play">▶ Play</button>
+        <button id="back" aria-label="Previous step">‹</button>
+        <input type="range" id="step" min="0" value="0" aria-label="Step index">
+        <button id="next" aria-label="Next step">›</button>
+        <output for="step" id="position" class="mono"></output>
+      </div>
+      <p id="chartNote"></p>
+      <button id="jump"></button>
+    </section>
+    <aside class="panel" aria-label="Selected step">
+      <div class="heading"><h2>Step inspector</h2><b id="time" class="mono"></b></div>
+      <div id="inspector"></div>
+    </aside>
+  </div>
+  <div class="layout lower">
+    <section class="panel" id="details"></section>
+    <section class="panel" id="diagnostics"></section>
+  </div>
+  <details class="panel">
+    <summary>Recording settings</summary>
+    <pre id="settings"></pre>
+  </details>
+  <footer>Computed from the simulated world and recorded estimates. This file includes the full data for every run.</footer>
+</main>
+{% for run in runs %}
+<script type="application/json" class="record">{{ run.record|tojson }}</script>
+<script type="application/json" class="metadata">{{ {"name":run.name,"summary":run.summary,"seed":run.seed,"scores":run.scores}|tojson }}</script>
+{% endfor %}
+<script>{{ script|safe }}</script>
+</body>
+</html>

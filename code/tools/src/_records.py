@@ -1,4 +1,4 @@
-"""Shared JSON and array checks for saved episodes."""
+"""Shared JSON and array checks for saved records."""
 
 from __future__ import annotations
 
@@ -9,21 +9,21 @@ from typing import Any
 import numpy as np
 
 
-def read_record(path: str | Path) -> dict[str, Any]:
+def read_record(path: str | Path, *, kind: str = "trajectory") -> dict[str, Any]:
     """Read one JSON object without silently discarding duplicate fields."""
 
     def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         record = dict(pairs)
         if len(record) != len(pairs):
-            raise ValueError("Duplicate field in trajectory JSON")
+            raise ValueError(f"Duplicate field in {kind} JSON")
         return record
 
     try:
         raw = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique)
     except (json.JSONDecodeError, UnicodeError, RecursionError) as error:
-        raise ValueError(f"Invalid trajectory JSON: {error}") from error
+        raise ValueError(f"Invalid {kind} JSON: {error}") from error
     if not isinstance(raw, dict):
-        raise ValueError("Trajectory JSON must contain a mapping")
+        raise ValueError(f"{kind.capitalize()} JSON must contain a mapping")
     return raw
 
 
@@ -71,3 +71,13 @@ def check_rows(array: np.ndarray, name: str) -> None:
         or not np.allclose(array.sum(axis=1), 1, rtol=0, atol=1e-8)
     ):
         raise ValueError(f"{name} must contain probability rows")
+
+
+def record_mean(values: np.ndarray) -> float:
+    """Average finite recording values without overflowing a large intermediate sum."""
+    with np.errstate(over="raise", invalid="raise"):
+        try:
+            return float(np.mean(values))
+        except FloatingPointError:
+            scale = float(np.max(np.abs(values)))
+            return scale * float(np.mean(values / scale))
