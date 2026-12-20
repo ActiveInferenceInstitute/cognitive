@@ -37,6 +37,11 @@ working entry points.
 
 ## Start here
 
+**[Work through an experiment](guides/experiments.md)** to inspect a mistaken
+state estimate, explain a planner decision and measure how an inference
+setting changes outcomes across matched seeds. The guide includes an offline
+viewer, a reproducible calibration study and checks on interpretation.
+
 1. [`../README.md`](../README.md): install, a minimal discrete model, commands,
    and quality gates.
 2. [`repo_docs/getting_started.md`](repo_docs/getting_started.md): fresh-checkout

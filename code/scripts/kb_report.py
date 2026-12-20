@@ -260,77 +260,183 @@ def _in_degree_survival(report: dict[str, Any]) -> tuple[list[int], list[float]]
     return degrees, fractions
 
 
+def _domain_matrix(report: dict[str, Any]) -> Any:
+    """Arrange counts in report order, including the root's empty-string domain key."""
+    import numpy as np
+
+    names = [row["domain"] for row in report["domains"]]
+    keys = ["" if name == "(top level)" else name for name in names]
+    links = report["domain_links"]
+    return np.array([[links.get(a, {}).get(b, 0) for b in keys] for a in keys])
+
+
 def draw_figures(
     graph: nx.DiGraph, report: dict[str, Any], output: Path, *, image_format: str, dpi: int
 ) -> list[Path]:
-    """Write four figures into ``output`` and return their paths."""
-    import matplotlib.pyplot as plt
+    """Draw page connectivity, domain totals, complete flow counts and named relations."""
     import numpy as np
+    from cognitive.visualization import _style as style
+    from cognitive.visualization.trajectory_plots import save_figure
+    from matplotlib.ticker import MaxNLocator, PercentFormatter
 
     output.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
 
     def save(fig: Any, name: str) -> None:
-        path = output / f"{name}.{image_format}"
-        try:
-            fig.savefig(path, dpi=dpi)
-        finally:
-            plt.close(fig)
-        written.append(path)
+        written.append(save_figure(fig, output / f"{name}.{image_format}", dpi=dpi))
+
+    def empty(ax: Any) -> None:
+        ax.set(xticks=[], yticks=[])
+        ax.text(
+            0.5,
+            0.5,
+            "No links between pages",
+            transform=ax.transAxes,
+            ha="center",
+            va="center",
+            color=style.MUTED,
+        )
 
     degrees, survival = _in_degree_survival(report)
-    fig, ax = plt.subplots(figsize=(6, 4.2), constrained_layout=True)
-    if degrees:
-        ax.loglog(degrees, survival, "o", color="#2563eb", markersize=4)
-    ax.set(
-        title="Incoming links per page",
-        xlabel="incoming links k",
-        ylabel="share of pages with at least k",
+    fig = style.figure(
+        "Incoming links per page",
+        f"{report['pages']:,} pages     ·     Median   {report['median_in_degree']:g}"
+        f"     ·     Maximum   {report['max_in_degree']:,}",
+        9,
+        5.4,
     )
+    ax = fig.subplots()
+    style.panel(ax, "Share of all pages with at least k incoming links", grid=False)
+    if degrees:
+        ax.set(xscale="log", yscale="log", xlabel="Incoming links k   ·   logarithmic scale")
+        ax.step(degrees, survival, where="pre", color=style.TEAL, lw=1.25, marker="o", ms=4)
+        ax.set(xlim=(0.9, degrees[-1] * 1.15), ylim=(survival[-1] * 0.75, 1.15))
+        ax.yaxis.set_major_formatter(lambda share, _: f"{share * 100:g}%")
+        ax.xaxis.set_major_formatter(lambda count, _: f"{count:g}")
+        ax.grid(which="major", color=style.RULE, lw=0.8)
+    else:
+        empty(ax)
     save(fig, "in_degree_distribution")
 
     rows = report["domains"]
-    labels = [row["domain"] for row in rows]
-    fig, ax = plt.subplots(figsize=(8, 0.42 * len(rows) + 1.5), constrained_layout=True)
+    labels = [style.short(row["domain"]) for row in rows]
     positions = np.arange(len(rows))
-    ax.barh(positions, [row["pages"] for row in rows], color="#2563eb")
-    for position, row in zip(positions, rows, strict=True):
-        ax.text(
-            row["pages"],
-            position,
-            f"  {row['share_within_domain']:.0%} of links stay inside",
+    fig = style.figure(
+        "Pages and links by domain",
+        "The percentage shows how often a link from a domain stays in that domain.",
+        11,
+        max(3.4, 2.1 + len(rows) * 0.37),
+    )
+    sizes, shares = fig.subplots(1, 2, sharey=True, width_ratios=(1.4, 1))
+    for ax, title in ((sizes, "Page count"), (shares, "Within-domain links")):
+        style.panel(ax, title, grid=False)
+        ax.grid(axis="x", color=style.RULE, lw=0.8)
+    sizes.set_yticks(positions, labels, parse_math=False)
+    sizes.invert_yaxis()
+    pages = [row["pages"] for row in rows]
+    bars = sizes.barh(positions, pages, height=0.6, color=style.TEAL)
+    sizes.bar_label(bars, labels=[f"{n:,}" for n in pages], color=style.INK, fontsize=9, padding=5)
+    sizes.set_xlim(0, max(pages) * 1.16)
+    sizes.xaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
+    shares.set(xlim=(-0.03, 1.24), xticks=np.linspace(0, 1, 5))
+    shares.xaxis.set_major_formatter(PercentFormatter(1))
+    for i, row in enumerate(rows):
+        fraction = row["share_within_domain"]
+        label = "No outgoing links"
+        if row["outgoing_links"]:
+            shares.hlines(i, 0, fraction, color="#b8e1d6", lw=3)
+            shares.plot(fraction, i, "o", color=style.INK, ms=6)
+            label = f"{fraction:.0%}"
+        shares.annotate(
+            label,
+            (fraction, i),
+            (8, 0),
+            textcoords="offset points",
             va="center",
-            fontsize=8,
+            color=style.INK,
+            fontsize=9,
         )
-    ax.set_yticks(positions)
-    ax.set_yticklabels(labels)
-    ax.invert_yaxis()
-    ax.set(title="Pages per domain", xlabel="pages")
-    ax.set_xlim(0, max(row["pages"] for row in rows) * 1.45)
     save(fig, "domain_sizes")
 
-    named = [name for name in labels if name != "(top level)"] or [""]
-    ticks = [name or "(top level)" for name in named]
-    matrix = np.array(
-        [[report["domain_links"].get(a, {}).get(b, 0) for b in named] for a in named], dtype=float
+    matrix = _domain_matrix(report)
+    peak = max(1, int(matrix.max()))
+    extent = np.log1p(peak)
+    side = min(14, max(8.5, 4.5 + 0.43 * len(rows)))
+    fig = style.figure(
+        "Links between domains",
+        "Read from row to column. Darker cells indicate more links on a logarithmic scale.",
+        side + 1,
+        side,
     )
-    fig, ax = plt.subplots(figsize=(7.5, 6.5), constrained_layout=True)
-    image = ax.imshow(np.log1p(matrix), cmap="viridis")
-    ax.set_xticks(range(len(named)))
-    ax.set_xticklabels(ticks, rotation=60, ha="right", fontsize=8)
-    ax.set_yticks(range(len(named)))
-    ax.set_yticklabels(ticks, fontsize=8)
-    ax.set(title="Links between domains (from row to column)", xlabel="target", ylabel="source")
-    fig.colorbar(image, ax=ax, label="log(1 + links)")
+    ax = fig.subplots()
+    style.panel(ax, "", grid=False)
+    ax.set_ylabel("Source domain")
+    image = ax.imshow(
+        np.log1p(matrix), vmin=0, vmax=extent, cmap=style.PROBABILITY, interpolation="nearest"
+    )
+    selected = style.ticks(len(rows), 24)
+    names = [labels[i] for i in selected]
+    ax.set_xticks(
+        selected, names, rotation=45, ha="right", rotation_mode="anchor", parse_math=False
+    )
+    ax.set_yticks(selected, names, parse_math=False)
+    ax.set_xlabel("Target domain")
+    if len(rows) <= 15:
+        for (i, j), count in np.ndenumerate(matrix):
+            if count:
+                ax.text(
+                    j,
+                    i,
+                    f"{count:,}",
+                    va="center",
+                    ha="center",
+                    fontsize=8,
+                    color="white" if np.log1p(count) / extent >= 0.68 else "black",
+                )
+    ticks = [0, *[10**i for i in range(len(str(peak)))]]
+    if peak >= 2 * ticks[-1]:
+        ticks.append(peak)
+    colorbar = fig.colorbar(image, ax=ax, shrink=0.65, pad=0.035, label="Links")
+    colorbar.outline.set_visible(False)
+    colorbar.set_ticks(np.log1p(ticks), labels=[f"{tick:,}" for tick in ticks])
+    colorbar.ax.tick_params(length=0, labelsize=9, colors=style.MUTED)
     save(fig, "domain_links")
 
     relations = sorted(report["relations"].items(), key=lambda pair: (-pair[1], pair[0]))[:20]
-    fig, ax = plt.subplots(figsize=(7, 0.32 * len(relations) + 1.4), constrained_layout=True)
-    ax.barh([name for name, _ in relations], [count for _, count in relations], color="#7c3aed")
+    fig = style.figure(
+        "Links by relation",
+        "Each row counts a relation once per link. A link may carry several relations.",
+        10,
+        max(3.4, 2.1 + 0.33 * len(relations)),
+    )
+    ax = fig.subplots()
+    style.panel(ax, "Most frequent relations", grid=False)
     if relations:
-        ax.set_xscale("log")
-    ax.invert_yaxis()
-    ax.set(title="Edges by relation", xlabel="edges (log scale)")
+        counts = [count for _, count in relations]
+        positions = np.arange(len(relations))
+        ax.set(
+            xscale="log",
+            xlim=(0.85, max(2, max(counts) * 2.8)),
+            xlabel="Links   ·   logarithmic scale",
+        )
+        ax.set_yticks(positions, [style.short(name, 30) for name, _ in relations], parse_math=False)
+        ax.xaxis.set_major_formatter(lambda n, _: f"{n:,.0f}")
+        ax.grid(axis="x", color=style.RULE, lw=0.8)
+        ax.invert_yaxis()
+        ax.hlines(positions, 1, counts, color="#b8e1d6", lw=2.5)
+        ax.scatter(counts, positions, s=30, color=style.TEAL, zorder=3)
+        for i, count in enumerate(counts):
+            ax.annotate(
+                f"{count:,}",
+                (count, i),
+                (8, 0),
+                textcoords="offset points",
+                color=style.INK,
+                va="center",
+                fontsize=9,
+            )
+    else:
+        empty(ax)
     save(fig, "relations")
     return written
 

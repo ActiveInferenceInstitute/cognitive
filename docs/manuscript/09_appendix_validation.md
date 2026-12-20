@@ -22,6 +22,24 @@ This contract is checked for variational, mean-field, and sampling inference.
 The same test family checks that two seeded sampling runs are identical,
 while unseeded callers remain free to choose their own generator.
 
+## Decision and recording checks
+
+For a fixed belief and action prior, the planner exposes the minimum cost,
+the number of evaluated continuations and the probability for each first
+action. Direct enumeration on small models checks the distribution and
+the best continuation independently. The sampling method draws from this
+distribution. Explaining the decision leaves the random stream unchanged.
+A search limit can truncate the set of continuations, so the report records
+whether enumeration was complete.
+
+For recorded episodes, each observation is paired with the updated estimate
+and the corresponding simulated world state. The discrete Brier score sums
+the squared errors across categories before averaging over steps. Continuous
+tracking uses the order-zero belief mean. Tests use known arrays to detect
+a shift by one time step. Paired comparisons resample differences between
+whole episodes with the same seed. The resulting percentile intervals are
+pointwise and assume independence across seed pairs.
+
 ## Artifact gate
 
 The manuscript build is valid only if all of the following are true:

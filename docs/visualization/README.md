@@ -3,7 +3,7 @@ title: Visualization
 description: Figures for simulation episodes, expected free energy, parameter sweeps, generative models and the connectivity of the knowledge base.
 type: documentation
 status: stable
-updated: 2026-10-13
+updated: 2026-12-20
 semantic_relations:
   - type: organizes
     links:
@@ -15,11 +15,15 @@ semantic_relations:
 
 # Visualization
 
-Two sources of figures, one catalogue:
+The gallery covers three plotting modules.
 
 - `cognitive.visualization.trajectory_plots` draws what happens in a
   simulation: one episode, the expected free energy of each action, a sweep of
   a parameter, the matrices of a model, and continuous and hierarchical episodes.
+- `cognitive.visualization.comparison.plot_comparison` draws candidate changes
+  against a shared baseline, with one dot per matched seed. The
+  [paired comparison](gallery.md#plot_comparison) uses the same episodes as
+  the temperature sweep.
 - `scripts/kb_report.py` (`cognitive-kb-report`) draws how the knowledge base is
   connected: domain sizes, links between domains, incoming links per page and
   edge counts by relation.
@@ -56,6 +60,22 @@ uv run python -m scripts.regenerate_gallery --publish  # all figures and caption
 
 `output.figure_format` (`png`, `svg` or `pdf`) and `output.dpi` choose the file
 type and resolution; see the [settings reference](../config/settings.md).
+
+## Explore a recording offline
+
+Open a self-contained HTML report to inspect a run alongside the static
+figures. Try the built-in examples first, or supply the recording saved by
+`cognitive simulate`.
+
+```bash
+cognitive report --demo --output output/explorer.html
+cognitive report output/trajectory.json --output output/run.html
+```
+
+In Python, `cognitive.analysis.write_report({"name": record}, path)` takes
+a mapping of display names to recorded trajectories and a destination ending
+in `.html`. Open the file in a browser to work offline. See the
+[command reference](../cli/reference.md#cognitive-report) for multiple runs.
 
 ## See also
 

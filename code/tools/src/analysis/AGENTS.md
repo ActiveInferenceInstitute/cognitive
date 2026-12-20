@@ -18,9 +18,15 @@ semantic_relations:
 
 # Analysis package instructions
 
-`code/tools/src/analysis/__init__.py` is currently an empty package (a module
-docstring only). Documentation for it must not describe classes, metrics, or
-subdirectories that do not exist.
+Diagnostics consume validated `cognitive.recordings` objects. Keep the step
+convention explicit. A decision at index `t` produces an observation at `t`
+and an updated state estimate at `t+1`. Preserve this alignment when adding
+metrics, and check against a hand-calculated example.
+
+The report uses only resources shipped in the wheel. Keep labels and names
+as text, preserve strict JSON and the original integer seed on download,
+and avoid remote scripts, fonts and data requests. Run the report tests
+including the browser test on a host with Chrome or Chromium.
 
 To add analysis behaviour, follow the rules in
 [[code/tools/AGENTS|Cognitive tools instructions]]: a real implementation, a
