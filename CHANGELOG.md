@@ -18,6 +18,8 @@ a computed result are marked **behaviour change** and say what moved and why.
   Sampled policies use empirical frequencies. The dispatcher keeps prior
   weights and tied continuations at very low temperatures.
 - **Behaviour change.** The model evaluates preference risk in log space.
+  Weighting before subtraction preserves finite risks even when the raw
+  preference gap exceeds the floating-point range.
   KL divergence retains rare events and returns positive infinity for
   incompatible support. Homeostatic target smoothing remains local to the
   control penalty. Belief updates preserve tiny positive evidence.
@@ -50,7 +52,8 @@ a computed result are marked **behaviour change** and say what moved and why.
   indices and preserves previous outputs on failed builds. The PDF evidence
   table now describes what each test measures and fits the page.
 - The gallery publisher copies only the ten documented images and the
-  generated page. Gate evidence now tracks the documentation validators,
+  generated page. Gallery receipts exclude unrelated files in reused output
+  directories. Gate evidence now tracks the documentation validators,
   parser pin and model declaration.
 - **Behaviour change.** The knowledge report computes the usual even-sample
   median and includes pages with zero incoming links in the denominator of

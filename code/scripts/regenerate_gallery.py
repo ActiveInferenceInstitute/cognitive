@@ -195,7 +195,8 @@ def regenerate_gallery(
     (output / "report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    for path in draw_figures(graph, report, output / "kb", image_format="png", dpi=150):
+    kb_figures = draw_figures(graph, report, output / "kb", image_format="png", dpi=150)
+    for path in kb_figures:
         target = {
             "in_degree_distribution": "kb_in_degree",
             "domain_sizes": "kb_domain_sizes",
@@ -238,6 +239,17 @@ def regenerate_gallery(
             for path in sorted((root / "knowledge_base").rglob("*.md"))
         }
     )
+    # A reused directory may also hold past runs and user-authored files.
+    artifacts = [
+        output / "trajectory.json",
+        output / "sweep_summary.csv",
+        output / "continuous.json",
+        output / "hierarchy.json",
+        output / "report.json",
+        output / "gallery.md",
+        *(figures / name for name in FIGURES),
+        *kb_figures,
+    ]
     receipt = {
         "schema_version": 1,
         "parameters": parameters,
@@ -257,8 +269,7 @@ def regenerate_gallery(
         "sources": source_hashes,
         "outputs": {
             str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted(output.rglob("*"))
-            if path.is_file() and path.name != "receipt.json"
+            for path in sorted(artifacts)
         },
     }
     (output / "receipt.json").write_text(

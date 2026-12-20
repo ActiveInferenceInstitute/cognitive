@@ -366,3 +366,21 @@ def test_soft_observation_retains_the_only_overlap_below_float_range():
     )
     posterior = model.posterior(np.array([1e-200, 1, 0]), model.D)
     np.testing.assert_array_equal(posterior, [1, 0])
+
+
+def test_finite_weighted_risk_when_preference_gap_exceeds_float_range() -> None:
+    model = DiscreteGenerativeModel(
+        A=np.eye(2),
+        B=np.eye(2)[:, :, None],
+        C=np.array([1e308, -1e308]),
+        D=np.array([0.9, 0.1]),
+        E=np.ones(1),
+    )
+    # The gap is 2e308 nats. Its 0.1-weighted contribution is representable.
+    with np.errstate(over="raise", invalid="raise"):
+        total, risk, ambiguity, _ = model.expected_free_energy(model.D, 0)
+        assert total == risk == pytest.approx(2e307, rel=1e-14)
+        assert ambiguity == 0.0
+        assert efe_from_matrices(model.A, model.B, model.C, model.D, 0) == pytest.approx(risk)
+        # The same outcome with unit mass really does exceed the float range.
+        assert np.isposinf(model.expected_free_energy(np.array([0.0, 1.0]), 0)[1])

@@ -98,7 +98,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.317,
+      "seconds": 0.356,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.745,
+      "seconds": 0.579,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 18.959,
+      "seconds": 70.844,
       "exit_code": 0,
       "commands": [
         [
@@ -156,7 +156,7 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 161
+      "passed": 162
     }
   },
   "notes": [
