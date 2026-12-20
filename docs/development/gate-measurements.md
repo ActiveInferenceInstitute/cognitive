@@ -14,13 +14,13 @@ Each duration is a local wall-clock measurement for the commands in the adjacent
 Dependency acquisition and supervisor admission are excluded. Cache state can vary.
 Single samples do not establish a general speedup.
 
-The baseline and revision c10695f143526272dd8aa85d98d9f3e0885ab063 used separate worktrees, the same provisioned Python environment and the same core test selection. Concurrent workloads varied substantially. These timings cover the selected arms only.
+The baseline and revision 0147189e23333477220d266b53b33d676f6ae1b2 used separate worktrees, the same provisioned Python environment and the same core test selection. Concurrent workloads varied substantially. These timings cover the selected arms only.
 
 | Arm | Before (s) | Before exit | After (s) | After exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.536 | 0 | 1.253 | 0 |
-| types | 0.919 | 0 | 3.447 | 0 |
-| test | 13.201 | 0 | 44.714 | 0 |
+| lint | 0.536 | 0 | 1.238 | 0 |
+| types | 0.919 | 0 | 3.372 | 0 |
+| test | 13.201 | 0 | 36.077 | 0 |
 
 ## Test observations
 
