@@ -31,7 +31,7 @@
     "code/tools/src/models/active_inference/config_examples/discrete_variational.yaml": "abf4cc137006d1ccb66c50ff69aa9d4b2f6f0eb35d5913c762f7984dfa7d7c18",
     "code/tests/gnn_parser_probe.py": "21c0b8f3b85d627d70de6536f0d142045f8656cad4ae84c3c27157a931347e80",
     "code/scripts/export_rdf.py": "4abded14a9a39c7fe055c5f496623c482bc38e0f6932629ccd6c148f5e4168d7",
-    "code/scripts/mutation_check.py": "2ff32dd26357a0246e9f2843c483f897e47dc83045dd6d3af4591004391a66e3"
+    "code/scripts/mutation_check.py": "fadac7418d23a743a76f86d3e1c107c6d6a04adfe3e243546a490015745b4ee6"
   },
   "before": {
     "lint": {
@@ -98,7 +98,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.174,
+      "seconds": 0.135,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.319,
+      "seconds": 0.372,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 3.927,
+      "seconds": 2.963,
       "exit_code": 0,
       "commands": [
         [
@@ -156,10 +156,10 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 164
+      "passed": 167
     }
   },
   "notes": [
-    "Each phase used its own locked environment on the same host. The after phase includes two additional core cases for infinite policy costs. Cache state and other workloads may differ."
+    "Each phase used its own locked environment on the same host. The after phase includes five additional core cases for infinite policy costs and discount underflow. Cache state and other workloads may differ."
   ]
 }

@@ -226,11 +226,8 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="policy_evaluation_drops_the_discount",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original=(
-            "            total += float(discount_factor**step) * "
-            "(value - epistemic_weight * epistemic)\n"
-        ),
-        mutated="            total += (value - epistemic_weight * epistemic)\n",
+        original="            total += _discounted_cost(cost, float(discount_factor), step)\n",
+        mutated="            total += cost\n",
         rationale="A horizon longer than one step must discount later steps.",
         tests=("code/tests/test_math_oracles.py",),
     ),

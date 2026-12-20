@@ -14,20 +14,20 @@ Each duration is a local wall-clock measurement for the commands in the adjacent
 Dependency acquisition and supervisor admission are excluded. Cache state can vary.
 Single samples do not establish a general speedup.
 
-Each phase used its own locked environment on the same host. The after phase includes two additional core cases for infinite policy costs. Cache state and other workloads may differ.
+Each phase used its own locked environment on the same host. The after phase includes five additional core cases for infinite policy costs and discount underflow. Cache state and other workloads may differ.
 
 | Arm | Before (s) | Before exit | After (s) | After exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.186 | 0 | 0.174 | 0 |
-| types | 0.222 | 0 | 0.319 | 0 |
-| test | 3.845 | 0 | 3.927 | 0 |
+| lint | 0.186 | 0 | 0.135 | 0 |
+| types | 0.222 | 0 | 0.372 | 0 |
+| test | 3.845 | 0 | 2.963 | 0 |
 
 ## Test observations
 
 | Phase | Arm | Passed | Branch coverage (%) |
 | --- | --- | ---: | ---: |
 | before | test | 162 | not measured |
-| after | test | 164 | not measured |
+| after | test | 167 | not measured |
 
 The adjacent JSON retains exact command selections, exit codes and gate-source SHA-256 bindings.
 Commands and refresh instructions: [development guide](README.md).
