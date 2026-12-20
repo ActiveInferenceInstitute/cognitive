@@ -86,6 +86,36 @@ assert total == risk == 1000.0
 assert ambiguity == gain == 0.0
 ```
 
+An infinite cost gives a policy zero weight. The dispatcher raises
+`ValueError` if no action with positive prior has a finite-cost continuation.
+Here the second action predicts an observation whose preference gap exceeds
+the floating-point range. The first action still has a valid cost.
+
+```python
+import numpy as np
+
+from cognitive import (
+    ActiveInferenceDispatcher,
+    DiscreteGenerativeModel,
+    InferenceConfig,
+    ModelState,
+)
+
+model = DiscreteGenerativeModel(
+    A=np.eye(2),
+    B=np.stack([[[1, 1], [0, 0]], [[0, 0], [1, 1]]], axis=2),
+    C=np.array([1e308, -1e308]),
+    D=np.ones(2),
+    E=np.ones(2),
+)
+dispatcher = ActiveInferenceDispatcher(
+    InferenceConfig("variational", "discrete", 1, 1.0, 1.0), model
+)
+state = ModelState(model.D.copy(), model.E.copy(), 1.0, 0.0, 0.0)
+np.testing.assert_array_equal(dispatcher.calculate_expected_free_energy(state), [0, np.inf])
+np.testing.assert_array_equal(dispatcher.dispatch_policy_inference(state), [1, 0])
+```
+
 `ActiveInferenceModel.save_state` validates the state before writing to a
 unique temporary file beside the destination. Loading checks the state and
 action counts against the attached generative model before replacing the live

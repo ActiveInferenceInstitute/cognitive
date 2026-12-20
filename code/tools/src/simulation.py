@@ -456,6 +456,10 @@ def run_episode(
     ``process`` is the real world and must have the same dimensions as
     ``model``. ``initial_state`` fixes the world's starting state; by default
     it is drawn from ``process.D``.
+
+    Accuracy uses the log of each positive observation likelihood. For
+    zero likelihoods the recorded diagnostic uses ``log(1e-12)`` to stay
+    finite even with a mismatched world or a partial belief update.
     """
     steps = as_integer(steps, "steps")
     if steps < 1:
@@ -520,8 +524,9 @@ def run_episode(
         )
         beliefs[step + 1] = updated
         complexity[step] = kl_divergence(updated, predicted)
+        likelihood = model.A[observations[step]]
         accuracy[step] = float(
-            np.sum(updated * np.log(np.maximum(model.A[observations[step]], 1e-12)))
+            np.sum(updated * np.log(np.where(likelihood > 0, likelihood, 1e-12)))
         )
         free_energy[step] = complexity[step] - accuracy[step]
 
