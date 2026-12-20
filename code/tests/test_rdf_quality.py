@@ -578,13 +578,27 @@ def test_large_deterministic_mapping_graph_uses_one_index_and_all_reviews():
     assert len(failed["errors"]) == 2
 
 
-def test_real_vault_quality_and_submission_share_semantic_findings():
+@pytest.fixture(scope="module")
+def validated_corpus_triples() -> frozenset[rdf.Triple]:
+    """Build and verify the unmodified vault once for the full-corpus mutation cases."""
     graph, _ = rdf.build_graph(Path(__file__).resolve().parents[2])
     report = rdf.submission_diagnostics(graph)
     assert report["errors"] == []
     assert report["quality"]["coverage"]["pages"] > 1000
+    return frozenset(graph.triples)
+
+
+@pytest.fixture
+def isolated_corpus(validated_corpus_triples: frozenset[rdf.Triple]) -> rdf.Graph:
+    """Each case owns its set. Only immutable tuples of strings are shared."""
+    return rdf.Graph(triples=set(validated_corpus_triples))
+
+
+def test_real_vault_quality_and_submission_share_semantic_findings(isolated_corpus):
+    graph = isolated_corpus
     graph.add(A, rdf.iri(SKOS + "prefLabel"), rdf.literal("First", lang="en"))
     graph.add(A, rdf.iri(SKOS + "prefLabel"), rdf.literal("Second", lang="en"))
+    assert "preferred_label_cardinality" in error_codes(graph)
     assert any("preferred_label_cardinality" in error for error in rdf.submission_errors(graph))
 
 
@@ -636,10 +650,11 @@ def test_real_small_vault_citation_directory_roles_survive_topic_forgery(tmp_pat
         ("biology/citations", True),
     ],
 )
-def test_actual_corpus_citation_roles_share_semantic_and_submission_verdicts(suffix, eligible):
+def test_actual_corpus_citation_roles_share_semantic_and_submission_verdicts(
+    isolated_corpus, suffix, eligible
+):
     """Existing real mappings ensure rejection is a role failure, not missing mappings."""
-    graph, _ = rdf.build_graph(Path(__file__).resolve().parents[2])
-    assert rdf.submission_diagnostics(graph)["errors"] == []
+    graph = isolated_corpus
     page, topic = rdf.iri(rdf.PAGE + suffix), rdf.iri(rdf.CONCEPT + suffix)
     graph.add(page, rdf.iri(RDF + "type"), rdf.iri(SCHEMA + "CreativeWork"))
     graph.add(page, rdf.iri(rdf.VOCAB + "pageType"), rdf.literal("concept"))
