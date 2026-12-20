@@ -41,8 +41,13 @@ external IRIs, predicates and source pages. [Mapping evidence](queries/mapping_e
 retrieves sources, rationales and review dates; [keyword concepts](queries/keyword_concepts.rq)
 retrieves concept-valued tags. [Citation identifiers](queries/citation_identifiers.rq)
 lists DOI join keys and source pages. These queries use the actual named graph.
-The regression suite parses the exported N-Quads with RDFLib and executes these
-queries against the repository graph, requiring nonempty results.
+The regression suite compares the RDF terms parsed by RDFLib from Turtle
+with those read by PyOxigraph from both serializations. It checks that
+every N-Quad belongs to the declared graph and the default graph stays empty.
+PyOxigraph runs all six local queries against the full export. A separate
+join test inserts a synthetic mapping and label, checks their bindings,
+then removes the mapping and requires an empty result. Deprecation warnings
+fail the export tests. The captured replay retains its pinned RDFLib version.
 
 ```bash
 uv run --extra dev python -m pytest code/tests/test_export_rdf.py -q
