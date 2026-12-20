@@ -102,8 +102,10 @@ def test_binary_objectives_separate_observations_predictions_and_preferences() -
         assert policy_scores[best_action] < policy_scores[1 - best_action]
 
 
-def test_episode_vfe_floors_the_observed_likelihood() -> None:
-    rare_likelihood = 1e-15
+@pytest.mark.parametrize(("rare_likelihood", "decades"), [(1e-15, 15), (0.0, 12)])
+def test_episode_vfe_uses_fallback_only_for_zero_likelihood(
+    rare_likelihood: float, decades: int
+) -> None:
     model = DiscreteGenerativeModel(
         A=np.array([[1.0 - rare_likelihood], [rare_likelihood]]),
         B=np.ones((1, 1, 1)),
@@ -115,16 +117,19 @@ def test_episode_vfe_floors_the_observed_likelihood() -> None:
     config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
     episode = run_episode(model, config, steps=1, seed=0, process=world)
 
-    # With only one state the complexity vanishes; the exact VFE is 15 ln(10).
-    recorded_surprise = 12 * log(10.0)
+    # A positive likelihood gives the true surprise. For an impossible event
+    # the finite trajectory diagnostic uses log(1e-12) and retains the prior.
+    recorded_surprise = decades * log(10.0)
+    assert episode.beliefs[1] == pytest.approx([1.0])
     assert episode.observations[0] == 1
     assert episode.complexity[0] == 0.0
     assert episode.accuracy[0] == pytest.approx(-recorded_surprise, abs=1e-12)
     assert episode.free_energy[0] == pytest.approx(recorded_surprise, abs=1e-12)
 
 
-def test_episode_vfe_adds_epsilon_inside_the_kl_log_ratio() -> None:
-    rare_prior = 1e-15
+@pytest.mark.parametrize("decades", [15, 200])
+def test_episode_vfe_preserves_rare_prior_mass_in_kl(decades: int) -> None:
+    rare_prior = 10.0**-decades
     identity = np.eye(2)
     model = DiscreteGenerativeModel(
         A=identity,
@@ -138,28 +143,33 @@ def test_episode_vfe_adds_epsilon_inside_the_kl_log_ratio() -> None:
     episode = run_episode(model, config, steps=1, seed=0, process=world)
 
     # Observing state 1 collapses the posterior onto it, with zero inaccuracy.
-    # Only state 1 contributes to the KL; resolve the offset in the numerator too.
-    complexity = log((1.0 + 1e-12) / (rare_prior + 1e-12))
+    # The sole nonzero KL term is log(1 / prior[1]), also the surprise.
+    complexity = decades * log(10.0)
     assert episode.beliefs[1] == pytest.approx([0.0, 1.0])
     assert episode.accuracy[0] == 0.0
     assert episode.complexity[0] == pytest.approx(complexity, abs=1e-13)
     assert episode.free_energy[0] == pytest.approx(complexity, abs=1e-13)
 
 
-def test_efe_extreme_log_preference_uses_floored_risk() -> None:
+@pytest.mark.parametrize("mass", [1.0, 0.25])
+def test_efe_weights_extreme_log_preferences_on_predicted_support(mass: float) -> None:
     identity = np.eye(2)
-    beliefs = np.array([0.0, 1.0])
+    beliefs = np.array([1.0 - mass, mass])
     model = DiscreteGenerativeModel(
         identity, identity[:, :, None], np.array([0.0, -1000.0]), beliefs, np.ones(1)
     )
 
-    # A certain outcome has zero ambiguity and information gain. Its exact
-    # log-preference cost is about 1000, but the softmax probability underflows.
-    floored_risk = log(1.0 + 1e12)
-    assert model.expected_free_energy(beliefs, 0) == pytest.approx(
-        (floored_risk, floored_risk, 0.0, 0.0)
-    )
-    assert efe_from_matrices(model.A, model.B, model.C, beliefs, 0) == pytest.approx(floored_risk)
+    # Identity observations reveal the state. Expected surprise is 1000 * mass
+    # up to log(1 + exp(-1000)), far below floating-point resolution here.
+    gain = -sum(p * log(p) for p in beliefs if p > 0)
+    risk = 1000.0 * mass - gain
+    with np.errstate(all="raise"):
+        assert model.expected_free_energy(beliefs, 0) == pytest.approx(
+            (risk, risk, 0.0, gain), abs=1e-12
+        )
+        assert efe_from_matrices(model.A, model.B, model.C, beliefs, 0) == pytest.approx(
+            risk, abs=1e-12
+        )
 
 
 @pytest.mark.parametrize("shape", SHAPES)

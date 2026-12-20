@@ -62,7 +62,15 @@ export and live OKN responses; cognitive-kb is not yet hosted in the federation.
 
 Capture/replay and submission methods live in
 [daf-okn](https://github.com/docxology/daf-okn), not in this graph repository.
-With the methods installed, replay the captured response files offline:
+The December 20 capture predates the corrected Cognitive science links in
+the mathematics and systems indexes. Those links add document-level
+`dcterms:hasPart` statements to the graph. Even with the same join query,
+the corrected N-Quads have a different digest. The workflow's replay step
+will reject them until a fresh capture and explanation are available.
+Keep the earlier capture intact.
+
+To replay offline, supply the original export whose SHA-256 matches
+`local_sha256` in the capture manifest.
 
 ```bash
 daf-okn join --source output/okn/cognitive-kb.nq \
@@ -88,7 +96,7 @@ The [October 23 entity-model capture](evidence/2026-10-23-entity-model/join-resu
 likewise remains unchanged: its local graph hash predates subsequent corpus additions.
 The [November 16 capture](evidence/2026-11-16-current-corpus/join-results.md)
 remains unchanged and binds the corpus as it stood then. The December 20
-capture binds the current local export, stored join query, result bytes and
+capture binds its original local export, stored join query, result bytes and
 structured provenance. Its endpoint requests and remote responses match the
 November 16 capture byte for byte. Replay checks the complete stage and file inventory.
 

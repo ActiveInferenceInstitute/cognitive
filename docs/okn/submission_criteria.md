@@ -64,8 +64,9 @@ domain collections and conceptual relations have concept endpoints. Reviewed
 mapping evidence must describe the migrated concept subject. Inspect the generated
 document-scoped assertion table for ambiguous source labels and mixed-role links.
 The [December 20 capture](evidence/2026-12-20-current-corpus/join-results.md)
-binds the current local export of the document and topic concept model. Regenerate and replay
-evidence after a change to the export or its join query.
+binds the export before the navigation correction. A fresh capture, replay and
+explanation are still required for the corrected graph. See the
+[replay instructions](interoperability.md).
 
 The repository's automated check is a necessary technical check, not a full
 submission certification. Generated exports, registry acceptance, upload,

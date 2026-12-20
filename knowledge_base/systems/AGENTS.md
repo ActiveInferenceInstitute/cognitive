@@ -19,7 +19,7 @@ semantic_relations:
       - "[[control_systems|Control systems]]"
       - "[[adaptive_systems|Adaptive systems]]"
       - "[[Social-Ecological Systems|Social-ecological systems]]"
-      - "[[../../cognitive/README|Cognitive science]]"
+      - "[[../cognitive/README|Cognitive science]]"
 ---
 
 # System-Level Agent Documentation

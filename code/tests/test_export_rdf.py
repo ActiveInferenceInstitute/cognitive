@@ -479,12 +479,23 @@ def test_committed_docs_match_the_knowledge_base():
 
 @pytest.fixture(scope="module")
 def corpus_graph() -> tuple[rdf.Graph, rdf.Report]:
-    """Read the full vault once for the four read-only corpus assertions.
+    """Read the full vault once for the read-only corpus assertions.
 
     Query tests mutate a separate parsed dataset. Freshness and deterministic
     rebuild tests continue to build independent graphs.
     """
     return rdf.build_graph(REPO_ROOT)
+
+
+@pytest.mark.parametrize("domain", ["mathematics", "systems"])
+def test_real_navigation_includes_cognitive_science(corpus_graph, domain):
+    graph, _ = corpus_graph
+    assert _has(
+        graph,
+        rdf.page_iri(f"{domain}/AGENTS"),
+        DCT + "hasPart",
+        rdf.iri(rdf.page_iri("cognitive/README")),
+    )
 
 
 def test_real_graph_has_no_dangling_page_objects(corpus_graph):

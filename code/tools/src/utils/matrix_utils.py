@@ -221,10 +221,9 @@ def expected_free_energy(
     predicted observation ``H[q(o)]`` is a different quantity and is not the
     ambiguity term: it equals ``ambiguity + I(s; o)``.
 
-    The runtime adds ``1e-12`` to both probabilities inside the risk log
-    ratio and floors positive probabilities at ``1e-12`` inside entropy
-    logarithms, so very small probabilities can change the score relative
-    to the exact formula.
+    Risk uses the log-softmax of ``C`` on the support of the prediction.
+    Entropy ignores zero mass and takes the log of each positive probability
+    without adding an offset.
 
     This returns the same value as
     ``DiscreteGenerativeModel.expected_free_energy(...)[0]`` for the same

@@ -33,7 +33,13 @@ Four families recur in active inference work.
 Floating-point limits dominate the implementation details. In IEEE double precision $\exp(709)\approx8.2\times10^{307}$ is near the largest representable value (about $1.8\times10^{308}$), so slightly larger arguments overflow, while $\exp(-745)\approx5\times10^{-324}$ is the smallest denormal and $\exp(-746)$ underflows to zero. Subtracting the maximum before exponentiating keeps a softmax finite, and log-sum-exp gives $\ln(e^{1000}+e^{1001})=1001.313$ where the direct computation overflows.
 
 ## Role in Active Inference
-The package makes these choices explicit, and they are worth knowing when reading results. `MatrixOps.softmax` and `utils.matrix_utils.softmax` subtract the maximum and clip the shifted argument to $[-745,\,709]$. A module-level constant `EPS = 1e-12` guards divisions and logarithms. The two entropy implementations differ slightly: `MatrixOps.compute_entropy` masks zero probabilities exactly, while `matrix_utils.compute_entropy` uses $\ln(p+\text{EPS})$. The `kl_divergence` functions add `EPS` to both arguments, which is harmless for strictly positive distributions but turns an infinite divergence into a finite, large number: $D_{\mathrm{KL}}((0.5,0.5)\,\|\,(1,0))$ evaluates to about 13.1 instead of $\infty$. Callers who need a hard support check should test for it separately.
+`MatrixOps.softmax` uses the same maximum shift as `utils.matrix_utils.softmax`.
+Both entropy helpers omit zero-mass terms. For KL divergence the support of
+the first distribution matters. The package returns
+$D_{\mathrm{KL}}((0.5,0.5)\,\|\,(1,0))=\infty$ because the second event
+has positive mass only in the first distribution. The expected free energy
+calculation uses log preferences directly so that underflow during softmax
+cannot turn a finite log cost into an impossible event.
 
 Runtime is tracked by `cognitive-benchmark`, which times softmax on a 64 by 64 matrix, a dispatcher belief update, a Simple POMDP step and a continuous-inference step, and prints JSON.
 

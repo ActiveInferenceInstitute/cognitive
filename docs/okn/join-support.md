@@ -17,16 +17,16 @@ The current offline example includes the complete
 [support report](explanations/2026-12-20-current-corpus/join-support.md),
 [machine-readable evidence](explanations/2026-12-20-current-corpus/join-support.json)
 and [support manifest](explanations/2026-12-20-current-corpus/support-manifest.json).
-Continuous integration recomputes and checks these bytes using the pinned methods
-revision and RDFLib version in the workflow below.
+The workflow checks these bytes against the graph digest recorded at capture
+time. The [navigation correction](interoperability.md) changed that digest.
+The December 20 support report applies only to the earlier export.
 
 Use the compatible daf-okn revision pinned in
-[`quality.yml`](../../.github/workflows/quality.yml). Generate the canonical
-Resource Description Framework (RDF) data
-first, then explain the existing capture offline:
+[`uv.lock`](../../uv.lock). To explain this capture offline, use the original
+Resource Description Framework (RDF) export at `output/okn/cognitive-kb.nq`.
+Check its SHA-256 against `local_sha256` in the capture manifest first.
 
 ```bash
-uv run --extra dev python -m scripts.export_rdf
 daf-okn explain-join --source output/okn/cognitive-kb.nq \
   --query docs/okn/queries/cross_graph_obo.rq \
   --capture docs/okn/evidence/2026-12-20-current-corpus \

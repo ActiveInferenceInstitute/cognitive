@@ -72,18 +72,19 @@ treated as latent variables.
 
 - [`DiscreteGenerativeModel.expected_free_energy(beliefs, action)`](../../code/tools/src/models/active_inference/generative_model.py)
   first applies the action's transition, then returns `(G, risk, ambiguity, information_gain)`.
-  It normalizes the log-preference scores `C` using `softmax(C)`. Unlike the exact
-  formula above, the runtime evaluates risk as
-  $\sum_o q_\pi(o)\ln[(q_\pi(o)+\varepsilon)/(p^*(o)+\varepsilon)]$ with
-  $\varepsilon=10^{-12}$. Its entropy terms also floor positive probabilities at
-  $\varepsilon$ inside the logarithm. The top-level `cognitive.expected_free_energy`
-  helper uses the same numerical conventions and returns only `G`.
-- For identity likelihood and transition matrices, belief `(0, 1)`, and log
-  preferences `(0, -1000)`, ambiguity is zero. The exact risk and EFE are
-  $1000+\ln(1+e^{-1000})$, about 1000 nats. In the runtime, the second softmax
-  probability underflows to zero and both scores are
-  $\ln[(1+\varepsilon)/\varepsilon]\approx27.63$ nats. Use the runtime expression,
-  not the exact KL, to reproduce scores for such extreme preferences.
+  Let $L=\ln\sum_j \exp C_j$. The implementation uses a shifted log-sum-exp
+  and evaluates risk on the support of the predicted outcomes as
+  $\sum_{o:q_\pi(o)>0} q_\pi(o)[\ln q_\pi(o)-(C_o-L)]$.
+  Entropy sums omit zero terms and use every positive probability without
+  clipping. The top-level `cognitive.expected_free_energy` helper returns
+  the same total `G`.
+- For identity likelihood and transition matrices, belief $(0,1)$ and log
+  preferences $(0,-1000)$, ambiguity and information gain are zero. The
+  second softmax probability underflows to zero in double precision, but its
+  log cost remains available. Risk and EFE both round to $1000$ nats because
+  the exact value is $1000+\ln(1+e^{-1000})$. For belief $(1-p,p)$ the
+  expected log cost is $1000p+\ln(1+e^{-1000})$. Subtract the binary entropy
+  $H(1-p,p)$ to obtain the risk, which still equals EFE.
 - `DiscreteGenerativeModel.evaluate_policy` computes a discounted sum of the one-step
   scores along an action sequence. An explicit positive `epistemic_weight` subtracts an
   additional multiple of information gain; the default does not. The
