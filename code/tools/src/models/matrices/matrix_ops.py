@@ -9,10 +9,9 @@ from typing import Any
 import numpy as np
 import yaml
 
-from ...utils.matrix_utils import normalize_mass
+from ...utils.matrix_utils import as_integer, kl_divergence, normalize_mass, softmax
 
 logger = logging.getLogger(__name__)
-EPS = 1e-12
 
 
 def _validate_numeric(array: np.ndarray, name: str) -> np.ndarray:
@@ -76,17 +75,12 @@ class MatrixOps:
             or not np.isclose(q.sum(), 1.0)
         ):
             raise ValueError("P and Q must be non-negative distributions that sum to one")
-        return float(np.sum(np.where(p > 0, p * np.log((p + EPS) / (q + EPS)), 0.0)))
+        return kl_divergence(p, q)
 
     @staticmethod
     def softmax(x: np.ndarray, axis: int = -1, temperature: float = 1.0) -> np.ndarray:
         """Apply numerically stable softmax along ``axis``."""
-        if temperature <= 0 or not np.isfinite(temperature):
-            raise ValueError("temperature must be finite and positive")
-        values = _validate_numeric(x, "x") / temperature
-        shifted = values - np.max(values, axis=axis, keepdims=True)
-        exponentials = np.exp(np.clip(shifted, -745.0, 709.0))
-        return exponentials / exponentials.sum(axis=axis, keepdims=True)
+        return softmax(x, axis=axis, temperature=temperature)
 
 
 class MatrixLoader:
@@ -94,45 +88,63 @@ class MatrixLoader:
 
     @staticmethod
     def load_spec(spec_path: Path) -> dict[str, Any]:
-        content = Path(spec_path).read_text(encoding="utf-8")
-        if not content.startswith("---"):
+        lines = Path(spec_path).read_text(encoding="utf-8-sig").splitlines()
+        if not lines or lines[0].rstrip() != "---":
             return {}
-        _, _, remainder = content.partition("---")
-        frontmatter, marker, _ = remainder.partition("---")
-        if not marker:
+        frontmatter = []
+        for line in lines[1:]:
+            if line.rstrip() == "---":
+                break
+            frontmatter.append(line)
+        else:
             raise ValueError(f"Missing YAML frontmatter terminator: {spec_path}")
-        parsed = yaml.safe_load(frontmatter) or {}
+        parsed = yaml.safe_load("\n".join(frontmatter))
+        if parsed is None:
+            return {}
         if not isinstance(parsed, dict):
             raise ValueError("Matrix frontmatter must be a mapping")
         return parsed
 
     @staticmethod
     def load_matrix(data_path: Path) -> np.ndarray:
-        return np.asarray(np.load(data_path, allow_pickle=False), dtype=float)
+        data = np.load(data_path, allow_pickle=False)
+        if isinstance(data, np.lib.npyio.NpzFile):
+            data.close()
+            raise ValueError("Expected a single .npy matrix")
+        return _validate_numeric(data, "matrix")
 
     @staticmethod
     def validate_matrix(matrix: np.ndarray, spec: dict[str, Any]) -> bool:
-        values = np.asarray(matrix, dtype=float)
-        if not np.all(np.isfinite(values)):
-            return False
-        dimensions = spec.get("dimensions")
-        if dimensions:
-            if "shape" in dimensions:
-                expected_shape = tuple(int(value) for value in dimensions["shape"])
-            else:
-                expected_shape = tuple(int(dimensions[key]) for key in ("rows", "cols"))
-            if values.shape != expected_shape:
-                return False
         constraints = set(spec.get("shape_constraints", []))
         supported = {"sum(cols) == 1.0", "sum(rows) == 1.0", "all_values >= 0"}
         unknown = constraints.difference(supported)
         if unknown:
             raise ValueError(f"Unsupported matrix constraints: {sorted(unknown)}")
+        values = np.asarray(matrix, dtype=float)
+        if not values.size or not np.all(np.isfinite(values)):
+            return False
+        if values.ndim < 2 and constraints.intersection({"sum(cols) == 1.0", "sum(rows) == 1.0"}):
+            return False
+        dimensions = spec.get("dimensions")
+        if dimensions:
+            if "shape" in dimensions:
+                shape = dimensions["shape"]
+            else:
+                shape = [dimensions[key] for key in ("rows", "cols")]
+            if values.shape != tuple(as_integer(size, "dimension") for size in shape):
+                return False
         if "all_values >= 0" in constraints and np.any(values < 0):
             return False
         if "sum(cols) == 1.0" in constraints and not np.allclose(values.sum(axis=0), 1.0):
             return False
         return not ("sum(rows) == 1.0" in constraints and not np.allclose(values.sum(axis=1), 1.0))
+
+
+def _positive_shape(shape: tuple[int, ...]) -> tuple[int, ...]:
+    dimensions = tuple(as_integer(value, "shape dimension") for value in shape)
+    if not dimensions or min(dimensions) < 1:
+        raise ValueError("shape dimensions must be positive")
+    return dimensions
 
 
 class MatrixInitializer:
@@ -142,8 +154,7 @@ class MatrixInitializer:
     def random_stochastic(
         shape: tuple[int, ...], rng: np.random.Generator | None = None
     ) -> np.ndarray:
-        if any(int(value) < 1 for value in shape):
-            raise ValueError("shape dimensions must be positive")
+        shape = _positive_shape(shape)
         generator = rng or np.random.default_rng()
         return MatrixOps.normalize_columns(generator.random(shape))
 
@@ -152,7 +163,8 @@ class MatrixInitializer:
         shape: tuple[int, ...],
         strength: float = 0.9,
     ) -> np.ndarray:
-        if len(shape) != 2 or shape[0] != shape[1] or shape[0] < 1:
+        shape = _positive_shape(shape)
+        if len(shape) != 2 or shape[0] != shape[1]:
             raise ValueError("identity_based requires a square, positive 2-D shape")
         if not 0.0 <= strength <= 1.0:
             raise ValueError("strength must be in [0, 1]")
@@ -165,8 +177,7 @@ class MatrixInitializer:
 
     @staticmethod
     def uniform(shape: tuple[int, ...]) -> np.ndarray:
-        if any(int(value) < 1 for value in shape):
-            raise ValueError("shape dimensions must be positive")
+        shape = _positive_shape(shape)
         return np.full(shape, 1.0 / float(np.prod(shape)), dtype=float)
 
 

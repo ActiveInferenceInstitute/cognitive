@@ -2,7 +2,12 @@
 title: Are You Experienced? A Journey Through Active Inference and Scientific Method
 type: learning_path
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
+semantic_relations:
+  - type: relates
+    links:
+      - "[[knowledge_base/cognitive/belief_updating]]"
+      - "[[knowledge_base/research/concepts/hypothesis_testing]]"
 ---
 
 # Are You Experienced? A Journey Through Active Inference and Scientific Method
@@ -431,7 +436,7 @@ This learning path explores the deep connections between experience, scientific 
 
 - Related research papers
 
-- Online courses and [[tools/README]]
+- Online courses and [[docs/tools/README|repository tools]]
 
 - Community discussions
 

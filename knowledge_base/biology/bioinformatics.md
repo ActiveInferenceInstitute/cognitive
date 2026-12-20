@@ -641,7 +641,7 @@ class BioinformaticsActiveInference:
 - [[knowledge_base/systems/network_theory|Network Theory]] - Network analysis
 
 ### Agent Architecture Applications
-- [[tools/src/models/active_inference|Active Inference Models]]
+- [[knowledge_base/cognitive/active_inference#Mathematical Framework|Active inference models]] and their [discrete implementation](../../code/tools/src/models/active_inference/README.md)
 - [[docs/examples|Bioinformatics Agent Examples]]
 - [[docs/implementation/README|Computational Biology Methods]]
 

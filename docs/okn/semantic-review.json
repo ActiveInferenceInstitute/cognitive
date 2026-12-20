@@ -488,14 +488,14 @@
           "entry_index": 0,
           "field": "links",
           "fragment": [
-            "      - \"[[B_matrix|Constraints]]\""
+            "      - \"[[B_matrix|B-Matrix (State Transitions)]]\""
           ],
           "leaf_index": 1,
           "line": 13,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-eceeba5e12f8331319b438c810992ff0e35679c728922a99202f0301f1306236",
+          "occurrence_id": "occurrence-6b2063bdb3b6c19c469a6fe6f25d14dce4cc7ace8c93682f771f5bcff9956815",
           "parsed_target": "B_matrix",
-          "raw_target": "[[B_matrix|Constraints]]",
+          "raw_target": "[[B_matrix|B-Matrix (State Transitions)]]",
           "relation": "documents",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/agents/GenericPOMDP/matrices/AGENTS.md#L13"
         }
@@ -5618,14 +5618,14 @@
           "entry_index": 3,
           "field": "links",
           "fragment": [
-            "      - \"[[knowledge_base/active_inference_implementation]]\""
+            "      - \"[[knowledge_base/research/active_inference_implementation]]\""
           ],
           "leaf_index": 2,
           "line": 44,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-7f517f2e6bfd0706b609578b1f9f2a8c1637a8ffceeb3c90531eb9e3c48cff8f",
-          "parsed_target": "knowledge_base/active_inference_implementation",
-          "raw_target": "[[knowledge_base/active_inference_implementation]]",
+          "occurrence_id": "occurrence-57835739fb127d17f55c217d4df8c11a4262aea00f4f0f31b48a34991e3362a4",
+          "parsed_target": "knowledge_base/research/active_inference_implementation",
+          "raw_target": "[[knowledge_base/research/active_inference_implementation]]",
           "relation": "documented_by",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L44"
         }
@@ -5648,14 +5648,14 @@
           "entry_index": 3,
           "field": "links",
           "fragment": [
-            "      - \"[[knowledge_base/active_inference_integration]]\""
+            "      - \"[[knowledge_base/research/active_inference_integration]]\""
           ],
           "leaf_index": 1,
           "line": 43,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-64d146fb6ae14c01b61237eb468ac3a8b805acdd44b146dafa3194a14348369e",
-          "parsed_target": "knowledge_base/active_inference_integration",
-          "raw_target": "[[knowledge_base/active_inference_integration]]",
+          "occurrence_id": "occurrence-3c248d4cefaa42260011aa7ab2368c0d5c55a659d63600b581ef37f8e0fd3a02",
+          "parsed_target": "knowledge_base/research/active_inference_integration",
+          "raw_target": "[[knowledge_base/research/active_inference_integration]]",
           "relation": "documented_by",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference.md#L43"
         }
@@ -5738,14 +5738,14 @@
           "entry_index": 2,
           "field": "links",
           "fragment": [
-            "      - \"[[knowledge_base/active_inference_implementation]]\""
+            "      - \"[[knowledge_base/research/active_inference_implementation]]\""
           ],
           "leaf_index": 0,
           "line": 24,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-2c7692b5ce20d743e2111d46497ccd3d440651998b1e1f130013ea93a52b6fc8",
-          "parsed_target": "knowledge_base/active_inference_implementation",
-          "raw_target": "[[knowledge_base/active_inference_implementation]]",
+          "occurrence_id": "occurrence-1b3804c0882901157b4432265246dc27445fed9f5c5f31f2d61f9b8bee964522",
+          "parsed_target": "knowledge_base/research/active_inference_implementation",
+          "raw_target": "[[knowledge_base/research/active_inference_implementation]]",
           "relation": "documented_by",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/cognitive/active_inference_agent.md#L24"
         }
@@ -9968,14 +9968,14 @@
           "entry_index": 2,
           "field": "links",
           "fragment": [
-            "      - \"[[knowledge_base/active_inference_implementation]]\""
+            "      - \"[[knowledge_base/research/active_inference_implementation]]\""
           ],
           "leaf_index": 0,
           "line": 28,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-ae8ac6c0f3a7a26788d7117593d6337db1b04b9a976d49d25a4912081e8feba4",
-          "parsed_target": "knowledge_base/active_inference_implementation",
-          "raw_target": "[[knowledge_base/active_inference_implementation]]",
+          "occurrence_id": "occurrence-35f9a7e3ada6552baf58f2cad89cf25d076dafa3ab04eca9845c18bb087da905",
+          "parsed_target": "knowledge_base/research/active_inference_implementation",
+          "raw_target": "[[knowledge_base/research/active_inference_implementation]]",
           "relation": "documented_by",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L28"
         }
@@ -9998,14 +9998,14 @@
           "entry_index": 2,
           "field": "links",
           "fragment": [
-            "      - \"[[knowledge_base/active_inference_integration]]\""
+            "      - \"[[knowledge_base/research/active_inference_integration]]\""
           ],
           "leaf_index": 1,
           "line": 29,
           "location_kind": "yaml_scalar_origin",
-          "occurrence_id": "occurrence-21d2f27c8c70252d3d52e647dd17a2aeee1af8b81ef1264e718bc36687649925",
-          "parsed_target": "knowledge_base/active_inference_integration",
-          "raw_target": "[[knowledge_base/active_inference_integration]]",
+          "occurrence_id": "occurrence-bfbf2b4b7f0300efeb754216467a6ebef9cb007374978a1254b794581dd3329e",
+          "parsed_target": "knowledge_base/research/active_inference_integration",
+          "raw_target": "[[knowledge_base/research/active_inference_integration]]",
           "relation": "documented_by",
           "source_url": "https://github.com/ActiveInferenceInstitute/cognitive/blob/main/knowledge_base/mathematics/active_inference_theory.md#L29"
         }
@@ -18073,7 +18073,7 @@
         "title": "Continuous-Time Agent",
         "type": "agents"
       },
-      "source_sha256": "c349ca9e77df09df7388c549a9299ae04177015679ae9923a4e0d57f061680f3",
+      "source_sha256": "ee50d26779a1ebd0a86f01a7991091240ffc5cc4a8dde25e9c8e7b9527ed5e51",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -18268,7 +18268,7 @@
         "title": "Generic POMDP Agent",
         "type": "agents"
       },
-      "source_sha256": "958586c60f3dcb0a600aa276bc5b3b47b453a175a1dd4090ba92df18a530fcaf",
+      "source_sha256": "f500a5c3764dc5ecf116567e6d7f5760860468b5e0aeb48bf2c0d23d3bae059d",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -18492,7 +18492,7 @@
         "title": "Generic POMDP Learner Guides",
         "type": "agents"
       },
-      "source_sha256": "950abc20d6fb9417e9563dc883ae77a93f94a7ad17f4c590265b93bbeeadb4a8",
+      "source_sha256": "eaafb9d528eea6d406f1db55a2ed80a60085653cc1ae3d113a6726bd85fcb0c6",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -18787,7 +18787,7 @@
         "title": "Generic POMDP Matrices",
         "type": "agents"
       },
-      "source_sha256": "10a0f7fdcf39e789ef672815d4a324dc24f524463fe62927f56b504cf7e681ad",
+      "source_sha256": "05f5f6aeb657a2e59b78c21900a7bb59e7ec31ddc309441adb3de774ce2ad587",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -19238,7 +19238,7 @@
         "title": "Generic POMDP State Spaces",
         "type": "agents"
       },
-      "source_sha256": "10d13d928755282c47243d56fc91c73723ee98b7bba25021398883c4f22f0fab",
+      "source_sha256": "b16bf07b91f05a897538b5528e93bab800baa5876f6fed729c0ec41c8c76962f",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -20272,7 +20272,7 @@
         "processing_priority": 1,
         "type": "concept"
       },
-      "source_sha256": "15987ec0d57f07b1fe1cc428a1b5a224af044edfb9bd5ac4339f0353262d30ab",
+      "source_sha256": "f58999bf42a57bfcfe250028ebbd6c75724c434740954f87af6020853f85ac1b",
       "source_type_terms": [
         "\"concept\""
       ],
@@ -21042,7 +21042,7 @@
         "processing_priority": 1,
         "type": "concept"
       },
-      "source_sha256": "30c493f55967b4d01866f018b187cdb1c72dd6345e00d65f71c328c58ba21721",
+      "source_sha256": "0457baf511d50747b556b30827e3874dd38402faa01a03788b5290bbdbf6336b",
       "source_type_terms": [
         "\"concept\""
       ],
@@ -21345,7 +21345,7 @@
         "processing_priority": 1,
         "type": "concept"
       },
-      "source_sha256": "a8082f8418023f2fea956f912d10cdf689c0e28419b38eb5e5c1c716431cf9f9",
+      "source_sha256": "11aa3cb932968d56d98b111787aa1cd612dcb0b116fb31932c017654e22195de",
       "source_type_terms": [
         "\"concept\""
       ],
@@ -25695,7 +25695,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "cae491817927cf56ec589c061d1f71065df18a4b012a68396168a0a863e210bc",
+      "source_sha256": "af2dc2f88896e673ea3ebe9c3b07b8cfb88aa97a082fedb5a8e12e65bbd358eb",
       "source_type_terms": [
         "\"concept\""
       ],
@@ -25788,7 +25788,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "3530a81252a7d115f19bb2b70022ac811a391f62fad94a3a021c0508a88ca87e",
+      "source_sha256": "1078eb1e19acae1c703588b8c1435a1d87ab33647c6281979827960f08241de9",
       "source_type_terms": [
         "\"implementation\""
       ],
@@ -25981,7 +25981,7 @@
         "title": "Adaptive Resonance Theory",
         "type": "concept"
       },
-      "source_sha256": "2631615347031950534973c3616f4b0ee140e18ce4cadabb76e3d1fe566549fb",
+      "source_sha256": "8ad6747636c56b607a7898b0fca4ed28a865316df5f7c6b7d18317e798a6ee0c",
       "source_type_terms": [
         "\"concept\""
       ],
@@ -31266,7 +31266,7 @@
         "title": "FEP Applications",
         "type": "agents"
       },
-      "source_sha256": "9c0cda32536baf21efc3eb2ecd1222f0dafe621018b3485e0deaf12c1c97ba2f",
+      "source_sha256": "cad1cbed75d0558fe9b2f5e7b444dad38676521bf748a87d0b7217b36bf3b9c2",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -31858,7 +31858,7 @@
         "title": "FEP and Biology",
         "type": "agents"
       },
-      "source_sha256": "cad758ded6961cd484325d8b161f906470b0c8c164a5dc24e429b0e6dda9dc71",
+      "source_sha256": "e29b2cd0debe4ab3494719594ed890dbfc902f377bc87ae3679d3d45e08aaebc",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -32400,7 +32400,7 @@
         "title": "FEP and Cognition",
         "type": "agents"
       },
-      "source_sha256": "61c38774a9115b428615ee33e56c3229b732a0f296342c616d590203b3e17693",
+      "source_sha256": "c00666bb976f19e649804c443d046641b8230afdcbe14b240a264f6ff4aa70bc",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -32949,7 +32949,7 @@
         "title": "FEP Implementations",
         "type": "agents"
       },
-      "source_sha256": "4541fb64e385c3b529a0c645a1ef41e27457bfa4aa652e8ad39419e120a4ae2f",
+      "source_sha256": "dcfd8b613ba5e8eee47f926390ebf841241cde1c87399363210939ff8b7bc0d9",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -33431,7 +33431,7 @@
         "title": "FEP Mathematics",
         "type": "agents"
       },
-      "source_sha256": "82824d67299cc29329cfdfc95daea9026c22f03780fbd6191dee13cab5ba6d21",
+      "source_sha256": "65c63dbe748fbeaef408fe8ee6391489a55ecd6a83f1a4d7713f24d509b71589",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -34002,7 +34002,7 @@
         "title": "FEP and Philosophy",
         "type": "agents"
       },
-      "source_sha256": "efd211ec8b5f0b2f1f4f827bed557b5919b8c958b5f1bd54e8d05721ff6bfea7",
+      "source_sha256": "5a858a3458a276492e3b88d0859b0d23006e9dfe04ca51602c2e84bfbe39e5e8",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -34563,7 +34563,7 @@
         "title": "FEP and Systems",
         "type": "agents"
       },
-      "source_sha256": "5f5b1111586d7420203f866c97f8727b6c3f81a30efb1ee65c0515ebba3d846c",
+      "source_sha256": "6f228dea8f84d8d6dad89b0e179028e46dfe9a19db14d941e0d5627508398c86",
       "source_type_terms": [
         "\"agents\""
       ],
@@ -35202,7 +35202,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "92cbc9800b7fe06e9eb3bdb1db09171759a8aa4a575bb4793f60ff4d0b3f9c07",
+      "source_sha256": "efab82a02f00ca9cc5963693badfbe7b2d3abb31388308def6419b62ecc0e314",
       "source_type_terms": [
         "\"glossary\""
       ],
@@ -35319,7 +35319,7 @@
           "yaml_type": "date"
         }
       },
-      "source_sha256": "68ecef366599bc3709bdb34e12ed9a533a4549096acc0067fdc9b8be12351c54",
+      "source_sha256": "3e2479bdfd68bf875682d1cabc9fee359e6c2c7836c2d26ff5e4822b386569c0",
       "source_type_terms": [
         "\"roadmap\""
       ],
@@ -36104,7 +36104,7 @@
         "title": "Active Inference Theory",
         "type": "mathematical_concept"
       },
-      "source_sha256": "7485d556cc65d6242d389813132d745a4bc0dc2651bb0463f06cf69ec8fec9de",
+      "source_sha256": "cb7232e01a798d744b4fea13912d8bc8bebe27475ff0458ff0bb22a016aa05db",
       "source_type_terms": [
         "\"mathematical_concept\""
       ],
@@ -41805,7 +41805,7 @@
         "title": "POMDP Framework Learning Path",
         "type": "learning_path"
       },
-      "source_sha256": "039965504a8ae3425a0deee40564b89cb1170478c4391f94cfd534d70285691d",
+      "source_sha256": "228d92060196a0c368d1bc4f8e4bb0b21b46e7c8ef64b4dce5a5276433f3db8f",
       "source_type_terms": [
         "\"learning_path\""
       ],
@@ -46188,7 +46188,7 @@
         "title": "Research Applications",
         "type": "agents"
       },
-      "source_sha256": "d53c0c29b97b90c8841348d3945af3e8e73951fc10c6f52894c88c9fcceabd66",
+      "source_sha256": "3a4245af471d62f9dcad745775a20bb1e88140dab60a192b4643ed0bf45c77ba",
       "source_type_terms": [
         "\"agents\""
       ],

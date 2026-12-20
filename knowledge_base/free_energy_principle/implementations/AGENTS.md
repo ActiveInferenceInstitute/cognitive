@@ -13,7 +13,7 @@ semantic_relations:
       - "[[python_framework|Python FEP Framework]]"
       - "[[robotics|Robotic Applications of Active Inference]]"
       - "[[simulation|Simulation Environments for Active Inference]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP Implementations

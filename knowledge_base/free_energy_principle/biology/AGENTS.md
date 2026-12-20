@@ -14,7 +14,7 @@ semantic_relations:
       - "[[homeostasis|FEP and Homeostasis]]"
       - "[[immunology|The Immune System as an Inference Engine]]"
       - "[[neural_systems|Neural Implementation of Free Energy Minimization]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP and Biology

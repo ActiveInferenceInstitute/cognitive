@@ -10,11 +10,11 @@ semantic_relations:
   - type: documents
     links:
       - "[[A_matrix|Perception Matrix (A)]]"
-      - "[[B_matrix|Constraints]]"
+      - "[[B_matrix|B-Matrix (State Transitions)]]"
       - "[[C_matrix|Preference Matrix (C)]]"
       - "[[D_matrix|Prior Beliefs (D)]]"
       - "[[E_matrix|E-Matrix (Action Distribution)]]"
-    parent: [[[../AGENTS|Generic POMDP]]]
+    parent: ["[[../AGENTS|Generic POMDP]]"]
 ---
 
 # Generic POMDP Matrices
@@ -24,7 +24,7 @@ The A, B, C, D, and E matrix conventions of the discrete generative model.
 ## Documents
 
 - [[A_matrix]] — Perception Matrix (A)
-- [[B_matrix]] — Constraints
+- [[B_matrix]] — B-Matrix (State Transitions)
 - [[C_matrix]] — Preference Matrix (C)
 - [[D_matrix]] — Prior Beliefs (D)
 - [[E_matrix]] — E-Matrix (Action Distribution)

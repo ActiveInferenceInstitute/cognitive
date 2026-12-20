@@ -3,7 +3,7 @@ title: Settings reference
 description: Every key of the active_inference, simulation and output sections that cognitive.settings reads, with defaults, layering order, environment variables and validation rules.
 type: reference
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: documents
     links:
@@ -120,7 +120,7 @@ episode length and seed.
 | `simulation.policy_limit` | int | `4096` | Maximum number of policies enumerated. At least 1; enumeration raises if the limit leaves an action without a policy. | `InferenceConfig.policy_limit` |
 | `simulation.num_samples` | int | `256` | Posterior samples averaged by the `sampling` method. At least 2. | `InferenceConfig.num_samples` |
 | `simulation.steps` | int | `20` | Perception-action cycles in one episode. At least 1. | episode length (not an `InferenceConfig` field) |
-| `simulation.seed` | int | `0` | Seed of the episode; the world and the agent draw from separate streams spawned from it. | `InferenceConfig.seed` and the episode seed |
+| `simulation.seed` | int | `0` | Non-negative seed of the episode; the world and the agent draw from separate streams spawned from it. | `InferenceConfig.seed` and the episode seed |
 
 `InferenceConfig.policy_type` is always set to `discrete`; it is not a setting
 because the dispatcher implements no other policy type.
@@ -167,8 +167,9 @@ run rather than half way through it.
   `simulation` or `output`.
 - **No lossy conversion.** An integer key accepts `7`, `"7"` and `7.0` but not
   `7.5` or `true`; a float key accepts any number or numeric string but not a
-  boolean; a string key accepts only strings. `simulation.seed` must be an
-  integer.
+  boolean; a string key accepts only strings. `simulation.seed` must be a non-negative
+  integer. An empty file uses defaults. Lists and scalar values such as `false` or `0`
+  are rejected at the top level.
 - **Ranges are checked** (see the tables). `output.figure_format` must be one of
   `png`, `svg`, `pdf`; `simulation.method` and `simulation.policy_aggregation`
   must name a real option; the `InferenceConfig` range checks run during

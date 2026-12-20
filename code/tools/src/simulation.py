@@ -34,10 +34,11 @@ from typing import Any
 
 import numpy as np
 
+from ._records import check_rows, indices, numeric, read_record
 from .models.active_inference.base import ModelState
 from .models.active_inference.dispatcher import ActiveInferenceDispatcher, InferenceConfig
 from .models.active_inference.generative_model import DiscreteGenerativeModel
-from .utils.matrix_utils import kl_divergence
+from .utils.matrix_utils import as_integer, kl_divergence
 
 # InferenceConfig fields a sweep may vary, with the type each value must have.
 SWEEPABLE = {
@@ -91,6 +92,7 @@ def corridor_model(
     are not symmetric, so planning horizons and the way policies are combined
     change what the agent does.
     """
+    length = as_integer(length, "length")
     if length < 2:
         raise ValueError("length must be at least two")
     if not 0.0 <= slip < 1.0:
@@ -146,27 +148,41 @@ def load_model(path: str | Path) -> tuple[DiscreteGenerativeModel, dict[str, lis
     if "B_by_action" in matrices:
         if not isinstance(matrices["B_by_action"], list) or not matrices["B_by_action"]:
             raise ValueError(f"{source}: B_by_action must be a non-empty list of matrices")
-        matrices["B"] = np.stack(
-            [np.asarray(matrix, dtype=float) for matrix in matrices.pop("B_by_action")], axis=2
-        )
+        try:
+            by_action = np.asarray(matrices.pop("B_by_action"), dtype=float)
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"{source}: B_by_action must contain numeric matrices") from error
+        if by_action.ndim != 3:
+            raise ValueError(f"{source}: B_by_action must contain one matrix per action")
+        matrices["B"] = np.moveaxis(by_action, 0, 2)
     labels = raw.get("labels", {})
-    if not isinstance(labels, dict) or set(labels).difference(
+    try:
+        model = DiscreteGenerativeModel.from_config(
+            {k: matrices[k] for k in "ABCDE" if k in matrices}
+        )
+    except (TypeError, OverflowError) as error:
+        raise ValueError(f"{source}: model arrays must contain numbers") from error
+    _check_labels(model, labels)
+    return model, labels
+
+
+def _check_labels(model: DiscreteGenerativeModel, labels: Mapping[str, Sequence[str]]) -> None:
+    if not isinstance(labels, Mapping) or set(labels).difference(
         {"states", "actions", "observations"}
     ):
-        raise ValueError(f"{source}: labels must map states, actions, observations to lists")
-    model = DiscreteGenerativeModel.from_config({k: matrices[k] for k in "ABCDE" if k in matrices})
+        raise ValueError("labels must map states, actions, observations to lists")
     for key, count in (
         ("states", model.num_states),
         ("actions", model.num_actions),
         ("observations", model.num_observations),
     ):
         if key in labels and (
-            not isinstance(labels[key], list)
+            not isinstance(labels[key], Sequence)
+            or isinstance(labels[key], str)
             or len(labels[key]) != count
             or not all(isinstance(item, str) for item in labels[key])
         ):
-            raise ValueError(f"{source}: {key} labels must contain {count} strings")
-    return model, labels
+            raise ValueError(f"{key} labels must contain {count} strings")
 
 
 @dataclass(frozen=True)
@@ -263,7 +279,8 @@ class Trajectory:
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(
-            json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(self.to_dict(), indent=2, sort_keys=True, allow_nan=False) + "\n",
+            encoding="utf-8",
         )
         return destination
 
@@ -273,6 +290,8 @@ class Trajectory:
 
         The saved summary is derived data; it is recomputed from the arrays.
         """
+        if not isinstance(raw, Mapping):
+            raise ValueError("Trajectory must be a mapping")
         if raw.get("schema_version") != TRAJECTORY_SCHEMA_VERSION:
             raise ValueError("Unsupported trajectory schema_version")
         if type(raw["schema_version"]) is not int:
@@ -305,23 +324,25 @@ class Trajectory:
         if not isinstance(raw["config"], dict) or not isinstance(raw["labels"], dict):
             raise ValueError("config and labels must be mappings")
         try:
-            json.dumps(raw["config"], allow_nan=False)
-        except (TypeError, ValueError) as error:
-            raise ValueError("config must contain finite JSON values") from error
-        arrays = {}
-        for name in required.difference({"seed", "config", "labels", "preferred_observation"}):
-            try:
-                entries = np.asarray(raw[name], dtype=object)
-                if any(isinstance(item, bool) for item in entries.flat):
-                    raise ValueError(f"{name} must not contain booleans")
-                candidate = np.asarray(raw[name])
-                if candidate.dtype.kind not in "iuf":
-                    raise ValueError(f"{name} must be a numeric array")
-                arrays[name] = candidate.astype(float)
-            except (TypeError, ValueError) as error:
-                raise ValueError(f"{name} must be a numeric array") from error
-            if not np.all(np.isfinite(arrays[name])):
-                raise ValueError(f"{name} must contain finite values")
+            config = InferenceConfig(policy_type="discrete", **raw["config"])
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"Invalid trajectory config: {error}") from error
+        if raw["config"].keys() != _config_record(config).keys():
+            raise ValueError("Unexpected or missing trajectory config fields")
+        arrays = {
+            name: numeric(raw[name], name)
+            for name in (
+                "beliefs",
+                "policy_posteriors",
+                "efe",
+                "risk",
+                "ambiguity",
+                "epistemic",
+                "free_energy",
+                "complexity",
+                "accuracy",
+            )
+        }
         beliefs, policies = arrays["beliefs"], arrays["policy_posteriors"]
         if policies.ndim != 2 or min(policies.shape) < 1:
             raise ValueError("policy_posteriors must have shape (steps, actions)")
@@ -329,33 +350,27 @@ class Trajectory:
         if beliefs.ndim != 2 or beliefs.shape[0] != steps + 1 or beliefs.shape[1] < 1:
             raise ValueError("beliefs must have shape (steps + 1, states)")
         for name in ("beliefs", "policy_posteriors"):
-            if np.any(arrays[name] < 0) or not np.allclose(arrays[name].sum(axis=1), 1):
-                raise ValueError(f"{name} must contain probability rows")
+            check_rows(arrays[name], name)
         for name in ("efe", "risk", "ambiguity", "epistemic"):
             if arrays[name].shape != (steps, actions):
                 raise ValueError(f"{name} must have shape (steps, actions)")
-        for name in ("free_energy", "complexity", "accuracy", "observations", "actions", "states"):
-            if arrays[name].shape != (steps + (name == "states"),):
+        for name in ("free_energy", "complexity", "accuracy"):
+            if arrays[name].shape != (steps,):
                 raise ValueError(f"{name} has inconsistent length")
-        for name, limit in (
-            ("states", beliefs.shape[1]),
-            ("actions", actions),
-            ("observations", None),
-        ):
-            array = np.asarray(raw[name])
-            if np.any(array < 0) or np.any(array != np.floor(array)):
-                raise ValueError(f"{name} must contain non-negative integers")
-            if int(array.max()) > np.iinfo(np.int64).max:
-                raise ValueError(f"{name} index exceeds the supported integer range")
-            if limit is not None and np.any(array >= limit):
-                raise ValueError(f"{name} index out of range")
-            arrays[name] = array.astype(np.int64)
+        arrays["states"] = indices(raw["states"], "states", steps + 1, beliefs.shape[1])
+        arrays["actions"] = indices(raw["actions"], "actions", steps, actions)
+        if np.any(policies[np.arange(steps), arrays["actions"]] == 0):
+            raise ValueError("A recorded action has zero probability under its policy")
+        arrays["observations"] = indices(raw["observations"], "observations", steps)
         if not np.allclose(arrays["free_energy"], arrays["complexity"] - arrays["accuracy"]):
             raise ValueError("free_energy must equal complexity - accuracy")
         if not np.allclose(arrays["efe"], arrays["risk"] + arrays["ambiguity"]):
             raise ValueError("efe must equal risk + ambiguity")
-        if np.any(arrays["complexity"] < -1e-8) or np.any(arrays["epistemic"] < -1e-8):
-            raise ValueError("complexity and epistemic must be non-negative")
+        for name in ("complexity", "epistemic", "risk", "ambiguity"):
+            if np.any(arrays[name] < -1e-8):
+                raise ValueError(f"{name} must be non-negative")
+        if np.any(arrays["accuracy"] > 1e-8):
+            raise ValueError("accuracy must be a non-positive expected log likelihood")
         labels = raw["labels"]
         if set(labels).difference({"states", "actions", "observations"}):
             raise ValueError("Unknown trajectory labels")
@@ -377,7 +392,7 @@ class Trajectory:
             raise ValueError("observation index out of range")
         return cls(
             seed=raw["seed"],
-            config=dict(raw["config"]),
+            config=_config_record(config),
             **arrays,
             preferred_observation=raw["preferred_observation"],
             state_labels=tuple(labels.get("states", [])),
@@ -388,13 +403,7 @@ class Trajectory:
     @classmethod
     def load_json(cls, path: str | Path) -> Trajectory:
         """Load a validated discrete trajectory from UTF-8 JSON."""
-        try:
-            raw = json.loads(Path(path).read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, UnicodeError) as error:
-            raise ValueError(f"Invalid trajectory JSON: {error}") from error
-        if not isinstance(raw, dict):
-            raise ValueError("Trajectory JSON must contain a mapping")
-        return cls.from_dict(raw)
+        return cls.from_dict(read_record(path))
 
     def save_csv(self, path: str | Path) -> Path:
         """One row per step: what happened and the agent's free energy."""
@@ -420,6 +429,13 @@ class Trajectory:
         return destination
 
 
+def _seed(value: int) -> int:
+    seed = as_integer(value, "seed")
+    if seed < 0:
+        raise ValueError("seed must be non-negative")
+    return seed
+
+
 def _sample(rng: np.random.Generator, distribution: np.ndarray) -> int:
     return int(rng.choice(distribution.shape[0], p=distribution))
 
@@ -441,9 +457,12 @@ def run_episode(
     ``model``. ``initial_state`` fixes the world's starting state; by default
     it is drawn from ``process.D``.
     """
+    steps = as_integer(steps, "steps")
     if steps < 1:
         raise ValueError("steps must be at least one")
-    world = process or model
+    label_map = {} if labels is None else labels
+    _check_labels(model, label_map)
+    world = model if process is None else process
     if (world.num_states, world.num_observations, world.num_actions) != (
         model.num_states,
         model.num_observations,
@@ -452,9 +471,12 @@ def run_episode(
         raise ValueError(
             "process and model must have the same numbers of states, observations, actions"
         )
+    if initial_state is not None:
+        initial_state = as_integer(initial_state, "initial_state")
     if initial_state is not None and not 0 <= initial_state < world.num_states:
         raise ValueError(f"initial_state out of range: {initial_state}")
-    episode_seed = int(config.seed or 0) if seed is None else int(seed)
+    selected = config.seed if seed is None else seed
+    episode_seed = _seed(0 if selected is None else selected)
     world_seq, agent_seq = np.random.SeedSequence(episode_seed).spawn(2)
     world_rng, agent_rng = np.random.default_rng(world_seq), np.random.default_rng(agent_seq)
     dispatcher = ActiveInferenceDispatcher(replace(config), model, rng=agent_rng)
@@ -503,7 +525,6 @@ def run_episode(
         )
         free_energy[step] = complexity[step] - accuracy[step]
 
-    label_map = labels or {}
     return Trajectory(
         seed=episode_seed,
         config=_config_record(dispatcher.config),
@@ -585,6 +606,7 @@ def sweep(
         raise ValueError("values must not be empty")
     if not seeds:
         raise ValueError("seeds must not be empty")
+    seeds = [_seed(seed) for seed in seeds]
     kind = SWEEPABLE[parameter]
     typed = [_typed(parameter, value, kind) for value in values]
     configs = [replace(config, **{parameter: value}) for value in typed]
@@ -615,6 +637,7 @@ def sweep_model(
         raise ValueError("values must not be empty")
     if not seeds:
         raise ValueError("seeds must not be empty")
+    seeds = [_seed(seed) for seed in seeds]
     rows: list[SweepRow] = []
     for value in values:
         model = factory(float(value))
@@ -627,17 +650,23 @@ def sweep_model(
 def _typed(parameter: str, value: Any, kind: type) -> Any:
     if kind is str:
         return str(value)
-    if kind is int:
-        if isinstance(value, bool) or int(value) != float(value):
-            raise ValueError(f"{parameter} needs integer values, got {value!r}")
-        return int(value)
-    return float(value)
+    try:
+        if kind is int:
+            return int(value) if isinstance(value, str) else as_integer(value, parameter)
+        if isinstance(value, (bool, np.bool_)):
+            raise ValueError
+        return float(value)
+    except (TypeError, ValueError, OverflowError) as error:
+        expected = "integer" if kind is int else "numeric"
+        raise ValueError(f"{parameter} needs {expected} values, got {value!r}") from error
 
 
 def summarize_sweep(rows: Sequence[SweepRow]) -> list[dict[str, Any]]:
     """Mean and standard deviation over seeds of each numeric metric, per value."""
     grouped: dict[Any, list[SweepRow]] = {}
     for row in rows:
+        if row.parameter != rows[0].parameter:
+            raise ValueError("A sweep summary must contain only one parameter")
         grouped.setdefault(row.value, []).append(row)
     metrics = (
         "mean_free_energy",
@@ -666,6 +695,8 @@ def save_table(rows: Sequence[Mapping[str, Any]], path: str | Path) -> Path:
     """Write dictionaries with identical keys as CSV."""
     if not rows:
         raise ValueError("rows must not be empty")
+    if any(row.keys() != rows[0].keys() for row in rows):
+        raise ValueError("All table rows must have the same keys")
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", newline="", encoding="utf-8") as handle:

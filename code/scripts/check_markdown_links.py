@@ -70,6 +70,9 @@ def _iter_markdown_files(root_dir: Path):
     for dirpath, dirnames, filenames in os.walk(root_dir):
         dirnames[:] = [name for name in dirnames if name not in IGNORED_DIRECTORIES]
         current_dir = Path(dirpath)
+        # The repository's pinned GNN interpreter lives in build/gnn-runtime.
+        if current_dir == root_dir and "build" in dirnames:
+            dirnames.remove("build")
         for filename in filenames:
             if filename.lower().endswith(".md"):
                 yield current_dir / filename
@@ -111,6 +114,9 @@ def _is_external(target: str) -> bool:
 def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
     root_path = Path(root_dir).resolve()
     report = MarkdownLinkReport()
+    if not root_path.is_dir():
+        report.unreadable_files.append({"source": str(root_path), "error": "Not a directory"})
+        return report
     files = list(_iter_markdown_files(root_path))
     report.indexed_markdown_files = len(files)
 

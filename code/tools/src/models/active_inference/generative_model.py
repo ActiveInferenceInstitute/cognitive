@@ -7,14 +7,20 @@ from itertools import islice, product
 
 import numpy as np
 
-from ...utils.matrix_utils import as_integer, normalize_mass
+from ...utils.matrix_utils import (
+    _preference_risk,
+    as_integer,
+    compute_entropy,
+    normalize_mass,
+    softmax,
+)
 
 EPS = 1e-12
 
 
 def _as_probability_vector(values: np.ndarray, *, name: str) -> np.ndarray:
-    array = np.asarray(values, dtype=float).reshape(-1)
-    if array.size == 0 or not np.all(np.isfinite(array)) or np.any(array < 0):
+    array = np.asarray(values, dtype=float)
+    if array.ndim != 1 or array.size == 0 or not np.all(np.isfinite(array)) or np.any(array < 0):
         raise ValueError(f"{name} must be a finite, non-negative, non-empty vector")
     if not np.any(array > 0.0):
         raise ValueError(f"{name} must contain positive mass")
@@ -32,15 +38,7 @@ def _entropy(distribution: np.ndarray) -> float:
     Zero-probability outcomes contribute nothing, so the result cannot go
     slightly negative the way a uniform ``log(p + EPS)`` floor allows.
     """
-    probabilities = _normalize(distribution)
-    terms = np.where(probabilities > 0, probabilities * np.log(np.maximum(probabilities, EPS)), 0.0)
-    return float(-np.sum(terms))
-
-
-def _kl_divergence(p: np.ndarray, q: np.ndarray) -> float:
-    p_normalized = _normalize(p)
-    q_normalized = _normalize(q)
-    return float(np.sum(p_normalized * np.log((p_normalized + EPS) / (q_normalized + EPS))))
+    return float(compute_entropy(_normalize(distribution)))
 
 
 @dataclass(frozen=True)
@@ -63,12 +61,10 @@ class DiscreteGenerativeModel:
     E: np.ndarray
 
     def __post_init__(self) -> None:
-        matrices = {name: np.asarray(value, dtype=float) for name, value in self.__dict__.items()}
-        object.__setattr__(self, "A", matrices["A"])
-        object.__setattr__(self, "B", matrices["B"])
-        object.__setattr__(self, "C", matrices["C"].reshape(-1))
-        object.__setattr__(self, "D", matrices["D"].reshape(-1))
-        object.__setattr__(self, "E", matrices["E"].reshape(-1))
+        # Frozen dataclasses protect attributes, not mutable array contents.
+        # Own independent arrays before marking them read-only.
+        for name in ("A", "B", "C", "D", "E"):
+            object.__setattr__(self, name, np.array(getattr(self, name), dtype=float, copy=True))
 
         if self.A.ndim != 2:
             raise ValueError("A must have shape (observations, states)")
@@ -88,14 +84,16 @@ class DiscreteGenerativeModel:
         for name, matrix in (("A", self.A), ("B", self.B)):
             if not np.all(np.isfinite(matrix)) or np.any(matrix < 0):
                 raise ValueError(f"{name} must be finite and non-negative")
-        if not np.allclose(self.A.sum(axis=0), 1.0):
+        if not np.allclose(self.A.sum(axis=0), 1.0, rtol=0, atol=1e-8):
             raise ValueError("A must be column stochastic")
-        if not np.allclose(self.B.sum(axis=0), 1.0):
+        if not np.allclose(self.B.sum(axis=0), 1.0, rtol=0, atol=1e-8):
             raise ValueError("Each B[:, :, action] column must sum to one")
         object.__setattr__(self, "D", _as_probability_vector(self.D, name="D"))
         object.__setattr__(self, "E", _as_probability_vector(self.E, name="E"))
         if not np.all(np.isfinite(self.C)):
             raise ValueError("C must contain finite log preferences")
+        for array in (self.A, self.B, self.C, self.D, self.E):
+            array.setflags(write=False)
 
     @classmethod
     def from_config(cls, config: dict[str, object]) -> DiscreteGenerativeModel:
@@ -123,9 +121,7 @@ class DiscreteGenerativeModel:
 
     @property
     def preferences(self) -> np.ndarray:
-        shifted = self.C - np.max(self.C)
-        probabilities = np.exp(shifted)
-        return probabilities / probabilities.sum()
+        return softmax(self.C)
 
     def predict_states(self, beliefs: np.ndarray, action: int) -> np.ndarray:
         action_index = self._validate_action(action)
@@ -164,9 +160,26 @@ class DiscreteGenerativeModel:
             observation_vector = _as_probability_vector(observation, name="observation")
             if observation_vector.shape != (self.num_observations,):
                 raise ValueError(f"observation must have shape {(self.num_observations,)}")
-            likelihood = self.A.T @ observation_vector
-        posterior = prior_vector * np.maximum(likelihood, 0.0)
+            with np.errstate(under="ignore"):
+                likelihood = self.A.T @ observation_vector
+        with np.errstate(under="ignore"):
+            posterior = prior_vector * likelihood
         evidence = float(posterior.sum())
+        if evidence < np.finfo(float).tiny:
+            # Products may all have underflowed despite overlapping support.
+            with np.errstate(divide="ignore", under="ignore"):
+                if np.ndim(observation) == 0:
+                    log_likelihood = np.log(likelihood)
+                else:
+                    # The dot product can itself underflow for soft observations.
+                    log_likelihood = np.logaddexp.reduce(
+                        np.log(self.A) + np.log(observation_vector[:, None]), axis=0
+                    )
+            support = (prior_vector > 0) & np.isfinite(log_likelihood)
+            if np.any(support):
+                logits = np.log(prior_vector[support]) + log_likelihood[support]
+                posterior[support] = softmax(logits)
+                return posterior
         if evidence <= 0.0:
             return prior_vector
         return posterior / evidence
@@ -191,18 +204,10 @@ class DiscreteGenerativeModel:
         """
         predicted_states = self.predict_states(beliefs, action)
         predicted_observations = self.predict_observations(predicted_states)
-        risk = _kl_divergence(predicted_observations, self.preferences)
-        ambiguity = float(
-            sum(
-                predicted_states[state] * _entropy(self.A[:, state])
-                for state in range(self.num_states)
-            )
-        )
-        posterior_entropies = []
-        for observation in range(self.num_observations):
-            posterior = self.posterior(observation, predicted_states)
-            posterior_entropies.append(predicted_observations[observation] * _entropy(posterior))
-        epistemic = max(_entropy(predicted_states) - float(sum(posterior_entropies)), 0.0)
+        risk = _preference_risk(predicted_observations, self.C)
+        ambiguity = float(predicted_states @ compute_entropy(self.A, axis=0))
+        # I(s; o) = H(o) - H(o | s). This avoids one posterior per outcome.
+        epistemic = max(_entropy(predicted_observations) - ambiguity, 0.0)
         total = risk + ambiguity
         return float(total), float(risk), float(ambiguity), float(epistemic)
 
@@ -212,6 +217,9 @@ class DiscreteGenerativeModel:
         ``limit`` truncates lazily, so a small limit over a large action-horizon
         product never materializes the full ``num_actions ** horizon`` space.
         """
+        horizon = as_integer(horizon, "horizon")
+        if limit is not None:
+            limit = as_integer(limit, "policy limit")
         if horizon < 1:
             raise ValueError("horizon must be at least one")
         if limit is not None and limit < 1:
@@ -254,7 +262,7 @@ class DiscreteGenerativeModel:
         return float(total)
 
     def _validate_action(self, action: int) -> int:
-        index = int(action)
-        if index != action or not 0 <= index < self.num_actions:
+        index = as_integer(action, "Action")
+        if not 0 <= index < self.num_actions:
             raise ValueError(f"Action out of range: {action}")
         return index

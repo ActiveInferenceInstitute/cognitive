@@ -8,7 +8,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +63,8 @@ class MatrixPlotter:
         # Remove save_name from kwargs if present
         save_name = kwargs.pop("save_name", None)
 
+        import seaborn as sns
+
         sns.heatmap(
             matrix, ax=ax, cmap=cmap or self.style_config.get("colormap", "viridis"), **kwargs
         )
@@ -101,6 +102,8 @@ class MatrixPlotter:
 
         if n_slices == 1:
             axes = [axes]
+
+        import seaborn as sns
 
         for i, ax in enumerate(axes):
             sns.heatmap(tensor[i], cmap=colormap, annot=True, fmt=".2f", ax=ax, cbar=True)
@@ -442,6 +445,8 @@ class NetworkPlotter:
     ) -> plt.Figure:
         """Plot belief network structure."""
         fig, ax = plt.subplots(figsize=(10, 8))
+
+        import seaborn as sns
 
         sns.heatmap(
             adjacency,

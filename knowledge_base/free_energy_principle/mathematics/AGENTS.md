@@ -14,7 +14,7 @@ semantic_relations:
       - "[[information_geometry|Information Geometry and the Free Energy Principle]]"
       - "[[markov_blankets|Markov Blankets]]"
       - "[[variational_free_energy|Variational Free Energy]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP Mathematics

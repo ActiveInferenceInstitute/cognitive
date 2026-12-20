@@ -12,6 +12,47 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ## [Unreleased]
 
+### Simulation and inference
+
+- **Behaviour change.** Zero action priors exclude actions during selection.
+  Sampled policies use empirical frequencies. The dispatcher keeps prior
+  weights and tied continuations at very low temperatures.
+- **Behaviour change.** The model evaluates preference risk in log space.
+  KL divergence retains rare events and returns positive infinity for
+  incompatible support. Homeostatic target smoothing remains local to the
+  control penalty. Belief updates preserve tiny positive evidence.
+- **Behaviour change.** Model arrays are independent read-only copies.
+  Construction rejects malformed shapes, boolean indices, fractional counts
+  and probability columns outside sampling tolerance. Planning rejects a
+  limit that excludes a first action before enumerating sequences.
+- Simple POMDP state files now include the random stream for continuation.
+  Older state files remain readable. Continuous updates check candidate
+  results before changing state, and reset restores observation precision.
+- `cognitive inspect` and `cognitive plot` read saved discrete, continuous and
+  two-level episodes. The combined hierarchy reports agreement with each
+  active goal. The continuous command exposes process noise and control gain.
+- Numerical commands defer loading the plotting backend. The CLI rejects
+  incomplete sweeps and malformed model files before writing results.
+
+### Documentation and knowledge tools
+
+- Correct the one-step energy equation in the GNN declaration and check it
+  alongside the canonical matrices. Align the manuscript with action priors,
+  policy aggregation, generalized-coordinate updates and homeostatic control.
+- Check explicit wiki paths in the documentation gate. The link tools ignore
+  root build products. Repair ambiguous links and catalog labels, and
+  validate node identity and rendered YAML before creating a page.
+- **Behaviour change.** The roadmap now links to the actual Perception
+  reading. Consumers of the education bundle should use the path-derived
+  identifier `free_energy_principle.cognitive.perception` in place of
+  `cognitive.perception`. The definition and exercises are unchanged.
+- The gallery publisher copies only the ten documented images and the
+  generated page. Gate evidence now tracks the documentation validators,
+  parser pin and model declaration.
+- **Behaviour change.** The knowledge report computes the usual even-sample
+  median and includes pages with zero incoming links in the denominator of
+  the incoming-link distribution. Graphs with only top-level pages render.
+
 ### Added
 
 - A release-time `./run.sh evidence` arm for the gate-measurement freshness check, which

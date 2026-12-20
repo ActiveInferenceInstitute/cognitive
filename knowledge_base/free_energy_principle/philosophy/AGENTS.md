@@ -14,7 +14,7 @@ semantic_relations:
       - "[[free_will|Agency]]"
       - "[[metaphysics|Metaphysics of the Free Energy Principle]]"
       - "[[mind_body_problem|The Free Energy Principle and the Mind-Body Problem]]"
-    parent: [[[../AGENTS|Free Energy Principle]]]
+    parent: ["[[../AGENTS|Free Energy Principle]]"]
 ---
 
 # FEP and Philosophy

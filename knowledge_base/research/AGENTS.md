@@ -43,7 +43,7 @@ semantic_relations:
       - "[[social_cognition|Social Cognition]]"
       - "[[superintelligence|Superintelligence Research]]"
       - "[[tensegrity_systems|Tensegrity Systems]]"
-    parent: [[[knowledge_base/AGENTS|Knowledge Base]]]
+    parent: ["[[knowledge_base/AGENTS|Knowledge Base]]"]
 ---
 
 # Research Applications

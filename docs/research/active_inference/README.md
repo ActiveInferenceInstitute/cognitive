@@ -2,7 +2,7 @@
 title: Active inference research
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: organizes
     links:
@@ -22,4 +22,4 @@ theme of active inference. The theory is in `knowledge_base/cognitive/` and
 - [[theory|Theory]]: the discrete formulation the package computes.
 - [[applications|Applications]]: the agents that run today.
 - [[scaling|Scaling]]: where policy enumeration limits model size.
-- [[hierarchical|Hierarchical extensions]]: not built.
+- [[hierarchical|Hierarchical extensions]] shows how two discrete controllers share goals and observations.

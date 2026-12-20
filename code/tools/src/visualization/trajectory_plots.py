@@ -180,7 +180,8 @@ def plot_sweep(
             ax.set_xticks(range(len(values)))
             ax.set_xticklabels([str(value) for value in values])
         ax.set(title=metric.replace("_", " "), xlabel=parameter)
-    episodes = summary[0].get("episodes")
+    counts = {row.get("episodes") for row in summary}
+    episodes = counts.pop() if len(counts) == 1 else None
     fig.suptitle(
         f"Sweep of {parameter}" + (f" ({episodes} episodes per value)" if episodes else "")
     )
@@ -217,8 +218,8 @@ def plot_model(model: DiscreteGenerativeModel) -> Figure:
 def save_figure(fig: Figure, path: str | Path, dpi: int = 150) -> Path:
     """Write ``fig`` (format from the suffix), create the folder, and close it."""
     destination = Path(path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
     try:
+        destination.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(destination, dpi=dpi)
     finally:
         plt.close(fig)

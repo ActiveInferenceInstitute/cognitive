@@ -10,7 +10,7 @@ semantic_relations:
   - type: documents
     links:
       - "[[continuous_time_agent|Continuous Time Modeling in Active Inference and Predictive Processing]]"
-    parent: [[[../../AGENTS|Knowledge Base]]]
+    parent: ["[[../../AGENTS|Knowledge Base]]"]
 ---
 
 # Continuous-Time Agent

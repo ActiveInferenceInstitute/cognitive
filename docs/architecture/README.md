@@ -3,7 +3,7 @@ title: Architecture
 description: How settings, the simulation loop, the plots and the command line fit together, and where each piece lives.
 type: documentation
 status: stable
-updated: 2026-10-13
+updated: 2026-12-19
 semantic_relations:
   - type: organizes
     links:
@@ -25,6 +25,7 @@ turn that into a runnable, reproducible experiment:
 | `cognitive.settings` | `code/tools/src/settings.py` | Layered, validated settings; builds an `InferenceConfig`. |
 | `cognitive.simulation` | `code/tools/src/simulation.py` | The perception-action loop, the `Trajectory` it records, sweeps, and two example models. |
 | `cognitive.episodes` | `code/tools/src/episodes.py` | Continuous episodes and two-level discrete control; see [episode API](episodes.md). |
+| `cognitive.recordings` | `code/tools/src/recordings.py` | Load any of the three episode JSON formats and recompute statistics. |
 | `cognitive.visualization.trajectory_plots` | `code/tools/src/visualization/trajectory_plots.py` | Figures from recorded data. |
 | `cognitive.cli` | `code/tools/src/cli.py` | The `cognitive` command (also `python -m cognitive`). |
 
@@ -40,16 +41,23 @@ flowchart LR
     M["DiscreteGenerativeModel<br/>(built in or YAML)"] --> E["simulation.run_episode"]
     IC --> E
     E --> T["Trajectory"]
-    T --> J["trajectory.json / .csv"]
-    J --> LOAD["Trajectory.load_json"]
+    T --> J["trajectory.json"]
+    T --> CSV["trajectory.csv"]
+    HT --> HJ["hierarchy.json"]
+    CT --> J
+    CT --> CSV
+    J --> LOAD["recordings.load_trajectory"]
+    HJ --> LOAD
+    LOAD --> REPORT["cognitive inspect"]
     LOAD --> P
     T --> P["trajectory_plots.plot_*"]
-    E --> SW["simulation.sweep"]
+    SW["simulation.sweep"] --> E
     SW --> ST["sweep_*.csv"]
-    ST --> P
+    SW --> P
     P --> F["figures"]
     CLI["cognitive simulate / sweep"] -.drives.-> S
     CLI -.drives.-> E
+    CLI -.drives.-> SW
     CLI -.drives.-> P
     HC["cognitive hierarchical"] --> H["run_hierarchical_episode"]
     H --> E
@@ -85,7 +93,9 @@ studies an agent whose model is wrong (see
 
 - The world and the agent draw from separate random streams spawned from one
   seed. Changing how the agent samples never changes the world's noise, and an
-  episode is exactly reproducible from `(model, config, steps, seed)`.
+  episode using the default world and initial draw is reproducible from
+  `(model, config, steps, seed)` in the same environment. Preserve any
+  custom `process` and `initial_state` separately.
 - A sweep runs seeds `simulation.seed`, `simulation.seed + 1`, ... at each value
   and reports the mean and spread.
 - A `Trajectory` saves with a `schema_version`, its configuration and its

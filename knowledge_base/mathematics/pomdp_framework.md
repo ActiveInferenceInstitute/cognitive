@@ -64,7 +64,7 @@ This learning path guides you through understanding and implementing Partially O
 
 - Basic POMDP Implementation
 
-- [[examples/belief_updating|Belief Updating Exercise]]
+- Apply the [[knowledge_base/cognitive/belief_updating|belief update]] to a two-state prior after one observation.
 
 #### Learning Objectives
 

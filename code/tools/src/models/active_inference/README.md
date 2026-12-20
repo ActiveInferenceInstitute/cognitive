@@ -2,7 +2,7 @@
 title: Discrete Active Inference runtime
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 ---
 
 # Discrete Active Inference runtime
@@ -48,6 +48,48 @@ assert np.isclose(posterior.sum(), 1.0)
 ```
 
 Only the validated discrete dispatcher modes documented above are exported.
+
+## Numerical and state contracts
+
+The model copies its five arrays and marks them read-only. Construct a new
+model to change a parameter. Supply one-dimensional vectors for preferences,
+priors, and beliefs. A seed must be a non-negative integer or `None`.
+Booleans cannot select an observation or action or set a planning count.
+
+The dispatcher weights each action by its prior times `exp(-G / temperature)`.
+By default it sums the weights of enumerated continuations. With
+`policy_aggregation="min"` it uses only the best continuation. An explicit
+`goal_prior` replaces `E` and must have positive total mass. A zero entry
+excludes that action, even in the sampling method. When supplied to
+`calculate_expected_free_energy`, its corresponding cost is positive infinity.
+Calling that method without a prior returns the unweighted costs.
+
+Risk is evaluated from the log preferences directly. Information gain is
+`H(q(o)) - ambiguity`, which avoids computing a posterior for each outcome.
+For example, a deterministic prediction of an outcome disfavored by 1,000
+nats still incurs the full cost.
+
+```python
+import numpy as np
+
+from cognitive import DiscreteGenerativeModel
+
+strict = DiscreteGenerativeModel(
+    A=np.eye(2),
+    B=np.eye(2)[:, :, None],
+    C=np.array([-1000.0, 0.0]),
+    D=np.array([1.0, 0.0]),
+    E=np.ones(1),
+)
+total, risk, ambiguity, gain = strict.expected_free_energy(strict.D, 0)
+assert total == risk == 1000.0
+assert ambiguity == gain == 0.0
+```
+
+`ActiveInferenceModel.save_state` validates the state before writing to a
+unique temporary file beside the destination. Loading checks the state and
+action counts against the attached generative model before replacing the live
+state.
 
 ## Model declaration
 
