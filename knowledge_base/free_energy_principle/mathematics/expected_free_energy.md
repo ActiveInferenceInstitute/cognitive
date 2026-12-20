@@ -117,10 +117,15 @@ risk      = sum_o q(o|pi) [ln q(o|pi) - ln p*(o)]
 ambiguity = -sum_s q(s|pi) sum_o A(o|s) ln A(o|s)
 ```
 
-Zero-mass terms contribute zero. These sums define the mathematical objective, not
-the package's numerical score at tiny probabilities. See the
+The implementation evaluates these sums on their positive support. Zero-mass
+terms contribute zero. For every positive predicted probability, it computes
+$\ln p^*(o)$ directly from the logits using a shifted log-softmax. For example,
+with $C=(0,-1000)$ the second preferred probability rounds to zero in double
+precision, yet its negative log probability rounds to 1000 nats. A positive predicted
+mass $p$ on that outcome contributes approximately $p(\ln p+1000)$ to risk.
+See the
 [[knowledge_base/mathematics/expected_free_energy#Implementation|runtime scoring conventions]]
-for the logarithm adjustments and an extreme-preference example.
+for the full calculation, including the entropy term.
 
 ### Binary worked example
 

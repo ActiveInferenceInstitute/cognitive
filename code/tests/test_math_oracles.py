@@ -151,7 +151,40 @@ def test_episode_vfe_preserves_rare_prior_mass_in_kl(decades: int) -> None:
     assert episode.free_energy[0] == pytest.approx(complexity, abs=1e-13)
 
 
-@pytest.mark.parametrize("mass", [1.0, 0.25])
+def test_impossible_observation_separates_posterior_fallback_from_sampled_belief() -> None:
+    prior = np.array([0.5, 0.5])
+    model = DiscreteGenerativeModel(
+        A=np.array([[1.0, 1.0], [0.0, 0.0]]),
+        B=np.eye(2)[:, :, None],
+        C=np.zeros(2),
+        D=prior,
+        E=np.ones(1),
+    )
+    world = replace(model, A=model.A[::-1])
+    assert model.posterior(1, prior) == pytest.approx(prior)
+    config = InferenceConfig("variational", "discrete", 1, 1.0, 1.0)
+    direct = run_episode(model, config, steps=1, seed=0, process=world)
+    sampled = run_episode(
+        model, replace(config, method="sampling", num_samples=4), steps=1, seed=0, process=world
+    )
+
+    # Both observations are impossible under the model. Only the sampled
+    # update moves away from the uniform prediction for this seed.
+    penalty = 12 * log(10.0)
+    for episode in (direct, sampled):
+        assert episode.observations[0] == 1
+        assert episode.accuracy[0] == pytest.approx(-penalty)
+    assert direct.beliefs[1] == pytest.approx(prior)
+    assert direct.complexity[0] == 0.0
+    assert direct.free_energy[0] == pytest.approx(penalty)
+    # KL(q || uniform) = log(2) - H(q), independent of the particular draw.
+    kl = log(2.0) + sum(p * log(p) for p in sampled.beliefs[1] if p > 0)
+    assert kl > 0
+    assert sampled.complexity[0] == pytest.approx(kl, abs=1e-13)
+    assert sampled.free_energy[0] == pytest.approx(penalty + kl, abs=1e-13)
+
+
+@pytest.mark.parametrize("mass", [0.0, 1e-15, 0.25, 1.0])
 def test_efe_weights_extreme_log_preferences_on_predicted_support(mass: float) -> None:
     identity = np.eye(2)
     beliefs = np.array([1.0 - mass, mass])
@@ -163,12 +196,14 @@ def test_efe_weights_extreme_log_preferences_on_predicted_support(mass: float) -
     # up to log(1 + exp(-1000)), far below floating-point resolution here.
     gain = -sum(p * log(p) for p in beliefs if p > 0)
     risk = 1000.0 * mass - gain
+    assert model.preferences[1] == 0.0
+    # A fixed 1e-12 tolerance would also accept zero for the tiny positive mass.
     with np.errstate(all="raise"):
         assert model.expected_free_energy(beliefs, 0) == pytest.approx(
-            (risk, risk, 0.0, gain), abs=1e-12
+            (risk, risk, 0.0, gain), rel=1e-13, abs=0.0
         )
         assert efe_from_matrices(model.A, model.B, model.C, beliefs, 0) == pytest.approx(
-            risk, abs=1e-12
+            risk, rel=1e-13, abs=0.0
         )
 
 
