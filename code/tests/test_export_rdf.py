@@ -479,12 +479,23 @@ def test_committed_docs_match_the_knowledge_base():
 
 @pytest.fixture(scope="module")
 def corpus_graph() -> tuple[rdf.Graph, rdf.Report]:
-    """Read the full vault once for the four read-only corpus assertions.
+    """Read the full vault once for the read-only corpus assertions.
 
     Query tests mutate a separate parsed dataset. Freshness and deterministic
     rebuild tests continue to build independent graphs.
     """
     return rdf.build_graph(REPO_ROOT)
+
+
+@pytest.mark.parametrize("domain", ["mathematics", "systems"])
+def test_real_navigation_includes_cognitive_science(corpus_graph, domain):
+    graph, _ = corpus_graph
+    assert _has(
+        graph,
+        rdf.page_iri(f"{domain}/AGENTS"),
+        DCT + "hasPart",
+        rdf.iri(rdf.page_iri("cognitive/README")),
+    )
 
 
 def test_real_graph_has_no_dangling_page_objects(corpus_graph):
@@ -755,6 +766,40 @@ def test_export_subprocess_manifest_covers_every_exporter_runtime_source(tmp_pat
         assert manifest["sources"][name] == hashlib.sha256((root / name).read_bytes()).hexdigest()
 
 
+def test_capture_index_describes_the_archived_files_and_digests():
+    root = REPO_ROOT / "docs/okn/evidence"
+    index = (root / "README.md").read_text(encoding="utf-8")
+    documented = [
+        tuple(cell.strip() for cell in line.strip("|").split("|"))
+        for line in index.splitlines()
+        if re.match(r"^\|\s*`\d{4}-", line)
+    ]
+    expected = []
+    for directory in sorted(path for path in root.glob("20*") if path.is_dir()):
+        manifest = json.loads((directory / "manifest.json").read_bytes())
+        payloads = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in directory.iterdir()
+            if path.name != "manifest.json"
+        }
+        assert {"join-results.json", "join-results.md"} <= payloads.keys()
+        assert manifest["captures"]
+        for stage in manifest["captures"]:
+            for part in ("query", "response"):
+                assert payloads[stage[f"{part}_file"]] == stage[f"{part}_sha256"]
+        if "schema_version" in manifest:
+            schema = manifest["schema_version"]
+            assert manifest["files"] == payloads
+            assert payloads["join-query.rq"] == manifest["join_query_sha256"]
+            expected.append((f"`{directory.name}`", str(schema), "Yes", "Yes"))
+        else:
+            assert "files" not in manifest
+            assert "join-query.rq" not in payloads
+            expected.append((f"`{directory.name}`", "Unversioned", "No", "No"))
+    assert expected
+    assert documented == expected
+
+
 def test_real_graph_queries_have_results(corpus_graph):
     graph, _ = corpus_graph
     parsed = ox.Store()
@@ -805,6 +850,19 @@ def test_real_graph_queries_have_results(corpus_graph):
         and row["externalLabel"] == label
         for row in rows
     )
+    # The mapping join is insensitive to the two navigation links. Test this
+    # on the local query store without modifying the shared corpus graph.
+    for domain in ("mathematics", "systems"):
+        link = ox.Quad(
+            ox.NamedNode(rdf.page_iri(f"{domain}/AGENTS")),
+            ox.NamedNode(DCT + "hasPart"),
+            ox.NamedNode(rdf.page_iri("cognitive/README")),
+            ox.NamedNode(rdf.GRAPH),
+        )
+        assert link in parsed
+        parsed.remove(link)
+        assert link not in parsed
+    assert list(parsed.query(query)) == rows
     parsed.remove(mapping)
     assert not list(parsed.query(query))
 

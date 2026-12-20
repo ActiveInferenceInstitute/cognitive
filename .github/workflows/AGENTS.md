@@ -2,7 +2,7 @@
 title: CI workflow instructions
 type: agents
 status: stable
-updated: 2026-11-03
+updated: 2026-12-20
 ---
 
 # AGENTS.md — `.github/workflows/`
@@ -14,5 +14,5 @@ updated: 2026-11-03
 - New console entry points belong in the `tests` job's wheel smoke loop as well as in
   `pyproject.toml`.
 - Keep the `tests` job's replay capture path in step with
-  `docs/okn/evidence/2026-11-16-current-corpus`.
+  `docs/okn/evidence/2026-12-20-navigation`.
 - Parent rules: [../../AGENTS.md](../../AGENTS.md).

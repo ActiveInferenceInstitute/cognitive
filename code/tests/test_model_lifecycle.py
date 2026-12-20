@@ -7,6 +7,7 @@ whether a malformed configuration or a corrupted state file is rejected.
 
 from __future__ import annotations
 
+from math import log, log1p
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +28,7 @@ from cognitive.models.active_inference.homeostatic import (
     StateSpace,
     TransitionModel,
 )
+from cognitive.utils.matrix_utils import kl_divergence
 
 
 def two_state_model() -> DiscreteGenerativeModel:
@@ -106,12 +108,31 @@ def test_free_energy_is_complexity_plus_inaccuracy() -> None:
     model.state.beliefs = np.array([0.8, 0.2])
     model.state.prediction_error = 0.25
     prior = np.array([0.5, 0.5])
-    complexity = float(np.sum(model.state.beliefs * np.log(model.state.beliefs / prior)))
-    assert model.calculate_free_energy() == pytest.approx(complexity + 0.5 * 0.25, abs=1e-9)
+    complexity = sum(q * (log(q + 1e-12) - log(0.5 + 1e-12)) for q in (0.8, 0.2))
+    assert model.calculate_free_energy() == pytest.approx(complexity + 0.5 * 0.25, abs=1e-14)
     # A belief equal to the prior contributes no complexity.
     model.state.beliefs = prior.copy()
     model.state.prediction_error = 0.0
     assert model.calculate_free_energy() == pytest.approx(0.0, abs=1e-9)
+
+
+@pytest.mark.parametrize("mass", [1e-15, 0.0])
+def test_base_energy_offsets_only_the_log_ratio(mass: float) -> None:
+    """A point belief has a finite diagnostic even outside the prior support."""
+    prior = np.array([1.0 - mass, mass])
+    model = DispatcherModel({"prior_beliefs": prior})
+    model.state.beliefs = np.array([0.0, 1.0])
+    model.state.prediction_error = 0.25
+
+    complexity = log1p(1e-12) - log(mass + 1e-12)
+    expected = 0.125 + complexity
+    assert model.calculate_free_energy() == pytest.approx(expected, rel=0, abs=1e-13)
+    assert model.state.free_energy == pytest.approx(expected, rel=0, abs=1e-13)
+    exact = kl_divergence(model.state.beliefs, prior)
+    if mass == 0:
+        assert np.isposinf(exact)
+    else:
+        assert exact == pytest.approx(-log(mass), rel=0, abs=1e-13)
 
 
 def test_free_energy_rejects_a_mismatched_prior() -> None:

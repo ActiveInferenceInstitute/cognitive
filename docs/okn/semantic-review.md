@@ -28,7 +28,7 @@ Counts distinguish declaration occurrences, unique source assertions (exact labe
 
 Scope: Report.document_relation_routes only; omissions and other RDF routes remain outside this view.
 
-Exporter omission counters (not conceptual ambiguity): `{"links_outside_graph": 725, "self_loops_dropped": 71, "unresolved_links": 0}`.
+Exporter omission counters (not conceptual ambiguity): `{"links_outside_graph": 721, "self_loops_dropped": 71, "unresolved_links": 0}`.
 
 ## Document-only endpoint groups
 
@@ -6707,7 +6707,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `e3cb723197c7c97cfe56f8eaca481b5fb6d8fe48f6789db2b1f82a78cfc38686`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `51bf50f06d64a444de7247aef87231859ff6472bf149a8c80ba0bdf2e121e772`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -6785,7 +6785,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `7e21c0f8b4686459c80e4716bf8f7fe3837080092ce45db678b8a08eda76c33d`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `b24c7cd66d876ded66e870b233b9ace19690c1bfe1e4e3ea02c07c12d55bed3d`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7245,7 +7245,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `2f64b82c9bd5574fbacbacde379394fda4c54ef89aee32ec8b50c15421307d6f`.
+Source types: ['agents']; topic=False. Source SHA-256: `c3d7a25324220c9fb7caeada4e39bbd75f649b66dfc12650ccf5e69b505e5aaa`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7677,7 +7677,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `0dd63720d4be14dea0642b562adc0cc236bd0b6790874080f8e8a90587940488`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `a1860ecfbbb5e1b3edfe2c1b0c2543b868c89358a447183afe900cb99579ad4b`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7993,7 +7993,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `c14b782dc680570682c9fa2e6a65a67e2256fa25c91bbc1cd97e3041350b60f5`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `c91c406017d0b9ae9c409a6ed4a5fb815b79279fe8af685c9fff992e09d1e98c`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -8414,7 +8414,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `e84f35ddf85928dd618ae9b831e9dac7e801994b3dd41ffa689a1238fd2e77a5`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `86a918abc7c511b15778a2043362f5293f16928bd9fee96cc093029a00cd954b`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -8764,7 +8764,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Guide or implementation document role; typed links do not establish a topic.
 
-Source types: ['guide']; topic=False. Source SHA-256: `75ef2c4313087d9eae9ee8ca22524c807c1ad8c78995f167c6a9469a749ec843`.
+Source types: ['guide']; topic=False. Source SHA-256: `ed548db29f08eaf77b5f67f0a824108b380be1d75df2ff8dd45158d355b9d347`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -12103,7 +12103,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Navigation/collection document role; links organize documents.
 
-Source types: ['agents']; topic=False. Source SHA-256: `8f9a4d5550b72f4f5c948cca7a04a25dcc8c3922cd7841a757222a880d3929ee`.
+Source types: ['agents']; topic=False. Source SHA-256: `a2374bdb4110db63d3442b14bf002476ee30d60b623f936b4ee4904716e9e5dc`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
