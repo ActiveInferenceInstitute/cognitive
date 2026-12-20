@@ -1,25 +1,41 @@
 {
   "schema": "cognitive-gate-measurements/v1",
-  "baseline_revision": "b903407a7bdf2600a53bd6007a3be04c4697b998",
-  "host": "Linux 7.3.6-11-omarchy x86_64",
+  "baseline_revision": "3338ddaac0bdfa25021ed6cc342796145f2ffebe",
+  "host": "Darwin 27.3.0 arm64",
   "python": "3.12.16",
   "sources": {
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "e7757fbeeb057c06ce23a4435f075faa9db86b7feae04818312d2a5a9ee7ae3a",
-    "uv.lock": "69f9c59091cd468363aacb6020bec4658a3f8e1166b03a60a91917ed6929043a",
-    ".github/workflows/quality.yml": "fb28628afd00687c27b723a20af7e92d514b897240c915c578bdd27242e053f8",
-    "code/scripts/gate.py": "a8e3c6dadbae3e4497c528cf66775affccd30a7481ffeddb28ef0c0614b98996",
+    "uv.lock": "0960b837f1572590367f20796f71aa1a76ba4f1179752abe5affd9471fd6e934",
+    ".github/workflows/quality.yml": "958be0909c58fab7fa884f0844550b41f1ac159c7bbbd81de510f7e9bd602e7a",
+    "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
-    "code/scripts/gate_evidence.py": "40d84d38fd53926b7e97544bb778c15ed83896223a145652f575aec506c83e66",
-    "code/scripts/build_manuscript.py": "3c087e103fc1e8ea8f5a402a2337b9d0c647705d4f6cddaa441d1e90c56262b3",
-    "code/scripts/validate_gnn_spec.py": "1611c88b28d7e9fef96dc2f16948c65f4fb4ba22dfea7af60b19f4ef537b606e",
-    "code/scripts/verify_links.py": "8697b980bbf23ef0d28e0fd4a1085c658a877faafe2775861a79c678151ddfe8",
+    "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
+    "code/scripts/build_manuscript.py": "dc3010950a4b744c6b00ad598b99044076301cc337ae144e2231fbe89d38fa6b",
+    "code/scripts/validate_gnn_spec.py": "18a36133c591d2fd755dc227971bf70b14d37899bdb408e6a42c77ff13b393ea",
+    "code/scripts/validate_docs.py": "0e38e0970918ba8b8a7768b94b82bdc09d32a2e8759c143fc0d924fc12bce2e4",
+    "code/scripts/verify_links.py": "2670ff9d28a5acac28c34bd60bec01ad16666f6dd2e191255dfe7f7555aa5467",
+    "code/scripts/check_markdown_links.py": "033d2e3374189a2b1885189ca571d3e0232159bca505120c806e23d118ad02c1",
+    "code/scripts/markdown_fences.py": "2ffbfa1fc3077b28390233caadcc8392cc67b944f43b293bb1cb6bb637986d0a",
+    "code/scripts/normalize_frontmatter.py": "25213301eb43fd86f33beb98eb177d54ea5b01ff27b3065ca35659122e880a5b",
+    "code/scripts/kb_index.py": "b1671db3c2061bb078d15ae8391462b52ac14923a63a7c7aa38295f2d2dd9a37",
+    "code/scripts/semantic_review.py": "21ffefb32d5f9814848729d7f5c82d9f90f2ac67317d38fba42e47c80b07aec8",
+    "code/scripts/rdf_alignment.py": "5fdfe84576db99d8766f5ceb9cc46755287f4ec743ddb3c151af003c986378d7",
+    "code/scripts/rdf_keywords.py": "f0479ac138078bea1a2ea04bc3393d6b386914b74176e716d30da8b0ffe9b8d7",
+    "code/scripts/rdf_quality.py": "f89d9c29a7ba8b54497d14d6f10991356f70fc552dd210fdf94266a20fe4173a",
+    "code/scripts/rdf_relations.py": "7b629acabd3b11cd7942ca9cba80a0f7ecaa57f7bb9bb8355d778097f21fe84d",
+    "docs/policy/documentation_terms.yaml": "3533a9fe5833c6cf15ee20e23b454427635626efdc3ee2400db0d0cc8ff02f38",
+    "specs/gnn-pin.json": "0fa019c4891961c1b42e70184d0bd24caa7bb1a708514d2e24376481013f24ae",
+    "specs/discrete_variational.gnn.md": "67855026712d8f181b9166bd5f6c0b6019fbb7d97b4529c42e5307ba76b4ec33",
+    "code/tools/src/models/active_inference/gnn_spec.py": "c07d66c6a04ec8e88d4905a71286cf6784f57f242e29fc14419be91d3d2246d8",
+    "code/tools/src/models/active_inference/config_examples/discrete_variational.yaml": "abf4cc137006d1ccb66c50ff69aa9d4b2f6f0eb35d5913c762f7984dfa7d7c18",
+    "code/tests/gnn_parser_probe.py": "21c0b8f3b85d627d70de6536f0d142045f8656cad4ae84c3c27157a931347e80",
     "code/scripts/export_rdf.py": "4abded14a9a39c7fe055c5f496623c482bc38e0f6932629ccd6c148f5e4168d7",
-    "code/scripts/mutation_check.py": "0f94b920f54069294d48dd4643a9efb27832a941ab41215b6838de4b1ebce2a1"
+    "code/scripts/mutation_check.py": "8a04c2b5ab7444ffc634ee3fe01eab99c348d6af55214b8e350c3c97f1c0081a"
   },
   "before": {
     "lint": {
-      "seconds": 0.153,
+      "seconds": 0.994,
       "exit_code": 0,
       "commands": [
         [
@@ -47,7 +63,7 @@
       ]
     },
     "types": {
-      "seconds": 0.176,
+      "seconds": 3.566,
       "exit_code": 0,
       "commands": [
         [
@@ -61,7 +77,7 @@
       ]
     },
     "test": {
-      "seconds": 9.945,
+      "seconds": 16.911,
       "exit_code": 0,
       "commands": [
         [
@@ -82,7 +98,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.165,
+      "seconds": 0.409,
       "exit_code": 0,
       "commands": [
         [
@@ -110,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.261,
+      "seconds": 1.331,
       "exit_code": 0,
       "commands": [
         [
@@ -124,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 10.431,
+      "seconds": 19.85,
       "exit_code": 0,
       "commands": [
         [
@@ -140,11 +156,10 @@
           "code/tests/test_math_oracles.py"
         ]
       ],
-      "passed": 98
+      "passed": 161
     }
   },
   "notes": [
-    "Both phases measure lint, type checking, and the focused core tests. Full-suite and documentation validation are recorded separately.",
-    "Both phases were measured serially on one host after a warm-up run of each arm; the after phase is source `ea57aedbf5a93e5889a2df357e66c3abb29166b7`. The host was shared with other workloads, so durations are noisy."
+    "Both phases used the same host and locked environment. The test selection gained regression cases between runs. Other workloads and cache state varied."
   ]
 }

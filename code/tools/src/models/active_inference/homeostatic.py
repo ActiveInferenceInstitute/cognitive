@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -189,7 +190,7 @@ class HomeostaticInference(ActiveInferenceModel):
 
     def _load_config(self, config_path: str | Path | dict[str, Any]) -> dict[str, Any]:
         if isinstance(config_path, dict):
-            config = dict(config_path)
+            config = deepcopy(config_path)
         else:
             with Path(config_path).open(encoding="utf-8") as config_file:
                 config = yaml.safe_load(config_file) or {}
@@ -257,6 +258,7 @@ class HomeostaticInference(ActiveInferenceModel):
                 "discount_factor",
                 "exploration_weight",
                 "policy_limit",
+                "policy_aggregation",
                 "seed",
             }
         )
@@ -277,17 +279,15 @@ class HomeostaticInference(ActiveInferenceModel):
         self.generative_model = DiscreteGenerativeModel.from_config(model_config)
         self.dispatcher = ActiveInferenceDispatcher(
             InferenceConfig(
-                method=inference.get("method", InferenceMethod.VARIATIONAL.value),
-                policy_type=inference.get("policy_type", PolicyType.DISCRETE.value),
-                temporal_horizon=int(inference.get("temporal_horizon", 1)),
-                learning_rate=float(inference.get("learning_rate", 1.0)),
-                precision_init=float(inference.get("precision_init", 1.0)),
-                num_samples=int(inference.get("num_samples", 256)),
-                temperature=float(inference.get("temperature", 1.0)),
-                discount_factor=float(inference.get("discount_factor", 0.95)),
-                exploration_weight=float(inference.get("exploration_weight", 0.0)),
-                policy_limit=int(inference.get("policy_limit", 4096)),
-                seed=inference.get("seed", self.config.get("seed", 0)),
+                **{
+                    "method": InferenceMethod.VARIATIONAL,
+                    "policy_type": PolicyType.DISCRETE,
+                    "temporal_horizon": 1,
+                    "learning_rate": 1.0,
+                    "precision_init": 1.0,
+                    "seed": self.config.get("seed", 0),
+                    **inference,
+                }
             ),
             self.generative_model,
         )
@@ -304,7 +304,9 @@ class HomeostaticInference(ActiveInferenceModel):
             self.state_space,
             self.action_space,
             {label: matrix for label, matrix in self._transition_by_label().items()},
-            int(self.config["transition_model"].get("temporal_horizon", 1)),
+            as_integer(
+                self.config["transition_model"].get("temporal_horizon", 1), "temporal_horizon"
+            ),
             list(self.config["transition_model"].get("control_modes", ["homeostatic"])),
         )
 
@@ -332,7 +334,7 @@ class HomeostaticInference(ActiveInferenceModel):
             raise ValueError(f"Missing state space: {name}")
         raw = spaces[name]
         space = StateSpace(
-            dimensions=[int(value) for value in raw["dimensions"]],
+            dimensions=[as_integer(value, "dimension") for value in raw["dimensions"]],
             labels={key: list(values) for key, values in raw["labels"].items()},
             mappings={
                 key: np.asarray(value, dtype=float) for key, value in raw["mappings"].items()
@@ -501,7 +503,10 @@ class HomeostaticInference(ActiveInferenceModel):
         return np.full(state_count, 1.0 / state_count)
 
     def _free_energy(self, target: np.ndarray) -> float:
-        complexity = MatrixOps.compute_kl_divergence(self.state.beliefs, target)
+        # A point target is a control preference. Smooth it here, where
+        # finite penalties are required, without changing KL for other users.
+        reference = self._normalize(np.maximum(target, 1e-12), target.size)
+        complexity = MatrixOps.compute_kl_divergence(self.state.beliefs, reference)
         accuracy = 0.5 * self.state.prediction_error
         return float(accuracy + complexity)
 

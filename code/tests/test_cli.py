@@ -280,3 +280,38 @@ def test_python_dash_m_cognitive_runs_the_same_command() -> None:
         cwd=REPO_ROOT,
     )
     assert json.loads(result.stdout)["simulation"]["seed"] == 4
+
+
+def test_non_graphical_cli_imports_leave_plotting_backend_unloaded(tmp_path: Path) -> None:
+    script = """
+import sys
+import cognitive
+import Things.Continuous_Generic as continuous
+from cognitive.cli import main
+from cognitive.recordings import load_trajectory
+assert main(["settings", "--json"]) == 0
+assert "matplotlib.pyplot" not in sys.modules
+assert "seaborn" not in sys.modules
+assert "MatrixPlotter" in dir(cognitive)
+assert "ContinuousVisualizer" in dir(continuous)
+assert not hasattr(cognitive, "unknown_plotter")
+assert not hasattr(continuous, "unknown_plotter")
+from cognitive.visualization.matrix_plots import MatrixPlotter
+from Things.Continuous_Generic.visualization import ContinuousVisualizer
+assert cognitive.MatrixPlotter is MatrixPlotter
+assert continuous.ContinuousVisualizer is ContinuousVisualizer
+"""
+    subprocess.run([sys.executable, "-c", script], cwd=tmp_path, capture_output=True, check=True)
+
+
+@pytest.mark.parametrize("model", ["[1, 2]", "[null]", "[{foo: 2}]", "[[[1]], [[1, 2]]]"])
+def test_malformed_action_slices_have_a_cli_error(tmp_path: Path, capsys, model: str) -> None:
+    source = tmp_path / "model.yaml"
+    source.write_text(f"B_by_action: {model}\n")
+    code, output, error = run(capsys, "simulate", "--model", str(source))
+    assert code == 2 and not output and "B_by_action" in error
+
+
+def test_cli_rejects_missing_intermediate_sweep_value(capsys) -> None:
+    code, output, error = run(capsys, "sweep", "--parameter", "temperature", "--values", "1,,2")
+    assert code == 2 and not output and "empty entry" in error

@@ -69,9 +69,12 @@ jobs:
                          cognitive-kb-index cognitive-export-rdf cognitive-kb-report cognitive-benchmark cognitive-create-node cognitive-build-manuscript cognitive-mutation-check; do
             "$command" --help > /dev/null
           done
-          for command in simulate sweep plot continuous hierarchical; do
+          for command in settings simulate sweep inspect plot continuous hierarchical; do
             cognitive "$command" --help > /dev/null
           done
+          cognitive hierarchical --steps 3 --decision-interval 2 --no-figures --output wheel-episode
+          cognitive inspect wheel-episode/hierarchy.json --json > wheel-report.json
+          python -c 'import json; r = json.load(open("wheel-report.json")); assert (r["kind"], r["steps"], r["decisions"]) == ("hierarchical", 3, 2)'
       # The optional methods are part of the same lock; install them only for replay.
       - name: Export and replay captured cross-graph evidence
         run: |

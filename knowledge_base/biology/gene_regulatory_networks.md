@@ -574,7 +574,7 @@ class ExpressionController:
 - [[knowledge_base/cognitive/learning_theory|Learning Theory]] - Adaptive regulation
 
 ### Agent Architecture Applications
-- [[tools/src/models/active_inference|Regulatory Network Models]]
+- [[knowledge_base/cognitive/active_inference#Mathematical Framework|Active inference models]] and their [discrete implementation](../../code/tools/src/models/active_inference/README.md)
 - [[docs/examples|Network Agent Examples]]
 - [[docs/implementation/README|Systems Biology Methods]]
 

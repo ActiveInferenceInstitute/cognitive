@@ -119,7 +119,7 @@ class HierarchicalProcessor:
 
 ```
 
-### 2. [[cognitive/belief_propagation|Belief Propagation]]
+### 2. [[knowledge_base/mathematics/belief_propagation|Belief Propagation]]
 
 ```python
 

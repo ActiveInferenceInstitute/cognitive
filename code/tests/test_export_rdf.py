@@ -473,8 +473,18 @@ def test_committed_docs_match_the_knowledge_base():
     assert rdf.stale_docs(REPO_ROOT) == []
 
 
-def test_real_graph_has_no_dangling_page_objects():
-    graph, report = rdf.build_graph(REPO_ROOT)
+@pytest.fixture(scope="module")
+def corpus_graph() -> tuple[rdf.Graph, rdf.Report]:
+    """Read the full vault once for the four read-only corpus assertions.
+
+    Query tests mutate a separate parsed dataset. Freshness and deterministic
+    rebuild tests continue to build independent graphs.
+    """
+    return rdf.build_graph(REPO_ROOT)
+
+
+def test_real_graph_has_no_dangling_page_objects(corpus_graph):
+    graph, report = corpus_graph
     pages = {s for s, p, _ in graph.triples if p == rdf.iri(DCT + "title")}
     page_prefix = f"<{rdf.PAGE}"
     dangling = {o for _, _, o in graph.triples if o.startswith(page_prefix) and o not in pages}
@@ -731,8 +741,8 @@ def test_export_subprocess_manifest_covers_every_exporter_runtime_source(tmp_pat
         assert manifest["sources"][name] == hashlib.sha256((root / name).read_bytes()).hexdigest()
 
 
-def test_real_graph_queries_have_results():
-    graph, _ = rdf.build_graph(REPO_ROOT)
+def test_real_graph_queries_have_results(corpus_graph):
+    graph, _ = corpus_graph
     parsed = rdflib.Dataset().parse(data=rdf.to_nquads(graph), format="nquads")
     queries = [
         REPO_ROOT / "docs/okn/queries" / name
@@ -772,8 +782,8 @@ def test_real_graph_queries_have_results():
     assert not list(parsed.query((REPO_ROOT / "docs/okn/queries/cross_graph_obo.rq").read_text()))
 
 
-def test_real_reviewed_mapping_meanings_and_evidence_move_intact_to_topics():
-    graph, report = rdf.build_graph(REPO_ROOT)
+def test_real_reviewed_mapping_meanings_and_evidence_move_intact_to_topics(corpus_graph):
+    graph, report = corpus_graph
     idx = rdf.GraphIndex.build(graph.triples)
     expected = set()
     for path in (REPO_ROOT / rdf.KB_NAME).rglob("*.md"):
@@ -817,8 +827,8 @@ def test_real_reviewed_mapping_meanings_and_evidence_move_intact_to_topics():
     )
 
 
-def test_real_sample_includes_topic_document_scopes_and_mapping_evidence():
-    graph, _ = rdf.build_graph(REPO_ROOT)
+def test_real_sample_includes_topic_document_scopes_and_mapping_evidence(corpus_graph):
+    graph, _ = corpus_graph
     sample = rdflib.Graph().parse(data=rdf.sample_turtle(graph), format="turtle")
     page = rdflib.URIRef(rdf.page_iri("mathematics/markov_blanket"))
     topic = rdflib.URIRef(rdf.concept_iri("mathematics/markov_blanket"))

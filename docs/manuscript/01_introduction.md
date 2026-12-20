@@ -46,17 +46,19 @@ the next update.
 
 ## Decision problem
 
-For a policy sequence $\pi=(a_0,\ldots,a_{H-1})$, the dispatcher evaluates
-each action sequence over the configured horizon and returns a distribution
-over its first action:
+Let $\Pi_a$ be the enumerated sequences whose first action is $a$, and
+$G(\pi)$ the discounted score of sequence $\pi$. With the default marginal
+aggregation, the target distribution over first actions is
 
 $$
-q(a_0) = \operatorname{softmax}\left(-\frac{G(a_0)}{\tau}\right),
+q(a) =
+\frac{E_a \sum_{\pi\in\Pi_a} \exp[-G(\pi)/\tau]}
+{\sum_b E_b \sum_{\pi\in\Pi_b} \exp[-G(\pi)/\tau]}.
 $$ {#eq:policy_distribution}
 
-where $G$ is expected free energy and $\tau>0$ is the configured temperature.
-This marginalization is important: a policy distribution is not a raw vector
-of energies, and a temperature is not a license to bypass normalization.
+Here $\tau>0$ controls the strength of the energy term. The habit prior
+$E_a$ enters once, outside the exponential. An explicit action prior replaces
+$E$ when supplied. A zero prior excludes that action at any temperature.
 
 ## Scope
 

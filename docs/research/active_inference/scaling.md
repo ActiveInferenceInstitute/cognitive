@@ -2,7 +2,7 @@
 title: Scaling limits of the discrete agent
 type: research
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: relates
     links:
@@ -12,17 +12,23 @@ semantic_relations:
 
 # Scaling limits of the discrete agent
 
-The dispatcher plans by enumerating every action sequence up to
-`temporal_horizon`, so the number of policies is `num_actions ** horizon`.
-`InferenceConfig.policy_limit` (default 4096) caps the enumeration; when the cap
-is too low to cover at least one policy per first action, the dispatcher raises a
-`ValueError` that names the limit instead of silently planning with a subset.
+With `A` available actions and a horizon of `H` steps, there are `A ** H`
+action sequences of length `H`. The dispatcher scores sequences in
+lexicographic order up to `InferenceConfig.policy_limit` (default 4096).
+`DiscreteGenerativeModel.enumerate_policies(horizon, limit=None)` returns
+the full list when no limit is given.
 
-`DiscreteGenerativeModel.enumerate_policies(horizon, limit=None)` exposes the
-same enumeration.
+The dispatcher raises `ValueError` if its limit excludes all sequences
+starting with any one action. A limit that covers every first action can
+still omit continuations. For two actions and a horizon of two, a limit of
+three includes `00`, `01` and `10` while omitting `11`. Use the full count
+when comparing all continuations.
 
-`cognitive-benchmark` times a 64 by 64 softmax, one dispatcher belief update, one
-`SimplePOMDP` step, and one continuous step, and prints JSON (`--output` also
-writes it to a file). It does not time policy enumeration, so the repository
-makes no measured claim about how planning cost grows. Hierarchical or sampled
-planning is not built ([[hierarchical]]).
+With `method="sampling"`, the [dispatcher](../../../code/tools/src/models/active_inference/dispatcher.py)
+samples first actions after scoring the enumerated sequences. In the
+[[hierarchical|two-level corridor episode]], each dispatcher enumerates its
+own sequences.
+
+`cognitive-benchmark` times a 64 by 64 softmax, one dispatcher belief update,
+one `SimplePOMDP` step and one continuous step. It does not measure policy
+enumeration. See [the benchmark implementation](../../../code/tools/src/benchmarks.py).

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from numbers import Real
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 import matplotlib.pyplot as plt
@@ -10,6 +12,7 @@ import numpy as np
 import yaml
 from cognitive.models.active_inference.generative_model import DiscreteGenerativeModel
 from cognitive.utils.matrix_utils import as_integer, normalize_mass
+from cognitive.utils.matrix_utils import softmax as _softmax
 
 EPS = 1e-12
 
@@ -40,16 +43,6 @@ def _normalize(vector: np.ndarray) -> np.ndarray:
     return normalize_mass(np.maximum(vector, 0.0))
 
 
-def _softmax(values: np.ndarray, temperature: float = 1.0) -> np.ndarray:
-    temperature = float(temperature)
-    if temperature <= 0 or not np.isfinite(temperature):
-        raise ValueError("temperature must be finite and positive")
-    scaled = np.asarray(values, dtype=float) / temperature
-    shifted = scaled - np.max(scaled)
-    exp_values = np.exp(shifted)
-    return exp_values / np.sum(exp_values)
-
-
 def compute_expected_free_energy(
     A: np.ndarray,
     B: np.ndarray,
@@ -66,12 +59,16 @@ def compute_expected_free_energy(
     the expected information gain ``I(s; o)``, already reflected inside
     ``ambiguity`` and reported here as a diagnostic.
     """
+    transition = np.asarray(B, dtype=float)
+    if transition.ndim != 3 or not transition.size:
+        raise ValueError("B must have non-empty shape (states, states, actions)")
+    states, _, actions = transition.shape
     model = DiscreteGenerativeModel(
         np.asarray(A, dtype=float),
-        np.asarray(B, dtype=float),
+        transition,
         np.asarray(C, dtype=float),
-        np.full(np.asarray(B).shape[0], 1.0 / np.asarray(B).shape[0]),
-        np.full(np.asarray(B).shape[2], 1.0 / np.asarray(B).shape[2]),
+        np.full(states, 1.0 / states),
+        np.full(actions, 1.0 / actions),
     )
     total, risk, ambiguity, epistemic_gain = model.expected_free_energy(beliefs, action)
     return float(total), float(epistemic_gain), float(risk)
@@ -113,13 +110,16 @@ class SimplePOMDP:
     def __init__(self, config: str | Path | dict[str, Any]):
         self.config = self._load_config(config)
         self._validate_config()
-        self.rng = np.random.default_rng(self._resolve_seed())
+        self.rng = np.random.Generator(np.random.PCG64(self._resolve_seed()))
 
-        self.A = self._initialize_matrix("A_matrix")
-        self.B = self._initialize_matrix("B_matrix")
-        self.C = self._initialize_matrix("C_matrix")
-        self.D = self._initialize_matrix("D_matrix")
-        self.E = self._initialize_matrix("E_matrix")
+        observations = self.config["observation_space"]["num_observations"]
+        states = self.config["state_space"]["num_states"]
+        actions = self.config["action_space"]["num_actions"]
+        self.A = self._initialize_matrix("A_matrix", (observations, states))
+        self.B = self._initialize_matrix("B_matrix", (states, states, actions))
+        self.C = self._initialize_matrix("C_matrix", (observations,))
+        self.D = self._initialize_matrix("D_matrix", (states,))
+        self.E = self._initialize_matrix("E_matrix", (actions,))
 
         self._validate_matrices()
 
@@ -131,14 +131,21 @@ class SimplePOMDP:
 
     def _load_config(self, config: str | Path | dict[str, Any]) -> dict[str, Any]:
         if isinstance(config, dict):
-            return dict(config)
+            return deepcopy(config)
         config_path = Path(config).expanduser().resolve()
         with config_path.open(encoding="utf-8") as config_file:
-            loaded = yaml.safe_load(config_file)
+            try:
+                loaded = yaml.safe_load(config_file)
+            except yaml.YAMLError as error:
+                raise ValueError("Malformed POMDP configuration") from error
         if not isinstance(loaded, dict):
             raise ValueError("Configuration file must contain a mapping")
         visualization = loaded.get("visualization")
-        if isinstance(visualization, dict) and isinstance(visualization.get("output_dir"), str):
+        if (
+            isinstance(visualization, dict)
+            and isinstance(visualization.get("output_dir"), str)
+            and visualization["output_dir"].strip()
+        ):
             output_path = Path(visualization["output_dir"]).expanduser()
             if not output_path.is_absolute():
                 visualization["output_dir"] = str((config_path.parent / output_path).resolve())
@@ -156,6 +163,13 @@ class SimplePOMDP:
         self._validate_section("state_space", {"num_states", "state_labels", "initial_state"})
         self._validate_section("observation_space", {"num_observations", "observation_labels"})
         self._validate_section("action_space", {"num_actions", "action_labels"})
+        for space in ("state", "observation", "action"):
+            section = self.config[f"{space}_space"]
+            name = f"num_{space}s"
+            size = as_integer(section.get(name), name)
+            if size < 1:
+                raise ValueError(f"{name} must be positive")
+            section[name] = size
         self._validate_section(
             "inference",
             # num_iterations and policy_learning_rate are named here only so that
@@ -203,11 +217,14 @@ class SimplePOMDP:
     def _validate_visualization(self) -> None:
         """Check the plot settings that ``_SimplePOMDPPlotter`` applies."""
         visualization = self.config["visualization"]
+        output_dir = visualization.get("output_dir")
+        if not isinstance(output_dir, (str, Path)) or not str(output_dir).strip():
+            raise ValueError("visualization.output_dir must be a non-empty path")
         formats = visualization.get("formats", ["png"])
         if (
             not isinstance(formats, (list, tuple))
             or not formats
-            or not set(formats) <= self.PLOT_FORMATS
+            or not all(isinstance(fmt, str) and fmt in self.PLOT_FORMATS for fmt in formats)
         ):
             raise ValueError(
                 f"visualization.formats must be a non-empty list drawn from "
@@ -228,7 +245,11 @@ class SimplePOMDP:
             )
         if "font_size" in style:
             size = style["font_size"]
-            if isinstance(size, bool) or not isinstance(size, (int, float)) or size <= 0:
+            if (
+                isinstance(size, bool)
+                or not isinstance(size, (int, float))
+                or not 0 < size < float("inf")
+            ):
                 raise ValueError("visualization.style.font_size must be a positive number")
 
     def _validate_inference(self) -> None:
@@ -261,7 +282,12 @@ class SimplePOMDP:
             temperature = inference["temperature"]
             if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
                 raise ValueError("inference.temperature must be a positive number")
-            _softmax(np.zeros(1), temperature)  # rejects non-finite and non-positive values
+            if not 0 < temperature < float("inf"):
+                raise ValueError("inference.temperature must be finite and positive")
+            try:
+                inference["temperature"] = float(temperature)
+            except OverflowError as error:
+                raise ValueError("inference.temperature must be finite and positive") from error
 
     def _resolve_seed(self) -> int:
         """Return the generator seed from the root and ``inference`` settings."""
@@ -289,29 +315,69 @@ class SimplePOMDP:
         if unknown:
             raise ValueError(f"Unknown {name} fields: {sorted(unknown)}")
 
-    def _initialize_matrix(self, name: str) -> np.ndarray:
+    def _initialize_matrix(self, name: str, expected_shape: tuple[int, ...]) -> np.ndarray:
         spec = self.config["matrices"][name]
-        shape = tuple(spec["shape"])
-        if not shape or any(int(value) < 1 for value in shape):
+        raw_shape = spec.get("shape")
+        if not isinstance(raw_shape, (list, tuple)) or not raw_shape:
             raise ValueError(f"{name} must have a positive shape")
+        shape = tuple(as_integer(value, f"{name}.shape") for value in raw_shape)
+        if any(value < 1 for value in shape):
+            raise ValueError(f"{name} must have a positive shape")
+        if shape != expected_shape:
+            reason = {
+                "A_matrix": "A matrix shape must match observation and state spaces",
+                "B_matrix": "B matrix shape must match state and action spaces",
+                "C_matrix": "C matrix must define one preference per observation",
+                "D_matrix": "D matrix must define one prior per state",
+                "E_matrix": "E matrix must define one prior per action",
+            }[name]
+            raise ValueError(f"{reason}: expected {expected_shape}, got {shape}")
         init = spec.get("initialization", "uniform")
         params = spec.get("initialization_params", {})
+        if not isinstance(init, str):
+            raise ValueError(f"{name}.initialization must be a string")
+        allowed = {"description"}
+        if init == "identity_based":
+            allowed.add("strength")
+        elif init == "log_preferences":
+            allowed.add("preferences")
+        if not isinstance(params, dict) or set(params) - allowed:
+            raise ValueError(f"{name}.initialization_params must use only {sorted(allowed)}")
+        constraints = spec.get("constraints", [])
+        if not isinstance(constraints, (list, tuple)):
+            raise ValueError(f"{name}.constraints must be a list")
 
         if init in {"random", "random_stochastic"}:
             matrix = self.rng.random(shape)
         elif init == "identity_based":
-            matrix = self._identity_based(shape, float(params.get("strength", 0.8)))
+            strength = params.get("strength", 0.8)
+            if (
+                isinstance(strength, bool)
+                or not isinstance(strength, (int, float, np.integer, np.floating))
+                or not 0 <= strength <= 1
+            ):
+                raise ValueError("identity strength must be in [0, 1]")
+            matrix = self._identity_based(shape, float(strength))
         elif init == "log_preferences":
-            preferences = np.asarray(params.get("preferences", np.zeros(shape)), dtype=float)
+            try:
+                preferences = (
+                    np.asarray(params["preferences"], dtype=float)
+                    if "preferences" in params
+                    else np.zeros(shape)
+                )
+            except (TypeError, ValueError, OverflowError) as error:
+                raise ValueError(f"{name} preferences must be numeric") from error
             if preferences.shape != shape:
                 raise ValueError(f"{name} preferences must have shape {shape}")
+            if not np.all(np.isfinite(preferences)):
+                raise ValueError(f"{name} must contain finite preferences")
             matrix = preferences
         elif init == "uniform":
             matrix = np.ones(shape, dtype=float) / float(np.prod(shape))
         else:
             raise ValueError(f"Unsupported initialization for {name}: {init}")
 
-        for constraint in spec.get("constraints", []):
+        for constraint in constraints:
             matrix = self._apply_constraint(matrix, constraint)
         return np.asarray(matrix, dtype=float)
 
@@ -320,28 +386,21 @@ class SimplePOMDP:
             raise ValueError("identity strength must be in [0, 1]")
         if len(shape) == 2:
             n_rows, n_cols = shape
-            matrix = np.zeros(shape, dtype=float)
             if n_rows == 1:
                 return np.ones(shape, dtype=float)
-            for col in range(n_cols):
-                matrix[col % n_rows, col] = strength
-                remainder = max(1.0 - strength, 0.0)
-                if n_rows > 1:
-                    matrix[:, col] += remainder / (n_rows - 1)
-                    matrix[col % n_rows, col] = strength
+            matrix = np.full(shape, (1.0 - strength) / (n_rows - 1))
+            columns = np.arange(n_cols)
+            matrix[columns % n_rows, columns] = strength
             return self._column_normalize(matrix)
 
         if len(shape) == 3:
             states, previous_states, actions = shape
-            tensor = np.zeros(shape, dtype=float)
-            for action in range(actions):
-                for previous_state in range(previous_states):
-                    target = (previous_state + action) % states
-                    tensor[target, previous_state, action] = strength
-                    remainder = max(1.0 - strength, 0.0)
-                    if states > 1:
-                        tensor[:, previous_state, action] += remainder / (states - 1)
-                        tensor[target, previous_state, action] = strength
+            if states == 1:
+                return np.ones(shape, dtype=float)
+            tensor = np.full(shape, (1.0 - strength) / (states - 1))
+            previous = np.arange(previous_states)[:, None]
+            action = np.arange(actions)
+            tensor[(previous + action) % states, previous, action] = strength
             return self._normalize_transition_tensor(tensor)
 
         raise ValueError("identity_based initialization supports 2D or 3D shapes")
@@ -356,6 +415,8 @@ class SimplePOMDP:
         if constraint == "row_stochastic":
             if matrix.ndim == 3:
                 raise ValueError("B_matrix uses column_stochastic, not row_stochastic")
+            if matrix.ndim != 2:
+                raise ValueError("row_stochastic requires a 2-D matrix")
             return self._row_normalize(matrix)
         if constraint == "sum_to_one":
             with np.errstate(over="ignore"):  # an overflowing total is rescaled below
@@ -375,45 +436,22 @@ class SimplePOMDP:
 
     @classmethod
     def _normalize_transition_tensor(cls, tensor: np.ndarray) -> np.ndarray:
-        tensor = np.maximum(tensor, 0.0)
-        normalized = np.empty_like(tensor, dtype=float)
-        for action in range(tensor.shape[2]):
-            normalized[:, :, action] = cls._column_normalize(tensor[:, :, action])
-        return normalized
+        return cls._column_normalize(tensor)
 
     def _validate_matrices(self) -> None:
-        num_observations = self.config["observation_space"]["num_observations"]
         num_states = self.config["state_space"]["num_states"]
-        num_actions = self.config["action_space"]["num_actions"]
-
-        if self.A.shape != (num_observations, num_states):
-            raise ValueError("A matrix shape must match observation and state spaces")
-        if (
-            not np.all(np.isfinite(self.A))
-            or not np.all(self.A >= 0)
-            or not np.allclose(self.A.sum(axis=0), 1.0)
-        ):
-            raise ValueError("A matrix must be column stochastic")
-
-        if self.B.shape != (num_states, num_states, num_actions):
-            raise ValueError("B matrix shape must match state and action spaces")
-        for action in range(num_actions):
+        for name, matrix in (("A", self.A), ("B", self.B)):
             if (
-                not np.all(np.isfinite(self.B[:, :, action]))
-                or not np.all(self.B[:, :, action] >= 0)
-                or not np.allclose(self.B[:, :, action].sum(axis=0), 1.0)
+                not np.all(np.isfinite(matrix))
+                or not np.all(matrix >= 0)
+                or not np.allclose(matrix.sum(axis=0), 1.0, rtol=0, atol=1e-8)
             ):
-                raise ValueError("B matrix must be column stochastic")
+                raise ValueError(f"{name} matrix must be column stochastic")
 
-        if self.C.shape != (num_observations,):
-            raise ValueError("C matrix must define one preference per observation")
-        if not np.all(np.isfinite(self.C)):
-            raise ValueError("C matrix must contain finite preferences")
-        if self.D.shape != (num_states,):
-            raise ValueError("D matrix must define one prior per state")
+        for name, prior in (("D", self.D), ("E", self.E)):
+            if not np.all(np.isfinite(prior)) or np.any(prior < 0) or not np.any(prior > 0):
+                raise ValueError(f"{name} prior must be finite, non-negative with positive mass")
         self.D = _normalize(self.D)
-        if self.E.shape != (num_actions,):
-            raise ValueError("E matrix must define one prior per action")
         self.E = _normalize(self.E)
         initial_state = as_integer(
             self.config["state_space"].get("initial_state", 0), "initial_state"
@@ -421,13 +459,17 @@ class SimplePOMDP:
         if not 0 <= initial_state < num_states:
             raise ValueError("initial_state is out of range")
 
+    def _validated_action(self, action: int) -> int:
+        action = as_integer(action, "Action")
+        if not 0 <= action < self.B.shape[2]:
+            raise ValueError(f"Action out of range: {action}")
+        return action
+
     def step(self, action: int | None = None) -> tuple[int, float]:
         if action is None:
             action, _ = self._select_action()
         else:
-            action = as_integer(action, "Action")
-        if not 0 <= action < self.config["action_space"]["num_actions"]:
-            raise ValueError(f"Action out of range: {action}")
+            action = self._validated_action(action)
 
         transition_probs = self.B[:, self.state.current_state, action]
         next_state = int(self.rng.choice(len(transition_probs), p=_normalize(transition_probs)))
@@ -450,11 +492,15 @@ class SimplePOMDP:
 
     def run(self, steps: int, actions: list[int] | None = None) -> list[tuple[int, float]]:
         """Run a deterministic-length simulation and return observations/free energies."""
+        steps = as_integer(steps, "steps")
         if steps < 0:
             raise ValueError("steps must be non-negative")
-        if actions is not None and len(actions) != steps:
+        if actions is None:
+            return [self.step() for _ in range(steps)]
+        if len(actions) != steps:
             raise ValueError("actions must contain exactly one action per step")
-        return [self.step(None if actions is None else actions[index]) for index in range(steps)]
+        validated = [self._validated_action(action) for action in actions]
+        return [self.step(action) for action in validated]
 
     def reset(self) -> None:
         """Reset beliefs, time, and history to the configured prior."""
@@ -464,11 +510,12 @@ class SimplePOMDP:
         self.state = SimplePOMDPState(initial_state, self.D.copy())
 
     def save_state(self, path: str | Path) -> Path:
-        """Persist model state and history as versioned YAML."""
+        """Persist model state, history and the random stream as versioned YAML."""
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "schema_version": 1,
+            "rng_state": self.rng.bit_generator.state,
             "current_state": self.state.current_state,
             "beliefs": self.state.beliefs.tolist(),
             "time_step": self.state.time_step,
@@ -479,10 +526,17 @@ class SimplePOMDP:
                 for key, values in self.state.history.items()
             },
         }
-        temporary = destination.with_name(f".{destination.name}.tmp")
-        with temporary.open("w", encoding="utf-8") as state_file:
-            yaml.safe_dump(payload, state_file, sort_keys=True)
-        temporary.replace(destination)
+        temporary = None
+        try:
+            with NamedTemporaryFile(
+                "w", dir=destination.parent, encoding="utf-8", delete=False
+            ) as state_file:
+                temporary = Path(state_file.name)
+                yaml.safe_dump(payload, state_file, sort_keys=True)
+            temporary.replace(destination)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
         return destination
 
     def load_state(self, path: str | Path) -> None:
@@ -539,12 +593,39 @@ class SimplePOMDP:
         validated_history["free_energy"] = self._saved_vector(
             history["free_energy"], time_step, "history.free_energy"
         ).tolist()
+        # Earlier v1 files have no random stream. Keep the live one in that case.
+        if "rng_state" in payload:
+            self.rng = self._saved_rng(payload["rng_state"])
         self.state = SimplePOMDPState(
             current_state=current_state,
             beliefs=beliefs,
             time_step=time_step,
             history=validated_history,
         )
+
+    @staticmethod
+    def _saved_rng(value: Any) -> np.random.Generator:
+        """Check PCG64 widths and the odd increment before passing state to NumPy."""
+
+        def unsigned(number: object, bits: int) -> bool:
+            return type(number) is int and 0 <= number < 1 << bits
+
+        if (
+            not isinstance(value, dict)
+            or set(value) != {"bit_generator", "state", "has_uint32", "uinteger"}
+            or value.get("bit_generator") != "PCG64"
+            or not isinstance(value.get("state"), dict)
+            or set(value["state"]) != {"state", "inc"}
+            or not unsigned(value["state"].get("state"), 128)
+            or not unsigned(value["state"].get("inc"), 128)
+            or value["state"]["inc"] % 2 == 0
+            or not unsigned(value.get("has_uint32"), 1)
+            or not unsigned(value.get("uinteger"), 32)
+        ):
+            raise ValueError("Saved rng_state must be a valid PCG64 state")
+        generator = np.random.Generator(np.random.PCG64(0))
+        generator.bit_generator.state = value
+        return generator
 
     @staticmethod
     def _saved_integer(value: Any, name: str) -> int:
@@ -569,7 +650,11 @@ class SimplePOMDP:
         if probability:
             if np.any(vector < 0.0) or not np.any(vector > 0.0):
                 raise ValueError(f"Saved {name} must be non-negative with positive mass")
-            vector = _normalize(vector)
+            # Re-dividing by 1 plus roundoff can change a saved belief by one
+            # ulp and alter an otherwise exact continuation of the episode.
+            with np.errstate(over="ignore"):
+                if abs(vector.sum() - 1.0) > 8 * np.finfo(float).eps:
+                    vector = _normalize(vector)
         return vector
 
     def _get_observation(self, state: int) -> int:
@@ -598,25 +683,24 @@ class SimplePOMDP:
     def _select_action(self) -> tuple[int, np.ndarray]:
         total, _, _ = self._expected_free_energy_components()
         action_prior = _normalize(self.E)
-        scores = total - np.log(action_prior + EPS)
+        support = np.flatnonzero(action_prior)
+        scores = total[support] - np.log(action_prior[support])
         temperature = self.config["inference"].get("temperature")
         if temperature is None:
-            return int(np.argmin(scores)), total
+            return int(support[np.argmin(scores)]), total
         probabilities = _softmax(-scores, float(temperature))
-        return int(self.rng.choice(probabilities.size, p=probabilities)), total
+        return int(self.rng.choice(support, p=probabilities)), total
 
-    def _expected_free_energy_components(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        totals: list[float] = []
-        epistemic_values: list[float] = []
-        pragmatic_values: list[float] = []
-        for action in range(self.config["action_space"]["num_actions"]):
-            total, epistemic, pragmatic = compute_expected_free_energy(
-                self.A, self.B, self.C, self.state.beliefs, action
-            )
-            totals.append(total)
-            epistemic_values.append(epistemic)
-            pragmatic_values.append(pragmatic)
-        return np.array(totals), np.array(epistemic_values), np.array(pragmatic_values)
+    def _expected_free_energy_components(
+        self, beliefs: np.ndarray | None = None
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        # Validate and copy the transition tensor once across all candidate actions.
+        model = DiscreteGenerativeModel(self.A, self.B, self.C, self.D, self.E)
+        prior = self.state.beliefs if beliefs is None else beliefs
+        components = np.asarray(
+            [model.expected_free_energy(prior, action) for action in range(model.num_actions)]
+        )
+        return components[:, 0], components[:, 3], components[:, 1]
 
     def visualize(self, plot_type: str, **kwargs: Any) -> plt.Figure:
         return self.plotter.visualize(plot_type, **kwargs)
@@ -648,13 +732,15 @@ class _SimplePOMDPPlotter:
         font = {"font.size": self.font_size} if self.font_size else {}
         with plt.rc_context(font):
             fig = handlers[plot_type]()
-            for extension in self.formats:
-                fig.savefig(
-                    self.output_dir / f"{plot_type}.{extension}",
-                    bbox_inches="tight",
-                    dpi=self.dpi if self.dpi else "figure",
-                )
-        plt.close(fig)
+            try:
+                for extension in self.formats:
+                    fig.savefig(
+                        self.output_dir / f"{plot_type}.{extension}",
+                        bbox_inches="tight",
+                        dpi=self.dpi if self.dpi else "figure",
+                    )
+            finally:
+                plt.close(fig)
         return fig
 
     def _belief_history(self) -> np.ndarray:
@@ -676,10 +762,15 @@ class _SimplePOMDPPlotter:
         return fig
 
     def _plot_free_energy_landscape(self) -> plt.Figure:
-        fig = plt.figure(figsize=(18, 5))
         titles = ["Total Expected Free Energy", "Epistemic Value", "Pragmatic Value"]
         values = self._belief_grid_values()
+        fig = plt.figure(figsize=(18, 5))
         for idx, title in enumerate(titles):
+            if values["x"].ndim == 1:
+                ax = fig.add_subplot(1, 3, idx + 1)
+                ax.plot(values["x"], values[title], marker=".")
+                ax.set(xlabel="Belief in State 0", ylabel="Value", title=title)
+                continue
             ax = fig.add_subplot(1, 3, idx + 1, projection="3d")
             surface = ax.plot_surface(values["x"], values["y"], values[title], cmap=self.cmap)
             ax.set_title(title)
@@ -691,9 +782,10 @@ class _SimplePOMDPPlotter:
         return fig
 
     def _belief_grid_values(self) -> dict[str, np.ndarray]:
-        x = np.linspace(0.0, 1.0, 24)
-        y = np.linspace(0.0, 1.0, 24)
-        X, Y = np.meshgrid(x, y)
+        states = self.model.D.size
+        # A two-state simplex is a line. A single state has just one belief.
+        axis = np.linspace(0.0, 1.0, 24) if states > 1 else np.ones(1)
+        X, Y = np.meshgrid(axis, axis) if states > 2 else (axis, 1 - axis)
         values = {
             "x": X,
             "y": Y,
@@ -701,24 +793,20 @@ class _SimplePOMDPPlotter:
             "Epistemic Value": np.full_like(X, np.nan),
             "Pragmatic Value": np.full_like(X, np.nan),
         }
-        original_beliefs = self.model.state.beliefs.copy()
-        for i in range(X.shape[0]):
-            for j in range(X.shape[1]):
-                b0 = X[i, j]
-                b1 = Y[i, j]
-                remainder = 1.0 - b0 - b1
-                if remainder < -EPS:
-                    continue
-                beliefs = np.array([b0, b1, max(remainder, 0.0)])
-                if beliefs.size != original_beliefs.size:
-                    beliefs = np.resize(beliefs, original_beliefs.size)
-                    beliefs = _normalize(beliefs)
-                self.model.state.beliefs = _normalize(beliefs)
-                total, epistemic, pragmatic = self.model._expected_free_energy_components()
-                values["Total Expected Free Energy"][i, j] = float(np.min(total))
-                values["Epistemic Value"][i, j] = float(np.mean(epistemic))
-                values["Pragmatic Value"][i, j] = float(np.mean(pragmatic))
-        self.model.state.beliefs = original_beliefs
+        for index in np.ndindex(X.shape):
+            remainder = 1.0 - X[index] - Y[index]
+            if remainder < -EPS:
+                continue
+            beliefs = np.empty(states)
+            beliefs[0] = X[index]
+            if states > 1:
+                beliefs[1] = Y[index]
+            if states > 2:
+                beliefs[2:] = max(remainder, 0.0) / (states - 2)
+            total, epistemic, pragmatic = self.model._expected_free_energy_components(beliefs)
+            values["Total Expected Free Energy"][index] = float(np.min(total))
+            values["Epistemic Value"][index] = float(np.mean(epistemic))
+            values["Pragmatic Value"][index] = float(np.mean(pragmatic))
         return values
 
     def _plot_policy_evaluation(self) -> plt.Figure:

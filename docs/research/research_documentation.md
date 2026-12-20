@@ -3,7 +3,7 @@ title: Research documentation
 type: guide
 status: stable
 created: 2024-02-06
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - research
   - theory
@@ -17,9 +17,8 @@ semantic_relations:
 
 # Research documentation
 
-This page maps each research topic to the place where it is actually documented
-or implemented. The package computes the discrete-state quantities below; the
-rest is theory in the knowledge base.
+Use the table to find the theory behind each topic and the corresponding
+implementation, where one exists.
 
 ## Where each topic lives
 
@@ -32,7 +31,7 @@ rest is theory in the knowledge base.
 | Variational and sampling inference | [[knowledge_base/mathematics/variational_inference]] | `InferenceMethod` values `variational`, `sampling`, `mean_field` |
 | Continuous generalized coordinates | [[knowledge_base/mathematics/continuous_time_models]] | `Things.Continuous_Generic.ContinuousActiveInference` |
 | Homeostatic control | [[knowledge_base/cognitive/homeostatic_control_theory]] | `HomeostaticInference`, `HomeostaticFactory` |
-| Hierarchical models | [[knowledge_base/cognitive/hierarchical_models]] | not built; `policy_type="hierarchical"` raises `ValueError` |
+| Hierarchical models | [[knowledge_base/cognitive/hierarchical_models]] | `cognitive.episodes.run_hierarchical_episode` composes two discrete dispatchers. See [[active_inference/hierarchical]]. |
 | Multi-agent and swarm systems | [[knowledge_base/cognitive/multi_agent_active_inference]], [[knowledge_base/cognitive/swarm_intelligence]] | not built; `code/Things/Ant_Colony/` and `code/Things/KG_Multi_Agent/` contain documentation only |
 
 ## How results are produced

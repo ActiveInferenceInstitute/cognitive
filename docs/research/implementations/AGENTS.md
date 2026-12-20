@@ -2,7 +2,7 @@
 title: Research implementations instructions
 type: agents
 status: stable
-updated: 2026-11-03
+updated: 2026-12-19
 ---
 
 # AGENTS.md — `docs/research/implementations/`
@@ -10,6 +10,7 @@ updated: 2026-11-03
 - This folder holds no implementations. The implemented agents are
   `Things.Simple_POMDP`, `Things.Continuous_Generic` and the homeostatic
   controller in `cognitive.models.active_inference`.
-- Do not describe an ant-colony, hierarchical or multi-agent implementation;
-  the package has none.
+- The two-level controller in `code/tools/src/episodes.py` composes discrete
+  dispatchers. Keep it distinct from a hierarchical policy type, which
+  `InferenceConfig` rejects. Ant colonies and multi-agent systems are designs.
 - Parent rules: [../AGENTS.md](../AGENTS.md).

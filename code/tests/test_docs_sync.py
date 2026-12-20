@@ -48,7 +48,7 @@ def test_settings_reference_states_the_environment_prefix_and_the_default_file()
 
 
 @pytest.mark.parametrize(
-    "command", ["settings", "simulate", "sweep", "plot", "continuous", "hierarchical"]
+    "command", ["settings", "simulate", "sweep", "inspect", "plot", "continuous", "hierarchical"]
 )
 def test_cli_reference_lists_every_subcommand_option(command: str) -> None:
     page = read("docs/cli/reference.md")

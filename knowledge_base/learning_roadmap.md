@@ -89,7 +89,7 @@ Vectors/Matrices → Eigenvalues → Optimization
 Neural Systems → Homeostasis → Adaptation
 ```
 - **Required Reading**:
-  - [[biology/neural_systems|Neural Systems]]
+  - [[knowledge_base/free_energy_principle/biology/neural_systems|Neural Systems]]
   - [[biology/physiology|Physiology]]
   - [[biology/homeostasis|Homeostasis]]
 
@@ -109,7 +109,7 @@ Evolution → Ecology → Behavior
 ```
 - **Required Reading**:
   - [[biology/evolutionary_biology|Evolutionary Biology]]
-  - [[biology/ecology|Ecology]]
+  - [[knowledge_base/free_energy_principle/biology/ecology|Ecology]]
   - [[biology/behavioral_biology|Behavioral Biology]]
 
 - **Key Topics**:
@@ -134,7 +134,7 @@ Evolution → Ecology → Behavior
 Sensory Processing → Attention → Consciousness
 ```
 - **Required Reading**:
-  - [[cognitive/perception|Perception]]
+  - [[knowledge_base/free_energy_principle/cognitive/perception|Perception]]
   - [[cognitive/attention_mechanisms|Attention Mechanisms]]
   - [[cognitive/consciousness|Consciousness]]
 
@@ -241,7 +241,7 @@ Adaptation → Evolution → Coevolution
 - **Required Reading**:
   - [[systems/adaptive_systems|Adaptive Systems]]
   - [[biology/evolutionary_dynamics|Evolutionary Dynamics]]
-  - [[knowledge_base/systems/evolutionary_systems|Evolutionary Systems]]
+  - [[knowledge_base/research/evolutionary_systems|Evolutionary Systems]]
 
 - **Key Topics**:
   - Adaptive capacity and resilience
@@ -384,7 +384,7 @@ Clinical Applications → AI Development → Research Methods
 #### Advanced Topics
 - **Systems Biology**: [[biology/systems_biology|Systems Biology]]
 - **Ecological Modeling**: Ecological Modeling
-- **Conservation Biology**: [[knowledge_base/biology/conservation_biology|Conservation Biology]]
+- **Conservation Biology**: [[knowledge_base/research/conservation_biology|Conservation Biology]]
 
 #### Research Skills
 - Biological network analysis

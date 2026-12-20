@@ -3,7 +3,7 @@ title: Research documentation index
 type: index
 status: stable
 created: 2024-02-06
-updated: 2026-10-10
+updated: 2026-12-19
 tags:
   - research
   - index
@@ -25,6 +25,7 @@ semantic_relations:
 | Active inference theory in the knowledge base | [[knowledge_base/cognitive/active_inference]] |
 | The POMDP formulation behind the package | [[knowledge_base/mathematics/active_inference_pomdp]] |
 | Free energy | [[knowledge_base/mathematics/expected_free_energy]], [[knowledge_base/mathematics/variational_free_energy]] |
+| Two-level control | [[active_inference/hierarchical]] |
 | Collective behaviour and swarms | [[knowledge_base/cognitive/collective_behavior]], [[knowledge_base/cognitive/swarm_intelligence]] |
 | Ant colony modelling proposal | [[ant_colony_active_inference]] |
 | Research application notes | [[knowledge_base/research/README]] |

@@ -159,3 +159,52 @@ def test_entropy_special_cases(distribution, expected_entropy):
     """Test entropy computation for special cases."""
     computed_entropy = MatrixOps.compute_entropy(distribution)
     assert np.allclose(computed_entropy, expected_entropy)
+
+
+def test_softmax_stays_finite_for_extreme_temperatures():
+    with np.errstate(all="raise"):
+        cold = MatrixOps.softmax(np.array([[2.0, 1.0], [2.0, 2.0]]), temperature=1e-320)
+        hot = MatrixOps.softmax(np.array([1e308, -1e308]), temperature=1e308)
+    np.testing.assert_array_equal(cold, [[1.0, 0.0], [0.5, 0.5]])
+    np.testing.assert_allclose(hot, np.exp([1, -1]) / np.exp([1, -1]).sum())
+
+
+def test_matrix_spec_delimiters_must_be_lines(tmp_path):
+    source = tmp_path / "model.md"
+    source.write_text('---\nname: "A---B"\n---\nBody', encoding="utf-8")
+    assert MatrixLoader.load_spec(source) == {"name": "A---B"}
+
+
+def test_invalid_data_cannot_bypass_matrix_constraints(tmp_path):
+    matrix = tmp_path / "bad.npy"
+    np.save(matrix, np.array([[np.inf]]))
+    with pytest.raises(ValueError, match="finite"):
+        MatrixLoader.load_matrix(matrix)
+    row_spec = {"shape_constraints": ["sum(rows) == 1.0"]}
+    assert not MatrixLoader.validate_matrix(np.array([1.0]), row_spec)
+    assert not MatrixLoader.validate_matrix(np.empty((0, 2)), row_spec)
+    with pytest.raises(ValueError, match="Unsupported"):
+        MatrixLoader.validate_matrix(np.array([np.nan]), {"shape_constraints": ["misspelled"]})
+
+
+@pytest.mark.parametrize("shape", [(), (1.9, 1.9), (True, True)])
+def test_initializers_require_nonempty_integral_shapes(shape):
+    for init in (
+        MatrixInitializer.random_stochastic,
+        MatrixInitializer.identity_based,
+        MatrixInitializer.uniform,
+    ):
+        with pytest.raises(ValueError, match="positive|integer"):
+            init(shape)
+
+
+def test_kl_divergence_preserves_rare_and_impossible_events():
+    from cognitive import kl_divergence
+
+    for divergence in (kl_divergence, MatrixOps.compute_kl_divergence):
+        p = np.array([1.0, 0.0])
+        assert divergence(p, p) == 0.0
+        assert divergence(p, p[::-1]) == np.inf
+        assert divergence(p, np.array([1e-300, 1.0])) == pytest.approx(-np.log(1e-300))
+        with pytest.raises(ValueError, match="same shape"):
+            divergence(p, p[None, :])

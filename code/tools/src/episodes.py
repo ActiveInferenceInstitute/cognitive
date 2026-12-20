@@ -87,7 +87,12 @@ def run_continuous_episode(
         ("sensor_noise", sensor_noise),
         ("control_gain", control_gain),
     ):
-        if not np.isfinite(value) or value < 0:
+        if (
+            isinstance(value, (bool, np.bool_))
+            or not isinstance(value, (int, float, np.integer, np.floating))
+            or not np.isfinite(value)
+            or value < 0
+        ):
             raise ValueError(f"{name} must be finite and non-negative")
     initial = np.ones(agent.n_states) if initial_state is None else np.asarray(initial_state, float)
     dynamics = (
@@ -126,9 +131,9 @@ def run_continuous_episode(
         state_precision=agent.state.belief_precisions[:, 0].tolist(),
         initial_belief_precisions=agent.state.belief_precisions.tolist(),
         process_dynamics=dynamics.tolist(),
-        process_noise=process_noise,
-        sensor_noise=sensor_noise,
-        control_gain=control_gain,
+        process_noise=float(process_noise),
+        sensor_noise=float(sensor_noise),
+        control_gain=float(control_gain),
     )
     for t in range(steps):
         previous_action = actions[t - 1] if t else np.zeros(agent.n_states)

@@ -15,7 +15,10 @@ This directory is packaged as `cognitive`. The source tree is split into:
   and plotting adapters;
 - `utils`: matrix helpers, safe node creation, and deterministic network
   visualization;
-- `visualization`: matrix plotting implementations;
+- `settings.py` and `cli.py` configure and dispatch the `cognitive` command.
+- `simulation.py` and `episodes.py` run discrete, continuous and two-level episodes.
+- `recordings.py` validates saved trajectories and recomputes summary statistics.
+- `visualization` draws matrices, episodes and parameter sweeps.
 - `benchmarks.py`: the `cognitive-benchmark` console command.
 
 Import public classes from `cognitive` or the documented submodules after an

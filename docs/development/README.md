@@ -51,10 +51,9 @@ does not replace `test-full`. Coverage scope for `test-full` is defined in
 `pyproject.toml`; do not narrow it with a `--cov=<path>` override.
 See [coverage tools](../tools/coverage_tools.md).
 
-The before fast-test sample runs this same file and marker selection against
-the original source; the repository previously had no named fast arm. The
-generated report retains command selections and exit codes. Single samples
-do not establish a universal speedup.
+The generated report records command selections and exit codes for both
+revisions. The selected files can gain tests between revisions. Compare
+the test counts as well as the durations.
 
 The docs arm runs `docs_index.py --check` to check generated navigation
 without rewriting it. It does not check the measured gate evidence: a
@@ -94,11 +93,14 @@ requires XeLaTeX. For a no-render-only invocation and renderer setup, see the
 ## Documentation maintenance
 
 `validate_docs.py` checks frontmatter, Python fences, public exports, term
-policy, wiki and Markdown links, knowledge-base catalogs, manuscript references,
+policy, explicit wiki paths, Markdown links, knowledge-base catalogs, manuscript references,
 and committed RDF documentation. The root docs arm adds the OKN submission,
 quality, and semantic-review checks. The term policy lives in
 [`../policy/documentation_terms.yaml`](../policy/documentation_terms.yaml).
 Heading-anchor mismatches reported by the link tools remain advisory.
+To check bare concept names as well as explicit paths, run
+`cognitive-verify-links . --strict-wiki-links --strict-paths --json`.
+Both link scanners omit the generated root `build/` tree.
 
 The [documentation hub](../README.md) is curated navigation; the separate
 [documentation index](../documentation-index.md) is generated recursively from

@@ -52,9 +52,11 @@ diagnostic without entering the objective a second time. A configurable
 callers that want an explicit information-seeking bias; it defaults to zero,
 and a value of one reproduces the pre-1.1.0 objective exactly.
 
-Policy evaluation sums discounted one-step values over the configured horizon,
-then the dispatcher selects the minimum value for each possible first action
-before applying softmax.
+Policy evaluation sums discounted one-step scores over the configured
+horizon. The default marginal calculation in [@eq:policy_distribution]
+counts every enumerated continuation. The optional `min` mode retains only
+the lowest score per first action. The sampling method estimates the action
+distribution from draws from the variational target.
 
 ## Continuous generalized coordinates
 
@@ -66,17 +68,20 @@ $$
 \varepsilon_y = y - Cx,
 $$ {#eq:continuous_prediction_error}
 
-and the precision-weighted update is
+Let $x_k$ denote coordinate $k$, with $x=x_0$. Define the weighted mismatch
+$r_k=w\Pi_k(x_{k+1}-Fx_k)$ for adjacent coordinates, where $w$ is the
+dynamics weight and $\Pi_k$ the state precision at order $k$. Set
+$r_{-1}=r_{n-1}=0$. One simultaneous gradient step gives
 
 $$
-\dot{x} = Fx + \alpha C^T\Pi_y\varepsilon_y,
-\qquad
-x_{t+1}=x_t+\Delta t\,\dot{x}.
+x_k^{\mathrm{new}}=x_k+\Delta t\,\alpha
+\left(\mathbf{1}_{k=0} C^T\Pi_y\varepsilon_y + F^T r_k - r_{k-1}\right).
 $$ {#eq:continuous_update}
 
-Higher generalized coordinates are advanced by the same dynamics matrix.
-Observation and state precisions are positive vectors, and the update can
-learn observation precision at a configured rate. The visualizer renders the
+Each mismatch contributes to both coordinates in the pair. For a single
+coordinate only the sensory term remains. Observation precision can adapt
+after the belief update, and the reported energy uses the updated beliefs
+and precisions. The visualizer renders the
 full history through `matplotlib.animation.FuncAnimation` and Pillow, so the
 number of animation frames equals the number of recorded states.
 
@@ -88,7 +93,11 @@ calculation, and versioned YAML persistence. Abstract hooks raise explicitly
 until a subclass supplies behavior. `StateSpace`, `ObservationModel`, and
 `TransitionModel` validate dimensions and lookup labels before
 `HomeostaticInference` can act. `HomeostaticControl` and `AdaptiveControl`
-produce policy priors that are combined with the dispatcher distribution.
+score each action's predicted state distribution. The `select_action`
+method weights a precision-scaled softmax of negative distances to the
+target by the mean control score for each action, then normalizes and
+selects the highest probability. This control path uses an $L^1$ distance.
+The separate `infer_policies` method delegates to the dispatcher.
 
 ## Numerical safeguards
 

@@ -2,7 +2,7 @@
 title: Research implementations
 type: documentation
 status: stable
-updated: 2026-10-10
+updated: 2026-12-19
 semantic_relations:
   - type: relates
     links:
@@ -12,7 +12,7 @@ semantic_relations:
 
 # Research implementations
 
-The implemented agents are the discrete POMDP agent, the continuous agent, and the
-homeostatic controller; see [[docs/research/architectures/README|the architectures
-page]] for what is and is not built, and [[docs/api/agent_api|the agent
-API]] for signatures. This folder holds no implementations of its own.
+The package provides discrete, continuous and homeostatic agents.
+`cognitive.episodes.run_hierarchical_episode` also coordinates two discrete
+controllers. See the [[docs/research/architectures/README|architecture overview]]
+and [[docs/api/agent_api|agent API]] for details. This folder contains documentation.

@@ -26,6 +26,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from statistics import median
 from typing import Any
 from urllib.parse import unquote
 
@@ -188,14 +189,14 @@ def compute_report(graph: nx.DiGraph) -> dict[str, Any]:
         "reciprocity": nx.reciprocity(graph) if edges else 0.0,
         "mean_out_degree": edges / nodes,
         "max_in_degree": max(in_degrees),
-        "median_in_degree": float(sorted(in_degrees)[len(in_degrees) // 2]),
+        "median_in_degree": float(median(in_degrees)),
         "isolated_pages": sorted(nx.isolates(graph)),
         "weak_components": len(weak),
         "largest_component": weak[0],
         "transitivity": nx.transitivity(undirected),
         "domains": domains,
         "domain_links": {a: dict(row) for a, row in matrix.items()},
-        "relations": dict(relations.most_common()),
+        "relations": dict(sorted(relations.items(), key=lambda pair: (-pair[1], pair[0]))),
         "top_in_degree": _degree_table(graph, graph.in_degree()),
         "top_out_degree": _degree_table(graph, graph.out_degree()),
         "in_degree_histogram": dict(sorted(Counter(in_degrees).items())),
@@ -246,6 +247,19 @@ def report_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _in_degree_survival(report: dict[str, Any]) -> tuple[list[int], list[float]]:
+    """Fraction of all pages with at least k incoming links, for observed positive k."""
+    # JSON object keys are strings and may have been sorted lexicographically.
+    histogram = {int(k): n for k, n in report["in_degree_histogram"].items()}
+    degrees = sorted(k for k in histogram if k > 0)
+    remaining = report["pages"] - histogram.get(0, 0)
+    fractions = []
+    for degree in degrees:
+        fractions.append(remaining / report["pages"])
+        remaining -= histogram[degree]
+    return degrees, fractions
+
+
 def draw_figures(
     graph: nx.DiGraph, report: dict[str, Any], output: Path, *, image_format: str, dpi: int
 ) -> list[Path]:
@@ -258,16 +272,15 @@ def draw_figures(
 
     def save(fig: Any, name: str) -> None:
         path = output / f"{name}.{image_format}"
-        fig.savefig(path, dpi=dpi)
-        plt.close(fig)
+        try:
+            fig.savefig(path, dpi=dpi)
+        finally:
+            plt.close(fig)
         written.append(path)
 
-    histogram = report["in_degree_histogram"]
-    degrees = np.array([int(k) for k in histogram if int(k) > 0], dtype=float)
-    counts = np.array([histogram[k] for k in histogram if int(k) > 0], dtype=float)
+    degrees, survival = _in_degree_survival(report)
     fig, ax = plt.subplots(figsize=(6, 4.2), constrained_layout=True)
-    if degrees.size:
-        survival = counts[::-1].cumsum()[::-1] / counts.sum()
+    if degrees:
         ax.loglog(degrees, survival, "o", color="#2563eb", markersize=4)
     ax.set(
         title="Incoming links per page",
@@ -296,24 +309,26 @@ def draw_figures(
     ax.set_xlim(0, max(row["pages"] for row in rows) * 1.45)
     save(fig, "domain_sizes")
 
-    named = [name for name in labels if name != "(top level)"]
+    named = [name for name in labels if name != "(top level)"] or [""]
+    ticks = [name or "(top level)" for name in named]
     matrix = np.array(
         [[report["domain_links"].get(a, {}).get(b, 0) for b in named] for a in named], dtype=float
     )
     fig, ax = plt.subplots(figsize=(7.5, 6.5), constrained_layout=True)
     image = ax.imshow(np.log1p(matrix), cmap="viridis")
     ax.set_xticks(range(len(named)))
-    ax.set_xticklabels(named, rotation=60, ha="right", fontsize=8)
+    ax.set_xticklabels(ticks, rotation=60, ha="right", fontsize=8)
     ax.set_yticks(range(len(named)))
-    ax.set_yticklabels(named, fontsize=8)
+    ax.set_yticklabels(ticks, fontsize=8)
     ax.set(title="Links between domains (from row to column)", xlabel="target", ylabel="source")
     fig.colorbar(image, ax=ax, label="log(1 + links)")
     save(fig, "domain_links")
 
-    relations = list(report["relations"].items())[:20]
+    relations = sorted(report["relations"].items(), key=lambda pair: (-pair[1], pair[0]))[:20]
     fig, ax = plt.subplots(figsize=(7, 0.32 * len(relations) + 1.4), constrained_layout=True)
     ax.barh([name for name, _ in relations], [count for _, count in relations], color="#7c3aed")
-    ax.set_xscale("log")
+    if relations:
+        ax.set_xscale("log")
     ax.invert_yaxis()
     ax.set(title="Edges by relation", xlabel="edges (log scale)")
     save(fig, "relations")
@@ -328,12 +343,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=150)
     parser.add_argument("--no-figures", action="store_true", help="write only the numbers")
     args = parser.parse_args(argv)
+    if args.dpi <= 0:
+        parser.error("--dpi must be positive")
     root = Path(args.root).resolve()
     output = Path(args.output)
     output = output if output.is_absolute() else root / output
 
-    graph = knowledge_graph(root)
-    report = compute_report(graph)
+    try:
+        graph = knowledge_graph(root)
+        report = compute_report(graph)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"

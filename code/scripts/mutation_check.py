@@ -50,6 +50,22 @@ class Mutation:
 
 MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
+        name="hierarchy_uses_only_the_first_goal",
+        path="code/tools/src/recordings.py",
+        original="    active = np.repeat(record.goals, lengths)\n",
+        mutated="    active = np.full(record.lower.steps, record.goals[0])\n",
+        rationale="Every interval uses its own preferences, including a partial final interval.",
+        tests=("code/tests/test_recordings.py",),
+    ),
+    Mutation(
+        name="prior_allows_an_excluded_action",
+        path="code/tools/src/models/active_inference/dispatcher.py",
+        original="        support = prior > 0\n",
+        mutated="        prior = prior + 1e-12\n        support = prior > 0\n",
+        rationale="A zero-prior action must stay excluded even at low temperature.",
+        tests=("code/tests/test_dispatcher_semantics.py",),
+    ),
+    Mutation(
         name="continuous_control_uses_the_wrong_sign",
         path="code/tools/src/episodes.py",
         original="            dynamics @ states[t] - control_gain * previous_action\n",
@@ -151,24 +167,26 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="efe_ambiguity_drops_state_weighting",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original="                predicted_states[state] * _entropy(self.A[:, state])\n",
-        mutated="                _entropy(self.A[:, state])\n",
+        original="        ambiguity = float(predicted_states @ compute_entropy(self.A, axis=0))\n",
+        mutated="        ambiguity = float(compute_entropy(self.A, axis=0).sum())\n",
         rationale="Ambiguity is an expectation under q(s), not a bare sum over states.",
         tests=("code/tests/test_math_oracles.py",),
     ),
     Mutation(
         name="efe_risk_reverses_divergence_arguments",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original="        risk = _kl_divergence(predicted_observations, self.preferences)\n",
-        mutated="        risk = _kl_divergence(self.preferences, predicted_observations)\n",
+        original="        risk = _preference_risk(predicted_observations, self.C)\n",
+        mutated=(
+            "        risk = _preference_risk(self.preferences, np.log(predicted_observations))\n"
+        ),
         rationale="KL divergence is asymmetric; risk is D_KL(q(o) || p*(o)), not its reverse.",
         tests=("code/tests/test_math_oracles.py",),
     ),
     Mutation(
         name="efe_risk_sign_is_flipped",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original="        risk = _kl_divergence(predicted_observations, self.preferences)\n",
-        mutated="        risk = -_kl_divergence(predicted_observations, self.preferences)\n",
+        original="        risk = _preference_risk(predicted_observations, self.C)\n",
+        mutated="        risk = -_preference_risk(predicted_observations, self.C)\n",
         rationale=(
             "Risk is a divergence and therefore non-negative; a negated risk "
             "would reward predicting the least preferred observation."
@@ -238,8 +256,8 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="model_validation_accepts_row_stochastic_likelihood",
         path="code/tools/src/models/active_inference/generative_model.py",
-        original="        if not np.allclose(self.A.sum(axis=0), 1.0):\n",
-        mutated="        if not np.allclose(self.A.sum(axis=1), 1.0):\n",
+        original="        if not np.allclose(self.A.sum(axis=0), 1.0, rtol=0, atol=1e-8):\n",
+        mutated="        if not np.allclose(self.A.sum(axis=1), 1.0, rtol=0, atol=1e-8):\n",
         rationale="A is column stochastic: P(o | s) sums to one over observations.",
         tests=("code/tests/test_truth_audit.py", "code/tests/test_math_oracles.py"),
     ),
@@ -263,16 +281,16 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="policy_inference_drops_the_temperature",
         path="code/tools/src/models/active_inference/dispatcher.py",
-        original="        return self._softmax(-energies / self.config.temperature)\n",
-        mutated="        return self._softmax(-energies)\n",
+        original="            scaled = (energies.min() - energies) / self.config.temperature\n",
+        mutated="            scaled = energies.min() - energies\n",
         rationale="Temperature controls how deterministic action selection is.",
         tests=("code/tests/test_dispatcher_semantics.py",),
     ),
     Mutation(
         name="policy_aggregation_inverts_to_a_maximum",
         path="code/tools/src/models/active_inference/dispatcher.py",
-        original="                first_action_values[action] = min(candidates)\n",
-        mutated="                first_action_values[action] = max(candidates)\n",
+        original="            minima[action] = min(candidates)\n",
+        mutated="            minima[action] = max(candidates)\n",
         rationale=(
             "Scoring each first action by its worst continuation rather than its "
             "best inverts the planner's preference ordering."
@@ -305,14 +323,8 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="entropy_floors_every_probability",
         path="code/tools/src/utils/matrix_utils.py",
-        original=(
-            "        np.where(probabilities > 0, probabilities * "
-            "np.log(np.maximum(probabilities, EPS)), 0.0),\n"
-        ),
-        mutated=(
-            "        np.where(probabilities > 0, probabilities * "
-            "np.log(probabilities + EPS), 0.0),\n"
-        ),
+        original=("    return -np.sum(probabilities * np.log(safe), axis=axis)\n"),
+        mutated=("    return -np.sum(probabilities * np.log(safe + EPS), axis=axis)\n"),
         rationale=(
             "Adding a floor to every entry makes the entropy of a deterministic "
             "distribution slightly negative."
@@ -368,10 +380,8 @@ MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
         name="goal_prior_is_not_scaled_by_temperature",
         path="code/tools/src/models/active_inference/dispatcher.py",
-        original=(
-            "            first_action_values -= self.config.temperature * np.log(prior + 1e-12)\n"
-        ),
-        mutated="            first_action_values -= np.log(prior + 1e-12)\n",
+        original=("                log_weights += np.log(prior)\n"),
+        mutated="                log_weights += np.log(prior) / self.config.temperature\n",
         rationale=(
             "The variational and sampling policies applied ln(prior) / T while "
             "the mean-field policy applied ln(prior); they agree only at T = 1."

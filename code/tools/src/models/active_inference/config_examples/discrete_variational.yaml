@@ -5,6 +5,8 @@ learning_rate: 0.5
 precision_init: 1.0
 temperature: 1.0
 discount_factor: 0.95
+# Policy scoring subtracts this multiple of information gain from each
+# one-step G = risk + ambiguity declared in specs/discrete_variational.gnn.md.
 exploration_weight: 0.5
 policy_limit: 16
 seed: 7

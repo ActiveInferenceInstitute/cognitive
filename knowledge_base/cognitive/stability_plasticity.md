@@ -364,7 +364,7 @@ class DualMemoryArchitecture:
 
 - **Mathematical Models**:
 
-  - [[cognitive/dynamical_systems|Dynamical Systems Theory]]
+  - [[knowledge_base/mathematics/dynamical_systems|Dynamical Systems Theory]]
 
   - [[knowledge_base/mathematics/information_theory|Information Theory]]
 
