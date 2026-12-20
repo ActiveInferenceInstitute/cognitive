@@ -136,7 +136,14 @@ def test_wrong_tag_is_refused_before_dependency_installation(tmp_path: Path) -> 
         assert not runtime.parent.parent.exists()
 
 
-@pytest.mark.parametrize("prefix", [sys.prefix, sys.base_prefix])
+# Keep interpreter paths out of JUnit IDs so different runners report the same cases.
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        pytest.param(sys.prefix, id="sys.prefix"),
+        pytest.param(sys.base_prefix, id="sys.base_prefix"),
+    ],
+)
 def test_provision_refuses_the_running_interpreter_prefix(prefix: str) -> None:
     with pytest.raises(ValueError, match="running Python environment"):
         gate.provision(Path(prefix) / "bin/python")
