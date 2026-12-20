@@ -228,3 +228,19 @@ def test_scope_reports_removed_candidates_changed_versions_and_retained_ids(tmp_
     assert "unknown review ID" in capsys.readouterr().err
     inventory.write_text("[]")
     assert main(args) == 2
+
+
+def test_default_cli_root_includes_in_tree_runtime(tmp_path: Path, monkeypatch, capsys):
+    """A module outside the fixture vault cannot expose a relative-root inventory mismatch."""
+    from scripts import export_rdf
+
+    vault(tmp_path)
+    script = tmp_path / "code/scripts/export_rdf.py"
+    script.parent.mkdir(parents=True)
+    for name in export_rdf.RUNTIME_SOURCE_NAMES:
+        (script.parent / name).write_bytes(Path(export_rdf.__file__).with_name(name).read_bytes())
+    monkeypatch.setattr(export_rdf, "__file__", str(script))
+    monkeypatch.chdir(tmp_path)
+    expected = scope(build_queues(tmp_path))
+    assert main(["--scope"]) == 0
+    assert json.loads(capsys.readouterr().out) == expected

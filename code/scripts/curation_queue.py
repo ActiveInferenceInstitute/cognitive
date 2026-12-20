@@ -169,6 +169,8 @@ def _alignments(root: Path, ctx: ReviewContext) -> Queue:
 def build_queues(root: Path) -> Queues:
     """Recompute both inventories from the same graph and exact file contents."""
     ctx = build_review_context(root)
+    # Retain the normalized, symlink-checked root for both source inventories.
+    root = ctx.root
     queues = {"relations": _relations(ctx.queue), "alignments": _alignments(root, ctx)}
     rdf._require_stable_sources(root, ctx.sources)
     return queues
