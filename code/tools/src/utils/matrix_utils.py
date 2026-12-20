@@ -168,9 +168,22 @@ def _preference_risk(predicted: np.ndarray, preferences: np.ndarray) -> float:
     support = predicted > 0
     p = predicted[support]
     with np.errstate(over="ignore", under="ignore"):
-        shifted = preferences - np.max(preferences)
-        log_preferences = shifted[support] - np.log(np.exp(shifted).sum())
-    return max(float(np.sum(p * (np.log(p) - log_preferences))), 0.0)
+        peak = np.max(preferences)
+        shifted = preferences - peak
+        log_normalizer = np.log(np.exp(shifted).sum())
+        log_preferences = shifted[support] - log_normalizer
+        terms = p * (np.log(p) - log_preferences)
+        # Opposite finite extremes can overflow when centered. Weight those
+        # gaps before subtracting, preserving the usual formula elsewhere.
+        overflow = np.isneginf(log_preferences)
+        if np.any(overflow):
+            weights = p[overflow]
+            terms[overflow] = (
+                weights * peak
+                - weights * preferences[support][overflow]
+                + weights * (np.log(weights) + log_normalizer)
+            )
+        return max(float(np.sum(terms)), 0.0)
 
 
 def kl_divergence(p: np.ndarray, q: np.ndarray) -> float:
