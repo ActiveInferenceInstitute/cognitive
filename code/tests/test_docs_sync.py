@@ -11,12 +11,12 @@ import argparse
 import contextlib
 import io
 import re
-from math import log
+from math import log, log1p
 from pathlib import Path
 
 import numpy as np
 import pytest
-from cognitive import DiscreteGenerativeModel, settings
+from cognitive import DiscreteGenerativeModel, expected_free_energy, settings
 from cognitive.cli import build_parser
 from cognitive.cli import main as cli_main
 from cognitive.simulation import run_episode
@@ -52,6 +52,29 @@ def test_settings_reference_documents_every_key_with_its_default(section: str) -
 def test_settings_reference_states_the_environment_prefix_and_the_default_file() -> None:
     page = read("docs/config/settings.md")
     assert settings.ENV_PREFIX in page and settings.DEFAULT_CONFIG_NAME in page
+
+
+def test_base_complexity_table_compares_rare_and_absent_prior_mass() -> None:
+    page = read("knowledge_base/free_energy_principle/mathematics/variational_free_energy.md")
+    for mass in (1e-15, 0.0):
+        diagnostic = log1p(1e-12) - log(mass + 1e-12)
+        exact = f"{-log(mass):.4f}" if mass else "∞"
+        assert f"| {mass:g} | {diagnostic:.4f} | {exact} |" in page
+
+
+def test_efe_table_compares_column_and_prediction_normalization() -> None:
+    page = read("knowledge_base/mathematics/expected_free_energy.md")
+    for scale in (1.0, 1.0 - 9e-9):
+        model = DiscreteGenerativeModel(
+            A=np.diag([1.0, scale]),
+            B=np.eye(2)[:, :, None],
+            C=np.array([0.0, -1000.0]),
+            D=np.array([0.5, 0.5]),
+            E=np.ones(1),
+        )
+        total = model.expected_free_energy(model.D, 0)[0]
+        helper = expected_free_energy(model.A, model.B, model.C, model.D, 0)
+        assert f"| {scale:.9f} | {total:.9f} | {helper:.9f} |" in page
 
 
 def test_vfe_table_distinguishes_full_and_example_learning_rates() -> None:

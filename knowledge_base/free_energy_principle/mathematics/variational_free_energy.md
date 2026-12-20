@@ -205,10 +205,33 @@ observation. Preferences can change which actions and observations are
 encountered; at a fixed prior, observation, and variational belief they do not
 enter VFE.
 
-Not every field named `free_energy` uses the categorical likelihood. For example,
+### The base model's prediction-error diagnostic
+
 [`ActiveInferenceModel.calculate_free_energy`](../../../code/tools/src/models/active_inference/base.py)
-adds half the stored prediction error to a belief KL. The
-[continuous episode](../../../examples/07_continuous_episode.py) reports the
+uses the stored prediction error $e$. It clips negative entries in the beliefs
+and configured prior to zero, then normalizes each vector, leaving an all-zero
+vector at zero. A missing or scalar prior gives a uniform distribution.
+Writing the resulting vectors as $q$ and $r$, the method stores and returns
+
+```math
+\frac{e}{2}+\sum_s q(s)\ln\frac{q(s)+\varepsilon}{r(s)+\varepsilon},
+\qquad \varepsilon=10^{-12}.
+```
+
+Only the log ratio receives the offset. The weights remain $q(s)$.
+For $q=(0,1)$ and $r=(1-p,p)$ the complexity term alone is
+$\ln(1+\varepsilon)-\ln(p+\varepsilon)$. Compare it with the exact
+KL used for the discrete episode's complexity above.
+
+| Prior mass $p$ | Base complexity (nats) | Exact KL (nats) |
+|---:|---:|---:|
+| 1e-15 | 27.6300 | 34.5388 |
+| 0 | 27.6310 | ∞ |
+
+At $p=0$ the base diagnostic stays finite even though the belief assigns
+positive mass to a state outside the prior's support.
+
+The [continuous episode](../../../examples/07_continuous_episode.py) reports the
 [`ContinuousActiveInference`](../../../code/Things/Continuous_Generic/continuous_generic.py)
 precision-weighted sensory and dynamics errors. Its *generalized coordinates* are state
 derivatives, not generalized free energy over latent future outcomes.

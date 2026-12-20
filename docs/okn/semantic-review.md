@@ -6785,7 +6785,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `5372ce85f59cebe2a3b9e09d3e86bf3ffaab4ede7d6b00afef1da1d86217ba06`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `b24c7cd66d876ded66e870b233b9ace19690c1bfe1e4e3ea02c07c12d55bed3d`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 
@@ -7993,7 +7993,7 @@ Source-declared metadata (typed dates retained; editorial values are not semanti
 
 Document describing a separate topic, as emitted through schema:about.
 
-Source types: ['mathematical_concept']; topic=True. Source SHA-256: `2c0c2ed153d556abb835af62497ff337e3fb886380b0ce606c1f13463e87771d`.
+Source types: ['mathematical_concept']; topic=True. Source SHA-256: `c91c406017d0b9ae9c409a6ed4a5fb815b79279fe8af685c9fff992e09d1e98c`.
 
 Source-declared metadata (typed dates retained; editorial values are not semantic confidence):
 

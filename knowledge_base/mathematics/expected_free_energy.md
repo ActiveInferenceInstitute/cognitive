@@ -76,8 +76,9 @@ treated as latent variables.
   and evaluates risk on the support of the predicted outcomes as
   $\sum_{o:q_\pi(o)>0} q_\pi(o)[\ln q_\pi(o)-(C_o-L)]$.
   Entropy sums omit zero terms and use every positive probability without
-  clipping. The top-level `cognitive.expected_free_energy` helper returns
-  the same total `G`.
+  clipping. For unit-sum columns in $A$ and the selected transition matrix,
+  the top-level `cognitive.expected_free_energy` helper agrees with the
+  model's total `G` up to roundoff.
 - For identity likelihood and transition matrices, belief $(0,1)$ and log
   preferences $(0,-1000)$, ambiguity and information gain are zero. The
   second softmax probability underflows to zero in double precision, but its
@@ -97,6 +98,27 @@ treated as latent variables.
   outcomes and hidden states. The
   [[knowledge_base/free_energy_principle/mathematics/variational_free_energy|VFE page]] distinguishes
   observed-data VFE from other runtime diagnostics named `free_energy`.
+
+### When normalization changes the score
+
+The helper normalizes each column of $A$ and the selected transition matrix
+before multiplying by a belief. The model accepts column sums within $10^{-8}$
+of one and normalizes the state and outcome predictions after each matrix
+product. If the column sums differ, the larger columns carry more weight
+in the model's mixture.
+
+Take $A=\operatorname{diag}(1,s)$, an identity transition, belief
+$(0.5,0.5)$ and log preferences $(0,-1000)$. The helper predicts the
+second outcome with probability $p=1/2$. The model predicts $p=s/(1+s)$.
+Both have zero ambiguity. Using the binary risk above gives these totals.
+
+| Column sum $s$ | Model $G$ (nats) | Helper $G$ (nats) |
+|---:|---:|---:|
+| 1.000000000 | 499.306852819 | 499.306852819 |
+| 0.999999991 | 499.306850569 | 499.306852819 |
+
+The same example works with the two matrices exchanged. Normalize the
+columns before constructing the model to compare both APIs on equal terms.
 
 ## See also
 
