@@ -2,7 +2,7 @@
 title: Repository scripts
 type: documentation
 status: stable
-updated: 2026-11-12
+updated: 2026-12-20
 semantic_relations:
   - type: documents
     links:
@@ -22,6 +22,9 @@ The root `./run.sh ARM` invokes `gate.py` for the same arms used by CI.
 | `gate` | Independently selectable lint, types, fast/full tests, docs, GNN and manuscript arms. |
 | `docs_index` | Generate or check the flat documentation index. |
 | `gate_evidence` | Generate or check the local measurement document from saved records. |
+| `hosted_evidence` | Collect and verify scoped reports from each manual quality job. |
+| `curation_queue` | Prepare source-bound document relation and external identifier review batches. |
+| `scholarship_review` | Locate claims, topic mentions and numeric examples for editorial review. |
 | `validate_docs` | Aggregate documentation gate. |
 | `verify_links`, `check_markdown_links`, `markdown_fences` | Wiki links, Markdown links and Python fences. |
 | `normalize_frontmatter`, `kb_index` | Frontmatter and knowledge-base catalogs. |
