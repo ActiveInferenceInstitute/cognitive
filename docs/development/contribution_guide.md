@@ -53,22 +53,9 @@ commit SHA, commands and exit results. Recheck the live head before publishing.
 A new commit needs its own verification. The hosted quality workflow runs only
 when explicitly dispatched and reports separate informational checks.
 
-For GitVault-managed checkout owners, publish the result from the vault root
-using the mapped identity and the reviewed `github-status` plan. Set
-`REVIEWED_SHA` to the full commit SHA from the passing receipts.
-
-```bash
-parameters=$(printf \
-  '{"repository":"ActiveInferenceInstitute/cognitive","expected_commit":"%s","context":"tests","state":"success","description":"Cognitive local gate passed"}' \
-  "$REVIEWED_SHA")
-./_tools/vault plan github-status --parameters "$parameters"
-./_tools/vault github-apply --plan "$PLAN_ID"
-./_tools/vault github-apply --plan "$PLAN_ID" --apply --confirm 'REPORT 1 COMMIT STATUS'
-```
-
-Use the returned plan ID for `PLAN_ID`. Review its exact commit, context and
-result before applying it. Verify the GitHub readback is `tests: success` on the
-current candidate, then merge through the approved pull request path.
+An authorized maintainer publishes `tests` using the GitHub commit status API.
+Verify the returned commit and context, then read back the result on the
+current candidate before merging through the approved pull request path.
 
 After merging, identify the exact live `main` commit and compare its tree SHA
 with the verified head's tree SHA. Run `./run.sh docs` on the integrated commit.
