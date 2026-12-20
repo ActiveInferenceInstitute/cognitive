@@ -20,6 +20,7 @@ executable manuscript; the pages below provide context and navigation.
 
 ## Practical entry points
 
+- [Work through an experiment](experiments.md) from the first decision to paired comparisons.
 - [`docs/repo_docs/getting_started.md`](../repo_docs/getting_started.md): install,
   verify, and build the repository.
 - [`docs/implementation/README.md`](../implementation/README.md): implementation

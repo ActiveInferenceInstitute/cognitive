@@ -12,6 +12,25 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ## [Unreleased]
 
+### Experiments and analysis
+
+- Explain the evaluated policies behind each action with `cognitive explain`
+  or `ActiveInferenceDispatcher.explain_policy`. The shared scoring routine
+  preserves the sampling stream. **Behaviour change.** A very large
+  temperature can now yield a finite aggregate cost when the previous
+  intermediate product overflowed. Explicit priors that lose a positive
+  action weight during normalization raise a range error.
+- Run `cognitive report` to explore validated episodes offline. Use
+  `inspect --diagnostics` or `analyze_trajectory` for calibration, goal
+  agreement and tracking error. Recording metadata is independent of the
+  decoded input, and the mean of high finite energy values stays finite.
+- Save complete sweep rows with their seeds in `sweep.json`. Use
+  `cognitive compare` to inspect paired differences and bootstrap intervals.
+  The simulation module continues to export the existing sweep functions.
+- Refresh the [figure gallery](docs/visualization/gallery.md), including a
+  paired comparison. **Behaviour change.** The domain heatmap counts links
+  involving pages at the vault root.
+
 ### Simulation and inference
 
 - **Behaviour change.** Episode accuracy and free energy preserve the true

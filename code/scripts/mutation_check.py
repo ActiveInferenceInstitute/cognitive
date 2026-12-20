@@ -50,6 +50,38 @@ class Mutation:
 
 MUTATIONS: tuple[Mutation, ...] = (
     Mutation(
+        name="best_policy_ignores_continuation_scores",
+        path="code/tools/src/models/active_inference/planning.py",
+        original="            best.append(members[candidates.index(minima[action])])\n",
+        mutated="            best.append(members[0])\n",
+        rationale="Explanations must show the cheapest continuation among evaluated policies.",
+        tests=("code/tests/test_planning.py",),
+    ),
+    Mutation(
+        name="comparison_reverses_the_difference",
+        path="code/tools/src/sweeps.py",
+        original="        differences = candidate - reference\n",
+        mutated="        differences = reference - candidate\n",
+        rationale="Every reported change is candidate minus baseline for the same seed.",
+        tests=("code/tests/test_sweep_comparison.py",),
+    ),
+    Mutation(
+        name="calibration_uses_pre_action_truth",
+        path="code/tools/src/analysis/diagnostics.py",
+        original="    truth = run.states[1:]\n",
+        mutated="    truth = run.states[:-1]\n",
+        rationale="Updated beliefs must be scored against the new world state.",
+        tests=("code/tests/test_analysis.py",),
+    ),
+    Mutation(
+        name="tracking_includes_initial_state",
+        path="code/tools/src/analysis/diagnostics.py",
+        original="            error = run.belief_means[1:, :, 0] - run.states[1:]\n",
+        mutated="            error = run.belief_means[:, :, 0] - run.states\n",
+        rationale="Only updated estimates count toward tracking scores.",
+        tests=("code/tests/test_analysis.py",),
+    ),
+    Mutation(
         name="hierarchy_uses_only_the_first_goal",
         path="code/tools/src/recordings.py",
         original="    active = np.repeat(record.goals, lengths)\n",
@@ -59,7 +91,7 @@ MUTATIONS: tuple[Mutation, ...] = (
     ),
     Mutation(
         name="prior_allows_an_excluded_action",
-        path="code/tools/src/models/active_inference/dispatcher.py",
+        path="code/tools/src/models/active_inference/planning.py",
         original="        support = prior > 0\n",
         mutated="        prior = prior + 1e-12\n        support = prior > 0\n",
         rationale="A zero-prior action must stay excluded even at low temperature.",
@@ -277,7 +309,7 @@ MUTATIONS: tuple[Mutation, ...] = (
     ),
     Mutation(
         name="policy_inference_drops_the_temperature",
-        path="code/tools/src/models/active_inference/dispatcher.py",
+        path="code/tools/src/models/active_inference/planning.py",
         original="            scaled = (energies.min() - energies) / self.config.temperature\n",
         mutated="            scaled = energies.min() - energies\n",
         rationale="Temperature controls how deterministic action selection is.",
@@ -285,7 +317,7 @@ MUTATIONS: tuple[Mutation, ...] = (
     ),
     Mutation(
         name="policy_aggregation_inverts_to_a_maximum",
-        path="code/tools/src/models/active_inference/dispatcher.py",
+        path="code/tools/src/models/active_inference/planning.py",
         original="            minima[action] = min(candidates)\n",
         mutated="            minima[action] = max(candidates)\n",
         rationale=(
@@ -376,7 +408,7 @@ MUTATIONS: tuple[Mutation, ...] = (
     ),
     Mutation(
         name="goal_prior_is_not_scaled_by_temperature",
-        path="code/tools/src/models/active_inference/dispatcher.py",
+        path="code/tools/src/models/active_inference/planning.py",
         original=("                log_weights += np.log(prior)\n"),
         mutated="                log_weights += np.log(prior) / self.config.temperature\n",
         rationale=(
