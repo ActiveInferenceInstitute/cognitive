@@ -47,6 +47,9 @@ a computed result are marked **behaviour change** and say what moved and why.
 - Compare Turtle and N-Quads with independent RDF engines and treat
   deprecations as errors in the export tests. Keep the recorded graph
   replay on RDFLib 7.6.0. Reuse a clean vault snapshot for diagnostic tests.
+- Run each mutation with its own pytest selection and failure reporting.
+  Parent `PYTEST_ADDOPTS` flags can no longer hide a failed assertion or
+  deselect the test that exercises the change.
 - Verify both document tool downloads and install them before the hosted
   test suite so the HTML rendering regression runs under coverage.
 

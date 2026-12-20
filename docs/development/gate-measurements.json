@@ -7,7 +7,7 @@
     "run.sh": "9574a332a10bbc56bcb47a0b679d895ff85012bb76d77c2c97d4b9462d57d054",
     "pyproject.toml": "83300fa6afa78ebf135e593137851d1673f615b52daa133a91ebde8c991ece8b",
     "uv.lock": "d263f6fdc92966f445a2c14b2aafa3d181775ebd8af3dfece8db6b7403101000",
-    ".github/workflows/quality.yml": "52a57026193beab8580c25e5041beb864efd4eb006ac0ab1a5a0e5b4dc9201e3",
+    ".github/workflows/quality.yml": "f85d9fc8bf9b8c3f30fdf5a921c9b23e467f22e3d15822ac4a9d123e89bb510d",
     "code/scripts/gate.py": "30e504b0ab848f1335e05540d8bd9d6e57f6c80ec64db919ac8aad6a59481a0b",
     "code/scripts/docs_index.py": "f3fc3d602fabeb6a77c9cd8998a54c23ae8a770d87e1f6e026fbdec00bd19f02",
     "code/scripts/gate_evidence.py": "b3c366ac1669280f10546183174e09310e992b8f7793fdb322adbfac11479c1c",
@@ -31,7 +31,7 @@
     "code/tools/src/models/active_inference/config_examples/discrete_variational.yaml": "abf4cc137006d1ccb66c50ff69aa9d4b2f6f0eb35d5913c762f7984dfa7d7c18",
     "code/tests/gnn_parser_probe.py": "21c0b8f3b85d627d70de6536f0d142045f8656cad4ae84c3c27157a931347e80",
     "code/scripts/export_rdf.py": "4abded14a9a39c7fe055c5f496623c482bc38e0f6932629ccd6c148f5e4168d7",
-    "code/scripts/mutation_check.py": "8a04c2b5ab7444ffc634ee3fe01eab99c348d6af55214b8e350c3c97f1c0081a"
+    "code/scripts/mutation_check.py": "2ff32dd26357a0246e9f2843c483f897e47dc83045dd6d3af4591004391a66e3"
   },
   "before": {
     "lint": {
@@ -98,7 +98,7 @@
   },
   "after": {
     "lint": {
-      "seconds": 0.236,
+      "seconds": 0.174,
       "exit_code": 0,
       "commands": [
         [
@@ -126,7 +126,7 @@
       ]
     },
     "types": {
-      "seconds": 0.817,
+      "seconds": 0.319,
       "exit_code": 0,
       "commands": [
         [
@@ -140,7 +140,7 @@
       ]
     },
     "test": {
-      "seconds": 3.781,
+      "seconds": 3.927,
       "exit_code": 0,
       "commands": [
         [

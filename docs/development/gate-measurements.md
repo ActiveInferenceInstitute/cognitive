@@ -18,9 +18,9 @@ Each phase used its own locked environment on the same host. The after phase inc
 
 | Arm | Before (s) | Before exit | After (s) | After exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.186 | 0 | 0.236 | 0 |
-| types | 0.222 | 0 | 0.817 | 0 |
-| test | 3.845 | 0 | 3.781 | 0 |
+| lint | 0.186 | 0 | 0.174 | 0 |
+| types | 0.222 | 0 | 0.319 | 0 |
+| test | 3.845 | 0 | 3.927 | 0 |
 
 ## Test observations
 
