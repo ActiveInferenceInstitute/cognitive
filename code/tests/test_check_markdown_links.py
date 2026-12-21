@@ -83,6 +83,12 @@ def test_code_fences_and_latex_are_not_scanned(tmp_path):
     assert report.broken_links == []
 
 
+def test_only_unescaped_openers_create_links(tmp_path: Path) -> None:
+    write_markdown(tmp_path / "page.md", r"\[literal](first.md) \\[link](second.md)")
+    report = verify_markdown_link_report(tmp_path)
+    assert [error["target"] for error in report.broken_links] == ["second.md"]
+
+
 def test_manuscript_figure_references_are_allowed(tmp_path):
     write_markdown(
         tmp_path / "docs" / "manuscript" / "03_results.md",
