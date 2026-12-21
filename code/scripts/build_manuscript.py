@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import posixpath
 import re
 import shutil
 import subprocess
@@ -13,7 +12,7 @@ import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 
 import matplotlib
 
@@ -27,6 +26,7 @@ from cognitive.models.active_inference.dispatcher import ActiveInferenceDispatch
 from cognitive.models.active_inference.generative_model import DiscreteGenerativeModel
 from Things.Continuous_Generic import ContinuousActiveInference
 
+from scripts.check_markdown_links import local_file_path
 from scripts.markdown_fences import iter_fenced_blocks
 
 TOKEN_PATTERN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -427,7 +427,7 @@ class _RenderedLinks(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.images: list[str] = []
-        self.files: set[str] = set()
+        self.files: dict[str, str | None] = {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         fields = dict(attrs)
@@ -436,11 +436,12 @@ class _RenderedLinks(HTMLParser):
         elif tag == "base" and fields.get("href") not in {None, "", "manuscript.html"}:
             raise ValueError("Rendered HTML base would redirect manuscript links")
         elif tag == "a":
-            link = urlsplit(fields.get("href") or "")
+            href = fields.get("href") or ""
+            link = urlsplit(href)
             if link.scheme == "file":
-                raise ValueError("Rendered file URL points outside the manuscript build")
+                raise ValueError(f"Rendered file URL points outside the manuscript build: {href}")
             if link.path and not (link.scheme or link.netloc):
-                self.files.add(posixpath.normpath(unquote(link.path)))
+                self.files[href] = local_file_path(link.path)
 
 
 def validate_staged_links(output: Path, *, rendered: bool) -> None:
@@ -459,7 +460,8 @@ def validate_staged_links(output: Path, *, rendered: bool) -> None:
         cover = output / "cover.png"
         if cover.is_symlink() or not cover.is_file() or not cover.stat().st_size:
             raise ValueError("Missing or invalid rendered cover.png")
-        missing = links.files.difference(manifest.get("artifacts_sha256", {}))
+        artifacts = manifest.get("artifacts_sha256", {})
+        missing = [href for href, path in links.files.items() if path not in artifacts]
         if missing:
             raise ValueError(f"Rendered links outside the manuscript build: {sorted(missing)}")
     if not manifest.get("artifacts_sha256") or not _is_build_output(output):

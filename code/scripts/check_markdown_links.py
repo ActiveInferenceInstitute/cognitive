@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -37,7 +38,10 @@ except ImportError:  # run as a file: the script directory is on sys.path
 INLINE_CODE_PATTERN = re.compile(r"`[^`\n]+`")
 LATEX_PATTERN = re.compile(r"\$[^$\n]*\$")
 HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
-LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(\s*(<[^<>\r\n]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\)")
+LINK_PATTERN = re.compile(
+    r"(?<!\\)(?:\\\\)*"  # Only an even number of preceding backslashes leaves a link.
+    r"(!?\[[^\]]*\]\(\s*(<[^<>\r\n]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\))"
+)
 
 IGNORED_DIRECTORIES = {
     ".git",
@@ -125,6 +129,14 @@ def _is_external(target: str) -> bool:
     ) or target.startswith(("@ref", "@id"))
 
 
+def local_file_path(target: str) -> str | None:
+    """Decode a relative URL without normalizing a directory into a file."""
+    path = unquote(target.partition("#")[0].partition("?")[0])
+    if posixpath.isabs(path) or posixpath.basename(path) in {"", ".", ".."}:
+        return None
+    return posixpath.normpath(path)
+
+
 def verify_markdown_link_report(
     root_dir: str | Path, *, tracked: set[Path] | None = None
 ) -> MarkdownLinkReport:
@@ -154,8 +166,7 @@ def verify_markdown_link_report(
         content = LATEX_PATTERN.sub("", HTML_COMMENT.sub("\n", _strip_code(content)))
         own_slugs = _heading_slugs(filepath)
 
-        for match in LINK_PATTERN.finditer(content):
-            target = match.group(1).strip()
+        for link, target in LINK_PATTERN.findall(content):
             if target.startswith("<") and target.endswith(">"):
                 target = target[1:-1]
             if not target or target.startswith("#"):
@@ -179,18 +190,16 @@ def verify_markdown_link_report(
                 continue  # template syntax
 
             report.checked_links += 1
-            image = match.group(0).startswith("![")
+            image = link.startswith("![")
 
-            if (
-                filepath.parent == root_path / MANUSCRIPT_DIR
-                and filepath.match("[0-9][0-9]_*.md")
-                and re.fullmatch(r"figures/[A-Za-z0-9_-]+\.png", target)
-            ):
-                if image:
-                    report.manuscript_images.append(target)
-                else:
-                    figure_downloads.append((rel_source, match.group(0), target))
-                continue
+            if filepath.parent == root_path / MANUSCRIPT_DIR and filepath.match("[0-9][0-9]_*.md"):
+                figure = target if image else local_file_path(target)
+                if figure and re.fullmatch(r"figures/[A-Za-z0-9_-]+\.png", figure):
+                    if image:
+                        report.manuscript_images.append(figure)
+                    else:
+                        figure_downloads.append((rel_source, link, target))
+                    continue
 
             anchor = None
             if "#" in target:
@@ -203,7 +212,7 @@ def verify_markdown_link_report(
                 report.broken_links.append(
                     {
                         "source": rel_source,
-                        "link": match.group(0),
+                        "link": link,
                         "target": target,
                         "kind": "file not found",
                         "detail": (
@@ -223,7 +232,7 @@ def verify_markdown_link_report(
                     report.anchor_warnings.append(
                         {
                             "source": rel_source,
-                            "link": match.group(0),
+                            "link": link,
                             "target": target,
                             "kind": "anchor",
                             "detail": (
@@ -235,7 +244,7 @@ def verify_markdown_link_report(
 
     # Downloads can precede their image but cannot replace an image declaration.
     for source, link, target in figure_downloads:
-        if target not in report.manuscript_images:
+        if local_file_path(target) not in report.manuscript_images:
             report.broken_links.append(
                 {
                     "source": source,
@@ -252,8 +261,8 @@ def _resolve(
     path_part: str, source_dir: Path, root_path: Path, tracked: set[Path] | None
 ) -> Path | None:
     if tracked is not None:
-        relative = Path(unquote(path_part.partition("?")[0]))
-        if relative.is_absolute():
+        relative = local_file_path(path_part)
+        if relative is None:
             return None
         # Normalize ".." lexically so a local symlink cannot confer index membership.
         target = Path(os.path.normpath(source_dir / relative))

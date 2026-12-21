@@ -201,6 +201,8 @@ def manuscript_repo(tmp_path: Path) -> Path:
         "builder target",
         "guide link",
         "commented links",
+        "escaped links",
+        "directory target",
         "image link",
         "README.md",
         "config.yaml",
@@ -220,6 +222,10 @@ def test_docs_require_the_authored_manuscript_links(manuscript_repo: Path, missi
     elif missing == "commented links":
         line = next(line for line in guide.read_text().splitlines() if builder.as_posix() in line)
         guide.write_text(guide.read_text().replace(line, f"<!--\n{line}\n-->"))
+    elif missing == "escaped links":
+        guide.write_text(guide.read_text().replace("[", r"\["))
+    elif missing == "directory target":
+        guide.write_text(guide.read_text().replace("(config.yaml)", "(config.yaml/)"))
     elif missing == "image link":
         section.write_text(section.read_text().replace("![", "[", 1))
     else:
@@ -241,7 +247,8 @@ def test_downloads_must_match_an_authored_figure_in_numbered_sections(
     guide = manuscript / "README.md"
     images = validate(manuscript_repo)["markdown_links"]["deferred_manuscript_images"]
     download = f"\n[Download the figure]({images[0]})\n"
-    section.write_text(download + section.read_text())
+    tagged = f"\n[Download the original](./{images[0]}?raw=1#figure)\n"
+    section.write_text(download + tagged + section.read_text())
     report = validate(manuscript_repo)
     assert report["ok"]
     assert report["markdown_links"]["deferred_manuscript_images"] == images
@@ -382,7 +389,14 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     check_links(html.replace("</body>", '<a href="./references.bib?raw=1#ref">Bib</a></body>'))
     with pytest.raises(ValueError, match="Rendered image"):
         check_links(html.replace(f'src="{first}"', 'src="cover.png"'))
-    for href in ("../config.yaml", "file:///tmp/absent.csv"):
+    for href in (
+        "../config.yaml",
+        "file:///tmp/absent.csv",
+        "references.bib/",
+        "references.bib/.",
+        "references.bib/%2E",
+        "references.bib/other/..",
+    ):
         with pytest.raises(ValueError, match="outside the manuscript build"):
             check_links(html.replace("</body>", f'<a href="{href}">File</a></body>'))
     with pytest.raises(ValueError, match="base"):
