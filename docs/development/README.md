@@ -104,7 +104,8 @@ Both link scanners omit the generated root `build/` tree.
 
 The docs gate checks the manuscript guide's links to the tracked builder and
 configuration. It also compares image links in numbered sections with the
-builder's declared figure paths. It can run before any manuscript build.
+builder's declared figure paths. A download link in a numbered section
+must match an authored figure. These checks run without building the manuscript.
 The manuscript gate checks each new stage against its own `combined.md`,
 figure registry and file hashes. In HTML, the cover precedes the figures in
 authored order and local file links must point into the same build.

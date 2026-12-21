@@ -10,8 +10,8 @@ Rules
   document. Standalone directories also support paths from the scan root.
 - ``#anchor`` fragments are validated against GitHub-flavored heading slugs of
   the target file (reported as warnings: slug rules are renderer-dependent).
-- Only numbered manuscript sections defer their generated PNG images to the
-  manuscript builder. The authoring guide is a public page.
+- Numbered manuscript sections can display or link to the figures produced
+  by the builder. The authoring guide is a public page.
 
 The report is also produced by ``validate_docs.py``, which treats broken file
 links as documentation errors.
@@ -36,7 +36,8 @@ except ImportError:  # run as a file: the script directory is on sys.path
 
 INLINE_CODE_PATTERN = re.compile(r"`[^`\n]+`")
 LATEX_PATTERN = re.compile(r"\$[^$\n]*\$")
-LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\((<[^<>\r\n]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(\s*(<[^<>\r\n]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\)")
 
 IGNORED_DIRECTORIES = {
     ".git",
@@ -141,6 +142,7 @@ def verify_markdown_link_report(
         else list(_iter_markdown_files(root_path))
     )
     report.indexed_markdown_files = len(files)
+    figure_downloads: list[tuple[str, str, str]] = []
 
     for filepath in files:
         rel_source = filepath.relative_to(root_path).as_posix()
@@ -149,7 +151,7 @@ def verify_markdown_link_report(
         except (OSError, UnicodeDecodeError) as exc:
             report.unreadable_files.append({"source": rel_source, "error": str(exc)})
             continue
-        content = LATEX_PATTERN.sub("", _strip_code(content))
+        content = LATEX_PATTERN.sub("", HTML_COMMENT.sub("\n", _strip_code(content)))
         own_slugs = _heading_slugs(filepath)
 
         for match in LINK_PATTERN.finditer(content):
@@ -180,12 +182,14 @@ def verify_markdown_link_report(
             image = match.group(0).startswith("![")
 
             if (
-                image
-                and filepath.parent == root_path / MANUSCRIPT_DIR
+                filepath.parent == root_path / MANUSCRIPT_DIR
                 and filepath.match("[0-9][0-9]_*.md")
                 and re.fullmatch(r"figures/[A-Za-z0-9_-]+\.png", target)
             ):
-                report.manuscript_images.append(target)
+                if image:
+                    report.manuscript_images.append(target)
+                else:
+                    figure_downloads.append((rel_source, match.group(0), target))
                 continue
 
             anchor = None
@@ -229,6 +233,18 @@ def verify_markdown_link_report(
                         }
                     )
 
+    # Downloads can precede their image but cannot replace an image declaration.
+    for source, link, target in figure_downloads:
+        if target not in report.manuscript_images:
+            report.broken_links.append(
+                {
+                    "source": source,
+                    "link": link,
+                    "target": target,
+                    "kind": "file not found",
+                    "detail": "no matching manuscript image",
+                }
+            )
     return report
 
 
