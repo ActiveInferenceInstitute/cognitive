@@ -136,6 +136,7 @@ are excluded. Regenerate from the repository root with
 - [manuscript/SYNTAX.md](manuscript/SYNTAX.md)
 - [manuscript/preamble.md](manuscript/preamble.md)
 - [okn/README.md](okn/README.md)
+- [okn/alignment-review-2026-12-21.md](okn/alignment-review-2026-12-21.md)
 - [okn/alignment-review.md](okn/alignment-review.md)
 - [okn/curation-workflow.md](okn/curation-workflow.md)
 - [okn/entity-model.md](okn/entity-model.md)
