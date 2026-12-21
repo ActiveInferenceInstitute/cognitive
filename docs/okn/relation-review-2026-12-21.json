@@ -207,7 +207,7 @@
     "reviewed_on": "2026-12-21",
     "reviewer_role": "AI editorial reviewer of document links",
     "disposition": "retain_document",
-    "rationale": "citations/friston_2010 L30 (extends, see L53,66,167) → citations/friston_2009 L47,157. The review points to the earlier predictive coding treatment. Keep this source-to-earlier-work direction distinct from the return reading link."
+    "rationale": "citations/friston_2010 L30 (extends, see L53,66,167) → citations/friston_2009 L3-4,36,47,157. The review points to the earlier predictive coding treatment. Keep this source-to-earlier-work direction distinct from the return reading link. The 2009 target’s author list omits Stefan Kiebel."
   },
   "assertion-55d97ca5e93c285c5f5b9e0fc01c7f131bc5b61a2f6f1ec340b430c93612941c": {
     "version": "e6ad68b0e867ef29360c5455d89cd2fca3be419013306f2e9e502732cda1431c",
@@ -242,7 +242,7 @@
     "reviewed_on": "2026-12-21",
     "reviewer_role": "AI editorial reviewer of document links",
     "disposition": "retain_document",
-    "rationale": "citations/friston_2016_active_inference_process L30 (extends, see L2,55-56,201) → citations/friston_2010 L61. The record headed Active Inference and Learning points to the review's learning discussion. Use the actual title, independent of the process wording in the path."
+    "rationale": "citations/friston_2016_active_inference_process L30 (extends, see L2-8,42-46,55-56,201) → citations/friston_2010 L61. The record headed Active Inference and Learning points to the review's learning discussion. Use the actual title, independent of the process wording in the path. Include John O’Doherty when citing the article."
   },
   "assertion-d76e2141a0080e5fde25146b44f41bd01be1e1eda13d4adae3245b636a6a73ee": {
     "version": "aa2a084ceb79d192a9be98b452197791dce24c33a327717647ce294e14979d0b",
@@ -298,7 +298,7 @@
     "reviewed_on": "2026-12-21",
     "reviewer_role": "AI editorial reviewer of document links",
     "disposition": "retain_document",
-    "rationale": "citations/seth_2021 L30 (extends, see L54,155) → citations/friston_2010 L53. The interoception and selfhood note identifies the review as background. Its account of consciousness remains a separate claim."
+    "rationale": "citations/seth_2021 L30 (extends, see L2-5,9-14,47-51,54,155) → citations/friston_2010 L53. Keep the route from the somatic selfhood note to the 2010 review. Correct the source metadata separately. The Seth and Tsakiris title matches PMID 30224233, while the current DOI identifies an unrelated paper."
   },
   "assertion-dd7afda27140f7494ab7934736a283d6e8d9eecca55690488b077ae4a505d7d0": {
     "version": "7d9ed7f19409d326309168f6c3536d7b1e17cb8772a14366883b33969f202872",
@@ -418,5 +418,2028 @@
     "reviewer_role": "AI editorial reviewer of document links",
     "disposition": "request_policy_review",
     "rationale": "systems/computational_fluid_dynamics L18 (relates, see L29,36) → mathematics/numerical_methods L23,57-62. The flow page concerns discretized fluid equations. Identify which numerical technique was intended before treating the link to a probability checklist as coverage of fluid solvers."
+  },
+  "assertion-c126940b12fa7df1e73fe4d093ab1eaa3c0e897d56ba18b43317dca163c8556b": {
+    "version": "b223de6e6be67b26a0ed13092eba04e79344768b6b250457da451d5459ed022f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "biology/apidology L35 (relates, see L181,196) → agents/architectures_overview L57-58,295-298. The bee page moves from patch quality to swarm inference. The guide offers a useful taxonomy of collective and distributed designs without identifying a bee colony with a program."
+  },
+  "assertion-f0efda23f5837973a6c4519018732d47dfcbe1a841c4b08465d2f2ebb9ce934f": {
+    "version": "ed580067505f2fe628a7ada3eebac9c816df0febce146950f0bb71ebf102fed1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/behavioral_biology L27 (implements, see L463,521,695-698,726) → agents/architectures_overview L23-25,57. Label the social and learning agent examples as applications of the design families. The reading list links to a chooser and the class names alone cannot establish conformance."
+  },
+  "assertion-b4e9572c74b2d6d5fd77cae1895666c9f97d998619d9b4ef8eae5fdb70b5fb1c": {
+    "version": "e8c300ace4b3cf637991fdb7819b315ab6a4ba25e84369465017b1fc30171449",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/biochemistry L25 (implements, see L125,476,688-691,721) → agents/architectures_overview L23-25,50-58. Route the metabolic control reader to architecture selection. The destination compares inference designs and supplies no biochemical model specification for the sketches."
+  },
+  "assertion-6f394d1188cde55b52e390e5b64bbe5fe35258cc3a2a92595ff73029e7b3eee8": {
+    "version": "c2a656895217529c7526f17925aa4f45a60b91731e4027b8afee4f753b6bc53c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/bioinformatics L26 (implements, see L222,551,643-646,676) → agents/architectures_overview L31,44-48. Replace the implied implementation with a comparison of inference choices for the data analysis sketch. Network inference and the overview's inference taxonomy have different purposes."
+  },
+  "assertion-faefc4af9ef12f481d4dec221fea73ee5ed14bcaa8aa1127f0cd5cd5996383db": {
+    "version": "074d6cb94c17f90bd0b94651823b8569b6438336f032c1d82a07d089e936a8d2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/cell_biology L26 (implements, see L309,484,680-683,710) → agents/architectures_overview L23-25,52-58. The cellular examples and closing resource list justify a reading link. Name the overview as background. It gives no specific contract for a signaling model."
+  },
+  "assertion-6bf97563cd1584059d8a4c688c6d648ba900acba84cb3e7fa088ab004dc60f20": {
+    "version": "3066a63aa1e2cf69cb8548f6c3768729ab8f815bcefbf7b7203da20b76eed751",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/developmental_networks L27 (implements, see L45,127,241,319) → agents/architectures_overview L34-42. Replace the lone architecture declaration with a design comparison if intended. Cell fate and morphogenesis examples do not identify one of the guide's state representations as their specification."
+  },
+  "assertion-4dc5506eb3408a5d9a3a41e7264534f3d7ff5398fac25c0a865531f3d66744aa": {
+    "version": "d613d6a6f5c27c19b5ed5ae2ffbfcc465ee36834905746a8aa843cd98080ca88",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/developmental_systems L27 (implements, see L45,129,207,285) → agents/architectures_overview L33-41. The development page sketches dynamics across scales. Label the temporal architecture list as background and avoid treating that list as an implemented gene network."
+  },
+  "assertion-34cb1dfc483e8c2ba26474efc8289a5115f9b6f41f4105d67abe6ca362ecde29": {
+    "version": "e639b4623bcf1634d5f1e375e90117d27abb9690a735981181663e4990d760f5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/ecological_dynamics L28 (implements, see L212,266,434,554-557,586) → agents/architectures_overview L57,98-103. Use the architecture link for the agent modeling discussion. The food web and metacommunity sketches do not establish implementation of the guide's particular coordination design."
+  },
+  "assertion-ed0542eadff20fa654d22e886684ffcec65b1c8786f915d4a177c7f06dfc1edc": {
+    "version": "ba3c94843cb758fc1145350d2bdb69122cfe2945b02c49784fa891298dcb8673",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/ecological_networks L26 (implements, see L132,240,296,550-553,586) → agents/architectures_overview L38-42,57. Direct readers to distributed architecture choices. A species interaction graph and its stability analysis alone do not implement a multi-agent architecture."
+  },
+  "assertion-ca4def04c4f663f872796507e13cbba0021116d602455ab8dc0439c48f4d731e": {
+    "version": "d61b50e735e4fd118d42f59a4253b9cefa3ffa37235796003d63d2d3aeb5725a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/entomology L28 (implements, see L46,106,176,304) → agents/architectures_overview L27,52-58. The insect collection, key and conservation examples give no named architecture to implement. Remove the unsupported implementation label or add a specific comparison if the guide is useful."
+  },
+  "assertion-6dbdf283c646e3462cf429fe8805e794b2a84711f7116d40dcd57557f01c48f6": {
+    "version": "c705a7b95af459c5a7465fe221bb313296d0f3bee5e443e04d44758a962fb490",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/evolutionary_dynamics L29 (implements, see L103,217,309,533-536,565) → agents/architectures_overview L33-42,52-58. The landscape and game models lead to a list of agent resources. Refer to the overview as a design reference and identify a concrete agent separately if one was intended."
+  },
+  "assertion-f3e224d3711862416563f81bccfc4284f93525e2b57d8ae12fa08620b29a5b11": {
+    "version": "4752749a386fa301ba40b88fbc4b391ee9c7fecf99d3c7c2a58c5e8c0a4620a7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/evolutionary_game_theory L26 (implements, see L44,126,234,290) → agents/architectures_overview L56-57,106-109. The source treats populations and strategy dynamics. The game recommendation concerns a planning architecture. Replace implements with a comparison explicitly scoped to the distinction."
+  },
+  "assertion-b8db9f1c58c182dcc784ac847454eb9820fa031188e74dd81907b2b018dea7e9": {
+    "version": "847c449f7a4b330086b3c4b179fb9caa512314ec3ef6b03b6a14dff35a62a54a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/gene_regulatory_networks L28 (implements, see L148,256,312,576-579,607) → agents/architectures_overview L23-25,38-42. The network, motif and control sketches are examples. Label the closing guide link as related reading. The overview does not specify the regulatory model."
+  },
+  "assertion-4abd37e4c49013e7571c9b6b4d6a7f56c5688c2a0d842ce5f60b472fdf3b39a8": {
+    "version": "83daa9b23ecce6b7f60e59182377a211bdf7aaa3fb111c8158e3d28ae5e94977",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/artificial_agents L15 (relates_to, see L23,41-44) → agents/architectures_overview L54,116-124. The artificial agent article identifies the package's discrete case. The five-matrix design gives readers a comparison point without making all designs in the survey importable."
+  },
+  "assertion-b16f735fadafb21b9fae2e9a56f22b7ae79aa7e80a0fa77dde4dba5c5fc47543": {
+    "version": "29404395c0f9346516598270eb89ac45dad84369a8b726de2349f0bd48c30a70",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/belief_updating L22 (applies_to, see L34,172-176) → agents/architectures_overview L119-124. State estimation in the POMDP design supplies a concrete application of the belief update discussion. Preserve the guide as an example, without extending the same update to every architecture."
+  },
+  "assertion-72957ec3cf7b1c133d6be5dc07b3e5358419d5d20bfcd685f6529421abac8ed0": {
+    "version": "3ac8360fb11af2aa66e06996dd4730853bce3b88cf9b87919acbf55486cb0644",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/implementations/benchmarking L16 (implements, see L26-29,37-40) → free_energy_principle/implementations/python_framework L43-49. Benchmarking documents the command and the location of measured results. Point to the package as the subject being evaluated. The reporting page does not implement its API."
+  },
+  "assertion-325703d072bd98ed0e1f5c38f8d7d39cc9d65908149c99ac5ecd850ca7884826": {
+    "version": "12a36c851628b5646b1d253bce0a82c165583fa20bc93caecb82b450d929eaf0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/implementations/python_framework L26 (foundation, see L35-39,65) → free_energy_principle/AGENTS L32-35,49-52. Use a navigation reference to the domain index. The seven-subdomain list organizes the implementation note and cannot supply the mathematical basis of the package."
+  },
+  "assertion-bc6ec21f6f7c43e5b7d2cc3d3d3dca32479e7ec7e54469b4c04ba740bf85ea8b": {
+    "version": "3c24cc6fd5a1f41efd0c0200d8550b42d4e3400fc88737612414671bc2c793ee",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "free_energy_principle/implementations/python_framework L25 (foundation, see L45-49,55-59) → free_energy_principle/implementations/simulation L29-31,151-153,254. The environment page names the Python framework as an agent resource. The package note points to the environment as a foundation. Identify the intended dependency, especially whether any tested code requires the example corridor."
+  },
+  "assertion-11885c344e25018208e1a81377eaec3d5270f79720d5597171d3a439ad6ab4f8": {
+    "version": "81dee8f017b0d068545a0f24e7f29fbeac77d55a76b2e9b8a18c29b58fcea28d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/python_framework L27 (foundation, see L55-58) → free_energy_principle/mathematics/expected_free_energy L35,107-111. The package note names expected free energy and policy selection. The target gives their discrete setting. Preserve this reference to the mathematical basis within that subset."
+  },
+  "assertion-9324f74fb062de27d8a36e9631e2fd3c3c37bcba4a893d0c41995e282f41b827": {
+    "version": "30652f920a09b58ae0fe474a3549d97fa5155c714230a7d635b11b9875a42e5b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "free_energy_principle/implementations/python_framework L21 (implements, see L45-49,55-59) → free_energy_principle/biology/homeostasis L42-44,149. The status page does not name a physiological implementation. Establish whether the intended link is to a particular homeostatic model, a biological analogy or just the subject page before crediting implementation."
+  },
+  "assertion-a80ec57e238e8e58c4d23c459bdfa71854d1ec25db6f317bb1a7009502289d7e": {
+    "version": "63b353fb9bf15421a6d7d597b0f4d305ff32bab18da13892e50cfa038c1aa875",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/python_framework L20 (implements, see L55-59) → free_energy_principle/cognitive/perception L42-44,73. The package's variational update offers a specific illustration of perception as inference. Limit the link to that part of the discussion. Neural prediction circuits need separate evidence."
+  },
+  "assertion-4dee66d3a5682df18bd2ecd1426aceba72ec11773402e4d5a028ddd6eda6829c": {
+    "version": "a121f5cfafd316968125554040f642e2f13821e2b6d39dbce9193253884a4f46",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/python_framework L18 (implements, see L35-39,55-59) → free_energy_principle/mathematics/core_principle L42-44,595. The source explicitly limits its coverage to a subset. The mathematical overview points readers back for implementations. Keep the document association within the stated scope."
+  },
+  "assertion-6d3f2c2c58f4a666df2f78875f1bae3dbe0594f927e510f6867a24f870c39a9a": {
+    "version": "4d31b2db3cfb990b457a63f84de544058d58f87dfafae1ffbf7c09a6bf2d6a86",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/python_framework L19 (implements, see L55-59) → free_energy_principle/mathematics/variational_free_energy L37-39,74,249. The package description names variational updates and the mathematical text links back to code. Preserve this direction from the implementation note to its mathematical background."
+  },
+  "assertion-15c4bce46d0ef080f7046f2dc28404779533809d105942379baf5bcd0c3101f8": {
+    "version": "8d94b3bd6bd716c7858183b80fb992657c4c58ab885b065e26e80ec288e71c09",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/python_framework L30 (relates, see L45-49,55-59) → cognitive/active_inference L69,167. The implementation inventory gives a discrete case of the broad inference topic. Keep the overview for context without implying complete coverage of learning and action."
+  },
+  "assertion-573c5cc3c33caaa97d1b165a47821f3bc7b7fe5c7e94e3e9051f3874ea611938": {
+    "version": "e6d64c53147cd569a5320b45a2cbed1e524e6e812e831a88c87dbc1e5d8a65e1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/robotics L25 (relates, see L132,137,222-225) → free_energy_principle/implementations/python_framework L45-49,55-59. The planning sketch can point readers to the package's discrete scope. The inventory supplies no claim of real-time deployment or support for this robot interface."
+  },
+  "assertion-043e2659727e5f9cf15bdfd581960a0087490a5edc2148cab05b552a7fb07e0d": {
+    "version": "82be614e52116a2d07efb5f77b7d06bef37a54544e1a530e8582080cebd23e45",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L19 (relates, see L29-31,151-153,254) → free_energy_principle/implementations/python_framework L43-49. The simulation resource list explicitly directs readers to agent implementations. Retain this outgoing link independently of the reverse foundation question."
+  },
+  "assertion-557da12b502e780728dc04cb9d29a8ce43419db318b75a403d26fa1da498fb19": {
+    "version": "c5044b3d5f83a2c0bd0906ea5f19d8933c004c195ac5150fbb886405f7207e1b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/mathematics/variational_free_energy L26 (implements, see L148,249) → free_energy_principle/implementations/python_framework L35-39,55-59. The body sends readers to code. Use that direction as a resource link. The mathematical quantity cannot itself implement the package inventory."
+  },
+  "assertion-b46b3a29eb958746da724bac048225c14977475c299309189e5e4ee99d401834": {
+    "version": "39d58626cac87b3ec58179fcac954a20ddace0f66025bf46d70c9c97f468566f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/developmental_robotics L16 (relates, see L30-35,38,41) → free_energy_principle/implementations/robotics L75-83. A reaching example gives the staged learning discussion a control application. The developmental page already warns against inferring an infant mechanism from reproduced behavior."
+  },
+  "assertion-34bd274ade0b0e48f55cf385dd0acfe8240f70c5b39e08ee50c3eb388fb92a7a": {
+    "version": "901f5c1fe7939987508801e9d6b94ae7188625362b82eec6d0b53cc449b06970",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/social_robotics L16 (relates, see L25,28-32,37) → free_energy_principle/implementations/robotics L33,191-193. The guide adds control and robot coordination background to the discussion of interaction. It supplies no evidence for human trust or communication outcomes."
+  },
+  "assertion-d19bc553906ebef55b30d201084f7333aa4635d2fe22a0f00b3d4102440c85b6": {
+    "version": "b4c111d49d792ab85851f674b5b857b9ceacc2f06c6676cd80ebff94f6a942cb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/applications/ai_safety L23 (relates, see L325,564) → free_energy_principle/implementations/robotics L220-226. The safety page explicitly lists robotics. The destination identifies safety guarantees as an open engineering challenge. Keep this as a problem example only."
+  },
+  "assertion-478f2161e75f6bfa26b1da1c91447e85fa145be1b9341c690cc8dbef339896ac": {
+    "version": "2a90264a99a1359e383ed86a6426ec64a994fd863202113934af5d65cd8b1dd5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "free_energy_principle/implementations/robotics L17 (foundation, see L132,137-139,154-157) → free_energy_principle/mathematics/expected_free_energy L35,107-111. At fixed information gain the comment subtracts pragmatic value while the accumulation adds a negative distance. Ask which objective is intended before interpreting this sketch as an instance of the cited planning criterion."
+  },
+  "assertion-e54d92cb44cf121163d2deea516f9bdc6736d449f26602fb10216006cfaa9daf": {
+    "version": "2347fa85a6d4f59ef1432b1f43309855efd86519bb70c70aa559db2361570c6a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/robotics L18 (foundation, see L59-65,68-70) → free_energy_principle/mathematics/variational_free_energy L37-39,74. The sensorimotor example relates prediction errors to an inference objective. Keep the mathematical background link without inferring that the displayed feedback law follows uniquely from it."
+  },
+  "assertion-97a7b3530ad2f5fbfa094c3c97b25bb0daaa55d1b320f9c8243a3af297e86047": {
+    "version": "80e11368680a4180865ef79ff2cf29de3df291fa2ec933cbf0874801a203f68b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/implementations/robotics L21 (implements, see L31-33,57) → free_energy_principle/AGENTS L32-35,49-52. Point back to the implementations section of the domain index as navigation. A robotics article cannot implement an editorial index."
+  },
+  "assertion-58475b152ede9d057a9414d756824ab1f4fa8bc43c83a0761f0aa2abb37b5282": {
+    "version": "b37fc74e3ffbad2e6fc83790506ebb0161e238e7ba6a0e0ff2c2b294cee5706b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "free_energy_principle/implementations/robotics L22 (implements, see L132,137-139,154-157) → free_energy_principle/cognitive/decision_making L74-78. The path example evaluates a score for each candidate. The decision page discusses a distribution over policies. Locate the conversion to probabilities and resolve the sign discrepancy before asserting the selection rule is implemented."
+  },
+  "assertion-ce741a3bea535afb8cab85939881b1a000dec957663630e2fb053991030eb2c6": {
+    "version": "58a499d21aaa4e0a0a38d74c815d4f0f9d68c50213475edfe7f2927ee342e831",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/robotics L26 (relates, see L114,170,175) → free_energy_principle/cognitive/perception L42-44,96. State estimation during mapping and manipulation gives a reason to direct readers to perception and active sensing. This link does not establish a particular sensory model."
+  },
+  "assertion-20673deb95cf36c6d77f501c669300237b444d9e7162fcaf3cc7fac231d57c50": {
+    "version": "c572d3937dd3c30f3caac35e3e427466f3ae8c949572a3c1790b5a5740816982",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L21 (relates, see L166) → free_energy_principle/implementations/robotics L220-225,232. The simulation matrix lists a rigid-body environment for robotics and the guide mentions transfer to a physical robot. Keep the platform reference without claiming successful transfer."
+  },
+  "assertion-62bc692151760b37bfacb17526460743b5bd16a0cc654d78eee58fbc229be95d": {
+    "version": "0b88136ad8d8be034df913bee5dd77bc74620a3c09425052f471ee2af8cc087f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/kinematics L18 (relates, see L29,37,44) → free_energy_principle/implementations/robotics L59-70,75-83. The link label promises the history of manipulator kinematics. Relabel it as a joint prediction and reaching example and cite a separate history for the origin claim."
+  },
+  "assertion-a95ea6803bf5662be209d49d0e0726ec1ae75d6fbf81b14394b0b477f3d7e8cd": {
+    "version": "31d7bc6b7ffd5f3db8124055f9147def516429f7eb5f23e672dcc49ed296c9fd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/cognitive_robotics L16 (relates_to, see L28,45) → free_energy_principle/implementations/robotics L33,57,104. The research page explicitly points to the robotics discussion after separating low-level control. These sensorimotor and navigation examples are appropriate further reading."
+  },
+  "assertion-7c1f63aaa41395b5c5fc3c271b4bb73cb5e92cae63a6d1b4603b7213a55315d2": {
+    "version": "c842ce6c0fb9d3d949c13e8f8e0d796cb25fd56dbb53f16a59c32c2bd56e6f38",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/robot_control L13 (relates_to, see L30,46,50) → free_energy_principle/implementations/robotics L59-70,220-226. The control page names an implementation overview. The destination describes a feedback example and deployment limitations. Retain the pointer as a design reference."
+  },
+  "assertion-0c6b407ba087acf8fee94a021e5382cf1ca5c088567a7d88b5a6d5727e044fae": {
+    "version": "0832c5410bd37a8b4e83c665bc9cd63d4d4998c5a818777763a6085f9279a7e7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/constant_2018 L32 (extends, see L56,60,144) → citations/friston_2013 L50,77-79. The niche construction record explicitly lists the account of living systems as background for organism and environment coupling. Preserve the reading direction without certifying a formal extension."
+  },
+  "assertion-75051e6ea4ba521a6ec8d4016d52555f46f8c0b877179dc5fa2b256141b2c9c8": {
+    "version": "d8fbdd486553b7606c3203e46bcb9a0ac3988c265df381b76b6a979612a265e9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2013 L28 (extends, see L50,74-78) → mathematics/free_energy_principle L55. The record situates self-maintenance in a broader mathematical account. Keep the reference to the principle. Its presence cannot establish a new general theorem."
+  },
+  "assertion-b7e9b81ce0c1b4790d1214392e43fe7707ca5e81b4e11742f5c55e680d865a46": {
+    "version": "20ccbc6231e03ac34efea2e79ef3dda8c52b3895820aa478dc92e1d0cbf27746",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2013 L29 (extends, see L60-64,78) → systems/complex_systems L40. The record moves across levels of organization. The overview of interacting parts and emergence supplies context. Read extends as the editor's cross-reference only."
+  },
+  "assertion-a8cc773855552efdba62a6b986531be2699319abd2b542483f5b0c98d17cd4d9": {
+    "version": "501db2b634ce73c5717875bc2dea30c6cec9f785ffda3dbbe6ae87d451bd70ad",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "citations/friston_2013 L25 (foundational_for, see L57,70,80) → biology/evolutionary_dynamics L47,51-53. The citation interprets selection as inference. Ask which result in the evolutionary dynamics presentation is meant to rest on that interpretation before treating the label as a foundational claim."
+  },
+  "assertion-8bc208132a32a2c49ec99a5d776d3758d499a944746e4a3feecec11e67c310e2": {
+    "version": "5f7716b34c8f39086678b63aee0949541047f6ccc13d898a20a829a5c17b2706",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2013 L23 (foundational_for, see L50,55-56) → cognitive/active_inference L69,111. Keep the paper record as a reading on biological self-maintenance within the larger account of perception, learning and action. The label establishes no date of origin."
+  },
+  "assertion-790704a0b47b33bbb350ebb449872aeb5503662e84291b25f414095ee4d49e07": {
+    "version": "2ce57a28c2f0bd3942b9ccb5d4d2aafee80c94da87dda42da23812714a31ec74",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2013 L24 (foundational_for, see L55,60-64,78) → systems/emergence L26. The note's spontaneous order and levels of organization illustrate one proposed account of emergence. Keep the background reference without assigning it priority over the field."
+  },
+  "assertion-48483c807c7b298e93d2c68906efd32755dc7363aa7d98b8fa0b06b4df2ac901": {
+    "version": "c9a6e8ff9f834a56e6f0d976f59450f30b1be801299b7af3ff5b3e2a26a971f5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2015_knowing L29 (extends, see L54,58,152) → citations/friston_2013 L55,62. The pattern formation record lists the earlier life account and develops a cellular example in its summary. Preserve the bibliographic connection without inferring validation of a developmental mechanism."
+  },
+  "assertion-1256140e2b3eac431b32405e341a177915e1357908e5070329bba3d6fdb3d364": {
+    "version": "a27505de1ee50eafdc4322efec94b8d105766bc4745220a109431cc3a1da5095",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2017_curiosity L33 (extends, see L60,70-71,168) → citations/friston_2013 L50,77-79. The curiosity reading lists the earlier life account as background. The move from adaptation to epistemic value helps orient readers and does not itself establish a derivation."
+  },
+  "assertion-2f189660424dad6d4e18b5184e9faf48c307cea56ba9627e21366c17a40db8df": {
+    "version": "a0ba2333b6f371cb67eaf73c6deac98e1250af8ef4e5875066e5fc76c1f2bd4f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2019_particular L24 (extends, see L44,60,169) → citations/friston_2013 L74-79. The 2019 record situates particular partitions against a prior discussion of coupling and boundaries. Preserve the explicit reading pointer without adopting the summary's assessment of rigor."
+  },
+  "assertion-b8d2e0f913321199f902f8224c73b8a06fff6e6460bb0f1b50b0e2f3f4e65d5e": {
+    "version": "16cb43e954a1fce51cd23dca6561fe05cad93f79f67c9efe60ca74c624aaa768",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/kirchhoff_2018 L30 (extends, see L56,60,147) → citations/friston_2013 L56,77. The autonomy entry names the earlier paper. Both records discuss living systems and their boundaries. This is a route between readings, with the biological interpretation left open."
+  },
+  "assertion-94148ca5d3ec8ad534b6ec17086018d48b43a73f5657dd326f9a9ebec764f491": {
+    "version": "a18d0f5c8290c008b509ec07a28432b3d528e074232b6f94babe05d9a9d4fbde",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/pezzulo_2015 L29 (extends, see L52,56,165) → citations/friston_2013 L62,66-68. Homeostasis and adaptive control in the later summary give readers a reason to follow the listed regulation reference. Avoid extending the link to evidence for a particular physiological pathway."
+  },
+  "assertion-f90439e4c8400ca676b2bd02c8ea1072885b6d040760fe9ddc7a4f5a0bae14d8": {
+    "version": "6750be9aa21df1915a0ea4d797c352b65f78c60e2102995262916d880b52ba8c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/ramstead_2018 L28 (extends, see L51,55,67,137) → citations/friston_2013 L50,60-64. The variational ecology note returns to the question of life across scales and lists the earlier paper. Retain this documentary sequence without treating either record as the definition of ecology."
+  },
+  "assertion-f414096415b017551c600d1b6e72dc75b3fd1c39a30c0209644e4c00a7b7f401": {
+    "version": "192900ddef594fecb8c1ed10b2d1e1587cb35ae7f92a54c06bfe4de9afdc72c3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/da_costa_2020 L30 (extends, see L57,61,153) → citations/friston_2017_curiosity L64-67,171. The discrete tutorial lists the curiosity record for its policy objective, and that record points back. Keep each reference in its own direction and leave priority over the objective open."
+  },
+  "assertion-54b72cd98d84248bacf4059a6102742313cf376473c97226070dc8b3434596ad": {
+    "version": "c05e0d86aeeb8c5ad586b02f4fbc07a1aa0dc709dcbe306e85a6d778fa616285",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2017_curiosity L28 (foundational_for, see L64-68) → mathematics/expected_free_energy L38. The record distinguishes preference and information terms that orient readers of the mathematical overview. The contribution heading alone cannot establish who first derived that quantity."
+  },
+  "assertion-edf135261a00127d6552c3c1b2272d0b353a88908c23229a10d5cddbf274f650": {
+    "version": "5f5b2241353b5ac8d1338fb97c3ffcd8da2e6fb25cac576207ec3795d6839e25",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2017_curiosity L29 (foundational_for, see L66-71) → mathematics/exploration_exploitation L27,37-39. The short exploration link resolves to the trade-off page, whose active inference section explicitly uses the two values. Retain this contextual reading for that subsection."
+  },
+  "assertion-2f22940f34517dcbd681281824ef7c1b3f8a34c0b52c4e6a8384e737a1bc6bae": {
+    "version": "054a822b6438ed7f594c794f80d2da80ea5e217009496a522f6c87d3ea25c262",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hesp_2021 L33 (extends, see L60,64,166) → citations/friston_2017_curiosity L64-68. The valence record names the policy selection paper. Keep that citation as background and avoid reading it as independent support for the account of affect."
+  },
+  "assertion-6b12ea07e0c7ad635528205501b26917f0e291f1a58ae94380fc0f7436d2042e": {
+    "version": "fc8b673d4c21eacc86cf0ea5ef79254e9d9bd1924a1a1b042d69b49efdb19ec9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/millidge_2021 L28 (extends, see L51,55,167) → citations/friston_2017_curiosity L60,64-67,173. A critical discussion leads back to the formulation it examines. The reciprocal reading links carry no implication that the critic accepts the derivation."
+  },
+  "assertion-2891db015a6e143a9000abc644e8f3146d9e62d66c30fdf5c5c9cbc20bbbe1a9": {
+    "version": "a08865cf8ada94a5172b06ce15695e5b79bd720e59410749ef970b11446eeb31",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_friston_2017 L28 (extends, see L51,67,132) → citations/friston_2017_curiosity L67,70-71,176. The salience discussion explicitly points to epistemic value. Both records are dated 2017. Keep the connection for comparison without claiming publication order."
+  },
+  "assertion-a2ff2550e296a880e93893f0477f23619e207c4a4120ff0350b5f0fc26e98b2b": {
+    "version": "407dabf3363bc984b9841c8568cd740fae489e1318c963dd01fac94cab8cf8de",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L29 (extends, see L48,91,157) → citations/friston_2017_curiosity L64-67. This is a textbook pointer to the policy objective. Retain the reference as a route from a pedagogical synthesis to a paper and avoid treating the synthesis as a new result."
+  },
+  "assertion-95356d933021c48d89748f6108e9fbb7c94fe05d42f43d02dabdc935729c024c": {
+    "version": "723f40cced3fac93ad1966ae6c4b79a16bec0adf600dfbd9d9ec7f6d77abbf14",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/sajid_2021 L30 (extends, see L53,63,86,155) → citations/friston_2017_curiosity L65-68,172. The comparison with reinforcement learning directs readers to the record on expected free energy. Preserve the citation without assuming equivalence of the objectives."
+  },
+  "assertion-31419e87c9395c9139a02e7308adf38d824c87e4e74f27a1e1d27f992a2729f2": {
+    "version": "fa59d3a073f903ee8546ca75b434e608d987bff1a0646f680589a0696ae75efd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/smith_2022 L28 (extends, see L49,53,172) → citations/friston_2017_curiosity L64-67,177. The fitting tutorial lists a theory reference for policy evaluation. Retain that reading order without implying that the paper validates a fit to behavioral data."
+  },
+  "assertion-8bf04bb27064263362ad9ada2c630fb90e9c14d748251a16bbc6794bd321e7aa": {
+    "version": "dfd704a20fb5066a441b168be3adad1cbc81496282977ab1fde8d181b63e3c48",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/tschantz_2020 L26 (extends, see L48,52,172) → citations/friston_2017_curiosity L64-68. The reinforcement learning comparison uses the listed objective as background. The reading link cannot establish the conditions required to derive one approach from another."
+  },
+  "assertion-e1e9bd81e8c2002a603f876873400e6c42dfcdcd5002b93a67c5bd259725bc0a": {
+    "version": "d39b6b313604d298dd0f65f7cd4eb932ea8a9e735131021f3841f8beaaf8c923",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/biology/homeostasis L27 (implements, see L333,339,460) → free_energy_principle/implementations/simulation L29-31,92. The homeostasis page calls the link a simulation resource. Label it as an environment design reference. The grid example does not specify the multi-scale homeostatic model."
+  },
+  "assertion-2982e3b6ee54343c00323587a2f9f2a2cf66fadb03b2d80a03279cfb7235cb0a": {
+    "version": "1fceca6fa7d660ac37bf10320447f33962b44a3d4d3a241abb960d9e383bafee",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/implementations/benchmarking L17 (implements, see L26-29,37-40) → free_energy_principle/implementations/simulation L29-31,132. The benchmark note reports a command and manuscript outputs. Remove the implication that this command implements the simulation sketch and retain the separate related-reading link at L20."
+  },
+  "assertion-da675b39acb0d5ed928fec29c48ecbd4526937bb5d192c209ac88ce2c17683db": {
+    "version": "0319ba7bfa73c439c8caa169eb7dcbc34a188eea305357861b246398379bd49a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/benchmarking L20 (relates, see L37-40,46-49) → free_energy_principle/implementations/simulation L132,183-185. Logging and repeatability are useful context for the reporting conventions. Keep the relates declaration distinct from the stronger implementation declaration at L17."
+  },
+  "assertion-e83d8a5b06f672ab75677699511ff6ba6f9857c589a0ed65e940e4b445daebd6": {
+    "version": "ef432233e67fb4d15a1b71f27295fd039632d5c4d38e039a934e62e93ac11d68",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L24 (relates, see L141-146,259) → free_energy_principle/cognitive/decision_making L74-78. The harness calls the action function. Its reading list sends users to a policy selection account. The example leaves the particular choice mechanism open."
+  },
+  "assertion-d75dfaa0c450018dc4003743ad8d1b2281dfa1d5889bf6d85df9039687a7ca0e": {
+    "version": "c3b0f15497c5185e09e023de3a4f8e425536e63c77882e446e8c68738a49a121",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L22 (relates, see L185,197,257) → free_energy_principle/implementations/benchmarking L37-40,46-49. The environment guide points to evaluation procedures. Its seeded streams and the benchmark reporting rules are complementary guidance. Keep this direction distinct from the two reverse declarations."
+  },
+  "assertion-91341cfbcc30571678a3fb91b18a80130e6b4974bd405f78c5370ccf9e4e0679": {
+    "version": "e6a371e244a1c2e83a248d48827ef13a30a1cb8a5cf52ef3a83d3b71f1229fec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L23 (relates, see L120-121,144,258) → free_energy_principle/mathematics/expected_free_energy L35,107-111. The guide lists an objective for action selection and supplies a preference example. Keep the reference for theory without suggesting the abstract action callback necessarily uses that objective."
+  },
+  "assertion-371731d4d7fd7f96bdd39b76b3f243467986bbf30b3b86ebedf13b0d2bc0f0f8": {
+    "version": "61fce03daf023334d8a2543e11096adb5bf6a08e73c7ba440ab2682589578c25",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "systems/digital_twins L18 (related_to, see L33,37,851) → free_energy_principle/implementations/simulation L35-37,56. The twin article treats simulation as a tool. The guide distinguishes a process from a model. Its testbeds need not maintain the live two-way data exchange required by the source."
+  },
+  "assertion-e3d576af46c97ee5700b5386bf924d6b3dd93f17ea84245aa151e25aec946044": {
+    "version": "6157c1ab751a16430add83139c514641fe4549a8747cbbdc64b8316fdadf446d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/GenericPOMDP/README L20 (extends, see L28,32,464) → mathematics/pomdp_framework L25-27,31,53. The design documentation lists a study path for the underlying model. Treat the longer design walkthrough as additional reading without implying that it extends a tested class."
+  },
+  "assertion-db7766af70e314259c576d01c18ab8e73c85cd20d82a42435c2e31f939885ae5": {
+    "version": "56da7d902c9cbcfe732e06f23d86f1ddf21e246a82debeda0d1edabea3a571ef",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/action_space L15 (relates, see L24,38) → mathematics/pomdp_framework L31,61,157-159. The resource label promises a definition of the action space. Relabel it as a learning path with a belief-based action example and keep the actual set definition local."
+  },
+  "assertion-28e14d0fcb4694e1aae7f4663ee904ae1e9c4db23db04fa935deb8cce0478f84": {
+    "version": "53d29f5ff44a317cca749fe06aac92a7a410d4c3a19a4ddb85f4a7f75409d06f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/belief_space_planning L15 (relates, see L25,38) → mathematics/pomdp_framework L31,59,73-75. Planning in beliefs motivates a pointer to prerequisite state updates and policy evaluation. The curriculum is context for the induced process, with no proof of the reduction implied."
+  },
+  "assertion-0628ff14a1154cbeb98c8e698cdacd146d8b6d35cd8e3b473bb438d1aa7e3e6c": {
+    "version": "8014a26dbfb0d1300e1baae3349355b510df31044ca6682fbffbd843ed30a040",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/belief_state L15 (relates, see L26,39) → mathematics/pomdp_framework L59,135,141-145. The source defines a belief state and the study path lists it and sketches an update. This is an example route from a definition to a learning resource."
+  },
+  "assertion-1711c8edbf8a15167c41d26b16e5dc570a2fba3b8a0f19dc825bb3204daa0d93": {
+    "version": "523c8e5fefed682c05f066de479cf16156a1513c5ffc6d544060f2f15d096732",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/markov_decision_process L15 (relates, see L27,37) → mathematics/pomdp_framework L31,137-139. The source explicitly moves from a fully observed decision problem to partial observation. The learning path's distinct transition and observation models make that contrast concrete."
+  },
+  "assertion-26508e84541b1c534393c4a14531430090a50b61f523b5d11778d22c00a5bd58": {
+    "version": "debf2c04a80b9349bf75fe412fb91da7ea449f4beffa81b1045509ff9e160bf8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/pomdp_framework L16 (relates, see L31,213) → agents/GenericPOMDP/README L28,32,464. The curriculum lists the architecture notes as core reading. Retain this direction separately from the architecture notes' pointer to the course. Neither page establishes an installed generic agent."
+  },
+  "assertion-60a33a9b8f224b2b03878b59b91dc8890a40d22993bcd9fbbdc846b4f829d0a5": {
+    "version": "7af3d7b477e8d0762eb815aa2f1db802603cfc0e9074e06cadb8e78f4583942e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/pomdp_framework L17 (relates, see L77,81,163) → cognitive/active_inference L69,167. The integration unit directs readers to the general framework. The curriculum covers one agent formulation within the broader perception and action topic."
+  },
+  "assertion-a4a2d778a06785c6e91626653830829e5e8724347f28b5bca8bb246d70d3212a": {
+    "version": "376a77b5ff40fd328a9835d3e2d4dab97af290696a709923af409f9362a8afff",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/sequential_decision_making L18 (relates, see L27,44) → mathematics/pomdp_framework L31,73-75,157. The related resource identifies a partially observed setting for sequential action. Retain the educational pointer without identifying every sequential problem with this setting."
+  },
+  "assertion-ab1ea251a475099298949f1e88a5e7e4c1b91604b0ad3b1377accf1adc311d08": {
+    "version": "70c65bb46997139837312d1cce7ebfe66f48646f2e44836e2461db9510883909",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/state_space_models L19 (relates, see L26,48) → mathematics/pomdp_framework L137-139,157-159. The transition, observation and choice sketches give an appropriate controlled example of latent state modeling. Keep the guide separate from the general concept."
+  },
+  "assertion-a802606136c78e1b151e48dfbc9bd2b71bdf646214a74602baa8776d95014d7c": {
+    "version": "408c217e8b844891a431ef0750f7a7838a06a5e2f8fa3297581613ce2925c671",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/computational_modeling L16 (relates_to, see L30,34,38) → mathematics/pomdp_framework L25-27,31,163. The modeling survey introduces a discrete formulation. The path is a useful tutorial for that formulation. Check runnable software against the survey's own software section."
+  },
+  "assertion-42419ba75e97a69e86c9285dd8c10f009e755056aa81d696fee02a7a8e009f5b": {
+    "version": "4e2bc08f4fc28d897738231613362b3f10fdba6bf7069088e427e8da4a73b823",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/scientific_computing L16 (relates, see L23,45) → mathematics/statistical_computing_implementations L35,124-133. The resource promises a worked statistical example. The conjugate update supplies one with an explicitly chosen prior. Retain the pointer without generalizing the execution status to the whole guide."
+  },
+  "assertion-3df7a43f2f2aa5d590426ad137c57f0c514b3211d690f5924d801d8c68dbcfcc": {
+    "version": "75500845d9f3fbfc829a4d8cb4e7b855872408d39ac925fb94bb4f94b6df0b59",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L25 (applied_in, see L145-151,189) → mathematics/active_inference_theory L45. The application list associates belief changes and policy evaluation with the general framework. Treat this as a reading path into the larger theory."
+  },
+  "assertion-ca45a787fd3c381c19d4641cbe9b66bbfb2cca5347a91ceb1e91d09fe2a967ff": {
+    "version": "d3aea61b01f0985f9fc8fa9fea45010d315ae0b682f0f4e0b060dcfa9043a2b3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L26 (applied_in, see L65,193) → mathematics/message_passing L42. The methods diagram and applications list name message passing. The target explains distributed inference. Preserve this use as a reference to a possible application, with no assertion of an implemented solver."
+  },
+  "assertion-a231ef380f0055c4cfc609e92492d7d747fac3135869a55b5dba355349039e5e": {
+    "version": "c7fae83fe7fb3b14b67f7e5e1ab9f9dbe7a934eb4b4e080dfc945f68d9db9ee0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L27 (applied_in, see L63,151,191) → mathematics/variational_inference L60. The guide connects statistical methods to variational computation. The separate article gives the approximation objective. Keep this application pointer. It provides no convergence guarantee."
+  },
+  "assertion-742df732d298c6cd3f721fa680fe8d3a1c7eecfaaf55f0c8629b1dc7a00345d5": {
+    "version": "0d8ce36bf27a1fb960b87b117b71cf902a1a144ecf92e9d7b3b562e8784adc81",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L16 (implements, see L124-133,177) → cognitive/bayesian_inference L46. A prior and observations yield a posterior in a worked example of the update the target describes. Limit implementation language to this conjugate case."
+  },
+  "assertion-2360bf1d23890b85f8555f121e8b4d722192dc8b88d0402127710c9f3a675bb6": {
+    "version": "accdd276325c3c4a29286e48a29d020dae542af35692c707243e47986e6c8bdd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/statistical_computing_implementations L17 (implements, see L136-138,175) → mathematics/information_theory L22. The information theory section redirects readers to examples. Use a background reference to the field or link to a particular verified calculation before claiming implementation."
+  },
+  "assertion-0361faa923fe7a0207487ad14460ae919a39b26ddff084c1b8691dcfcc2bdc3c": {
+    "version": "97620e6dcc2e3f7663a926a02a3d9070f22b6ea02ee58c35fe990edac6d29ab9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L15 (implements, see L101,106-107,173) → mathematics/statistical_foundations L36. The Bernoulli example instantiates part of the theory named in the reading list. Retain its document association within the narrow worked example."
+  },
+  "assertion-0f169b46fbe7d6b0ebee67ac35e54aae9fad985415c09dcb444918f1445dd8c7": {
+    "version": "c2247b6b9523bbde1e72a3e01dbc5fd2f6137e40119da1018f68fc3fc844c7d2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L21 (uses, see L55,155,183) → mathematics/optimization_theory L15,19. Gradient computation and optimization appear in the guide's methods list. Keep the pointer to theory as methodological background, without declaring a required solver."
+  },
+  "assertion-f86995a2caba36275208cc312b43bbf7604047e5d4a57deaf6de039afbf795d3": {
+    "version": "06a17448f33eb565937b15e81d16c0ccb0172763d33d414fa40cd0ad4a7706eb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L20 (uses, see L49,106-107,124-125) → mathematics/probability_theory L28. The distribution and prior examples use probability terminology directly. Preserve the reference to the underlying mathematics without promoting the examples to a separate topic."
+  },
+  "assertion-50630eb888fa2804fabc1bf66258167ce82b065c227bfe8511cb8997b3524f7d": {
+    "version": "70f9d30b9c34052a8ae9a4e3ead04c61941a5551e38b381222ed0139894520d6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/attention_patterns L14 (implements, see L27) → cognitive/cognitive_modeling_concepts L33,241-245. The destination lists attention mechanisms as a category. Describe the patterns as examples associated with that category and remove the implication that they implement the index."
+  },
+  "assertion-049a5bf0dcd8ecb9cb35c5d482c052f26b0691d8ed3ca5a9c6446572aaea524b": {
+    "version": "7614687a744dd34f5c0aef8d66ccb72220c46f64555e51861e866bbfd1b1dff8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/cognitive_architecture L26 (foundation_for, see L47,293,591) → cognitive/cognitive_modeling_concepts L231,249. The architecture article provides background for the learning mechanisms heading that names it. Preserve this contribution to a reading list, distinct from the list's reverse pointer."
+  },
+  "assertion-c39b6925c0cf8e0a3d6946abe945711644c992d9621d5ab9a0985d8de88b7d57": {
+    "version": "94d8e8866a1a7046ad90de5d6a840d2cc81d50a626140c3c5b640b92d579fd34",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/cognitive_modeling_concepts L18 (implements, see L149-153,161,169) → cognitive/knowledge_organization L32,248. The concepts page organizes reading under documentation structure. Reference the organization guide as editorial guidance. Implementing its full set of practices would require a separate conformance check."
+  },
+  "assertion-ac108cfe0029515325873b33e68942be171c6566e7d49abc37a7e655dcd71711": {
+    "version": "fed0b9cf0b6004b1b64dcda069f2ac616316bc0470e49d3acea8677994933615",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/cognitive_modeling_concepts L23 (relates, see L231,249) → cognitive/cognitive_architecture L47,293-295. The learning mechanisms gloss has a matching subsection in the broader architecture article. Retain this outgoing cross-reference without turning the heading into a concept."
+  },
+  "assertion-96a8bdfc067f4d3cb56a4e41755ee30f7f17454050a97faba3d203dba57e5801": {
+    "version": "0b09087e91c12011a4c636c4476af429e93adc37a89de2ca23ba114d2d5f22bf",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/inference_patterns L14 (implements, see L27) → cognitive/cognitive_modeling_concepts L33,257-263. The index lists inference patterns by name. Use a category link from the patterns page back to that listing. A list of resources supplies no algorithm specification."
+  },
+  "assertion-a8cdfc8dbedda7793ede6a83643c2ce75b17e380e2dc6d38a4e3fa0e19dd7ca0": {
+    "version": "3c935ea2c0e0a446aa72f2ea381c8ce1bc43d41f6447480430304207c217febd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/neural_architectures L14 (implements, see L27) → cognitive/cognitive_modeling_concepts L33,231-235. The neural patterns document covers network components. Point back to architecture topics for orientation and identify any implemented specification independently of the index."
+  },
+  "assertion-fac06b84c4c78f06fbe17f15ba8ffc6eb554f30854ee0a134aa7aba835e1b619": {
+    "version": "de01e7a7458c97acf82241424dcd0ebfe474c6e85444b8e749ed6482351680f9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/optimization_patterns L14 (implements, see L27) → cognitive/cognitive_modeling_concepts L257,267-271. Optimization strategies have a dedicated entry in the index. Make this a return link to that category. The page describes approaches without implementing the index itself."
+  },
+  "assertion-f3bf922052029c4754447ce415e83dcf204edc9f2e5d0c140da35495cd719fd3": {
+    "version": "d481add5a1ec9a1e49cc7d5bc10184091486781b9ec6a4d1bc71e7ecc902d1d3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/perception_processing L14 (implements, see L30) → cognitive/cognitive_modeling_concepts L73-75,105. The perception pipeline is an item in the guide's implementation concepts. Use that section for navigation between the item and its catalog. No software dependency follows."
+  },
+  "assertion-06ac72030904822f0396413101781d9b145ff72bc3354c0a55600fba5a76bffe": {
+    "version": "1779953dee23c0c70311e27cdd496d575201569a342581fd755d7c3a9bcec6ab",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/storage_patterns L14 (implements, see L27) → cognitive/cognitive_modeling_concepts L113-119. Storage designs relate to the guide's memory section. Narrow the pointer to that section. Its list of memory kinds does not specify a storage implementation."
+  },
+  "assertion-399b50b3cc9f2f9cad14f5944da1bf955c0c213e18065ca9bdd22edeaa074a69": {
+    "version": "b9280a0482c208aa2737b0d95e23a4465c26dab2162839b55c9eb14b8394af55",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L26 (applied_in, see L40,260-264,316) → mathematics/active_inference_theory L45. The integration section presents trajectory evaluation as an application of the wider framework. Keep the link as an example of a proposed use."
+  },
+  "assertion-0f505de137bffde2e60d52d7851dc23f8fe3242c30a977ada3efe3a246dac218": {
+    "version": "8b5f8510110eae8eba90fa28f4f0b3e28b8854886de20301cec6d73b28a03d2f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/path_integral_implementations L27 (applied_in, see L221-222,264-268) → mathematics/expected_free_energy L38. The worked control cost measures deviation from a preference. Establish where the observation uncertainty and information terms of the stated objective enter before equating the worked cost with expected free energy."
+  },
+  "assertion-3f7a65828b24f40bf6c72d4c2dd995fd6357c03f0b455dca40aa14d07b38dfa6": {
+    "version": "230f6af44dfbbc87bc63e7fa63d10d52a583890c256211efa5a471a0959c7566",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/path_integral_implementations L28 (applied_in, see L170,180-181,272-280) → mathematics/policy_selection L26-28. The trajectory optimizer and policy softmax use different objects. Identify the distribution over candidate policies and the relation between costs and policy scores needed to justify applied_in."
+  },
+  "assertion-a99e9bc267c84402fa3c10d669a97c7776994214ce466a94c46575e5865c475b": {
+    "version": "5d4ca887c28d3aaab01f5d4ccef91560afa5f4f2918e245f3201d6bee62badf8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L17 (implements, see L34,145-152,221-222) → mathematics/path_integral_free_energy L56-60. The sampled control example illustrates trajectories and preference costs. Preserve the reading link to the free energy formulation without claiming it realizes the complete continuous theory."
+  },
+  "assertion-287e750f6eb29b1b7b492a184030fa4a08a82a51589ebd6073a72e53f493ab48": {
+    "version": "3677409db44dad6f6e7a71ff577e1295e704fac87653c5970e42ec89f2fd9e12",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L16 (implements, see L116,145-154) → mathematics/path_integral_theory L28-32. The guide names the theory explicitly. It illustrates a finite time and sample approximation to a path sum and makes no guarantee about a measure in infinite dimensions."
+  },
+  "assertion-86336aa71a31deac6d4615e0171e4e81e573a06ef05f0833155678f0507ce5ae": {
+    "version": "30772485dc443ad317dbd8094f79f3bc3283996646d4a386a914172a881f9682",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L18 (implements, see L145-152) → mathematics/stochastic_processes L42. Random increments scaled by the square root of the step give a specific stochastic example. Limit the implementation reading to that example."
+  },
+  "assertion-604d73281791168d4c6b2d8d2a970324cc3680b140874547c63f06328a6693e9": {
+    "version": "f6a38cd73bbe35d9487b36b8e040fdc7ca927f25cb6da51257549c53171c127e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L23 (uses, see L167-170,180-181,308) → mathematics/optimization_theory L15,19. The routine optimizes a control sequence and lists optimization theory for background. Keep the methods link without attributing any convergence guarantee."
+  },
+  "assertion-9267ccd5c351ad2428036c4db5fcb4a7a37bfe0f6dd0203a9a681a4456fd581e": {
+    "version": "433a888511df24ea5a7b12e2ac8f79ff2813ec4cb4ca12f9a7823498d0fbf613",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/path_integral_implementations L21 (uses, see L145-154,175,306) → research/concepts/monte_carlo_methods L23. The source simulates many paths and weights their costs. This directly motivates a reference to Monte Carlo sampling. It does not require every method in the destination."
+  },
+  "assertion-bf871ef9431d16bac3ca8539e54b7ea7a52ce4611ff2a4ecfdf9dfe20ab8cc1d": {
+    "version": "239bf8f39a0949da6d47958131919f637f4add3d219883fe3555cf181b561153",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/breadth_first L16 (relates, see L26,44) → mathematics/search_strategies L25,35. The destination describes breadth-first expansion with beam pruning for policies. Relabel the link to this application. Pruning may discard nodes that full breadth-first traversal would visit."
+  },
+  "assertion-9da0522a47d5ddb562af8d00e021b3c3d763d9cc50da8d6e4b7ed628cf0ae768": {
+    "version": "4f1ec2a161f788a78d83b46d17f8badd9ffb99cf0a353b0646dd56333480597b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/depth_first L16 (relates, see L26,45) → mathematics/search_strategies L25,37. The destination uses bounded depth-first exploration in a policy search. Replace the promise of a general search taxonomy with the specific branch and bound example."
+  },
+  "assertion-664b00714cf309bd5d85fef6402b6aaf29503b8f2f1721af6fae507190a9065e": {
+    "version": "25c3010aadd970156f417a788dce97c3202f14b0294166626e7129d284e744f3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/heuristic_search L17 (relates, see L25,43) → mathematics/search_strategies L25,41. The target restricts which policies are considered. Relabel the reference as a heuristic restriction example. It does not supply a general account of search using a cost-to-go estimate."
+  },
+  "assertion-21a140c33a1141b6f89908a90d19cb3be0c0f93e4c9fba923844b9f92903915f": {
+    "version": "f97efe37c38f72d301ee39b35b5b13dc82f87209b30c8b62eb51f8f9f05b412d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/policy_search_methods L17 (relates_to, see L29,37) → mathematics/search_strategies L25,33,39. The survey describes scoring action sequences and links to enumeration. Keep the guide for its comparison of enumerative and sampled policy searches."
+  },
+  "assertion-1b4d81dba353026ce0575292ac8c93f1f2adc5b15b7d15d257a11b0d317456b2": {
+    "version": "c332d1088341b3f6058597a9287fdf4a139e6832073d927ffd417b5951603dd2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/random_search L15 (relates, see L26,40) → mathematics/search_strategies L25,39. The target's random sequence sampling is a planning example. Narrow the resource label to sampled policies instead of the entire domain of random optimization."
+  },
+  "assertion-b79a269822ef0925c12b4a260308c4bacc3d37afb962c8d393202005cf31ffe5": {
+    "version": "c88d00c476330c57a78ca77a6193a7b1b46c595990d5b0beab7bd6930aafce80",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/search_strategies L15 (relates_to, see L25,49,106) → mathematics/expected_free_energy L38. Low expected free energy defines the purpose of the sequence search. The target explains the quantity. The guide's enumeration limit is an implementation choice."
+  },
+  "assertion-df8676d5d7721558deffa890fe9d3cb8c63c353f75d85777e1b6094725c2d769": {
+    "version": "0a4c714dbfb0fd25e79fabed2dc8a10222d2f449ce4ad447d3b892db39812079",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/search_strategies L13 (relates_to, see L39,106) → mathematics/policy_search_methods L29,37. The guide points to algorithms for policy search explicitly. Preserve the outgoing methods pointer alongside the survey's reference back to enumeration."
+  },
+  "assertion-626155dbeb8ecbaefebd938cb25e298c17409f694f39b3a70503750258e52862": {
+    "version": "a584646bbd98fa1b43ab3284cf30baeacab6a080623e92e459e0c5f4df94c57a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/search_strategies L14 (relates_to, see L25,106) → mathematics/policy_selection L26-28. Searching for candidate sequences and weighting policies are connected steps. Keep the selection reference and avoid identifying candidate generation with normalization."
+  },
+  "assertion-7c8cb0fd4cc513826e2e5f7f1dfa5e0fc04518c03049863321862df8b106cc5c": {
+    "version": "8dbb0871ca3c77207dd2641d9ee532f381f86005cdaf4e1d32ed03a8eefcd9c9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/simulation_studies L16 (relates, see L35,294) → mathematics/sensitivity_analysis L27-29. Parameter perturbations in the simulation study motivate the guide's local and global sensitivity approaches. The shared aim does not specify one estimator."
+  },
+  "assertion-671bad0c4ad1a5b4cd7492fb5f9773b4fae637483fd229276f8224e087ec7cbf": {
+    "version": "e78093ef9f016f17571f8808102154ad2871e7e29e17cf93e4ccb19dc14301a9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/decision_analysis L18 (relates, see L26,47) → mathematics/sensitivity_analysis L27-29. The preferred alternative can be checked against parameter changes. This makes the guide a relevant robustness resource without implying that its numerical example covers this decision."
+  },
+  "assertion-ca39345fc66029fb8a5339a4520ce1d15c389ba0c65558329c0750e6209cb169": {
+    "version": "445d39059b1da4c5b1e6b656626f96d6c7079f3a2dcfcc5cfe3bc89525875ade",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/hyperparameter_optimization L14 (relates_to, see L29,118) → mathematics/sensitivity_analysis L27,132. The optimization guide points to an analysis of output variation. Keep it for checking how parameter choices matter, distinct from the reverse link to choosing values."
+  },
+  "assertion-92074a1891740a8a34309b4ca6902f50ca3f0c1ceba809d9ed529d2d14ebb865": {
+    "version": "a903268839502e67a627a1e6a3f200e6260e15c7f4839bdea721e8f0bd538384",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/parameter_tuning L15 (relates_to, see L23) → mathematics/sensitivity_analysis L27,132. The tuning guide distinguishes choosing settings from examining their influence. Keep the forward cross-reference to sensitivity diagnostics."
+  },
+  "assertion-95950d7dc65ec2fc20e05a962a0f381e1e7d5b03919fa228aa075a7bdedd2452": {
+    "version": "7ff5e75ef75b868ec76ad1cf8a48d4add2338a203a4d5b604831ad500a1f5abb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/sensitivity_analysis L15 (relates_to, see L27,132) → mathematics/hyperparameter_optimization L29,118. A reader of the sensitivity results can follow this link to model-based parameter selection. The analysis itself need not fit or select a model."
+  },
+  "assertion-943d8304a29514c19e55d0f02b192770c961e0d04f40a38b6b912d56299739eb": {
+    "version": "d14d4a80ba75d482814f51eb4266864149c128941de4e89de3b1b6d01b3115d0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/sensitivity_analysis L14 (relates_to, see L27,132) → mathematics/parameter_tuning L23. The guide's return pointer leads to grid and random tuning. Keep this practical follow-up distinct from computing local derivatives."
+  },
+  "assertion-79ffda9677b2b2c9d6ddacb5d82b05369a39900ab5fb72d772ec054d8031f50e": {
+    "version": "88dc10d7d40f4f8aec88d60aafdaa51addf07d0cf13c595459e40abe75748528",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/sensitivity_analysis L16 (relates_to, see L43,47-49) → mathematics/worked_example_efe L24,36. The guide explicitly identifies the second action as its response. The worked example names the stay and move actions. Preserve this link between the calculation and its input example."
+  },
+  "assertion-a3aafa4b58b948e92ccca8551d03e87d6891203bafd53ca05c2f3661f57df9a8": {
+    "version": "dabd2b738ff946599cc3dfa8f7edc8dfb3bc322924e0a9ddbe3b6c40c6de2028",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/computational_modeling L21 (relates_to, see L30,54) → mathematics/sensitivity_analysis L27,43. The modeling survey lists sensitivity methods and the guide gives a probability response for a concrete model. Keep it as a diagnostic example."
+  },
+  "assertion-b87f1aa535179c97ce011607ec1530a43bc99ba1aa35cb7f8051b7c2d70c058e": {
+    "version": "e80c11cf5dfa817cdf51ddd369030a9128dbec5b209c5a30be326678b415144e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "biology/active_inference_social_insects L32 (relates, see L117,127,275) → swarm_intelligence_implementation L23-25,47,69. The insect page lists the algorithm guide for readers of a trail reinforcement sketch. Keep it as an illustration without equating the two update rules or claiming a tested package."
+  },
+  "assertion-e4ee7d22fc00b47bf633039cbff967528b92f2596cdeca23c256c98d772d17b1": {
+    "version": "7b73ac6b38e0e15109f743fe7f5735e27db1388e6987b34a21711ac3e4f4071e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "biology/comparative_social_insect_analysis L26 (implements, see L72,106,159) → swarm_intelligence_implementation L23-25,79,139. The comparison includes ant tour and bee optimization examples, both labelled illustrative. The guide covers these algorithm families and disclaims package status."
+  },
+  "assertion-d95f25d1a61787a1cf96eef6b21be07736fa0fd7d879f60a879077e14582a72c": {
+    "version": "d0c7bbb745c33a0df381f66fa0930da117b9e3c134afd277ce217ade45240cfa",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "biology/foraging_optimization L23 (foundation, see L86-92,650) → swarm_intelligence_implementation L36,47,69. The source directs readers to algorithms for the trail equation. A deposit based on tour length supplies computational background only. It cannot substantiate a biological rate."
+  },
+  "assertion-800eea0c67f305d27f5bb0fa67b10a645fd033acb79f1ab7ad50398cd549582b": {
+    "version": "bd5064261127c955458cc8dc87922c350b28625a7133e49ef75578827b7a3677",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/implementation_examples_social_insects L23 (foundation, see L51,60-61) → swarm_intelligence_implementation L23-25,47. The introduction suggests existing colony code. Cite the guide as an algorithm sketch and describe the local foraging example on its own. The linked guide explicitly says the colony design contains no code."
+  },
+  "assertion-0e383903c2799df06eb02f951d2a1aa69ff79ff018495c9c03c0da5214e4dfac": {
+    "version": "389bfa76e362b33dd1b413d89ab18d78a79d8cd35ba3d11f8fef038fe415b248",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "biology/mathematical_models_social_insects L22 (foundation, see L45-50,580,607) → swarm_intelligence_implementation L23-25,47. The source calls the link an implementation resource. Relabel it as a worked illustration of the mathematical model and use the listed primary work for the theoretical basis."
+  },
+  "assertion-8a1431fb71ef5965aca72c921f611ca964e1f6c73df6c519ec5bb9eb6ce970fa": {
+    "version": "4a5f5845addd9564ed1a460be728923914482ec90b6c2196b96f44226a0909c9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "swarm_intelligence_implementation L16 (implements, see L27,191,209) → biology/evolutionary_dynamics L47,51-53. The guide offers ant and bee algorithms and labels an evolutionary dynamics article as swarm systems. Narrow the label to evolutionary background. No evolutionary dynamics specification is identified for implementation."
+  },
+  "assertion-9c1284eed718469238d6aedd1a8300e5c1b992495673ccf19e65e89419fe4c43": {
+    "version": "57bfd1ea88e8f2cc6472cba2a3cb0439e506bdbcb7f0d5c6c38ee2bb67f7dd46",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "swarm_intelligence_implementation L15 (implements, see L23-27,47,139,208) → cognitive/swarm_intelligence L43. The examples of decentralized optimization explicitly point to the collective behavior article. Keep the design illustration while preserving the guide's scope warning."
+  },
+  "assertion-c6f8e664beac629f19b5075eac80e30d8e7db71716e5841b18979a9f017d25bf": {
+    "version": "e149271940e47a87819ea5071336b99a53e4a4955bff14acb3c2c36becb03848",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "swarm_intelligence_implementation L17 (implements, see L27,47,69) → systems/emergence L26. A local deposit rule suggests a possible example of collective patterns. Identify the emergent property and how it is assessed before using implements for the phenomenon itself."
+  },
+  "assertion-947321bc9b04efffa82359990b50ac5221248750e7c895207585b2dd2e7d32af": {
+    "version": "71502544f7126f09c6ac12aa1acd3d997a98e6b786bf45413f8c60336731b48d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "agents/GenericPOMDP/matrices/B_matrix L23 (implements, see L39,83,261-263) → cognitive/transition_model L25,31-32. The formal definition conditions on a policy index while the example and the target use the action at one time. Clarify whether the index denotes a single action or a policy before asserting the conventions agree."
+  },
+  "assertion-901530c2a223743eede1060ae5f7ec9e0e3b8e010fba24808ce6ec07b5b4251f": {
+    "version": "58d8746ea16523e802ab10774fca1ca6af7200f4b1e80ccff179ed6c94630c48",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "agents/GenericPOMDP/matrices/B_matrix L22 (implements, see L39,83,87-89) → mathematics/markov_properties L37,41-45. Column constraints alone do not establish the graphical independence property. Identify the temporal conditioning assumption and which graph property the design intends to instantiate."
+  },
+  "assertion-b07216317d403dbe7471d85e8be344d06421e37a507b09418dfc7e97e0e02ae6": {
+    "version": "ac0ec9a323490c99d12b3b9c4f829a4c01877a23a641a10c32e2907e83142dc8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/GenericPOMDP/matrices/B_matrix L26 (influences, see L249,255,261-263) → cognitive/policy_selection L30,34. The transition slices propagate state occupancy for a candidate policy. That is a concrete route from a transition model to evaluation and choice, with no claim of sufficiency for selecting a policy."
+  },
+  "assertion-3d0b46b30402e4620cad88257fbecb12625038964f9ffd3939d0e9468c8e1748": {
+    "version": "9d2b2ec911edc074d6e3dc5769081af684c277cc48422a09a277b82b19c449c4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "agents/GenericPOMDP/matrices/B_matrix L27 (influences, see L39,83,263) → cognitive/transition_model L25,31. This second declaration points to the same transition description as implements. Explain a specific influence if one exists or retain only a reference about the representation. The array is itself presented as a transition model."
+  },
+  "assertion-b69a447b21db963dc11d311786c64d2280d66563e40562aeb9f4e3a79b6bbe1d": {
+    "version": "d10f50d88d02a91a059c28638afe88f7f934a1941456ae7e0a46ac1368989601",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/GenericPOMDP/matrices/B_matrix L30 (relates_to, see L247-249,263,483) → mathematics/control_theory L43. The B guide lists control theory after discussing planning. Keep the pointer to feedback concepts without equating open-loop occupancy propagation with a feedback controller."
+  },
+  "assertion-e3261871d302c541f086d88ad815dcbed8d59f2a94ffc4967c519a92c276c7ef": {
+    "version": "8f3b0837d7b5fe29fb1fd5826d34435c49610ea34a7a8ea1f08227705972ed74",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/active_inference_loop L28 (uses, see L48,88) → agents/GenericPOMDP/matrices/B_matrix L39,83. The loop explicitly names a B array as its transition input. Preserve the design reference for that role and check the meaning of the third index separately."
+  },
+  "assertion-7c942051679077ee0a65a65fe66b6610f0dc1b717cc151b67477c32a1fa2d763": {
+    "version": "72464e0de4762d4753222b89d2e4c7fb1c4b16f7241bd734ba5452a33082d83a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/conditional_probability_tables L18 (relates, see L25,42) → agents/GenericPOMDP/matrices/B_matrix L39,83,87-89. The source lists transition tables as an application of conditional probabilities. The B guide gives the normalization constraint. This example does not resolve policy versus action indexing."
+  },
+  "assertion-bc1c1e4ed0fa99fbb5e996bf10a5fb22509431592dd80e9c5942f1e1ff5f1c58": {
+    "version": "10800d59ea999435cbe5bd7df9db4d614765b80246145050a277ac46fa7709de",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/da_costa_2020 L27 (foundational_for, see L57,61,81) → mathematics/active_inference_pomdp L39,351. The discrete synthesis records the generative model, and the POMDP article explicitly cites that synthesis. Retain the paper as background to the formulation."
+  },
+  "assertion-83951f6a11503efb9ef13a83da56bf117185cabb5aa25bc6ae2e90ddfbc0b3e4": {
+    "version": "7433ac237d002c05dd20d66403742d6784761e0fbb0b69eb432e945d8cc73f53",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/millidge_2021 L29 (extends, see L51,55,168) → citations/da_costa_2020 L57,67. The critique lists the discrete synthesis when examining the derivation. Use this as a pointer to the formulation under discussion without endorsing or dismissing the critique."
+  },
+  "assertion-54e164b8f647dc9a51f3e9d1c82a4cf4d4e6829c0a7052440f4af055c30b4d31": {
+    "version": "b01579c3370d8a8088c797742433b4fbf2ea834740542ac9eac72ee6f9c53b20",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L30 (extends, see L48,58,160) → citations/da_costa_2020 L57,162. The textbook record lists a discrete tutorial and broadens the presentation to continuous formulations. Preserve the reading path and its direction independently of the tutorial's return citation."
+  },
+  "assertion-2b24647196f5aa3044a93fcce6bc8a869cafac4ce52859f0c94d35eee086fcf7": {
+    "version": "eddcf490c2fe87c57f4ff1dd5a5c37069986ad2e6f21b39e036aeaeaffb6491f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/sajid_2021 L29 (extends, see L53,63,154) → citations/da_costa_2020 L57,158. The reinforcement learning comparison explicitly lists the discrete synthesis. Retain it for model background. The corresponding citation in the other direction serves a different audience."
+  },
+  "assertion-36d23219e41441ef9f0b744a3becebff64a4cb180fe631176fdf532bc7088a5d": {
+    "version": "742e0ae3f101d0211005ba859e94db08e00ff4cdb370e83956f2d407323c96c0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/smith_2022 L27 (extends, see L49,59,171) → citations/da_costa_2020 L57,157. The practical tutorial points readers to a mathematical synthesis for discrete models. Preserve this path from fitting examples to theory without inferring that each example appears in the other work."
+  },
+  "assertion-feca8bdc0d8b8161a37fac7027b51151b7e3358abc6a7ad82feaa8b38088690d": {
+    "version": "d6f6cf8e5a56b84e15597093b76bac0f3cb786945faa51f6d95d0855ea7df4f2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/clark_2013 L27 (extends, see L52,128) → citations/friston_2009 L47,51,161. The predictive processing survey explicitly lists a coding paper that also lists the survey. Keep the background direction here. Include the second author Stefan Kiebel when reusing the 2009 record."
+  },
+  "assertion-abfd4a9e32ed786247743501d9d906fb9ff1eb03550f26d992fd3e694b789869": {
+    "version": "be291e439948d730528a7d363da61db00895784ddd1578f5ef2de4ee4aa0287b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2009 L26 (extends, see L47,57) → mathematics/free_energy_principle L55. The 2009 summary presents predictive coding in the setting of the broader mathematical principle. Keep the reading link distinct from the one to the cognitive overview."
+  },
+  "assertion-00c92cda502b7b18e485c82eeadad0d9367f3d441bd855eae0bea4ef4a87257e": {
+    "version": "fd52a6d531d950d512ec329fe508447ea7e6d626258655eec7ab84a42b503683",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2009 L23 (foundational_for, see L47,57) → cognitive/free_energy_principle L69-71. The cognitive overview discusses a principle applying beyond neural prediction. The coding record gives one reading for that overview without claiming priority for every use of the principle."
+  },
+  "assertion-c90a823982fa991a1df5eb00c52b3b93fce63e637af09412026b5136832b73e2": {
+    "version": "c08b70bbd952c946c93f98f276cb3bd32b61c1f428fd5769799f26bd3e72e2dd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2009 L22 (foundational_for, see L47,51,63) → cognitive/predictive_coding L38,74-78. The paper entry gives a neural account of prediction errors. Keep this reading alongside the equations. Identify both Friston and Kiebel when citing it."
+  },
+  "assertion-bc8af701680322d6a55c8ac45490f069eba8a604df3c68c7bf34a4b29a1278ce": {
+    "version": "ea32fd11c6ce9dbc5d131475795eb1d99152f61af7afea86b750e2adab85b707",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2016_active_inference_process L31 (extends, see L56,79,202) → citations/friston_2009 L47,63. The learning note names the earlier coding paper in its treatment of neural inference. Preserve the editorial reference. Both records require author-list corrections before bibliographic reuse."
+  },
+  "assertion-ccae28b98325f1295b1d2123006d8eaebfbee49288320ed71d6d675f2d6f6760": {
+    "version": "62702ffea8d7ef8cffe9737a01d331c9bcb59a38de78592100438c0920ddb9b3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hohwy_2013 L25 (extends, see L45,55,107) → citations/friston_2009 L47,51. The book record directs readers from perception as hypothesis testing to a mechanism for predictive coding. The bibliographic association leaves the book's philosophical reading open."
+  },
+  "assertion-877d72f9a96b966ace06d510a3986c9cbae5c78b5c1b5587959ed3acb4a0ebd7": {
+    "version": "2c8c83ac9c4889dcf8fea99f09a2a96d0bbd51f842ef5f0e67583520fe754325",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/hesp_2021 L34 (extends, see L60,82,167) → citations/seth_2021 L2-5,9-14,51,54. The link names interoception and selfhood. Correct the target metadata to the Seth and Tsakiris article identified by PMID 30224233 before using the relation. The stored DOI points to different authors and a different subject."
+  },
+  "assertion-cc9b33a9109859f1927f844b63f9efb617c79d9e1ffdd7ce07559309aa58dd74": {
+    "version": "5c25a3ff8be0c9ff3ba2319f9fbdc652cc1655c8ba4b56e0f0d07ee30a979d19",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/seth_2021 L32 (extends, see L14,51,54,64,157) → citations/clark_2013 L52,69,135. The title and reading list connect bodily selfhood to predictive processing. Keep the document link subject to the separate correction of the source DOI and year."
+  },
+  "assertion-03e9e1a586e06699b2e2afc5d9a31d21044e038b2f39406d75faf6ea54692990": {
+    "version": "4a7961c107d69977e80d246c0fa0ffd3eae3786ea70d0b445070c052886ae49f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/seth_2021 L31 (extends, see L14,51,54,64,156) → citations/pezzulo_2015 L52,56,168. The somatic account explicitly lists the regulation paper. Preserve this thematic direction after checking the source against the 2018 publication. The two notes do not establish agreement about selfhood."
+  },
+  "assertion-e959dbac0a0960d3b67a975e0380b4f2330eb55ecd105b591685f28affdeb126": {
+    "version": "c53702ad8d552d4136bc6e1c9ffa82f6a220d4b0aea560b5f14e279219d758e6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/seth_2021 L26 (foundational_for, see L9-14,47-51,54,77) → cognitive/consciousness L29. The intended article concerns a somatic account within the larger consciousness debate. Correct the year, volume, issue, pages and DOI in both locations using PMID 30224233. Keep the role as a particular reading."
+  },
+  "assertion-104eebf3d3475ccd0a6d4422c89dacb32f8006ad32a1eb550bfa3df76502b42c": {
+    "version": "3304573de23e25db007cc74cd5d06c43be0a9a74ddc46ccab555d5110b0b5694",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/seth_2021 L27 (foundational_for, see L14,51,54,64) → cognitive/interoception L23. The named work's interoceptive account motivates further reading on bodily signals. Use the 2018 work in the metadata comparison. The current DOI cannot support this connection."
+  },
+  "assertion-08fe1a0de172b8178fd6d73104a5e84fab8641ecaccf5944576dc9460e73142c": {
+    "version": "3a8ec78e6cf87ba16fabcf2be3e5fb4f849e0c065209770485765c8e70651f55",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/seth_2021 L25 (foundational_for, see L2-5,14,51,54,70) → cognitive/selfhood L26. The note concerns the bodily basis of selfhood. Keep it as one account of the broader topic, conditional on the bibliographic correction. No general definition follows from this paper alone."
+  },
+  "assertion-b6df88ab1a6b7578293440017b9b032d2c06a959c0c7146d81323a071ff04ece": {
+    "version": "35f8526c2b32dee4d19499a5b31fc995e9f2d28f53b68fc427cee5b0c3f12431",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/quality_assessment L21 (implements, see L30,496) → free_energy_principle/implementations/benchmarking L26-29,46-53. The quality checklist sends readers to performance reporting standards. Make the link a reference to the repository procedure. The destination does not specify the entire quality assessment method."
+  },
+  "assertion-38652bd66034c283350db9726999d9f9b190f4e27c2c40903353a7db1ad6125b": {
+    "version": "e0979bea0512edc3be48a165509690a901caf7b9dd0b82db91a5ba3863f3e4ba",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/simulation_studies L14 (relates, see L35,572) → free_energy_principle/implementations/benchmarking L37-40,46-53. The survey explicitly lists performance standards. The command and reporting instructions supply those conventions, without showing that the study examples have measured results."
+  },
+  "assertion-a19fbab0771fa2fbfdf53072ff19688602d2deb122c6b6eb7357f46ec081db0d": {
+    "version": "f9da286058d4c27ef488d5ce3b508110c12b50780248b3104f3dd76b9c649b1e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/learning_visualization L13 (relates_to, see L25,31) → mathematics/worked_example_vfe L25,60. The plot guide identifies the two-state starting point for its history example. Retain that link for the model setup and check the guide's transition choice locally."
+  },
+  "assertion-1c5902130e94566bb8f147682f4188495b17b47d50a3aa450a9014edb558e873": {
+    "version": "69761737c00a57f0885a1cb1e3c01eebfd30a82f255d2a79cb28f08b322672f4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/optimization_strategies L15 (relates_to, see L21,25) → mathematics/worked_example_vfe L60. The optimization guide refers to the example for gradient updates on logits. That is a direct numerical illustration of the stated parameterization."
+  },
+  "assertion-594be69e289728728d0f2a54b49f00f582789f9f5dd7329115e10d94607df584": {
+    "version": "6ac8c2e7ec78909652df4466e25a660323f6538293a041f597089c59817b8c81",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/variational_bounds L22 (relates_to, see L29,51) → mathematics/worked_example_vfe L29,41,45,105. The bounds page gives the same likelihood and prior and leads to a worked calculation of evidence. Keep the link from the abstract bound to the numerical instance."
+  },
+  "assertion-5feed82a1a7cc7c62e28d1d4442c099ea62978947901fcbdf79910196f0b9ffc": {
+    "version": "001c93fabd039efe0855d623ac00a9270ac20255ac70fcc2b77e442a63779e5f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_example_efe L16 (relates_to, see L24,111) → mathematics/worked_example_vfe L25,106. The expected free energy calculation lists its variational companion. Preserve the route for comparison without suggesting the action example uses all the same observations."
+  },
+  "assertion-9b9df0debf14758c3f9394d77ae6251af9ae4cbbd274cf55b26e8b9c2b802408": {
+    "version": "7e3c7aa3baad411c1383b377184b5442a2c263ed6d1f81ea03a0c5805546923a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_example_vfe L18 (relates_to, see L41,45,105) → mathematics/variational_bounds L29,51. The worked calculation links back to the evidence bound and the shared example. Keep this return direction separate from the bounds page's reference to the numbers."
+  },
+  "assertion-07ea63e422a9a156ea6ddb56fe43f192aa3940f9f5a6c18344c053515601c349": {
+    "version": "f849a4b9e6e186423e2f816b407a25783913ff02122585f3a53ee47415dff7d4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/worked_example_vfe L17 (relates_to, see L49-53,105) → mathematics/vfe_components L25-33. Annotate the link with the sign convention. The table labels expected log likelihood as accuracy, while the component page uses negative log likelihood for that label. Negate the table’s log likelihood before adding complexity in the second convention."
+  },
+  "assertion-17c8fb785cb3487ba5d3ed2b802e836c29f8d40fdc484d609207c8b9a9cc7ae2": {
+    "version": "f6f83e315f5913d14bce41f04d76e3b6f50c95e45af054b5cfe22d95e8a67c2f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_example_vfe L19 (relates_to, see L25,106) → mathematics/worked_example_efe L24,111. The variational example leads to a separate action calculation. Retain the navigation to the second example without identifying current belief evaluation with planning."
+  },
+  "assertion-a5e49bbe37cfec06eda6a008ebf87af8454c745c24b5104a11882193166c080f": {
+    "version": "79dc473ce3d7e9f881b43de77a99bfb3b88ead266436e03b55e2bce0f03f053e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/andrews_2021 L25 (extends, see L45,49,150) → citations/bruineberg_2018 L54,64,149. The critique lists an ecological reading among its comparisons. The explicit connection warrants a citation link without assigning agreement. Correct the Andrews issue number separately."
+  },
+  "assertion-ee71bdfc699a11c7d0dc4079dd6fc7ca3c89767e99eb44401f3033019e84355f": {
+    "version": "0c4638ca9b1c0229f8eb85fd42ce22d2b3b160e6776d776e92fdbcb9a93b7d24",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/bruineberg_2018 L31 (extends, see L54,64,141) → citations/clark_2013 L52,69,134. The ecological discussion characterizes the predictive processing survey's reading. Preserve the cross-reference for comparison, independent of the strength of the disagreement."
+  },
+  "assertion-f5b570e36182869a1adfbb8ba002c88698089fff1d31833cc66c781f05ce35de": {
+    "version": "8163aaeb67ec3375cd0e82eb550890ae1a700097622460ca9b832cdab7f2a5ae",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/bruineberg_2018 L27 (foundational_for, see L54,64) → cognitive/ecological_psychology L28,33. The receiving article attributes ecological psychology to Gibson. Describe the later paper as an ecological reading of the free energy principle. Avoid presenting a contemporary interpretation as the field's origin."
+  },
+  "assertion-2e07e820ba348c4d5128c484e6712b77f7f96cfe57639ecb4eaf143945cdc4e5": {
+    "version": "e80631b20e5b972ec6cd5a3624fe37edf0df009da1c14c852b932dbb481ee40b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/bruineberg_2018 L26 (foundational_for, see L54,64) → philosophy/enactivism L47,339,346. The enactivism page cites earlier work on autopoiesis and embodied cognition. Narrow the source relation to the paper's enactive interpretation of inference."
+  },
+  "assertion-46455fb0c274f5f324cf456160b7a40b3175d4e0d029ad2dde4d43e096cf2fd6": {
+    "version": "1141544285d6137046c0b2c607b1a79911d6ee92f52c8b56b701c1c6ea8f1132",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/enactive_perception L19 (relates, see L25,45) → citations/bruineberg_2018 L54,64. The perception article labels this reference as an ecological and enactive critique. The target presents just that discussion. Retain the reading label."
+  },
+  "assertion-f99c4e4d116af3c9aa7debc1f7ae64d0ed2d4f46a66e8bbc4c34201275d8da08": {
+    "version": "53a5fa8f343a0db56a104a7f7f41bbe29ddd2345c37ce297d81f115b9c1cda3c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/clark_2013 L24 (foundational_for, see L52,69) → cognitive/embodied_cognition L36. The prediction survey includes an embodied approach. Retain the paper as a perspective on bodily constraints on cognition, leaving the breadth and history of that thesis to the topic page."
+  },
+  "assertion-e594fa8fc647c8f93a0b8d77d710cb99250b5e500113821c2a44b6addaac199e": {
+    "version": "45d2593c96b7b22a15512e28809786e6bef5ffb35dd95c31cd2ae9695afd6d70",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/clark_2013 L23 (foundational_for, see L52,56) → cognitive/predictive_coding L38,72-78. The survey is useful context for a coding mechanism. Preserve its bibliographic role without reducing predictive processing to these particular equations."
+  },
+  "assertion-49b49de078a0d45458de9caa3e9de001a45a06a0b745f9fc2062d8a6976df697": {
+    "version": "5a1e58e06ef99d4b5e47f703c98e7e6955697d7cd0ef6190dcf64c775039540b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/andrews_2021 L24 (extends, see L45,149) → citations/hohwy_2013 L45,49,117. The critique names the book for its internalist reading. Keep the comparison independent of any claim of endorsement. The source's issue field needs separate correction."
+  },
+  "assertion-432b72c144103ae5d795541b699ad4ab16754d106bc1175305cd28e56006d7de": {
+    "version": "6ce5f1f96bf2904feeb6b8c162dd987cf1b22ac7dfcacd5c01b04719a633f6c6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hohwy_2013 L20 (foundational_for, see L45,55) → cognitive/predictive_coding L38,72. The book supplies a philosophical treatment of prediction. Preserve the reading pointer while keeping the mathematical specification of coding on the topic page."
+  },
+  "assertion-77e9301d38f5e3b796b956dc6ea079121cb80740dd91398c9c332bebe05b89b7": {
+    "version": "4a003bf76cc26edfda52ce89ba193e1e1e6eb263bcf2ca23bb1e705fe97db022",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hohwy_2013 L21 (foundational_for, see L45,55) → free_energy_principle/cognitive/perception L42,44. Perception as hypothesis testing supplies a reading on the inferential account. The document connection does not entail that the whole perception article follows the book."
+  },
+  "assertion-0edab800b071568327584ebaf8b20cb091244fe38eb6ae197f5100809a4f8753": {
+    "version": "6851c5b658ad33d6ce418ea41f5ef349b431a24018ba5a251c3a06baa295abd0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/skepticism L19 (relates, see L26,38,50) → citations/hohwy_2013 L45,55. The article links inferential perception to a skeptical predicament and lists the book explicitly. This is a philosophical reference, with no assertion that the book adopts skepticism."
+  },
+  "assertion-6d404ac3e8ccf67af6b7d08aa97d8c52dbecc4b061d01b96846a935524a5a065": {
+    "version": "6ce25a520274611a63789abe4d0282fa7f4d1897cbf8f3dbd53e58b708ba8d80",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L24 (foundational_for, see L48,52,58) → cognitive/active_inference L69,167. The textbook covers discrete and continuous formulations of the subject. Treat it as a teaching reference for the broad overview and leave priority open."
+  },
+  "assertion-f24bbf7d1d0784f374ac3ac922172d2fdec74f43620873f41d63b3f488cf9cf7": {
+    "version": "948da4fd106367e1f6cb20c677fc77c3e38ef8a1a1ac47583a6f2484855c02d5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L25 (foundational_for, see L91,97) → mathematics/expected_free_energy L38. The textbook record situates free energy functionals in a decision model. Keep it as background for policy evaluation. A primary locator is needed for any attributed formula."
+  },
+  "assertion-64c8645633f1e0a6452aca31e8f45bf95adc00de04a112e1a2d6112fd0db9fc3": {
+    "version": "339f552ce465394d384fdc59636b9377871214a8b8c331468ddd381c236f3314",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L23 (foundational_for, see L48,115) → mathematics/free_energy_principle L55. The record identifies an opening discussion of the principle. Preserve its reading role for the mathematical overview. Confirm the precise chapter in the book before assigning a page citation."
+  },
+  "assertion-a6071eb7606af45f276f08b6e955df6ce4d2b991be9705be4974e0a37ef28f2a": {
+    "version": "bf71da8b03592b23ea1a4d7d465e7976918e43f4e736da969eeba3a223ec2ffd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/constant_2018 L31 (extends, see L56,72,143) → citations/ramstead_2018 L51,55,76,142. The two 2018 notes cross-reference niche construction and variational ecology. Keep this path from the niche example to the larger framework without asserting priority within the year."
+  },
+  "assertion-575398c7298d05a0dc94cf785f818752a5108ab1034e6d5d638e4845ff77d162": {
+    "version": "f89cf47bfcf90b90be7c336c1690ffc684158e2a5fd927ba76f615f8f4a92750",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/kirchhoff_2018 L31 (extends, see L56,60,148) → citations/ramstead_2018 L51,55,143. The boundary account names the ecological formulation for context. The reverse reference also exists. Preserve both roles without interpreting one as a proof of the other."
+  },
+  "assertion-5bff674de5322cf335cff8eb7b4b69c6d8c825c38ac862af0016accf3e4d2029": {
+    "version": "e75dbe534c856b1c078059512a75e8bdfad6f3a867e1121f45ccd3172515021b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "citations/ramstead_2018 L24 (foundational_for, see L51,55,67) → biology/evolutionary_dynamics L47,51-53. The citation proposes a perspective across scales. Identify the particular evolutionary dynamics result that is meant to depend on it before treating the label as a foundational relation."
+  },
+  "assertion-085880b1bed33b4b66a164167bf9f1585654b81a1e4457c8dfe7e2b1c06e0060": {
+    "version": "accc27797e7851299939e2fd0e0893bf0429323ffe177dce2d62c8dd6f9d6cdc",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/ramstead_2018 L25 (foundational_for, see L55,76) → biology/niche_construction L38. The variational ecology note includes niche construction. Retain it as a theoretical reading about organism-driven environmental change without assigning the concept's origin to this record."
+  },
+  "assertion-c1630e4f77033aa124ae0ac8da920e03038011e46c3ee0b90ff4af4639366d62": {
+    "version": "772e053d0cd47116fbab61329b0a4f7846fa694f03e146b7f9569bad2617af88",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/active_inference_agent L21 (foundation, see L58,61-62) → cognitive/belief_updating L34. The guide updates a prior on observing an outcome. This concrete posterior calculation motivates a link to the general account of belief revision."
+  },
+  "assertion-87ef51863eb8ad268582053014fc19c490fd482d58b37b062fe563a87cdfb1d4": {
+    "version": "d77c7884647164573742499efd19422d0906df06fb7bd73b3ff1d90fa5542e03",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/active_inference_agent L20 (foundation, see L44,48-55) → cognitive/generative_model L32. The agent guide constructs a discrete model from five arrays. Keep the target as its conceptual basis without claiming that all generative models share that representation."
+  },
+  "assertion-68f9a0a0fa81b2451e846e14079105e1ee6100e8bcae38aa5c91c431ec301f92": {
+    "version": "dca4979deb8ece910510a8d702738069af6613b3719492d1959c8f1e798f03d9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/active_inference_agent L19 (foundation, see L40,58,70-71) → mathematics/free_energy_principle L55,69. The guide distinguishes state estimation and policy scoring. Keep the mathematical principle as background and leave their individual numerical contracts to the implementation."
+  },
+  "assertion-b71449f2a7710682b6e0ec6acfc0c01cbc6ae43497d2508405925d5168bcb7f6": {
+    "version": "df334390707ca504f9af0463481a35fcf8cb232b085d58ddab0267097e8fef84",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/active_inference_agent L15 (implements, see L48-55,61,70-71) → cognitive/active_inference L69. The guide imports the package and illustrates the inference and action cycle. Retain the reference to the broader framework without promoting the guide itself to an agent."
+  },
+  "assertion-47cd2abb9ccf3e9cf880819b249fb832c6e36a4a129c584274c68c10ddbad8e7": {
+    "version": "50de8ef754f680200491c57b4f475f781dc90cca4a27f8ee70592536cbf09c5c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/active_inference_agent L16 (implements, see L58,61,65,70-71) → mathematics/active_inference_theory L45. The example connects inference to choice. It illustrates a discrete subset of the target's treatment of perception, learning and action. The link does not establish a model of learning."
+  },
+  "assertion-3e7657ad2d6a9ccdc3e1433ce2741634905b613e0c901d45c932b0a39dcb5b64": {
+    "version": "eff7be8dbf501192688702f70eeb52ed1710c6b80f619493ae8f87e0438bca82",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/performance_metrics L21 (relates, see L28,90) → cognitive/active_inference_agent L40,44,65. The metrics guide names the agent architecture for context. The destination supplies the model and policy choices to which metrics could be applied, with no reported performance implied."
+  },
+  "assertion-6b323d68d8a55224a65f19939e865ea564a73ca293578d34c2cc758e0a8e8db5": {
+    "version": "44c803aead80772f478127126fccf02c7feb5a32af7c4f41aac7d953662c3f2a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/exploration_strategies L15 (relates_to, see L21) → mathematics/exploration_visualization L25,29-31. A comparison of ways to seek information can point to displays of gain by action and belief. The visualization guide helps interpret the strategies without selecting a winner."
+  },
+  "assertion-233eb8f5145684550a4cd2a0091071eeae345459d48469a283d795d0cb2b807e": {
+    "version": "155547d2c52977a2d331a8a8bc9e6d10ef5628d6fe54b858a9dbdfa38976dd61",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/exploration_visualization L13 (relates_to, see L25,29-31,110) → mathematics/exploration_strategies L21. The display guide points back to ways of seeking information. Its gain plots help readers compare strategies while leaving novelty and uncertainty criteria distinct."
+  },
+  "assertion-53711c65a491b313db5aca46ef776048b412871ccb4780c64ba0594fb887b9bd": {
+    "version": "bc2885fa11f8d81b9495346fefe1f993b5e54e93e8e289ff6d6e3a491d4187de",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/exploration_visualization L15 (relates_to, see L25,110) → mathematics/learning_visualization L25,43,47. The resource list pairs displays by action with learning histories. Keep the link for examining how action values change across a run."
+  },
+  "assertion-aefdfb0b782aab1803fbde172f58191590bff096ff4d91913a5e7a8bb74861ed": {
+    "version": "a3b872327ec0619806c55d2cc35e08b914bdc79d89d40646a174d665db403f0c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/exploration_visualization L14 (relates_to, see L29-31) → mathematics/mutual_information L40. The chart measures gain between states and observations. The target defines the uncertainty reduction behind the axis, which gives the link a specific mathematical use."
+  },
+  "assertion-91a8b03be7ab95355bb3679df24f177fc37a37c1380b47cdfba3131c6a46b07e": {
+    "version": "1ac62e2b27109cdada608ead1ba8c96607f3d4652fe6e85b3b990c1e09175b6f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/learning_visualization L14 (relates_to, see L47) → mathematics/exploration_visualization L25,29-31. The history guide points to a per-action view of information gain. Preserve that direction separately from the return link to histories."
+  },
+  "assertion-a64e1f0c9d06ffcee93000d43470279cb9ea8d30d3b09f19787c5ae32b783bde": {
+    "version": "ec46fda7cd66b0b5e391f59147ab5d765aed45cfaee8257b5a383ad8c60eb842",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/visualization_mathematics L16 (relates, see L23,47) → mathematics/exploration_visualization L25,29. The source promises information-seeking diagnostics. The guide gives a bar for each action's gain, a concrete example of mapping a mathematical quantity to marks."
+  },
+  "assertion-7ae021a8c295902c025cc40447b76721c6c46e1a4dc46b31fd9932729ff6af7b": {
+    "version": "576996248d9f56e1f6a9e4b27b9bee95430a29dda109233f11c8321e9fbd755e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/bayesian_optimization L18 (relates, see L27) → mathematics/hyperparameter_optimization L29,33,37. The general method points to an expensive episode objective and a Gaussian process acquisition strategy. Keep the tuning guide as an application of Bayesian optimization."
+  },
+  "assertion-09dd5cec60999afd6ce93d03840096253d35d2106455e15a88d5d7e734626188": {
+    "version": "c4ff9636cc04ab88093ddbed8b5722ad05264fffb77646aedd168b1134f764f3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/hyperparameter_optimization L13 (relates_to, see L29,33) → mathematics/parameter_tuning L23,46. The model-based guide distinguishes its costly objective from simpler tuning settings. The destination explicitly lists the model-based route alongside grid and random search."
+  },
+  "assertion-c5317d3890cf56ae3b0c204880fdb07a4e314d42436c67e1401927b56dcd01e3": {
+    "version": "9eb0c378a3d857c90649cc3cd32f18f919de28483bb122cb97578657afdb97ed",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/hyperparameter_optimization L15 (relates_to, see L33,119) → mathematics/stochastic_optimization L22. The guide names a noisy episode objective and lists stochastic optimization as related reading. Preserve that connection without asserting all Bayesian optimizers must randomize their proposals."
+  },
+  "assertion-365af01f021cf7d86f3f36c31276c3f71b7d1871c5470181c18aacbb06c4b14f": {
+    "version": "870bd4bb04250b3ead5572022e4401e35e1d68453222d8e79486dd1ca69da637",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/random_search L17 (relates, see L26,31) → mathematics/hyperparameter_optimization L29,33. The effective dimension discussion uses parameter search as an application. The destination compares costlier model-based alternatives, which makes this a useful comparison."
+  },
+  "assertion-42b00a4726df3975c88140f850cba8c77448ca034bb2d94cd7c8c47b67ff2971": {
+    "version": "4d3f0c3fadc0d7c42c6a5a3e137c8ca0fd54891d514980eb4dbaba38a871d35b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/mutual_information L33 (relates_to, see L40,62) → mathematics/worked_example_efe L40,46-47. The example's stay and move rows give the information values for the specified belief. This direct numerical correspondence supports the example link."
+  },
+  "assertion-d728c58460a7dea7fe6659ad01a6f0870659427fe852b1e1466ce820ee038c9a": {
+    "version": "9ec1759e134e2c84fcf0035cca05416c3d03d1110972324034c0e35f38945a6a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_example_efe L18 (relates_to, see L30-32,44,110) → mathematics/epistemic_value L231,305. The example reports expected information gain separately and explains its place in ambiguity. The linked account supplies the definition. Avoid adding the same gain to the objective twice."
+  },
+  "assertion-ab1517ff69124589405d606bb22061e565b0351c95c6b1ffcd6cb68cf399027f": {
+    "version": "e1256b126ab9442f9c5df9bc8ae57753f92e0cff9842ba310dea08e16ac79503",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_example_efe L17 (relates_to, see L66,110) → mathematics/policy_selection L26-28. The worked example explains aggregation by first action. The policy article gives the distribution over policies. Keep the reference to connect these levels without equating their probabilities."
+  },
+  "assertion-8aaa398e9f07c2cea8df8d26bd9f3785596e0043b2f9542db890e0a024f5664e": {
+    "version": "20d223bed700b38ffd2db283d144964dff42bbd30dca6d1071d6479603e044ec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/da_costa_2021_bayesian L29 (extends, see L53,63,181) → citations/friston_2019_particular L44,48,174. The stationary-process record lists the particular physics preprint and the preprint note returns the reference. Preserve this literature route while checking formal hypotheses in the original works."
+  },
+  "assertion-7b5a6b4414a15ca98166084cc753bdfefdc6c132a2aeec4f1dbcc45cadab0c35": {
+    "version": "745e50b93a56369c239cd79c8b6f1d1ca194e32e11a2b2336549e59d2ddf75fb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2019_particular L25 (extends, see L60,170) → citations/kirchhoff_2018 L56,60,152. The preprint record names a paper on biological boundaries. The earlier work's record also names the preprint. Keep these as authored reading directions without treating their scopes as identical."
+  },
+  "assertion-b1bf3efa2798c72a415040e969bcdb90a5a9a7c2f7aa7023005ab09a7f978c71": {
+    "version": "5679ed51499dfc952cfcb433a7330a1881ecec847ec328ddd444df2f7333b171",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2019_particular L21 (foundational_for, see L48,60) → mathematics/markov_blankets L34,125. The target names the 2019 partition in a dedicated passage. Scope the reading to that application of a blanket and preserve the general conditional independence definition separately."
+  },
+  "assertion-eda61a91f63c65aefbc489c7ec9c3e7682f6a365e350765feead79b37b569a34": {
+    "version": "3d4a86d82f31a99e57bff0ed3f553a024586e17e7cfe01ef89405336eb7a7cdf",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/da_costa_2021_bayesian L30 (extends, see L53,83,182) → citations/kirchhoff_2018 L56,60,157. The stationary-process article lists the biological interpretation of boundaries. Keep the pointer for context without attributing the mathematical result to that interpretation."
+  },
+  "assertion-3e74a1abc4b67417cab4398ddc5caf63a721ea92b70a5b6ffdbc9eac920cbe3e": {
+    "version": "fb0b259308ada4fffa51d9a48a90917b2f3d1b4ddb9ccd817e13f81744083622",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/kirchhoff_2018 L27 (foundational_for, see L56,60,72) → mathematics/markov_blankets L34,125. The biological autonomy paper discusses a use of conditional boundaries. Retain that perspective among the readings. It cannot settle the definition for every graphical model."
+  },
+  "assertion-282fdce64996e27d05ed87105196a402b54f164fb7d4cae2254d1c593bee5a65": {
+    "version": "5adffcd5337b554bc5870f7b4ab43743dd692360c2dadc7a12e44e71fa5c05ed",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/pezzulo_2015 L24 (foundational_for, see L52,56,77) → biology/homeostasis L34. The paper record covers one inferential account of regulation. Keep it as literature on a particular approach to stability, leaving the general biological process broader."
+  },
+  "assertion-9c0e1dc3fddcdafd308f96332dc302606607de6926df6f4cfe35773467c9530b": {
+    "version": "29c5a268ff15df06fa5010f666bd5b556ac3f6aabe4a06959a0f130151d2b48f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/pezzulo_2015 L25 (foundational_for, see L52,62) → cognitive/adaptation_mechanisms L32. The move from regulation toward goal-directed behavior provides a specific reading about adaptation. It need not explain all mechanisms of model or behavioral change."
+  },
+  "assertion-3cc75a9b71b04070f4cf8b5d98876d4d01d1fdbf7de8e8fbbbe14685f64139a0": {
+    "version": "4b458e60166e85dfc80fb14b1439c948756885a339174b354c9831dfa3e8bf75",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/learning_visualization L15 (relates_to, see L43) → mathematics/convergence_control L24-32. A plot of the objective within one update helps assess the step schedules and constraints in the short guide. Retain it as diagnostic context without claiming a convergence proof."
+  },
+  "assertion-c64f93f5bf1c7abf0901c8998f251457c968de463bb61b01e1ebb0c3f07cd2dd": {
+    "version": "2c4ccb6792907611b6049b426968b1b10be9be1d926084fc5f679fcad8fcaab1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/visualization_mathematics L15 (relates, see L23,46) → mathematics/learning_visualization L25,31,43. The guide's history and iteration plots illustrate the learning curves listed by the visualization article. Retain the pointer to graphical examples."
+  },
+  "assertion-02b28e71e70ec84c7788d93cece305dd333191ce8574297f3d39d0680da021a4": {
+    "version": "5139642960c9fcb7c985f265209372cfa9c009d9ab105bd28f1ea843c3a83519",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/parameter_tuning L17 (relates_to, see L29-30,100) → mathematics/convergence_control L24-30. Learning-rate and temperature adjustments have counterparts in the step and annealing notes. The link connects tuning to stabilization techniques and does not certify any particular schedule."
+  },
+  "assertion-ebb81e0d2e41a7c3835abc89bd1a06361b6aa90855f8ddff6a5f932efff69ab4": {
+    "version": "ab2354aa00a9ee263bd709ab73d0804765f8ed1a44520c9269a41f1747e79488",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/parameter_tuning L16 (relates_to, see L29,38,100) → mathematics/temperature_parameter L26,206. Add a convention note at the link. The tuning table divides by temperature and distinguishes dispatcher precision. The other guide introduces an inverse scale. Give the reciprocal explicitly before transferring a value."
+  },
+  "assertion-ae6966968b670b0f87d42483c4598537d112813357d0514ac37ca6c5d1784f5f": {
+    "version": "70f0e82645f2c236d5bd0bbbbeaca4b7b3f4169d452aca894971e83be5e0989f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/analytic_philosophy L20 (relates, see L29,37) → philosophy/philosophy_topics L589,2933. The index offers a historical context and a bridge between analytic and continental work. Preserve this general navigation link without claiming it already lists a matching analytic philosophy entry."
+  },
+  "assertion-50484e036ae681ef8631230eae0c5faca2052326fab31bafcdd855aa40a71e6b": {
+    "version": "79d021829c241bd79b664eefbe0001c1f8f9a85dda19d7a078d9400ce43b5873",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/chinese_philosophy L20 (relates, see L26,46) → philosophy/philosophy_topics L589,607. The Chinese philosophy overview identifies its destination as an index. The historical traditions list links to that page by name. Keep the index role."
+  },
+  "assertion-3208cf37c588c6b9cc5f655ccac9fd99bce43f764d9c96f727181c3c5608a5d3": {
+    "version": "803362837cc479df8b472a8545f2323aa9f9007c64c5a4ec2fffc8f11205ab70",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/critical_theory L18 (relates, see L24) → philosophy/philosophy_topics L589,617. The historical traditions index includes critical theory explicitly. It supplies navigation for the article's Frankfurt School scope, without assigning a single definition to the index."
+  },
+  "assertion-79fe27ca07d85a8d77c1ff7b6cd8b2d1105ef1a5bc3cda680e2e9be7d14a49de": {
+    "version": "ed2ade8da970b20039ffaeb186e090b637840a95ce69db5b1a63c2c142efeb5d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/environmental_ethics L16 (relates, see L25) → philosophy/philosophy_topics L265-271. The ethics listing contains the environment article by name alongside other ethics topics. The declaration is a route from the article to its wider list."
+  },
+  "assertion-01c72a2e5fefde348c0cd87519e9596434cdf4078f2f4f5266cc2ab2f36b0462": {
+    "version": "30be0573545dd04f2a3a7e819c1bf53c1a00b5ad66c6ecd8a0497b5e0ea9407c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "philosophy/philosophy_topics L21 (relates, see L555-559) → cognitive/cognitive_science L31,33. The interdisciplinary list explicitly points to cognitive science. Preserve the direction from the philosophy index to a separate field overview, without turning the list into an additional discipline."
+  },
+  "assertion-3899cbaebed3172361d258a3ff9b36a65ff84a4d1f994e58f609f00830d70731": {
+    "version": "3d3673f115b43e9022e4e0b3253b38582f67e4db8e1878031f123a11bffb4d64",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/GenericPOMDP/README L17 (implements, see L28,34-38,48-55) → cognitive/active_inference L69. The design describes an agent and its processing pipeline within active inference. Read the relation as a design example only. The directory entry cannot establish that an executable agent is installed."
+  },
+  "assertion-99b7899f97d1b017723d4225c0d8df2e3d11cab9f71ef540aa15436974d92fbe": {
+    "version": "67a2ef4a8a49d887fd9583acb695bbc281ca1e675b725a9c08893bcbc559d724",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/GenericPOMDP/README L16 (implements, see L28,34-38,465) → mathematics/active_inference_theory L45. The architecture notes explicitly identify the mathematical theory among their foundations. Retain the design illustration while leaving runnable implementations to the package documentation."
+  },
+  "assertion-24bd73a11c5f8c8842f37c440b2b8822af6f509bb96b67a06f1a3041993ec6e5": {
+    "version": "0ea3f3fbfb0cf5cb029081149f3dc5f599ea676bbd7adc4cf544e0468db5f92d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/buckley_2017 L30 (extends, see L55,65,176) → citations/friston_2006 L50,54,154. The continuous formulation review lists the earlier statement of the principle. Keep its bibliographic direction independently of the record linking back to the later review."
+  },
+  "assertion-bf988aad202d134810c194ffe43e2e77df7f0efdd4f203fc870c9294a3500a33": {
+    "version": "d714aa5bad26838d328e62699707c636d7adcfe954079cb9142cf390ce855965",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/buckley_2017 L26 (foundational_for, see L55,65) → mathematics/free_energy_principle L55. The review gives a continuous-time treatment within the larger topic. Use the citation as mathematical background. The overview's wider applications require their own support."
+  },
+  "assertion-93e69f65341ea55b9bbbb4c96ab6ea55bde29ef3d078d08a5c4a27ebeaed6201": {
+    "version": "dc5cc483858e7944a3d99674e56ffe0c77eb9991021157fd54844b11ef716268",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/buckley_2017 L27 (foundational_for, see L65,91) → mathematics/generalized_coordinates L35. The record includes generalized coordinates of motion as a specific part of its treatment. That provides a relevant reference for representing continuous dynamics."
+  },
+  "assertion-719e1bf6d29880065bc577d1d6d172b3436fa1361f3cb70cda6311485c243e88": {
+    "version": "98e48a03d14c55673e880284d7555c53299d720473e1b802cf4898e7dcbe8aec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/constant_2018 L27 (foundational_for, see L56,60) → biology/niche_construction L38. The paper record discusses a variational treatment of organisms modifying their environment. Keep it as a particular account of niche construction, leaving the general definition on the topic page."
+  },
+  "assertion-0a025da43183e01943c02f5de7ee7d5631f501e1c1c3ace3e9a0b65ffe2a32d8": {
+    "version": "a4530fae14c689ac0a450091200f0bd746cb93dc1794cbdbfaa1d8e042c1f3df",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/constant_2018 L28 (foundational_for, see L56,66) → research/cultural_evolution L30,42-44,58. The cultural evolution article explicitly distinguishes a later interpretation from the mature field. Label the paper as a reference for the companion idea of niche construction and avoid a field-wide foundation claim."
+  },
+  "assertion-3817766b64dd2415e21fd79f249e01fbc2877e96bf2a3765ccdb1b887524ef78": {
+    "version": "8b7f9bd7288a0653e189313d55256fbc3308b79d0c62d664e1b274691d29cec4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/da_costa_2021_bayesian L26 (foundational_for, see L53,63-65) → mathematics/stationary_processes L31,47. The target says one formulation assumes stationarity. Cite the paper for that application and keep the origin of stationary process theory separate."
+  },
+  "assertion-be62a5202292dc35a19d0b805a313b374c2d665d8aee47bab1a95bca77e7274e": {
+    "version": "eb70da374cacf3347b259578769853b779b0286365c603e818bebe7920b9b685",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/stationary_processes L25 (relates, see L31,47) → citations/da_costa_2021_bayesian L53,63,83. The source names the paper and specifies its stationarity assumption. Retain this article-to-citation direction independently of the stronger reverse declaration."
+  },
+  "assertion-470fb94e299e6d0b6a698f9c8d0d0632eff5a6a636ef5b50fb82f18ca4b87351": {
+    "version": "7c41458d63dbcbde80e59e7f979e2877a8a495543b2d235a25da8f0bc97042aa",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2006 L26 (foundational_for, see L50,66) → cognitive/predictive_coding L38,72. The early brain formulation offers an inference perspective on coding. Keep the historical reading while leaving the origin of prediction error models open."
+  },
+  "assertion-16365c6c000348ad088f688da9d719f63f03324115e109bdf955dae525bf7da2": {
+    "version": "18cc70d3e6412fcc179d173e9382562e55a84bef3c618b2f492256bfabc63011",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2006 L25 (foundational_for, see L50,54) → mathematics/free_energy_principle L55,69. The brain formulation is relevant background to the mathematical overview and its generative model. The relation supplies a reading, with no certification of the overview's broader generalizations."
+  },
+  "assertion-5534bd9c36fe2b23a34c98e4fe54103e47dcfbce0fd6cd3dcfec321eafa79908": {
+    "version": "01a4fd378d92c601323183809d1cd967f3d93d34a0995856a4ad2595e24f473b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2015_knowing L26 (foundational_for, see L54,58) → biology/morphogenesis L46,243. The paper record presents a pattern regulation example and the morphology article names this 2015 perspective explicitly. Retain the reference in that scope."
+  },
+  "assertion-65dba07e97826e9d6e4bfa3cb696fe9437c60f106f8da864dc6ed3c49f96a80c": {
+    "version": "c8cda83837dc76da87492da92b261b8f7d78c606728bdec76180951d7d458606",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/reaction_diffusion L20 (relates, see L26,44) → citations/friston_2015_knowing L54,58. The reaction and diffusion article labels the paper as an account of pattern regulation. Preserve the comparison without asserting that its account is identical to the local equations."
+  },
+  "assertion-6a38635b46ec2e0dad1edafaeffb18d8782b1887462c3931a74b02d0afd90452": {
+    "version": "df2454df85845222ffaebaa805471d68d9dc2bba1a431827b28fb7322954e883",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2016_active_inference_process L27 (foundational_for, see L56,73) → cognitive/bayesian_learning L25. The learning note discusses Bayesian methods within an agent model. Keep this as one application of parameter inference. Check the six-author publication before citing the record."
+  },
+  "assertion-370c927a6f2bc546e81fbf3a1111808dcd31188cf11fff6471303098dc6369c3": {
+    "version": "00124a4ec069adbedef0e47fecc15fce7e57120130227020e6d3765aeb30a44b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "citations/friston_2016_active_inference_process L26 (foundational_for, see L3-8,42-46,56) → free_energy_principle/cognitive/learning L34,368. The target bibliography lists John O’Doherty between Schwartenbeck and Pezzulo. Add that omitted author in both places on the paper record. The connection to parameter learning can stay."
+  },
+  "assertion-da3b6721cb4668827429e315be46c7f765797e4578a58a961fff5c76e8571305": {
+    "version": "12bcca4eeb8ee36ffc4bde50037042e7c1c04c2baba37a34dccaa3a6f2d8659e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hesp_2021 L29 (foundational_for, see L60,64,76) → cognitive/emotional_processing L32. The paper offers one account of affect and mood. Its valence model can inform the broader emotional processing discussion without covering every neural mechanism."
+  },
+  "assertion-4f69dea6457abe783049f562abe64090a4ae7209014094c67032406ec1ee0a8a": {
+    "version": "1747378619c67740e0f236b80c8e6da5bcf506724805be4023eedc8ba6b35d4f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hesp_2021 L30 (foundational_for, see L60,64) → cognitive/valence L25,33,47. The topic names Hesp and colleagues among computational proposals. Retain the reference to that proposal while keeping the general pleasantness dimension broader."
+  },
+  "assertion-f646494a7983232a4a9fd8dfe21dd100a7915af757ef2b67c55f7213e2612c85": {
+    "version": "aaa155b9b47c4b39036cda6de93623ba64e0efa029d2e6d491e21984ea6be1bb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_friston_2017 L25 (foundational_for, see L51,55) → cognitive/working_memory L39. The note considers maintenance of beliefs in working memory. This gives readers of the general maintenance and manipulation account one explicit theoretical treatment."
+  },
+  "assertion-3983a0ed2fd6cf2ffdceffa3f6f967266e199a22ddf72f796d20e0da89be4ed9": {
+    "version": "ddbfcb4df586ffb741800cfe4a49672ebb0ae572b3c6947a9f3713849b497386",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_friston_2017 L24 (foundational_for, see L51,61) → free_energy_principle/cognitive/attention L34. The record includes a precision interpretation of attention and the destination discusses attention within inference. Keep that interpretive link without inferring that all attention accounts use this mechanism."
+  },
+  "assertion-20f434ec012d22a93ce98e687fb1cd4d50003d9b3b4cec55482abd07e0366dc8": {
+    "version": "609f96c4cce4e8fae6a254211892958980cdf709ac064663aca8aacde4ad03d1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/sajid_2021 L26 (foundational_for, see L53,57,63) → cognitive/active_inference L69. The introductory comparison with reinforcement learning can serve as a reading for the broad overview. Preserve the tutorial role without giving the comparison historical priority."
+  },
+  "assertion-aa75d7b09f1ae36031b3565c57379de3d69e88d5cd71c1cdff468b0713fa1cc7": {
+    "version": "51714230a99325f514d4b53b99dd79f6c81a40b656c5c6e9d3cb64e8209fc629",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/tschantz_2020 L27 (extends, see L48,173) → citations/sajid_2021 L53,158. The 2020 preprint explicitly cites the 2019 preprint of the comparison, arXiv:1909.10863 (https://arxiv.org/pdf/2002.12636#page=11). Keep this reading direction. The destination describes the later journal version, so the link cannot prove an extension of the final text."
+  },
+  "assertion-069428f1e0f3d6fb756cf49c0c420931c14ba75de22c6c2cb8a938f085f98fad": {
+    "version": "979ef99fbb1085d08ee26ce6549340f8caff88550d9144554e349a97c7de700c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/cogprints_archive L16 (supports, see L24,36,40) → cognitive/mit_computational_cognitive_science L24,28-30. The archive note disclaims a repository dependency. The course page links directly to MIT material. Remove the support implication unless a specific archived reading can be identified in that course."
+  },
+  "assertion-f143d384c912355c419138b51fec8140e75d85adc89c6f39c681d3335639c635": {
+    "version": "21b4dd250c14d57df53524e1ed2b0ff14b258dc822f8095639c5ef6eba663a61",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/mit_computational_cognitive_science L14 (supports, see L24,28,34) → cognitive/bayesian_inference L46. The course entry names Bayesian inference and links to the topic. Preserve the resource pointer as teaching support without using the course listing as scientific evidence."
+  },
+  "assertion-956ff1fb69d3dc71b7b33f9788c45bb83e7a3e0b60b66df0ca9df14786f06aed": {
+    "version": "02dc2972da80a2ff33b237f1e58edc701c1a4fa3c1316a4f0998b34b22ebdd08",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/mit_computational_cognitive_science L15 (supports, see L24,28) → cognitive/knowledge_representation L23. The course description explicitly includes knowledge representation. Its relationship to the wider field is as a learning resource. Keep that limited reading of supports."
+  },
+  "assertion-be62dcd30bea52d6baaae0beab5cba3b8381282679960ef5c84339e8bed9a4f9": {
+    "version": "7e8c29eab70bf10278ad0d8c1163dc44101d546a703c2398a275be70be0d0328",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/mit_computational_cognitive_science L16 (supports, see L24,34) → cognitive/learning_mechanisms L35. The course note mentions inductive learning and points to the learning mechanisms article. Retain the reference as a particular course topic without implying comprehensive coverage."
+  },
+  "assertion-3fe18b356e324cde92004101aa84a8bf3cee2e52ae56395de964bd14b0cbd101": {
+    "version": "d41864044329c394da0e2d0f727a959888e260b98f790ff7cd11715eb96a66a8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/cognitive/decision_making L27 (implements, see L34,74-78) → free_energy_principle/AGENTS L32-35,37-45. The label promises agent architectures but the destination indexes seven subject areas. Use a domain navigation label or identify a specific agent design for the policy discussion."
+  },
+  "assertion-2f877e8d917b3bec6d6048192de45ff377cee6218c86077b269f3fee64491026": {
+    "version": "cf5a0799a7e2243b95d9840e033b9c45dedcf717c89766b338aa5e3d6598e739",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/mathematics/expected_free_energy L23 (implements, see L35,107-111) → free_energy_principle/AGENTS L32-35,42-43. The planning article calls the domain index Agent Architectures. Relabel the target as an index of mathematics and implementation pages. The objective does not implement an index."
+  },
+  "assertion-0a15e55d19c8c7a8ae04f5bfa3718f37c4c900e10ea1fff9ba49f151b90bb2ec": {
+    "version": "c743867d0ee51f5a21c568cb8e970fa9cfc0af5b91d0615db2c1ea6db72c255f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/optimization_strategies L14 (relates_to, see L21) → mathematics/expected_free_energy L38. The guide distinguishes optimizing actions from updating beliefs. Keep the reference to the action objective and avoid transferring its interpretation to perception."
+  },
+  "assertion-18f04932a57e8d02d4ae6390e9eb96b1255d05c3bc65ea9b2472b30c10425f62": {
+    "version": "205f262fd0e1422006c0930e0e91a5b9ef5732f57499c506907d773529e3904a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/optimization_strategies L12 (relates_to, see L29) → mathematics/natural_gradients L29. The optimization guide invokes a metric to rescale ordinary gradients. The target gives the manifold formulation, which makes it appropriate mathematical background."
+  },
+  "assertion-f921b759d8e20b561e041d27765354cfcca476e229e724bfb341a5d2e3ca3e4f": {
+    "version": "54d1a39538318eebbd26c502bb2cfcb596e6f5316b7ca0384819d8be55d7d47a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/optimization_strategies L13 (relates_to, see L21,25) → mathematics/variational_free_energy L45. The guide's categorical descent example uses the variational objective. The topic explains the quantity being minimized. Keep this link distinct from the reference to future policy evaluation."
+  },
+  "assertion-fb8fb8db2c620fd1b09c4f389becfc0a06938d852e64da2b4c79cdce2dcd6c27": {
+    "version": "d0ed6c2ddd7a9f3918f8dbb70b10875f577366d92a007658471f0369ab2c605b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "agents/Continuous_Time/README L20 (extends, see L28,57,133,222) → mathematics/stochastic_processes L42. The continuous-time design uses random increments and lists stochastic processes as theory. Describe the example as an application of stochastic dynamics without asserting an extension of the field."
+  },
+  "assertion-55f3f55ccb4edf95a2812e671cf602be8022c8b8b874a04bbc4040af4252dd0a": {
+    "version": "8cdcc7b14fdc1067db51a168779a262353a279fd5146022f584e293183b3971f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "agents/Continuous_Time/README L17 (implements, see L28,123,133-134) → cognitive/continuous_time_active_inference L30,36-40. The opening claims implementations. Label the trajectory and stochastic calculations as design examples. A variance check alone cannot establish an importable continuous-time agent."
+  },
+  "assertion-4eb56bff71d578eaba6d354ce71795aada9923c04a106012e87a6f36cacc5880": {
+    "version": "cde2b1eacdf9c2df1dc382f79c933ae7f46bfea3801a79dd8d21da638e99868d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "agents/Continuous_Time/README L16 (implements, see L137,144,221) → mathematics/path_integral_theory L28-32. The control section describes weighting rollouts by exponential cost. Keep it as a finite sampling illustration of a path integral, with no claim of a general implementation for arbitrary measures."
+  },
+  "assertion-69ea5662b660a0c2ed411627f1dcc4cd1c4927b3fd1228b325ec0a9a07d19442": {
+    "version": "50695e418b569ed09044fe610ea8dfba74aecd1aafa827a56cefdbf6a033ca9a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "citations/friston_2012 L26 (extends, see L2,9-12,43,46,62) → cognitive/free_energy_principle L69. The DOI identifies a Janczyk et al. paper on action-effect bindings. Identify the intended publication first. Also check why the mathematics path resolves to the cognitive overview before accepting the extension."
+  },
+  "assertion-600e4b4dc6101472f42acdb3c2ade0cc6cfe8f50427d714fd9aeeb31967ce83f": {
+    "version": "f88901d9bac703a9c0018f3053175a5809262a8872a8a61ab845e23d032534c9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "citations/friston_2012 L23 (foundational_for, see L2,9-12,43,46,50) → cognitive/temporal_models L38. The prediction summary would be relevant to temporal modeling, but the DOI identifies a different work. Locate the actual time-model passage and publication before treating this as a supporting citation."
+  },
+  "assertion-99222989dd6968d57548c50c55735658ce875524dc6931078a10197197d397e0": {
+    "version": "0513806d7e55a4270c206f07ec0837605be0656b9986fec994665fb9c8908684",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "citations/friston_2012 L22 (foundational_for, see L2,9-12,43,46) → mathematics/active_inference_theory L45. A similarly titled 2012 NeuroImage paper concerns the history and future of brain imaging. Verify the intended work and a passage supporting the inference claim before substituting that paper for the unrelated DOI."
+  },
+  "assertion-bb0848599cc807da91dc6fd349bb8d57b011f7d94b1afd10263accdca004c647": {
+    "version": "ea59ea1d37df2650d2f59a50cdb986e5956dd7500d32f635e47b90884ebb33be",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/millidge_2021 L25 (foundational_for, see L51,55,61) → mathematics/expected_free_energy L38. The paper record describes a critical examination of the policy objective. Keep it as a reading on the derivation, without turning criticism into assent."
+  },
+  "assertion-209cbc79fed02a481bcf87870b42b1fb751a33bd9ada1f0147b115d97fe59104": {
+    "version": "7770fa7bb68e8a2a4d523a52df259c57e6043263deb783e44302f564e60ed895",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/smith_2022 L24 (foundational_for, see L49,53,74) → mathematics/active_inference_pomdp L39. The tutorial takes readers through building a generative model. Its teaching role fits the POMDP article without implying the tutorial introduced the formulation."
+  },
+  "assertion-d339ea06412680d856044a4b84632cb2b2cc82f41cd348bcc6286c9f1baca85a": {
+    "version": "52ae2058902adddea8ade1d0697902cbaacc4649a041d547f929566208509834",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/tschantz_2020 L23 (foundational_for, see L48,52) → cognitive/decision_making L37. A comparison of reinforcement learning and active inference offers one approach to choices. Preserve the preprint as context for that subset of the broader decision topic."
+  },
+  "assertion-00eb177c584a0be4b9b32096e63b7e342fd1618d23421718f4a14a9e89671bea": {
+    "version": "595443b5d00f574e17c963becd1445647adca48781a892a4cd4524b8873ee2bf",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/cogprints_archive L14 (supports, see L24,36) → cognitive/cognitive_science L31-33. The archive description supplies historical research context for the cognitive science collection. Retain this resource association subject to the explicit statement that the repository does not depend on or mirror the archive."
+  },
+  "assertion-a69be05533c6f3e98614748de4cd4789864e0074dbd03b3b084376348349debe": {
+    "version": "175bb75b0069670d2e57f10ea849e1294d280e1d7a89352427877d8fca48f949",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/cogprints_archive L15 (supports, see L24,36,44) → cognitive/research_education L29. The archive note links to research and education and describes access to papers. Keep it as a dissemination example without implying it backs the educational document's claims about plain text."
+  },
+  "assertion-e5af6f2057fd01002644bd559df006e166e3dc65265584528ba008310ff0c1fd": {
+    "version": "aae5716ac9c8e766f716a1afe41fc3fad360f79c91743b2e7cb1c75210e1a38e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/mathematical_cognition_bibliography L14 (relates, see L20,24,28,48) → cognitive/learning_mechanisms L35. The bibliography identifies concept formation and numerical cognition and links to learning mechanisms. Preserve that route from a reading list to a subject overview."
+  },
+  "assertion-30e656fae9c18a5e1ba66d07fbd764d7f8e94630387d214e9c85079f95ec21e6": {
+    "version": "e96b31eef357a741b93c384bc9f5c70863a7323a1ebb6701404f2ea2860df5fa",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/mathematical_cognition_bibliography L13 (relates, see L26,38,48) → cognitive/reasoning_problem_solving L31. Problem solving, heuristic search and a named author give the bibliography's general reasoning reference concrete context. Keep it as a reading route."
+  },
+  "assertion-f174a2be361ed7ed77ef1352e271ae7a927c6debd2383af4df5e90a2927f1dec": {
+    "version": "e50ef55a226c3db371039d58dc676f14e824ba83d880614c50dd443b2aad25a5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "philosophy/mathematical_constructivism L20 (relates, see L26,37) → cognitive/mathematical_cognition_bibliography L20,28. The source discusses constructive proof as a philosophical condition, while the bibliography covers cognition and proof. Identify a reading about this connection before representing it as more than topical proximity."
+  },
+  "assertion-0831e88730e3a24c94436d2ba447f9b99d776e0d7fb9ba6d0bfa5c3baba0594a": {
+    "version": "398c2622be868b147579614eb798cff6e77bc22eb175a3a427520fcafd1f1cf5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/applications_of_free_energy L13 (relates_to, see L23,47) → free_energy_principle/README L9,19. The source explicitly cautions about interpretation across disciplines. Keep the domain overview for the informational use and the distinction from thermodynamic temperature."
+  },
+  "assertion-656d3a566ea3d2741d1dd3f865a35641358404fab9f31f6471c284febefdf360": {
+    "version": "1558a2e39326d453a24ff81aa502ab43b598c1d66fb108f816a78963c4435365",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/evolutionary_systems L14 (relates_to, see L37,41-45,62) → free_energy_principle/README L9,31. The research page outlines three interpretations and links to the subject directory. Retain that navigation without attributing a particular evolutionary claim to the directory."
+  },
+  "assertion-412d6506a29396d8bdbd8266289ef82b41754e0150e1ee425750cf1ad12ebd8c": {
+    "version": "0fe3ad705b0589d09144acad1adf2ec9e850582ec4a65d09706cbcc79d8419cb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/tensegrity_systems L14 (relates_to, see L26,38,53) → free_energy_principle/README L9,11. The author presents a structural analogy as exploratory. Keep the domain index for context and preserve the qualification on the proposed correspondence."
+  },
+  "assertion-537712738a850c959a919a1d3bf7f943decabf88b8cbebbd70a4e8f15110d4af": {
+    "version": "da9f1897412ccd3a60589ca375ad7a7887d849e87a377bdb6fa4aa291db6ebe1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/mathgloss_knowledge_graph L19 (integrates, see L28,30-36,56) → mathematics/cross_reference_map L23,1113. The source proposes a scaffold and the map lists MathGloss. Use a resource link or proposed use. A listing alone cannot establish an operating integration of course and graph data."
+  },
+  "assertion-2be5026d8ca2d902979696f89820e8ed96317d161c27fa0405caff4f1a462cbf": {
+    "version": "c0ae3ad7c692b66f6d0c4132dff319014e0f966759ec918876a7eb07201f0e6c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/msc_skos L21 (integrates, see L29,33,51,61) → mathematics/cross_reference_map L23,1109. The classification entry recommends tagging and provides an example. Label the reference to the map as a proposal for navigation until actual tag coverage and usage are documented."
+  },
+  "assertion-9ddb361e224159be64cdb36dcadfbf586c76ae1218248e9041350a799faa13a9": {
+    "version": "99a57567a64d5c26bd6b3c14697e76d44a830315cddb57b490c0a86ae4eeb3dd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/ontomathpro_ontology L18 (integrates, see L31-35,39-41) → mathematics/cross_reference_map L23,1111. The ontology page proposes extracting aliases and finding candidates. The map lists an alignment opportunity. Describe the link as guidance until a reviewed set of correspondences exists."
+  },
+  "assertion-d86cdfd1af4a7248b5c24ce0774e2ef96ad995a53f2aa9bb09e263adce15567c": {
+    "version": "74bbea49ab08dc18710303e381cdd4d445a0dec064681e064644aaa12f110bc0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/mathgloss_knowledge_graph L20 (integrates, see L28,56) → mathematics/mathematics_resources L22,30. The resource directory explicitly includes the undergraduate graph. Preserve the bibliographic association as inclusion in a list without interpreting it as a data import."
+  },
+  "assertion-5dc6ac64fb6ad74b2cfc4613c0b1319bb1686c22d2e9477edee9a58420fdfcbd": {
+    "version": "5a681b2298cd97bd8dcd6ddb8cfb8ef83f597f5d81d5b70b097875840c184dd4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/msc_skos L20 (integrates, see L29,61) → mathematics/mathematics_resources L22,26. The classification entry and resource directory point to one another. Keep the directory association as a way to find the external terminology."
+  },
+  "assertion-37836f511e2a28cb34aa264f49243ddd174a59749dcd866fd0e329c0a309296f": {
+    "version": "f881dc188e1cb7e8700838a0102d61c96e1081ef56fbed3824a9f80a1a26a0de",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/ontomathpro_ontology L19 (integrates, see L27,31) → mathematics/mathematics_resources L22,28. The directory lists the ontology by name. Retain this navigational integration while leaving actual alias mapping and validation separate."
+  },
+  "assertion-311e75f2cb6e94b288d65b909a796fea142439e7858abfebf5cd65afcda1c337": {
+    "version": "f102d8cfe9cec3d7066b7ddafc02d36153707da003b1ffa6fa2e31b1dff127be",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/active_inference_loop L27 (uses, see L48,86) → agents/GenericPOMDP/matrices/A_matrix L21. The perception and action loop names A as its observation input. The design describes the hidden-state to observation likelihood and supplies appropriate notation."
+  },
+  "assertion-aab1feb820e9c4c4b43b1970506acc5cfe330a8cb465f729359255a8a334be77": {
+    "version": "e73c130d534157e208727bcb0d937186687834124bcef8a4b25f4d8c6fe74755",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/conditional_probability_tables L17 (relates, see L25,41) → agents/GenericPOMDP/matrices/A_matrix L21. The conditional table article explicitly gives the likelihood matrix as an example. Keep this pointer to the observation mapping independently of the B transition example."
+  },
+  "assertion-8fea3c7219a4c735e13c400d55dfdb357ce8ffd820bfcd162b43c13cc7afe7e4": {
+    "version": "5a3e4bd62f46a95db815da29404aa5b04fc90b4c2221e70b47638f4fe346238f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/active_inference_loop L29 (uses, see L48,90) → agents/GenericPOMDP/matrices/C_matrix L24. The loop identifies C as its preference input. The design's discussion of desired observations explains that role. The link does not specify whether inputs are probabilities or logs."
+  },
+  "assertion-55bf59ec29961195e68f5d9bdc8fed4fa4d18dbc5fe1c98331799426db7229b9": {
+    "version": "c184a155bf2d07f5b96683b106def1e84db630178855624d9049812fa17e6277",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/inverse_reinforcement L19 (relates, see L26,44) → agents/GenericPOMDP/matrices/C_matrix L24,199. The inverse learning article points to preferences over outcomes, and the C guide lists learning from behavior. Keep the comparison without equating an inferred reward with a preference encoding."
+  },
+  "assertion-a0e7aca5c79bed45d410920b848619259a9ecd196f21ebe96ed5a4a085bcf34a": {
+    "version": "eb1c3a54a2d2981ef8b42e2d2b051ccd473a902c7da8f9e040729e14f5251f2c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/concept_documentation_index L13 (implements, see L26,72) → cognitive/knowledge_organization L32,248. The index lists the knowledge organization guide. Describe this as a documentation reference. A list entry alone cannot show that all of the guide's organizing practices are implemented."
+  },
+  "assertion-07d58e3d657b139aa6b05ca8c04546de285d7ef2c83f9d8b4ca64e2212b38cfc": {
+    "version": "f8ac63c62e383086cabd96ede5c8ef6f2128eaad14333d822b1f1097bdc51c43",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/key_concepts L20 (relates, see L29,35-39) → cognitive/concept_documentation_index L26,28-32. The concepts guide connects inference and knowledge management. The destination lists theoretical resources. Preserve the route between explanatory content and the index."
+  },
+  "assertion-a00679dd219dde5d040aa982a7867e46f3c18e9d62f41d596587e2d9e80a9d51": {
+    "version": "b46eccdbfcfd6080d7b3ad6ebb0546632beee5dc86cee8ff6a1bef2315f56ca7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/dual_averaging L19 (relates, see L25,44) → mathematics/path_integral_implementation L336,344-350,368. The link promises a setting for adapting step size. The numerical guide describes adaptation and links back. Keep this as a comparison without claiming the illustrated rule performs dual averaging."
+  },
+  "assertion-3d76eb694568aad86b33422cf5f3991c8bf613d91b58a04c59a467e0dac469d2": {
+    "version": "2cf90bdbcdae08f9216a0186d4c150c02dd4f9a2d01037133ee99008ff39d664",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/test_driven_development L15 (relates, see L25,48) → mathematics/path_integral_implementation L21-22,372-382,402. The gloss suggests completed correctness checks. Relabel the destination as an illustration of tests for path sampling. The page's scope warning prevents treating the sketches as a passing suite or evidence of test-first development."
+  },
+  "assertion-d92daa3fd487dd00838419a673d2e851b3b35a39ec6b6c43a41f828cc79a1b9f": {
+    "version": "6a0e41c1a6c60f4d46031367a9888a86e71cf92eb8c8954e600f97a47329b665",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/forward_models L15 (relates, see L23,41) → mathematics/pomdp_structure L18,38-42. The forward model article names the observation and transition mappings explicitly. The modular guide lists these two specifications. Preserve this concrete example of a forward prediction design."
+  },
+  "assertion-edd5bb20decf6b9c48f4a857d08d2e281ee374d0a076aed3f9b08abb64312ba5": {
+    "version": "6ce1cb8942ad6c56e62a6acec881edc40b8662d37f9c473ca7595d4e5baa0579",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/matrix_operations L15 (relates, see L23,44) → mathematics/pomdp_structure L38-46,123,141. The guide explains the roles of the four named arrays and includes column normalization. Keep the link for representation and notation without inferring every array is a stochastic matrix."
+  },
+  "assertion-be789141d53bce2d8e065b682074c9b86bc1a55eb561ff349e2569472d7a6a66": {
+    "version": "94e2c84ae202854fb3eb94520948ff5fb32767783a31902f03b424ec81f9ba77",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_examples_index L19 (relates_to, see L25,30,36) → mathematics/mutual_information L40,62. The index points to the action calculation and its information terms. The mutual information article provides the corresponding two-state example. Keep this as supporting mathematics."
+  },
+  "assertion-0284cdd4af2eceaaa66f6db3894d8cd4a6b74203e1fbe43fb2c6a91821ff7231": {
+    "version": "0d782fd75146c80c2a64926b89bf79f7370b53c3f2604456d9c1835e9a1c6bc3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/worked_examples_index L18 (relates_to, see L25,29,36) → mathematics/variational_bounds L29,51. The index's one-observation calculation supplies a small example for understanding a bound on model evidence. Preserve this reading link to the derivation."
+  },
+  "assertion-af32f210e22e12d5e8cbd5f86b5516fe1817e85f634bbabbb31a869ff4b49ac5": {
+    "version": "fec417849e6d72f18a92a481747783c560ea12d44cf0a7d43d135c7485c65273",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "research/active_inference_implementation L16 (implements, see L28-30,61,68,132) → cognitive/active_inference L69. The implementation page labels its array example as illustrative and points to theory. Keep this as a limited design example of inference and action selection."
+  },
+  "assertion-3cd00a6b222892025a0ef72a4897d8e60e5589ff4e69f79dda897cb3487ab471": {
+    "version": "05addd0304e11b1b0f9259073f6ad27e84607d171dded5c0f47c75566acadc62",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "research/active_inference_implementation L15 (implements, see L61,64,131) → cognitive/free_energy_principle L69. The declared mathematics path resolves to the cognitive overview. Use the full vault path for the intended mathematical source after checking the evidence identity and rerun resolution for the body and the declaration together."
+  },
+  "assertion-a54de4690a02bb0404c9e9e01f5aff9377e28f07ce60ed3f0bc717f4308d960f": {
+    "version": "09adcfec4d39420206293beb549278e4bb6dd87a7d234e95a138a37857e08afe",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/active_inference_loop L30 (uses, see L48,92) → agents/GenericPOMDP/matrices/D_matrix L24. The loop calls D the prior belief input. The matrix design specifies the initial hidden state distribution. Keep the reference for that particular role."
+  },
+  "assertion-a366d0b29b6ea4f308cf703051b0847adf27f3de07fed646352ee9240e6bbefa": {
+    "version": "31c69ef83894584bc682a797ed2403c278ec772bf8ce749e427f10c701c6a248",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/active_inference_loop L31 (uses, see L94,134,202) → agents/GenericPOMDP/matrices/E_matrix L24,30-38. The loop calls E policies while the destination specifies probabilities indexed by action. Determine whether the consumer needs a per-action prior or a distribution over sequences and verify its shape before endorsing the label."
+  },
+  "assertion-8c47626eea6f5ee0202826d81c9217af239580b671d76475bb378f9417199c5e": {
+    "version": "66e9d50e028e10c60d11f1e0ae3198ebdae94c875ee48013066eaa979ecfef40",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/artificial_agents L14 (relates_to, see L23,41-44,59) → agents/README L13-14,18-24. The agent article names a discrete implementation and points back to a directory of designs. Retain this route to the catalog without treating every listed design as installed."
+  },
+  "assertion-98dde9b9bf3e218080c5b526dca2ca6dbbc0854fddd84ff8d1e97f57264ef9e4": {
+    "version": "0e00936216068142b580ad2df3905d03e9978a353a5d533597da0dbca0bb74c2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/key_concepts L21 (relates, see L29,35-39) → cognitive/cognitive_science_index L2-4,14-16,32. The guide describes theoretical and organizational concepts. The cognitive science index provides a way to browse associated topics. Keep the navigation role."
+  },
+  "assertion-15bdbff3081cd5ffc5437b217fdf1c44b04328d0c3b4ce5250581c4c05a20b44": {
+    "version": "08a4678584d37766abd5002da4392a4d16f0370bf2a21f24b7d5bc859a248936",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "systems/information_architecture L15 (relates_to, see L24,46) → linking_standards L18. The information architecture discussion explicitly uses the vault as an example. Linking standards give the local practice for connecting pages. Preserve this document reference."
+  },
+  "assertion-979384f1eedb946cd28998ba9656fdd99027e9c5d40c2fed56ce122a9b78181e": {
+    "version": "40a1b6361a471966f35cb40c447e37879415787db8fe811df5dd9897280a0191",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/uncertainty_quantification L17 (relates, see L23,37) → mathematics/efe_components L147-149,193,198-199. The uncertainty article relates the split to policy evaluation. The component page computes gain as predictive entropy less ambiguity. Preserve the numerical illustration within its discrete assumptions."
+  },
+  "assertion-8e9429eb354cf1ccb69d0a996960cbb180f77559daaa371e8b62b7653424e98f": {
+    "version": "9752ce0a7a79871342880fcce46d24c3b76cd7fa49cf3616e2151183fe394542",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/test_driven_development L16 (relates, see L25,49) → mathematics/path_integral_verification L2,21-22,92-96,144-150. The destination is a documentation checklist with suggested numerical tests. Label it as a verification plan and examples. It does not report that the checks ran against known cases."
+  },
+  "assertion-2e7adedead284e4d1d8b49fe9bf1236ed85d08c7c0651000a371bf9cf0dc3175": {
+    "version": "95ee95aafc14f1e1728970fe6cfaf2693d1703bbcef45ed1b9e133c2af2a721a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "systems/ant_colony_optimization L18 (relates, see L26,37-41) → systems/swarm_intelligence_implementation L2-4,7. The systems target is a redirect. Point the declaration directly to the top-level swarm implementation guide if the algorithm examples are intended. Preserve the redirect for existing readers and avoid creating a second topic."
   }
 }
