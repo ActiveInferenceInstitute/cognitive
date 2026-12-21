@@ -2,7 +2,7 @@
 title: Subject review of knowledge pages and teaching examples
 type: guide
 status: active
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Subject review of knowledge pages and teaching examples
@@ -13,6 +13,11 @@ a set of lines to inspect and a digest of the source. The
 source. All 155 records started pending. A maintainer must decide whether the
 sources support a claim, a link belongs in the vault or a value represents a
 measurement. This guide tracks [issue 70](https://github.com/ActiveInferenceInstitute/cognitive/issues/70).
+
+The [[docs/development/scholarship-notes-2026-12-21|December reading notes]]
+give page and section references, alternative readings, topic comparisons and
+examples of how to distinguish assumed values from observations. These AI
+editorial suggestions leave every record available for subject review.
 
 ## Pick a batch
 
