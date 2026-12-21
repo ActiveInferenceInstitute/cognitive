@@ -1,0 +1,422 @@
+{
+  "assertion-b130e7d8897f3a42f258db52d32bac178d195046071b8ce5b3e25db9c48a736d": {
+    "version": "0e6d4968088f88c3e0e8d67b8ff2d8f3144d0fbfdcb4284ada4b649e0ecc7237",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "cognitive/adaptive_resonance_theory L18 (relates, see L36,540) → free_energy_principle/implementations/neural_networks L31-39. ART uses the link to define the entire model class. Label the destination as an active inference example and leave the generic noun unlinked. This guide does not define ART."
+  },
+  "assertion-8a46886b2fa38fe7af496f99a65f893da609870a09275fc50715ec56b28f6406": {
+    "version": "1cd9f630872c75f5204d7818eefa9dc6f8f6949d5326c0843dda2cc2e54b3612",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "cognitive/attention_networks L20 (extends, see L32,398) → free_energy_principle/implementations/neural_networks L37,96-108. The source concerns brain systems for attentional control. The target sketches learned encoder and policy networks. Check what the author intended to extend before asserting a dependency between these two uses of network."
+  },
+  "assertion-30eef1393bafd96887210997231018320231e51f0a97abdea0dee9e29d6eb137": {
+    "version": "9056792b4c1779d74857abdf163d0ff08d77c12ab7fb977f59e70c1fe0c7e5a9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/cognitive_architecture L33 (related, see L47,347,556) → free_energy_principle/implementations/neural_networks L94-108. The general discussion of components, representations and connectivity can point readers to the three-part agent design as an example. No shared anatomy is implied."
+  },
+  "assertion-8931da77b0b140db53b9d98929197b2f02430d20e2554459dfaba1cec462b5a8": {
+    "version": "6a0853fbc4bcc24fea718eb275d0bab26c263f3da2eb8d2e9905a576b8f871cc",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/deep_learning L18 (relates, see L26-34) → free_energy_principle/implementations/neural_networks L49,57-67. The source explicitly connects deep learning to variational autoencoders. The guide illustrates the same loss convention. Keep the cross-reference without generalizing to all deep learning."
+  },
+  "assertion-c3f27bb1cdde30faf870b7b2e171b5f8be69ff692c2d627f44f27ca0abcc79b4": {
+    "version": "43d3996077546bceedc79c23e799d1ad7e611efe3e8e9397f0734869c99d6864",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "cognitive/neural_computation L18 (related, see L30,372) → free_energy_principle/implementations/neural_networks L37,94-108. The source discusses biological circuits and lists related reading. The guide offers a computational comparison only. Avoid identifying encoders with biological circuits."
+  },
+  "assertion-2ac8ea2c60da45ec5248de6103da550a246104f5b75a822a5c341065526016e1": {
+    "version": "6d955c26ee98ecfceb97b1e878fa2e1132d7cb86f0a38f8a043e44551ab6f5a5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/cognitive/perception L26 (implements, see L42,422) → free_energy_principle/implementations/neural_networks L31-33,79-90. The body promises code and the header says implements. Describe this as an illustrative encoder example. The guide disclaims tested package status and is not a specification that a perception article implements."
+  },
+  "assertion-95994e6127dd9053ddfb9fad72c04f79a3be631f86c52cadf38206e47d5c4673": {
+    "version": "4a92022942c741d46014d3e3082c1c99e014189170536462c66a6a0beaa3b4ac",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L26 (relates, see L67,595) → free_energy_principle/cognitive/learning L34-40. The guide distinguishes decoder training from state estimation and refers readers to the separate discussion of parameter updates."
+  },
+  "assertion-7f6324ce6e755a57386ba06671fb46bea3ea959a810aabaf8871be2d7b7e46aa": {
+    "version": "f6ea6f5ecd5a5d4a242e01194e4dcdd88129d2426b0e6ab88281e9f4402ab8a4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L25 (relates, see L81,594) → free_energy_principle/cognitive/perception L42-51. The recognition model points to perceptual inference. Preserve the guide's outgoing reading link separately from the reverse implements declaration."
+  },
+  "assertion-c5465f5b2370e484e8b98b6aae7c777e4c9f3641ba28a30ddb817bcd2c81724e": {
+    "version": "d09373ec9eddcb212380711d6a55506043c8d48a38dc733d1957d728bd63db99",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "free_energy_principle/implementations/neural_networks L22 (relates, see L591) → free_energy_principle/implementations/benchmarking L26-29,46-53. Replace the implication of a neural baseline comparison with a link to benchmark tooling and reporting rules. The destination explicitly records no experiments here."
+  },
+  "assertion-145890359da0c446a4964401e0d625b1011e3de1d354659aed31b20a508213a2": {
+    "version": "a8b9377406b25e6c0e0da107f85d51c8a6dce12076cd93a322ace4c5b7014ba5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L19 (relates, see L31-33,588) → free_energy_principle/implementations/python_framework L35-51. The package inventory is useful orientation for readers of the sketch. It does not make the sketched deep agent a shipped Python class."
+  },
+  "assertion-729cae99cb15491a1340b6046b81cadd9afc2e82187183b320fcbf521a61f4b4": {
+    "version": "35da6ac6f8534a9c792f85dd2a89d6a54b042a8f68ade7f3c29c905f82ae4a63",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L20 (relates, see L589) → free_energy_principle/implementations/robotics L33,57. The robotics discussion supplies a control application for the guide's deployment pointer. Neither the link nor the example records deployment."
+  },
+  "assertion-c279542a443f18c510523f577cca05a2427f8a237cc14991e4681f8d20704518": {
+    "version": "0ace43e8240aa7a2afb61470524c9d4b77494d5837b292d18a83ea3f5c5f4b06",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L21 (relates, see L590) → free_energy_principle/implementations/simulation L35-37,255. The source sends readers to training environments. The target describes testbeds and links back. Keep this direction distinct from the return link."
+  },
+  "assertion-227aaa9439ce0b4f686aff1515440ba5aa7bfcc7162534104487d7ec9afbebba": {
+    "version": "f52a9b4127780574e02d92006639646cf8b21f3a75efe348f93ff037cbcd9486",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L24 (relates, see L37,593) → free_energy_principle/mathematics/core_principle L42-46. The guide names its organizing principle and directs readers to the mathematical statement. The reference does not verify that statement."
+  },
+  "assertion-6565dcfd7322f114f2a481dcc9eeb7d55ebee173bd290e5adfa8f8b685fc16a9": {
+    "version": "2fb848f6b2a00740db0a2b005cd3f49a5832000007ff99229a4e148f04c54a07",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/neural_networks L23 (relates, see L49,57-60,592) → free_energy_principle/mathematics/variational_free_energy L37-46. The negative ELBO table and objective refer readers to the free-energy definition. Use the sign shown in the table when interpreting the overview. No topic equivalence follows from this link."
+  },
+  "assertion-0df6c57a552a0451d845f60b02fe85a7dbe046a191755edd89bc385e9a557f6b": {
+    "version": "5c0fd190dfc78afaeeea298333d7fa0d9253372d19ad7b7ec5f3a903db885322",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "free_energy_principle/implementations/python_framework L24 (foundation, see L35-51,55-59) → free_energy_principle/implementations/neural_networks L31-33,588. The package inventory calls the network guide a foundation, while the guide points back to the package as background. Establish which dependency was intended before treating either as a software requirement."
+  },
+  "assertion-e8c72b80ac7219a09e2c497b925c7b4a3aed4e18597b7821d11b4fbee701e613": {
+    "version": "b1f8bc5fbd8ca683ef8725f8617decf8f744ab242e512b0ee36d1913716d388b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "free_energy_principle/implementations/simulation L20 (relates, see L35-37,255) → free_energy_principle/implementations/neural_networks L94-108. The environment guide lists a deep agent design as related reading. This is the return direction of the environment link, with no claim that either sketch was run."
+  },
+  "assertion-073046e5fbe15e435900ffb17a9fda91f67ed983309cad7e0c4cbab06ae2e7cf": {
+    "version": "82938a30d4bd35b75d676b9fb94bfa0f58e39608e45ab8184425f1b642f7edd8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/activation_function L15 (relates, see L26,41) → free_energy_principle/implementations/neural_networks L37,94-108. The gloss refers to all models using activation functions. Narrow the label to an example of a neural architecture. The target is a specific implementation guide."
+  },
+  "assertion-a74eff42c279d01ef5e3176e43f5a69ec7e7ff8f5bbc0e712b6a857f16245a45": {
+    "version": "445cf3bb5831a325a6be0f674d97322c0d8ec9a5b7d6d947fa4a12f43ab6b2a8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/complex_systems L18 (foundation_for, see L41,43) → free_energy_principle/implementations/neural_networks L37,94-108. The source introduces emergence and feedback, the target an encoder and world model. Identify a specific result used by that model before interpreting foundation_for as a mathematical dependency."
+  },
+  "assertion-f11e230b458f6cf007096baf1300d054368681e94a7c602940bf6e55e6af5391": {
+    "version": "bdc658bc308ad8c42513650fafb8c331d9721fef14ea0c1da8d03a9f0f60d099",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/convolutional_networks L15 (relates, see L25-30,36) → free_energy_principle/implementations/neural_networks L569. The guide explicitly suggests convolutional encoders for images. This supplies an application of the filter architecture and no claim about biological validation."
+  },
+  "assertion-450db9dde690cb561e44b6846b8a3fc2ba9ca96742738c108f318ddb84bab4e4": {
+    "version": "957d6a5da1b01ad7b053ddc06b2bf63d50c40327594dcef7cc64bccdd3ab0ce8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/generative_adversarial_networks L18 (relates, see L25,38) → free_energy_principle/implementations/neural_networks L55-67. The source expressly contrasts adversarial training and free energy. Keep the guide as a comparison with a likelihood-based objective, without suggesting a GAN derivation."
+  },
+  "assertion-4b3f034f4b02d4bd70a42a797adc7779291badd75d8497b40fd3b6909c8ff678": {
+    "version": "490933e7ea611166b97b7e31e05e6f8599cb14f08806c9cda0195f79ffe622c4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/network_science L19 (foundation_for, see L43) → free_energy_principle/implementations/neural_networks L37,96-108. The source treats networks as objects of graph analysis. The guide describes a learned agent. Locate the relevant graph result and its use before inferring any foundational relation."
+  },
+  "assertion-e5f3b3109eacba269e45b3149fb2652927540391fc58cbdef6ea34a9804b00e8": {
+    "version": "b969d107cf4007d9e7406493d820b19426ba6cfec5a65bb8afcae5ef4d276a99",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/progressive_neural_networks L19 (relates, see L28,35,42) → free_energy_principle/implementations/neural_networks L37,94-108. The gloss says the model class being extended. The target gives an active inference design and the source describes adding frozen columns. Use a comparison label or unlink the class name."
+  },
+  "assertion-2c8b56df39a9f2d8b38b29f78ef7431a97879ff9e79672f2d92819e9d17d956d": {
+    "version": "8ba52f1bd62eebc5d5b8d79bc1605e4d65eb206da1e4e0e8610085a2d32a9405",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/supervised_learning L17 (relates, see L27,34,37,42) → free_energy_principle/implementations/neural_networks L55-67. The text lists generic supervised approximators, while the linked guide illustrates a latent-variable objective. Keep the generic term plain and move the example to the comparison with inference."
+  },
+  "assertion-91227299a9be070a37377fd7eae775ce3d01545e4ab37e00149b63ddd62dff0a": {
+    "version": "c238ecf74470665f51546bbf9ca7d1c9e1435c3efc41eb2e58f9a3acee1ba783",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/transformer_networks L16 (relates, see L25-33) → free_energy_principle/implementations/neural_networks L100,569. The guide explicitly proposes transformer cores for sequences. Retain the architecture example without equating learned vector weights with psychological attention."
+  },
+  "assertion-eeac110e7f8dde05c2ff13b4e6d5c34f58cf805bb63b88c606a481defa31bdb5": {
+    "version": "98dfd231272c8623a3424a93d36b7d688fa1468c025513ab7de92246f7bc97cb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/bruineberg_2018 L30 (extends, see L54,140) → citations/friston_2010 L53. The ecological critique lists the unified brain review as background. Preserve the bibliography link without implying agreement between interpretations."
+  },
+  "assertion-436e77b3a7b0a86ff5cee8f30d45143990e8890285d97f95e882e71458f2f312": {
+    "version": "ea9cb8fc51df3146a6370dd6ec622796e37ca4045b6dd03f8673317c2e36c7ca",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/buckley_2017 L31 (extends, see L55,177) → citations/friston_2010 L53,172. The continuous-time derivation cites the overview and the overview lists the derivation as related work. A reading link suffices without certifying the derivation."
+  },
+  "assertion-d3948048c0c4d640757f1ce03bd0df69f871f5a4cac848fe266d8c8f11d42ea5": {
+    "version": "dc72b3364406f9d03d88297ae0f8db1ec6bab207110cc47955b80bae23ceb78a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/clark_2013 L28 (extends, see L52,129) → citations/friston_2010 L53,170. The predictive processing survey points to the review, which lists Clark under later readings. Keep this bibliographic direction without claiming the two accounts coincide."
+  },
+  "assertion-8589165d84c1f1f9e865f37bb7ba2435171c453d99847e9a0606cfd1f31756ca": {
+    "version": "f8676df54de02a96289a980a8ee86ee2228ce1ee4bc4c262c5b6c4128b84e924",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/da_costa_2020 L31 (extends, see L57,154) → citations/friston_2010 L53,87-94. The discrete state-space tutorial lists the broader review. The link does not attribute its POMDP construction to the earlier text."
+  },
+  "assertion-31a1c2e1143b7d76bdcee3849935d595d87cadac5fcc200577944ceff9f6a3b9": {
+    "version": "c0b5aa2e2682024783222fb6361a413ee01cbd529bfaf4e05dcea91369a7333c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2010 L29 (extends, see L53,166) → citations/friston_2006 L50,153. The 2010 note lists the earlier formulation as background. Preserve its pointer to the 2006 paper without assigning scientific priority."
+  },
+  "assertion-c82c4d5294a84f492b0846b916fcd868ca36332ef86f908c7049f95e9e032e9f": {
+    "version": "aac518978bd3f465a4ca42962e9b3cd3489a067586ed1e18d21f8542f7db87df",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2010 L30 (extends, see L53,66,167) → citations/friston_2009 L47,157. The review points to the earlier predictive coding treatment. Keep this source-to-earlier-work direction distinct from the return reading link."
+  },
+  "assertion-55d97ca5e93c285c5f5b9e0fc01c7f131bc5b61a2f6f1ec340b430c93612941c": {
+    "version": "e6ad68b0e867ef29360c5455d89cd2fca3be419013306f2e9e502732cda1431c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2010 L25 (foundational_for, see L59,87-94) → cognitive/active_inference L69,115. The citation's action discussion gives context for the topic's historical section. Keep a publication-to-page pointer without attributing all later policy selection machinery to this paper."
+  },
+  "assertion-13622cb362fefa1e6012990c7ad5b3f655f399cf7b80ecfbffaece6994284087": {
+    "version": "3635fe8954881fd5b2c1c99932a520aeb90d6d2053f60d8adce1201c2f290bc2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2010 L26 (foundational_for, see L66,96-100) → cognitive/predictive_coding L38,316. The review discusses prediction errors, while the destination also cites an earlier treatment. Foundational reading does not establish priority for predictive coding."
+  },
+  "assertion-c85206014294efa08a01dc08572dc3af5b23ef7501994943ce8c47ecbeaf43a6": {
+    "version": "6d3581ac1caa1494be2ffa1be7cb5d23277253bc5db398c521bc7ee83d2c14b0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2010 L24 (foundational_for, see L53,78-85) → mathematics/free_energy_principle L55-57. The review and mathematical overview both introduce the surprise bound. Link the publication record as background without using it as a proof of every generalization in the overview."
+  },
+  "assertion-6473ca9746765e1df9f88ccdfe952c04d868ccbda4fa533f51d43c5368a7dc2c": {
+    "version": "6a0ca7393448e70ab9b19f7c9ada478f9f16cbf204955a77f9c66887faea34da",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2015_knowing L30 (extends, see L54,153) → citations/friston_2010 L53. The pattern regulation note lists the brain review as background. Preserve the reference without importing a developmental claim into the review."
+  },
+  "assertion-3957a29ec75d0e4d2714d7523a30071dcac12798fc49b9970d6445c4474d17a5": {
+    "version": "547712a25c7e3d6b99b6c8f96fae1b8c6620cc7ff94bc3cdae71ddf9186b071c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2016_active_inference_process L30 (extends, see L2,55-56,201) → citations/friston_2010 L61. The record headed Active Inference and Learning points to the review's learning discussion. Use the actual title, independent of the process wording in the path."
+  },
+  "assertion-d76e2141a0080e5fde25146b44f41bd01be1e1eda13d4adae3245b636a6a73ee": {
+    "version": "aa2a084ceb79d192a9be98b452197791dce24c33a327717647ce294e14979d0b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2017_curiosity L32 (extends, see L60,167) → citations/friston_2010 L53,87-94. The curiosity record refers back to the action treatment. Keep this as a reading trail without attributing its full policy objective to the 2010 review."
+  },
+  "assertion-f729a6cde6c158fd90c276440413ed06a65cc3df5d91c6888b3e33110286fd00": {
+    "version": "84e95553dd35b44fc8ac06234a80fb834bc1e302c1482df84c5ca3df56326520",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/friston_2019_particular L26 (extends, see L44,171) → citations/friston_2010 L53. The particular physics note lists the earlier brain review. Retain that reference while leaving the extension to physics unevaluated."
+  },
+  "assertion-6b9df4c29b6f8aa7906053bcbd19f531da277e4f059befc2bb22e176a8c8315c": {
+    "version": "40bce2b4868cbdbca1d54e1554a932d3056ff591dd3abd70866a7a6d4da7108c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/hohwy_2013 L24 (extends, see L45,108) → citations/friston_2010 L53,171. The philosophical book and the review cross-reference one another in the notes. The authored link indicates reading context, without deciding the book's interpretation."
+  },
+  "assertion-109e8f98c5231924a2dbac5da9a7ad624f0328ebc509d7a475e1c0814e6930ad": {
+    "version": "a712fa7a6540007baa46c0ea2d5a711f985ffd4d39563e688b6fd07ff14b6470",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_friston_2017 L29 (extends, see L51,131) → citations/friston_2010 L60,102-103,177. The working memory and salience record points to the general treatment of attention. The review also lists it under applications. Preserve the source direction."
+  },
+  "assertion-d6102634f132e4df6c6e69cd11bf39716bb5a1f3aab10264932cc6b7633a6475": {
+    "version": "e57e33ff1b44e2a18796431111317e292d546c755e0d9bab77b5b05f69c3eccd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/parr_pezzulo_friston_2022 L28 (extends, see L48,156) → citations/friston_2010 L53. The textbook note identifies the unified brain review among its readings. This is a bibliographic bridge across publication types."
+  },
+  "assertion-19157d97d526204d6bf0125dda8fece391f18c3335bf4e128d6f8fd3937b35fd": {
+    "version": "96beac8e464d18a6e8fb85263c3d7945ce9c790fed8311e1b804070f3c7cd87b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/pezzulo_2015 L28 (extends, see L52,164) → citations/friston_2010 L53,87-94. The control and regulation note points back to the action discussion. The link does not adjudicate the later account of homeostasis."
+  },
+  "assertion-6fbc5c90467fb0242fb0bb521687cfa47c1ad68ff58732c747ee521b3c4cd295": {
+    "version": "99a5df338265f99597f28caf505e8ff85efbdc3f36ba41eafb276d6b233ec36d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/ramstead_2018 L29 (extends, see L51,138) → citations/friston_2010 L53. The variational ecology note lists the neuroscience review as a precursor. Keep the reading sequence without inferring support for all ecological scales."
+  },
+  "assertion-252bfcdde7adec4c7868d0e088d3f03b9c9c0ae28576a4afd4df8a93a268e826": {
+    "version": "ac67ff3497168ccf710d8f096a7069457fd484b166a905c02ed0bd8273369b0a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "citations/seth_2021 L30 (extends, see L54,155) → citations/friston_2010 L53. The interoception and selfhood note identifies the review as background. Its account of consciousness remains a separate claim."
+  },
+  "assertion-dd7afda27140f7494ab7934736a283d6e8d9eecca55690488b077ae4a505d7d0": {
+    "version": "7d9ed7f19409d326309168f6c3536d7b1e17cb8772a14366883b33969f202872",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "biology/insect_flight_dynamics L25 (implements, see L43,198-214) → mathematics/numerical_methods L23,57-62. The flight note discusses dynamical models and time steps. The guide treats probability arithmetic. Identify the intended solver or a specific use of these routines before interpreting implements."
+  },
+  "assertion-d501c546806bbca4787a630d862ee8b753fdef33e95e2d1c0c80892d86de43dd": {
+    "version": "0213fb01f4fef262a75f1c35d121cf22dfde8cc56de832894744960e3823cda2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/adaptive_step_size L15 (relates, see L27-31,44) → mathematics/numerical_methods L23-29,45-51. The gloss promises a general framework for continuous problems. Relabel the destination as floating-point advice or remove that gloss. It does not teach adaptive integration."
+  },
+  "assertion-4780d8ad6dcb92da62c7aea6e9e7b771a097596822588581586004bbcb1416e0": {
+    "version": "89428502bece7066b582db8a712a356df459779c1a7ec283ce75a5d217e54680",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/automatic_differentiation L19 (relates, see L26,39) → mathematics/numerical_methods L23,57-62. The related link promises finite differences and their errors. Redirect that specific reading to mathematics/finite_difference L26-34 after review. The current guide covers probabilities."
+  },
+  "assertion-1690123e23e93add775961fb033a3c78674d171c0615d7be97011bf0d9420742": {
+    "version": "82a4ead7b5db57c67fd3b55009cf9e02799e5556a8138c7a3b81b6dc0c793cd0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/calculus L19 (relates, see L31,308,415) → mathematics/numerical_methods L23,53-55. The calculus page lists the guide under related documentation. A reading link on finite precision is reasonable without treating it as a calculus text."
+  },
+  "assertion-e050c758fdd48362145e1a812663b439691259841b0b672b654d64e6517d1785": {
+    "version": "2fe11171e7a145cde49f447efb8ea8066382364e8572cf2db030d0303907e1bf",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/computational_methods L14 (relates, see L23,33,47) → mathematics/numerical_methods L25-29,45-51. The source explicitly names stable softmax, log-sum-exp and normalization. All three are worked in the guide."
+  },
+  "assertion-b89c6d2c56549f5763269392a491e6a9462e7e7cc7a3d68d17cbf59a3c82985d": {
+    "version": "3251550dd17eb6c1d252cff9531c25a2bc6ca6a8faee36b855b6510fbfbe89c4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/finite_difference L15 (relates, see L26-34,47) → mathematics/numerical_methods L23-29,53-55. Difference schemes involve truncation and stability. The guide addresses conditioning in probability calculations. Confirm whether a general numerical analysis reference or a floating-point comparison was intended."
+  },
+  "assertion-4a3d4ee47fe3bfdd1f7eaa3136e0669685b28de19f5e0bdd50f70e696bc79265": {
+    "version": "faf2f7c15333b158082f4f412a0a5a8654d47e84f618535cc75c696a64b65ff4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "mathematics/finite_elements L15 (relates, see L25-28,38) → mathematics/numerical_methods L23,45-51. The weak-form discretization discussion offers no direct connection to stochastic matrix normalization. Locate an intended numerical solver reference before interpreting this relation."
+  },
+  "assertion-40dd5c9534c195e898d81b4ad17565bc4c61ae37cd0dc131fae79938ba6a125e": {
+    "version": "8a5647906140cca176306c29d3dd0d5da0c79c51fa8f6870ccfb82778a438ae0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/numerical_methods L15 (relates_to, see L33-35,60,90) → mathematics/entropy L46-50. The guide explains how zero mass is handled in the discrete sum defined on the entropy page. Retain the worked-example link."
+  },
+  "assertion-33d7f334e1de381864c8a65679a15a4370dbf915f68a7fba1c0a792cfb910497": {
+    "version": "44a6574a643a0665b45cb89bb7162457791dfe915f9c2c3abadfa21ea17c1f49",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/numerical_methods L14 (relates_to, see L35-38,81,90) → mathematics/kl_divergence L29-37. The guide shows the missing-support case. The destination states the absolute continuity assumption for its formula. Keep the edge as implementation guidance."
+  },
+  "assertion-c2e0f1aede3eab20ac825a511d4740de27be39e511cb8df6e52c1cfa4ec8e42e": {
+    "version": "3062d83d1830af89234764d60f2d662d8d04580165730e9ad5f19375ebc204fe",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/numerical_methods L13 (relates_to, see L25-29,70-79,90) → mathematics/softmax_function L18,31-36,212. The definition and stability discussion complement the guide's shifted exponential example. No extra topic is needed for the guide."
+  },
+  "assertion-0e45eeeb327da5baac0742f923d4129bbf75c30ba325b4e5b0e53b64e7ec9cec": {
+    "version": "d63095b0df712a99f8f8ef5607e539eca66426acdbfbc0408a86291d48a348c4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/path_integral L22 (implemented_by, see L36,282-284,420) → mathematics/numerical_methods L23,57-62. The path integral article has its own Monte Carlo section. The probability guide does not implement path integrals. Replace implemented_by with a reading link to numerical precautions if useful."
+  },
+  "assertion-df337242b682b4bd6fe0cc4ec0ae9a1f5ad978069d5dbc7f58f7b108835ce0a8": {
+    "version": "48e821b2244fa78304f315000fb626fe5dd5b0ae7b1d07956337ad0188095b60",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/path_integral_implementations L22 (uses, see L40,310) → mathematics/numerical_methods L23,45-51. The implementation page labels the link numerical analysis. Narrow the label to normalization and probability arithmetic if those are the intended tools. No trajectory integrator is supplied here."
+  },
+  "assertion-b4137c9f371adab84862c6e55ce1aff77ef043945adbd837d751d83a51360c02": {
+    "version": "34622edf5042bdf0eaed9a042faacf46fa26ce4510d088fe00d61979611aeab9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/scientific_computing L15 (relates, see L23,28,43) → mathematics/numerical_methods L25-29,70-75. The software practice note points specifically to stable softmax and log-sum-exp. The guide gives an executable example suitable for that reading."
+  },
+  "assertion-cc5392398a2f91a785a8e25a6be92a864a67841bb0dfbaf4c99c21a45fab8f6a": {
+    "version": "50d54e33200ec442ad26876e143284bab91fcb1fdf6e528c09df3f8141f49b1b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "retain_document",
+    "rationale": "mathematics/statistical_computing_implementations L22 (uses, see L41,181,197) → mathematics/numerical_methods L23,31-43. The statistical computing guide emphasizes numerical stability. Keep the companion reading on probability logs and support, without inferring a dependency on particular code."
+  },
+  "assertion-d012b0c32f567c6199a44ab2bd96ef01ceb7cfe10cfd073b906db5b4898b388b": {
+    "version": "8eb2551a90e6411cfab12fa89059cddcf7ecc8132d26f904f94a87081f761872",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/symplectic_integrators L19 (relates, see L25-28,47) → mathematics/numerical_methods L23-29,45-51. The gloss calls the destination the wider field of numerical integration. Use a source treating that field or remove the gloss. The guide does not cover symplectic algorithms."
+  },
+  "assertion-bf5b5054d93c1cf933d6d6bdd4cd8af811275b1a8f1c2373dcdfc6b287cc83a1": {
+    "version": "0ebc9ef4ee4d9de3c0a8057f29136dcde0e9708c1d4a263a329a66d6255a9334",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "propose_source_change",
+    "rationale": "mathematics/test_driven_development L17 (relates, see L35-38,50) → mathematics/numerical_methods L57-62. The testing note promises convergence examples. Link to the guide's normalization and closed-form checks instead, leaving order-of-convergence tests with a suitable integration source."
+  },
+  "assertion-d97ac1aa6dbe54b4161c084d3d0078ad436bd0893b48c3ad02eb1126112f2b34": {
+    "version": "71604848cd3890c0a4fae505afbfe584ff3d34c92d1d086fdd4871611b82ffec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial reviewer of document links",
+    "disposition": "request_policy_review",
+    "rationale": "systems/computational_fluid_dynamics L18 (relates, see L29,36) → mathematics/numerical_methods L23,57-62. The flow page concerns discretized fluid equations. Identify which numerical technique was intended before treating the link to a probability checklist as coverage of fluid solvers."
+  }
+}
