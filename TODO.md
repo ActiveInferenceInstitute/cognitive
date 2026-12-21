@@ -3,7 +3,7 @@ title: Cognitive Active Inference — Backlog
 type: backlog
 status: active
 owner: Active Inference Institute
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Backlog
@@ -49,18 +49,22 @@ its prior disabled state. Check current availability before planning another run
   Hebb, Jaynes, Friston 2010) has been checked against its record. The rest of the pages are
   mostly navigation, index and software-usage pages. Parameter values and "illustrative"
   numbers in the colony-biology pseudocode remain unsourced and are labelled as illustrative.
-- **Identifier alignment for the RDF graph.** 697 knowledge-base pages carry a
-  `wikidata` identifier. The export publishes each as an `rdfs:seeAlso`
-  discovery link, not a SKOS mapping (`code/scripts/export_rdf.py`), and only
-  reviewed `external_mappings` become mapping assertions: currently 53
-  assertions over 47 pages, listed in `docs/okn/alignment-review.md`. Those
-  identifiers were found by label search and screened twice by a language model
-  (the second pass dropped 23 of 720), not checked one by one. Label search
-  and language-model screening do not establish semantic equivalence.
-  Review each source concept and target denotation individually before adding
-  a reviewed `external_mappings` assertion under the evidence rules in
-  `docs/okn/mapping-curation-2026-10-20.md`. Use `skos:exactMatch` only when
-  that review supports equivalence; leave unreviewed identifiers as discovery
-  links rather than promoting them automatically. The other concept pages,
-  and MeSH or an ontology for mathematics and physics, require the same
-  explicit review.
+  Use the [dated passage notes](docs/development/scholarship-notes-2026-12-21.md)
+  for the named pages, deferred topics and illustrative values. Subject
+  reviewers still need to assess the claims and record their decisions.
+- **Document relations.** Check the citation identities and ambiguous paths
+  in the [dated relation review](docs/okn/relation-review-2026-12-21.md).
+  Assess the proposed navigation edits separately from the questions about
+  scientific interpretation. Recheck affected IDs after any accepted changes.
+- **Identifier alignment for the RDF graph.** Review the two proposed
+  rejections and six existing mappings flagged in the
+  [dated identifier audit](docs/okn/alignment-review-2026-12-21.md).
+  Label search and two language model screenings supplied the original
+  Wikidata list. The second screening removed 23 of 720 candidates.
+  The audit compares each remaining candidate individually. The
+  [current inventory](docs/okn/curation-scope.json) still distinguishes
+  `rdfs:seeAlso` discovery links from reviewed mappings. Resolve deferrals against
+  target definitions and keep unsupported correspondences out of
+  `external_mappings`. Apply the [same evidence requirements](docs/okn/curation-workflow.md#record-a-maintainer-decision)
+  to new MeSH, mathematics and physics candidates. Reserve
+  `skos:exactMatch` for supported equivalence.
