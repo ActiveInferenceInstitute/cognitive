@@ -191,7 +191,6 @@ def manuscript_repo(tmp_path: Path) -> Path:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / path, tmp_path / path)
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
-    assert validate(tmp_path)["ok"]
     return tmp_path
 
 
@@ -212,6 +211,7 @@ def manuscript_repo(tmp_path: Path) -> Path:
     ],
 )
 def test_docs_require_the_authored_manuscript_links(manuscript_repo: Path, missing: str) -> None:
+    assert validate(manuscript_repo)["ok"]
     manuscript = manuscript_repo / "docs/manuscript"
     builder = Path("code/scripts/build_manuscript.py")
 
@@ -245,7 +245,9 @@ def test_downloads_must_match_an_authored_figure_in_numbered_sections(
     manuscript = manuscript_repo / "docs/manuscript"
     section = manuscript / "03_results.md"
     guide = manuscript / "README.md"
-    images = validate(manuscript_repo)["markdown_links"]["deferred_manuscript_images"]
+    baseline = validate(manuscript_repo)
+    assert baseline["ok"]
+    images = baseline["markdown_links"]["deferred_manuscript_images"]
     download = f"\n[Download the figure]({images[0]})\n"
     tagged = f"\n[Download the original](./{images[0]}?raw=1#figure)\n"
     section.write_text(download + tagged + section.read_text())
