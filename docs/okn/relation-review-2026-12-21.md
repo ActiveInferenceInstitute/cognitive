@@ -1,21 +1,25 @@
 ---
-title: Document relation review, first three endpoint groups
+title: Document relation review by endpoint group
 type: reference
 status: active
 updated: 2026-12-21
 ---
 
-# Document relation review, first three endpoint groups
+# Document relation review by endpoint group
 
 For [issue 66](https://github.com/ActiveInferenceInstitute/cognitive/issues/66),
 an AI editorial reviewer read the declarations and the relevant passages at
 both ends of each link. The [individual findings](relation-review-2026-12-21.json)
-give a rationale and a proposed disposition for every assertion. They cover
-document use. Questions about scientific priority, implementation dependencies
-and the choice of a new topic remain with maintainers and subject reviewers.
+cover every distinct assertion in the pinned queue. Of 349 links, 254 can
+stay as document references, 71 have proposed edits and 24 need a decision
+about interpretation. A useful reading link can still lead to a citation
+with incorrect metadata. Review the bibliographic issues separately.
+
+Scientific priority, implementation dependencies and the choice of a new
+topic remain with maintainers and subject reviewers.
 No source edit, new concept, inverse edge or mapping has been applied.
 
-## What to do with the links
+## First three groups
 
 | Endpoint | Keep as document links | Propose a source edit | Refer for interpretation |
 |---|---:|---:|---:|
@@ -44,6 +48,74 @@ No source edit, new concept, inverse edge or mapping has been applied.
   actually covers those formulas. Check the intended destinations for the
   solver references before adding or retyping a relation.
 
+## Where a link check can miss a problem
+
+**Which page does the export cite?** Comparing the exported target and the
+strict path result for each declaration gave two differences. Both use
+`mathematics/free_energy_principle`. The
+[exporter](../../code/scripts/export_rdf.py) calls the default
+[resolver](../../code/scripts/verify_links.py), whose fallback by filename
+finds the [cognitive overview](../../knowledge_base/cognitive/free_energy_principle.md).
+Strict path lookup finds the [mathematics page](../../knowledge_base/mathematics/free_energy_principle.md).
+Both resolvers select the latter with `knowledge_base/mathematics/free_energy_principle`.
+
+| ID prefix | Source and proposed check |
+|---|---|
+| `69ea5662b660` | [Citation](../../knowledge_base/citations/friston_2012.md), line 26. Identify the paper first, then check which account the author intended. |
+| `3cd00a6b2228` | [Implementation note](../../knowledge_base/research/active_inference_implementation.md), lines 15 and 131. Compare the declaration and the body together before qualifying the path. |
+
+**Check the reader's destination.** The label “Agent Architectures” leads to
+a [domain index](../../knowledge_base/free_energy_principle/AGENTS.md) on the
+[robotics](../../knowledge_base/free_energy_principle/implementations/robotics.md)
+(line 21), [decision making](../../knowledge_base/free_energy_principle/cognitive/decision_making.md)
+(line 27) and [planning](../../knowledge_base/free_energy_principle/mathematics/expected_free_energy.md)
+(line 23) pages. Label it as an index if navigation is the intent. The
+[systems entry](../../knowledge_base/systems/swarm_intelligence_implementation.md)
+is a redirect. Link to the [implementation guide](../../knowledge_base/swarm_intelligence_implementation.md)
+directly where the examples are the reason for the link.
+
+**Check the convention before accepting a technical relation.**
+
+- In the robotics sketch, lines 137–139 subtract a pragmatic term. Lines
+  154–157 add it after setting it to negative distance. At fixed information
+  gain those choices rank distances in opposite orders. Confirm the intended
+  objective before describing the sketch as an implementation.
+- Compare the signed expected log likelihood in the
+  [worked example](../../knowledge_base/mathematics/worked_example_vfe.md),
+  lines 49–53, with the negative sign in the
+  [component definitions](../../knowledge_base/mathematics/vfe_components.md),
+  lines 25–33. State which sign the label “accuracy” carries.
+- The [transition guide](../../knowledge_base/agents/GenericPOMDP/matrices/B_matrix.md)
+  changes from a policy index at line 83 to an action in the example at
+  lines 261–263. The [loop](../../knowledge_base/mathematics/active_inference_loop.md)
+  labels E as policies at line 94. Its
+  [destination](../../knowledge_base/agents/GenericPOMDP/matrices/E_matrix.md)
+  indexes probabilities by action at lines 24–38. Check the expected shapes
+  and horizon before treating the two uses as interchangeable.
+
+## Citation identity and chronology
+
+The audit compared all 28 citation endpoints with publication records,
+including the arXiv entries for [Friston](https://arxiv.org/abs/1906.10184)
+and [Tschantz et al.](https://arxiv.org/abs/2002.12636). The five records
+below touch 22 distinct assertions. A correction should cover both the
+frontmatter and the displayed bibliography. Retain the original record
+paths to preserve incoming links.
+
+| Record | Finding and publication evidence |
+|---|---|
+| [Seth and Tsakiris](../../knowledge_base/citations/seth_2021.md), lines 2–14 and 46–51 | [The named paper](https://pubmed.ncbi.nlm.nih.gov/30224233/) appeared in 2018, volume 22, issue 11, pp. 969–981, DOI [10.1016/j.tics.2018.08.008](https://doi.org/10.1016/j.tics.2018.08.008). The stored DOI identifies a [different article by Ackerman et al.](https://pubmed.ncbi.nlm.nih.gov/33293211/). |
+| [Friston 2012](../../knowledge_base/citations/friston_2012.md), lines 2–12 and 39–46 | The DOI identifies [Janczyk et al. on action–effect bindings](https://pubmed.ncbi.nlm.nih.gov/23112787/). [Friston's similarly titled article](https://pmc.ncbi.nlm.nih.gov/articles/PMC3480649/) discusses the history and future of neuroimaging. Leave all three interpretations open until the intended publication and a passage supporting the claims about time are identified. |
+| [Predictive coding](../../knowledge_base/citations/friston_2009.md), lines 3–4 and 36 | Include [Stefan Kiebel](https://pubmed.ncbi.nlm.nih.gov/19528002/) after Karl Friston. |
+| [Active inference and learning](../../knowledge_base/citations/friston_2016_active_inference_process.md), lines 3–8 and 42–46 | Include [John O’Doherty](https://pubmed.ncbi.nlm.nih.gov/27375276/) between Schwartenbeck and Pezzulo. The [learning bibliography](../../knowledge_base/free_energy_principle/cognitive/learning.md) at line 368 also lists him. |
+| [Andrews](../../knowledge_base/citations/andrews_2021.md), lines 11–12 and 40–41 | The [publisher's contents](https://link.springer.com/journal/10539/volumes-and-issues/36-3) place article 30 in volume 36, issue 3. |
+
+Publication years alone can give a misleading sequence. The
+[Tschantz et al. bibliography, page 11](https://arxiv.org/pdf/2002.12636#page=11)
+cites the [2019 preprint by Sajid et al.](https://arxiv.org/abs/1909.10863).
+Keep the reading link to the [journal record](../../knowledge_base/citations/sajid_2021.md).
+The preprint citation leaves any dependence on the final 2021 text unproven.
+
 ## Reproduce the review
 
 The [pinned queue](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/docs/okn/semantic-review.json)
@@ -65,18 +137,52 @@ occur in later groups. Excluding all 84 memberships leaves 350 memberships
 for 289 distinct IDs. The 206 ordinary document assertions were never part
 of the ambiguous set. The graph still reports all authored declarations.
 
-| Next batch | Review in this order, skipping IDs seen earlier | New IDs | IDs left after inspection |
-|---|---|---:|---:|
-| 2 | Architecture overview, Python framework, robotics | 39 | 250 |
-| 3 | Friston 2013, curiosity and insight, simulation | 29 | 221 |
-| 4 | POMDP framework, statistical computing, cognitive modeling index | 28 | 193 |
-| 5–26 | Continue in the [ranked endpoint order](semantic-review.md#document-only-endpoint-groups) | 193 | 0 |
+## Batch order and coverage
 
-Those later batches are a work list. They have no dispositions in this file.
+Each row takes the next three [ranked groups](semantic-review.md#document-only-endpoint-groups)
+or the last two and excludes IDs already inspected. The first endpoint
+identifies where to resume a batch. “Left” counts assertions still to read
+at that step. Referrals remain open for interpretation.
+
+| Batch | First endpoint | Keep | Edit | Refer | New IDs | Left |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | `free_energy_principle/implementations/neural_networks` | 40 | 12 | 8 | 60 | 289 |
+| 2 | `agents/architectures_overview` | 18 | 17 | 4 | 39 | 250 |
+| 3 | `citations/friston_2013` | 26 | 2 | 1 | 29 | 221 |
+| 4 | `mathematics/pomdp_framework` | 19 | 9 | 0 | 28 | 193 |
+| 5 | `mathematics/path_integral_implementations` | 18 | 4 | 2 | 24 | 169 |
+| 6 | `swarm_intelligence_implementation` | 13 | 4 | 3 | 20 | 149 |
+| 7 | `citations/friston_2009` | 11 | 3 | 0 | 14 | 135 |
+| 8 | `mathematics/worked_example_vfe` | 11 | 3 | 0 | 14 | 121 |
+| 9 | `citations/hohwy_2013` | 10 | 0 | 1 | 11 | 110 |
+| 10 | `cognitive/active_inference_agent` | 16 | 0 | 0 | 16 | 94 |
+| 11 | `mathematics/worked_example_efe` | 8 | 0 | 0 | 8 | 86 |
+| 12 | `citations/pezzulo_2015` | 5 | 1 | 0 | 6 | 80 |
+| 13 | `philosophy/philosophy_topics` | 10 | 0 | 0 | 10 | 70 |
+| 14 | `citations/constant_2018` | 4 | 2 | 0 | 6 | 64 |
+| 15 | `citations/friston_2015_knowing` | 5 | 1 | 0 | 6 | 58 |
+| 16 | `citations/parr_friston_2017` | 7 | 1 | 0 | 8 | 50 |
+| 17 | `free_energy_principle/AGENTS` | 4 | 4 | 0 | 8 | 42 |
+| 18 | `citations/friston_2012` | 2 | 0 | 3 | 5 | 37 |
+| 19 | `citations/tschantz_2020` | 5 | 0 | 1 | 6 | 31 |
+| 20 | `free_energy_principle/README` | 6 | 3 | 0 | 9 | 22 |
+| 21 | `agents/GenericPOMDP/matrices/A_matrix` | 4 | 0 | 0 | 4 | 18 |
+| 22 | `cognitive/concept_documentation_index` | 4 | 2 | 0 | 6 | 12 |
+| 23 | `mathematics/worked_examples_index` | 4 | 1 | 0 | 5 | 7 |
+| 24 | `agents/GenericPOMDP/matrices/E_matrix` | 2 | 0 | 1 | 3 | 4 |
+| 25 | `linking_standards` | 2 | 1 | 0 | 3 | 1 |
+| 26 | `mathematics/vfe_components` | 0 | 1 | 0 | 1 | 0 |
+
 After a source edit, use the dated revision to recover the original judgment
 and review the changed evidence before carrying a recommendation forward.
 
 ## Source receipts
+
+The table below gives the first three groups requested in the issue.
+For any of the later groups, pass its batch number to the same command.
+In the rationale, paths are relative to `knowledge_base/` with the `.md`
+suffix omitted. Line numbers include frontmatter. Each entry gives the
+declaration, supporting passages and the resolved target, in that order.
 
 The prefix is unique among all assertion IDs at the pinned revision. Look up
 the full `assertion-` key in the [findings](relation-review-2026-12-21.json).
@@ -116,7 +222,7 @@ digests, the exact relation and every group membership.
 | `d3948048c0c4` | [citations/clark_2013 L28](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/clark_2013.md#L28) | [citations/friston_2010](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L53) | Keep | `14eb5d423d43c08166dfea732443543532220aa1469434ee9b05645a97389b8b` |
 | `8589165d84c1` | [citations/da_costa_2020 L31](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/da_costa_2020.md#L31) | [citations/friston_2010](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L53) | Keep | `8e0aad3efbf02cfbbd1c5f5297f89f3f40e6a6b0bbcde1d3fdfb83b3e9e48221` |
 | `31a1c2e1143b` | [citations/friston_2010 L29](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L29) | [citations/friston_2006](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2006.md#L50) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
-| `c82c4d5294a8` | [citations/friston_2010 L30](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L30) | [citations/friston_2009](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2009.md#L47) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
+| `c82c4d5294a8` | [citations/friston_2010 L30](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L30) | [citations/friston_2009](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2009.md#L3) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
 | `55d97ca5e93c` | [citations/friston_2010 L25](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L25) | [cognitive/active_inference](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/cognitive/active_inference.md#L69) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
 | `13622cb362fe` | [citations/friston_2010 L26](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L26) | [cognitive/predictive_coding](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/cognitive/predictive_coding.md#L38) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
 | `c85206014294` | [citations/friston_2010 L24](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/citations/friston_2010.md#L24) | [mathematics/free_energy_principle](https://github.com/ActiveInferenceInstitute/cognitive/blob/84e789335401207ff2538979cfd382db52988f5d/knowledge_base/mathematics/free_energy_principle.md#L55) | Keep | `3313dda63b883a295d4f787befd946a620e600928c0d1a3ef04cf6d617dfa881` |
