@@ -2,7 +2,7 @@
 title: Development resources
 type: documentation
 status: stable
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Development resources
@@ -101,6 +101,13 @@ Heading-anchor mismatches reported by the link tools remain advisory.
 To check bare concept names as well as explicit paths, run
 `cognitive-verify-links . --strict-wiki-links --strict-paths --json`.
 Both link scanners omit the generated root `build/` tree.
+
+The docs gate checks the manuscript guide's links to the tracked builder and
+configuration. It also compares image links in numbered sections with the
+builder's declared figure paths. It can run before any manuscript build.
+The manuscript gate checks each new stage against its own `combined.md`,
+figure registry and file hashes. In HTML, the cover precedes the figures in
+authored order and local file links must point into the same build.
 
 The docs gate also checks the [semantic and alignment queues](../okn/curation-workflow.md)
 and the [scholarship review inventory](scholarship-review.md). Regenerate the

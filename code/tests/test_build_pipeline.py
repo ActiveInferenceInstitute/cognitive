@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,27 @@ from scripts import build_manuscript
 from scripts.validate_docs import load_term_policy, validate
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _check_staged_links(output: Path, *, rendered: bool) -> None:
+    """Withdraw each native asset in a disposable build without rerunning the builder."""
+    build_manuscript.validate_staged_links(output, rendered=rendered)
+    with pytest.raises(ValueError, match="stage"):
+        build_manuscript.validate_staged_links(output, rendered=not rendered)
+    registry = json.loads((output / "figure_registry.json").read_bytes())
+    targets = [entry["file"] for entry in registry]
+    assert targets
+    if rendered:
+        targets.append("cover.png")
+    for name in targets:
+        target = output / name
+        held = target.rename(output.parent / target.name)
+        try:
+            with pytest.raises(ValueError, match=name):
+                build_manuscript.validate_staged_links(output, rendered=rendered)
+        finally:
+            held.rename(target)
+        build_manuscript.validate_staged_links(output, rendered=rendered)
 
 
 def test_builder_produces_every_declared_figure_and_variable(tmp_path: Path) -> None:
@@ -41,6 +63,11 @@ def test_builder_produces_every_declared_figure_and_variable(tmp_path: Path) -> 
     assert manifest["combined_sha256"]
     assert (output / "combined.md").is_file()
     assert (output / "references.bib").is_file()
+    _check_staged_links(output, rendered=False)
+    combined = output / "combined.md"
+    combined.write_text(combined.read_text().replace("![", "[", 1))
+    with pytest.raises(ValueError, match="figure label/path pairs"):
+        build_manuscript.validate_staged_links(output, rendered=False)
 
 
 def test_builder_is_deterministic_for_a_fixed_seed(tmp_path: Path) -> None:
@@ -140,8 +167,6 @@ def test_manuscript_experiment_distinguishes_its_actions() -> None:
 
 def _minimal_repo(root: Path) -> None:
     """Create a tiny tracked repository the validator can run against."""
-    import subprocess
-
     (root / "docs" / "policy").mkdir(parents=True)
     shutil.copy(
         REPO_ROOT / "docs" / "policy" / "documentation_terms.yaml",
@@ -150,6 +175,49 @@ def _minimal_repo(root: Path) -> None:
     (root / "README.md").write_text("# Sample\n\nA sentence.\n", encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        "builder target",
+        "guide link",
+        "image link",
+        "README.md",
+        "config.yaml",
+        "03_results.md",
+        "references.bib",
+        "preamble.md",
+    ],
+)
+def test_docs_require_the_authored_manuscript_links(tmp_path: Path, missing: str) -> None:
+    _minimal_repo(tmp_path)
+    manuscript = tmp_path / "docs/manuscript"
+    builder = Path("code/scripts/build_manuscript.py")
+    paths = subprocess.check_output(
+        ["git", "ls-files", "-z", builder, "docs/manuscript", ":!docs/manuscript/AGENTS.md"],
+        cwd=REPO_ROOT,
+        text=True,
+    )
+    for path in paths.rstrip("\0").split("\0"):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO_ROOT / path, tmp_path / path)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert validate(tmp_path)["ok"]
+
+    guide = manuscript / "README.md"
+    section = manuscript / "03_results.md"
+    if missing == "guide link":
+        guide.write_text(guide.read_text().replace("../../" + builder.as_posix(), "config.yaml"))
+    elif missing == "image link":
+        section.write_text(section.read_text().replace("![", "[", 1))
+    else:
+        target = tmp_path / builder if missing == "builder target" else manuscript / missing
+        subprocess.run(["git", "rm", "--cached", "-q", str(target)], cwd=tmp_path, check=True)
+        assert target.is_file()
+    report = validate(tmp_path)
+    assert not report["manuscript"]["ok"]
+    assert not report["ok"]
 
 
 def test_validator_reads_its_policy_from_the_declared_file(tmp_path: Path) -> None:
@@ -178,8 +246,6 @@ def test_validator_reads_its_policy_from_the_declared_file(tmp_path: Path) -> No
 
 def test_validator_flags_a_declared_term_and_honours_exemptions(tmp_path: Path) -> None:
     """A banned word fails the gate, and only exempt files may contain it."""
-    import subprocess
-
     root = tmp_path / "repo"
     root.mkdir()
     _minimal_repo(root)
@@ -199,8 +265,6 @@ def test_validator_flags_a_declared_term_and_honours_exemptions(tmp_path: Path) 
 
 def test_validator_rejects_broken_frontmatter_and_python_examples(tmp_path: Path) -> None:
     """Both documentation checks fire on real malformed input."""
-    import subprocess
-
     root = tmp_path / "repo"
     root.mkdir()
     _minimal_repo(root)
@@ -261,6 +325,19 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     manifest = json.loads((output / "build_manifest.json").read_text(encoding="utf-8"))
     assert manifest["rendered_documents"] is True
     assert manifest["rendered_pdf"] is False
+    _check_staged_links(output, rendered=True)
+    first = manifest["figures"][0]["file"]
+    assert html.count(f'src="{first}"') == 1
+    page = output / "manuscript.html"
+    page.write_text(html.replace(f'src="{first}"', 'src="cover.png"'))
+    with pytest.raises(ValueError, match="Rendered image"):
+        build_manuscript.validate_staged_links(output, rendered=True)
+    page.write_text(html + '<a href="../config.yaml">Outside this edition</a>')
+    with pytest.raises(ValueError, match="outside the manuscript build"):
+        build_manuscript.validate_staged_links(output, rendered=True)
+    page.write_text(html + "\n")
+    with pytest.raises(ValueError, match="files differ"):
+        build_manuscript.validate_staged_links(output, rendered=True)
 
 
 @pytest.mark.parametrize(
