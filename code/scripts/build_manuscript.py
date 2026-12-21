@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import shutil
 import subprocess
@@ -429,12 +430,17 @@ class _RenderedLinks(HTMLParser):
         self.files: set[str] = set()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        fields = dict(attrs)
         if tag == "img":
-            self.images.append(dict(attrs).get("src") or "")
+            self.images.append(fields.get("src") or "")
+        elif tag == "base" and fields.get("href") not in {None, "", "manuscript.html"}:
+            raise ValueError("Rendered HTML base would redirect manuscript links")
         elif tag == "a":
-            link = urlsplit(dict(attrs).get("href") or "")
+            link = urlsplit(fields.get("href") or "")
+            if link.scheme == "file":
+                raise ValueError("Rendered file URL points outside the manuscript build")
             if link.path and not (link.scheme or link.netloc):
-                self.files.add(unquote(link.path))
+                self.files.add(posixpath.normpath(unquote(link.path)))
 
 
 def validate_staged_links(output: Path, *, rendered: bool) -> None:

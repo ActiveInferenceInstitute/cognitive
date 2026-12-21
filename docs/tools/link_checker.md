@@ -55,8 +55,9 @@ relative to the page and be tracked, even when a generated copy is present
 on disk. For generated files, link to the tracked builder and give the
 output path as inline code.
 
-Only images of the form `figures/name.png` in numbered manuscript sections
-resolve during the build. The JSON report lists these separately under
-`deferred_manuscript_images` within the total link count.
+Numbered manuscript sections can display generated images of the form
+`figures/name.png` and link to those same images for download. The JSON
+report lists image declarations under `deferred_manuscript_images` and
+includes both kinds of links in the total count.
 See [[docs/development/README|the development guide]] for the source and
 staged checks.

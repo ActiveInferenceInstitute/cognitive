@@ -7,6 +7,7 @@ the builder or in the validator surfaced only when someone ran a release.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -177,22 +178,9 @@ def _minimal_repo(root: Path) -> None:
     subprocess.run(["git", "add", "-A"], cwd=root, check=True)
 
 
-@pytest.mark.parametrize(
-    "missing",
-    [
-        "builder target",
-        "guide link",
-        "image link",
-        "README.md",
-        "config.yaml",
-        "03_results.md",
-        "references.bib",
-        "preamble.md",
-    ],
-)
-def test_docs_require_the_authored_manuscript_links(tmp_path: Path, missing: str) -> None:
+@pytest.fixture
+def manuscript_repo(tmp_path: Path) -> Path:
     _minimal_repo(tmp_path)
-    manuscript = tmp_path / "docs/manuscript"
     builder = Path("code/scripts/build_manuscript.py")
     paths = subprocess.check_output(
         ["git", "ls-files", "-z", builder, "docs/manuscript", ":!docs/manuscript/AGENTS.md"],
@@ -204,20 +192,73 @@ def test_docs_require_the_authored_manuscript_links(tmp_path: Path, missing: str
         shutil.copyfile(REPO_ROOT / path, tmp_path / path)
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
     assert validate(tmp_path)["ok"]
+    return tmp_path
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        "builder target",
+        "guide link",
+        "commented links",
+        "image link",
+        "README.md",
+        "config.yaml",
+        "03_results.md",
+        "references.bib",
+        "preamble.md",
+    ],
+)
+def test_docs_require_the_authored_manuscript_links(manuscript_repo: Path, missing: str) -> None:
+    manuscript = manuscript_repo / "docs/manuscript"
+    builder = Path("code/scripts/build_manuscript.py")
 
     guide = manuscript / "README.md"
     section = manuscript / "03_results.md"
     if missing == "guide link":
         guide.write_text(guide.read_text().replace("../../" + builder.as_posix(), "config.yaml"))
+    elif missing == "commented links":
+        line = next(line for line in guide.read_text().splitlines() if builder.as_posix() in line)
+        guide.write_text(guide.read_text().replace(line, f"<!--\n{line}\n-->"))
     elif missing == "image link":
         section.write_text(section.read_text().replace("![", "[", 1))
     else:
-        target = tmp_path / builder if missing == "builder target" else manuscript / missing
-        subprocess.run(["git", "rm", "--cached", "-q", str(target)], cwd=tmp_path, check=True)
+        target = manuscript_repo / builder if missing == "builder target" else manuscript / missing
+        subprocess.run(
+            ["git", "rm", "--cached", "-q", str(target)], cwd=manuscript_repo, check=True
+        )
         assert target.is_file()
-    report = validate(tmp_path)
+    report = validate(manuscript_repo)
     assert not report["manuscript"]["ok"]
     assert not report["ok"]
+
+
+def test_downloads_must_match_an_authored_figure_in_numbered_sections(
+    manuscript_repo: Path,
+) -> None:
+    manuscript = manuscript_repo / "docs/manuscript"
+    section = manuscript / "03_results.md"
+    guide = manuscript / "README.md"
+    images = validate(manuscript_repo)["markdown_links"]["deferred_manuscript_images"]
+    download = f"\n[Download the figure]({images[0]})\n"
+    section.write_text(download + section.read_text())
+    report = validate(manuscript_repo)
+    assert report["ok"]
+    assert report["markdown_links"]["deferred_manuscript_images"] == images
+
+    cover = manuscript_repo / "build/manuscript/cover.png"
+    cover.parent.mkdir(parents=True)
+    cover.write_bytes(b"local")
+    (manuscript_repo / ".gitignore").write_text("/build/\n")
+    section.write_text(section.read_text() + "\n[Unknown](figures/missing.png)\n")
+    guide.write_text(guide.read_text() + download + "[Cover]( ../../build/manuscript/cover.png )\n")
+    report = validate(manuscript_repo)
+    assert not report["ok"]
+    assert {e["target"] for e in report["markdown_links"]["broken"]} == {
+        "figures/missing.png",
+        images[0],
+        "../../build/manuscript/cover.png",
+    }
 
 
 def test_validator_reads_its_policy_from_the_declared_file(tmp_path: Path) -> None:
@@ -329,12 +370,23 @@ def test_builder_renders_html_when_the_toolchain_is_present(tmp_path: Path) -> N
     first = manifest["figures"][0]["file"]
     assert html.count(f'src="{first}"') == 1
     page = output / "manuscript.html"
-    page.write_text(html.replace(f'src="{first}"', 'src="cover.png"'))
+
+    def check_links(content: str) -> None:
+        # Give each variant a valid digest so only link validation can reject it.
+        page.write_text(content)
+        manifest["artifacts_sha256"][page.name] = hashlib.sha256(page.read_bytes()).hexdigest()
+        (output / "build_manifest.json").write_text(json.dumps(manifest))
+        assert build_manuscript._is_build_output(output)
+        build_manuscript.validate_staged_links(output, rendered=True)
+
+    check_links(html.replace("</body>", '<a href="./references.bib?raw=1#ref">Bib</a></body>'))
     with pytest.raises(ValueError, match="Rendered image"):
-        build_manuscript.validate_staged_links(output, rendered=True)
-    page.write_text(html + '<a href="../config.yaml">Outside this edition</a>')
-    with pytest.raises(ValueError, match="outside the manuscript build"):
-        build_manuscript.validate_staged_links(output, rendered=True)
+        check_links(html.replace(f'src="{first}"', 'src="cover.png"'))
+    for href in ("../config.yaml", "file:///tmp/absent.csv"):
+        with pytest.raises(ValueError, match="outside the manuscript build"):
+            check_links(html.replace("</body>", f'<a href="{href}">File</a></body>'))
+    with pytest.raises(ValueError, match="base"):
+        check_links(html.replace("</head>", '<base href="../old/"></head>'))
     page.write_text(html + "\n")
     with pytest.raises(ValueError, match="files differ"):
         build_manuscript.validate_staged_links(output, rendered=True)
