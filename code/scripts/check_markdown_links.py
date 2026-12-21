@@ -6,12 +6,12 @@ This script checks the other Markdown link family: ``[text](target)`` and
 
 Rules
 -----
-- File targets must resolve relative to the document, or to the repository
-  root.
+- In a Git checkout, file targets must be tracked and resolve relative to the
+  document. Standalone directories also support paths from the scan root.
 - ``#anchor`` fragments are validated against GitHub-flavored heading slugs of
   the target file (reported as warnings: slug rules are renderer-dependent).
-- Figure references under ``docs/manuscript/`` (``figures/*``) are generated
-  by ``code/scripts/build_manuscript.py`` at build time and are skipped.
+- Only numbered manuscript sections defer their generated PNG images to the
+  manuscript builder. The authoring guide is a public page.
 
 The report is also produced by ``validate_docs.py``, which treats broken file
 links as documentation errors.
@@ -23,9 +23,11 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import unquote
 
 try:
     from scripts.markdown_fences import strip_fenced_blocks
@@ -34,7 +36,7 @@ except ImportError:  # run as a file: the script directory is on sys.path
 
 INLINE_CODE_PATTERN = re.compile(r"`[^`\n]+`")
 LATEX_PATTERN = re.compile(r"\$[^$\n]*\$")
-LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\((<[^<>\r\n]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
 
 IGNORED_DIRECTORIES = {
     ".git",
@@ -64,6 +66,17 @@ class MarkdownLinkReport:
     # Files that could not be read. Their links were not checked, so a report
     # with entries here is not a clean report.
     unreadable_files: list[dict[str, str]] = field(default_factory=list)
+    # The documentation gate also requires specific links to remain present.
+    linked_files: dict[Path, set[Path]] = field(default_factory=dict)
+    manuscript_images: list[str] = field(default_factory=list)
+
+
+def tracked_files(root: Path) -> list[Path]:
+    """List index entries even when a tracked file is missing from disk."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True
+    )
+    return [root / item for item in result.stdout.decode().split("\0") if item]
 
 
 def _iter_markdown_files(root_dir: Path):
@@ -108,16 +121,25 @@ def _heading_slugs(path: Path) -> set[str]:
 def _is_external(target: str) -> bool:
     return target.startswith(
         ("http://", "https://", "mailto:", "tel:", "ftp://", "//")
-    ) or target.startswith(("<", "@ref", "@id"))
+    ) or target.startswith(("@ref", "@id"))
 
 
-def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
+def verify_markdown_link_report(
+    root_dir: str | Path, *, tracked: set[Path] | None = None
+) -> MarkdownLinkReport:
+    """Check Git-tracked links or scan a standalone directory without an index."""
     root_path = Path(root_dir).resolve()
     report = MarkdownLinkReport()
     if not root_path.is_dir():
         report.unreadable_files.append({"source": str(root_path), "error": "Not a directory"})
         return report
-    files = list(_iter_markdown_files(root_path))
+    if tracked is None and (root_path / ".git").exists():
+        tracked = set(tracked_files(root_path))
+    files = (
+        sorted(path for path in tracked if path.suffix.lower() == ".md")
+        if tracked is not None
+        else list(_iter_markdown_files(root_path))
+    )
     report.indexed_markdown_files = len(files)
 
     for filepath in files:
@@ -132,6 +154,8 @@ def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
 
         for match in LINK_PATTERN.finditer(content):
             target = match.group(1).strip()
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1]
             if not target or target.startswith("#"):
                 if target and target != "#":
                     slug = target[1:]
@@ -153,9 +177,15 @@ def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
                 continue  # template syntax
 
             report.checked_links += 1
+            image = match.group(0).startswith("![")
 
-            # Allow generated manuscript figures.
-            if rel_source.startswith(MANUSCRIPT_DIR.as_posix()) and target.startswith("figures/"):
+            if (
+                image
+                and filepath.parent == root_path / MANUSCRIPT_DIR
+                and filepath.match("[0-9][0-9]_*.md")
+                and re.fullmatch(r"figures/[A-Za-z0-9_-]+\.png", target)
+            ):
+                report.manuscript_images.append(target)
                 continue
 
             anchor = None
@@ -164,7 +194,7 @@ def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
             else:
                 path_part = target
 
-            resolved = _resolve(path_part, filepath.parent, root_path)
+            resolved = _resolve(path_part, filepath.parent, root_path, tracked)
             if resolved is None:
                 report.broken_links.append(
                     {
@@ -172,11 +202,17 @@ def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
                         "link": match.group(0),
                         "target": target,
                         "kind": "file not found",
-                        "detail": f"no such file '{path_part}'",
+                        "detail": (
+                            f"no tracked file '{path_part}' relative to this page"
+                            if tracked is not None
+                            else f"no such file '{path_part}'"
+                        ),
                     }
                 )
                 continue
 
+            if not image:
+                report.linked_files.setdefault(filepath, set()).add(resolved)
             if anchor:
                 target_slugs = _heading_slugs(resolved)
                 if anchor not in target_slugs:
@@ -196,7 +232,16 @@ def verify_markdown_link_report(root_dir: str | Path) -> MarkdownLinkReport:
     return report
 
 
-def _resolve(path_part: str, source_dir: Path, root_path: Path) -> Path | None:
+def _resolve(
+    path_part: str, source_dir: Path, root_path: Path, tracked: set[Path] | None
+) -> Path | None:
+    if tracked is not None:
+        relative = Path(unquote(path_part.partition("?")[0]))
+        if relative.is_absolute():
+            return None
+        # Normalize ".." lexically so a local symlink cannot confer index membership.
+        target = Path(os.path.normpath(source_dir / relative))
+        return target if target in tracked and target.is_file() else None
     candidates = [source_dir / path_part, root_path / path_part]
     for candidate in candidates:
         if candidate.is_file():
@@ -225,6 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(
                 {
                     "checked_links": report.checked_links,
+                    "deferred_manuscript_images": report.manuscript_images,
                     "broken_links": report.broken_links,
                     "anchor_warnings": report.anchor_warnings,
                     "indexed_markdown_files": report.indexed_markdown_files,
@@ -238,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Indexed {report.indexed_markdown_files} markdown files.")
     print(f"Checked {report.checked_links} standard Markdown links.")
+    if report.manuscript_images:
+        print(f"Deferred {len(report.manuscript_images)} images to the manuscript build.")
     if report.unreadable_files:
         print(f"Could not read {len(report.unreadable_files)} files; their links were not checked:")
         for unreadable in report.unreadable_files:
