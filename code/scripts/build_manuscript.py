@@ -9,8 +9,10 @@ import re
 import shutil
 import subprocess
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import matplotlib
 
@@ -24,6 +26,7 @@ from cognitive.models.active_inference.dispatcher import ActiveInferenceDispatch
 from cognitive.models.active_inference.generative_model import DiscreteGenerativeModel
 from Things.Continuous_Generic import ContinuousActiveInference
 
+from scripts.check_markdown_links import local_file_path
 from scripts.markdown_fences import iter_fenced_blocks
 
 TOKEN_PATTERN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -357,8 +360,12 @@ def _hydrate_sources(output: Path, variables: dict[str, str], manuscript_dir: Pa
     return combined_path
 
 
-def _validate_figure_registry(output: Path, registry: list[dict[str, Any]], combined: Path) -> None:
-    """Require generated assets and manuscript figures to agree before rendering."""
+def _validate_figure_registry(
+    output: Path, registry: list[dict[str, Any]], combined: Path
+) -> list[str]:
+    """Check generated assets and return their order in the authored manuscript."""
+    if not registry:
+        raise ValueError("Manuscript has an empty figure registry")
     labels: set[str] = set()
     files: set[str] = set()
     for entry in registry:
@@ -397,14 +404,12 @@ def _validate_figure_registry(output: Path, registry: list[dict[str, Any]], comb
             "Manuscript figure paths do not match registry: "
             f"unregistered={sorted(figure_paths - files)}, unused={sorted(files - figure_paths)}"
         )
-    declared_pairs = {
-        (label, filename)
-        for filename, label in re.findall(
-            r"!\[[^\]]*\]\((figures/[A-Za-z0-9_-]+\.png)\)"
-            r"\s*\{#(fig:[A-Za-z0-9_-]+)(?:\s[^}]*)?\}",
-            source,
-        )
-    }
+    images = re.findall(
+        r"!\[[^\]]*\]\((figures/[A-Za-z0-9_-]+\.png)\)"
+        r"\s*\{#(fig:[A-Za-z0-9_-]+)(?:\s[^}]*)?\}",
+        source,
+    )
+    declared_pairs = {(label, filename) for filename, label in images}
     registered_pairs = {(entry["label"], entry["file"]) for entry in registry}
     if declared_pairs != registered_pairs:
         raise ValueError(
@@ -415,6 +420,52 @@ def _validate_figure_registry(output: Path, registry: list[dict[str, Any]], comb
     unresolved = references - labels
     if unresolved:
         raise ValueError(f"Unresolved manuscript figure references: {sorted(unresolved)}")
+    return [filename for filename, _ in images]
+
+
+class _RenderedLinks(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.images: list[str] = []
+        self.files: dict[str, str | None] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        fields = dict(attrs)
+        if tag == "img":
+            self.images.append(fields.get("src") or "")
+        elif tag == "base" and fields.get("href") not in {None, "", "manuscript.html"}:
+            raise ValueError("Rendered HTML base would redirect manuscript links")
+        elif tag == "a":
+            href = fields.get("href") or ""
+            link = urlsplit(href)
+            if link.scheme == "file":
+                raise ValueError(f"Rendered file URL points outside the manuscript build: {href}")
+            if link.path and not (link.scheme or link.netloc):
+                self.files[href] = local_file_path(link.path)
+
+
+def validate_staged_links(output: Path, *, rendered: bool) -> None:
+    """Verify an existing native build in place without regenerating missing targets."""
+    manifest = json.loads((output / "build_manifest.json").read_bytes())
+    registry = json.loads((output / "figure_registry.json").read_bytes())
+    if manifest.get("rendered_documents") is not rendered or registry != manifest.get("figures"):
+        raise ValueError("Manuscript stage or figure registry differs from the build manifest")
+    images = _validate_figure_registry(output, registry, output / "combined.md")
+    if rendered:
+        links = _RenderedLinks()
+        links.feed((output / "manuscript.html").read_text(encoding="utf-8"))
+        links.close()
+        if links.images != ["cover.png", *images]:
+            raise ValueError("Rendered image links differ from the cover and authored figures")
+        cover = output / "cover.png"
+        if cover.is_symlink() or not cover.is_file() or not cover.stat().st_size:
+            raise ValueError("Missing or invalid rendered cover.png")
+        artifacts = manifest.get("artifacts_sha256", {})
+        missing = [href for href, path in links.files.items() if path not in artifacts]
+        if missing:
+            raise ValueError(f"Rendered links outside the manuscript build: {sorted(missing)}")
+    if not manifest.get("artifacts_sha256") or not _is_build_output(output):
+        raise ValueError("Staged manuscript files differ from the build manifest")
 
 
 def _strip_crossref_caption_prefix(document: dict[str, Any]) -> None:
@@ -719,6 +770,7 @@ def build(
         candidate = Path(staging) / "candidate"
         candidate.mkdir()
         _write_build(candidate, config_file, config, model, results, render_documents, render_pdf)
+        validate_staged_links(candidate, rendered=render_documents)
         _prepare_output(output)
         # Move the old build only after the complete replacement exists.
         # Retain the backup outside the scratch directory if recovery itself fails.
