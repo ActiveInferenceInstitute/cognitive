@@ -124,6 +124,8 @@ shift.
 For the initial relation review, inspect the [neural networks implementation](../../knowledge_base/free_energy_principle/implementations/neural_networks.md),
 [Friston citation](../../knowledge_base/citations/friston_2010.md) and
 [numerical methods guide](../../knowledge_base/mathematics/numerical_methods.md).
+The [first editorial pass](relation-review-2026-12-21.md) links each
+declaration to the passage reviewed and explains which IDs to inspect next.
 Follow each declaration to its source and read both endpoints. An intentional
 citation, guide or implementation role may be worth retaining. Record the
 scientific question separately from any navigation correction.

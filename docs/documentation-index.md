@@ -161,6 +161,7 @@ are excluded. Regenerate from the repository root with
 - [okn/mapping-curation-2026-10-20.md](okn/mapping-curation-2026-10-20.md)
 - [okn/queries/README.md](okn/queries/README.md)
 - [okn/registry_entry.md](okn/registry_entry.md)
+- [okn/relation-review-2026-12-21.md](okn/relation-review-2026-12-21.md)
 - [okn/semantic-review.md](okn/semantic-review.md)
 - [okn/statistics.md](okn/statistics.md)
 - [okn/submission_criteria.md](okn/submission_criteria.md)
