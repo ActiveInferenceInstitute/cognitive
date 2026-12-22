@@ -39,7 +39,11 @@ import numpy as np
 from cognitive.models.active_inference import gnn_spec
 from cognitive.models.active_inference.dispatcher import ActiveInferenceFactory
 
-PROBE_PATH = gnn_spec.ROOT / "code" / "tests" / "gnn_parser_probe.py"
+
+def probe_path() -> Path:
+    """Return the parser probe script in the current checkout."""
+    return gnn_spec.root() / "code" / "tests" / "gnn_parser_probe.py"
+
 
 
 def digest_mismatches(package_dir: Path, pin: dict[str, Any]) -> list[dict[str, str]]:
@@ -83,7 +87,7 @@ def run_probe(runtime: dict[str, Any], spec_path: Path) -> dict[str, Any]:
     env = dict(os.environ)
     env.update(runtime.get("env", {}))
     completed = subprocess.run(
-        [*runtime["command"], str(PROBE_PATH), "--spec", str(spec_path)],
+        [*runtime["command"], str(probe_path()), "--spec", str(spec_path)],
         capture_output=True,
         check=False,
         env=env,
@@ -110,7 +114,7 @@ def semantic_conformance(text: str | None = None) -> dict[str, Any]:
     declared = gnn_spec.declared_matrices(body)
     declared_dims = gnn_spec.matrix_dimensions(body)
     parameters = gnn_spec.parse_model_parameters(body)
-    configuration = gnn_spec.ROOT / parameters.get("canonical_config", "")
+    configuration = gnn_spec.root() / parameters.get("canonical_config", "")
 
     if not configuration.is_file():
         recorded = parameters.get("canonical_config")
@@ -241,11 +245,11 @@ def validate(
     python: str | None = None,
 ) -> dict[str, Any]:
     """Run both checks and return the report with its exit code."""
-    path = spec_path or gnn_spec.SPEC_PATH
+    path = spec_path or gnn_spec.spec_path()
     text = path.read_text(encoding="utf-8")
     pin = gnn_spec.load_pin()
     try:
-        document = str(path.relative_to(gnn_spec.ROOT))
+        document = str(path.relative_to(gnn_spec.root()))
     except ValueError:
         document = str(path)
     report: dict[str, Any] = {
@@ -295,7 +299,7 @@ def validate(
 def main(argv: list[str] | None = None) -> int:
     """Run the validation and print the report."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spec", type=Path, default=gnn_spec.SPEC_PATH)
+    parser.add_argument("--spec", type=Path, default=gnn_spec.spec_path())
     parser.add_argument("--gnn-runtime", help="python with the pinned GNN distribution installed")
     parser.add_argument("--gnn-root", help="checkout of the pinned GNN revision")
     parser.add_argument("--gnn-python", help="interpreter to run the probe for --gnn-root")

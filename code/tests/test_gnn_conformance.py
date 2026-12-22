@@ -26,13 +26,13 @@ from scripts.validate_gnn_spec import (
     validate,
 )
 
-SPEC_PATH = gnn_spec.SPEC_PATH
+SPEC_PATH = gnn_spec.spec_path()
 RUNTIME = resolve_runtime()
 
 
 def _canonical_configuration() -> Path:
     parameters = gnn_spec.parse_model_parameters()
-    return gnn_spec.ROOT / parameters["canonical_config"]
+    return gnn_spec.root() / parameters["canonical_config"]
 
 
 def _dispatcher():
