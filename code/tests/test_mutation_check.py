@@ -210,3 +210,43 @@ def test_mutation_cli_reports_both_outcomes(capsys: pytest.CaptureFixture[str]) 
     survivor_output = capsys.readouterr().out
     assert "SURVIVED" in survivor_output
     assert "Survivor: probe_cli_survivor" in survivor_output
+
+
+def test_the_restore_runs_when_the_harness_is_terminated(tmp_path: Path) -> None:
+    """A CI timeout sends SIGTERM; the tracked file must still be put back."""
+    import signal
+
+    import scripts.mutation_check as harness
+
+    target = tmp_path / "probe.py"
+    target.write_text("VALUE = 1\n", encoding="utf-8")
+    with pytest.raises(SystemExit), harness._restore_after(target, "VALUE = 1\n"):
+        target.write_text("VALUE = 2\n", encoding="utf-8")
+        handler = signal.getsignal(signal.SIGTERM)
+        assert callable(handler)
+        handler(signal.SIGTERM, None)
+    assert target.read_text(encoding="utf-8") == "VALUE = 1\n"
+    assert signal.getsignal(signal.SIGTERM) is not handler
+
+
+def test_a_leftover_mutated_file_is_reported_as_an_interrupted_run(tmp_path: Path) -> None:
+    """SIGKILL cannot be caught; the next run must explain the dirty file."""
+    import scripts.mutation_check as harness
+
+    (tmp_path / "probe.py").write_text("VALUE = 2\n", encoding="utf-8")
+    declared = harness.MUTATIONS
+    harness.MUTATIONS = (
+        Mutation(
+            name="probe_leftover",
+            path="probe.py",
+            original="VALUE = 1",
+            mutated="VALUE = 2",
+            rationale="probe",
+            tests=("test_probe.py",),
+        ),
+    )
+    try:
+        with pytest.raises(ValueError, match="interrupted run"):
+            harness.check(tmp_path)
+    finally:
+        harness.MUTATIONS = declared
