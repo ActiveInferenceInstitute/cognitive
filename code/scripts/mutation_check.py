@@ -24,9 +24,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -619,6 +621,35 @@ def _run(tests: tuple[str, ...], root: Path, cache_prefix: Path) -> bool:
     )
 
 
+@contextmanager
+def _restore_after(target: Path, source: str):
+    """Restore ``source`` into ``target`` even when the harness is terminated.
+
+    The harness edits a tracked source file in place, so a test run killed by a
+    CI timeout (SIGTERM) or an operator must still put the file back. SIGKILL
+    cannot be caught; that case is caught later, because ``check`` reports a
+    leftover mutated form as an interrupted run rather than as a moved anchor.
+    """
+
+    def restore() -> None:
+        target.write_text(source, encoding="utf-8")
+
+    def terminate(signum: int, frame: object) -> None:
+        restore()
+        raise SystemExit(128 + signum)
+
+    try:
+        previous = signal.signal(signal.SIGTERM, terminate)
+    except ValueError:  # not the main thread; the restore below still runs
+        previous = None
+    try:
+        yield
+    finally:
+        if previous is not None:
+            signal.signal(signal.SIGTERM, previous)
+        restore()
+
+
 def check(root: Path | None = None, name_filter: str | None = None) -> dict[str, object]:
     """Apply each mutation, run its tests, and restore the source."""
     repository = Path(root or REPO_ROOT).resolve()
@@ -633,20 +664,25 @@ def check(root: Path | None = None, name_filter: str | None = None) -> dict[str,
         target = mutation.target(repository)
         source = target.read_text(encoding="utf-8")
         if source.count(mutation.original) != 1:
+            hint = ""
+            if source.count(mutation.mutated) == 1:
+                hint = (
+                    f" The file already contains the mutated form, which is what an "
+                    f"interrupted run leaves behind; inspect `git diff -- {mutation.path}` "
+                    "and restore the file before rerunning."
+                )
             raise ValueError(
                 f"Mutation {mutation.name!r} does not apply: expected exactly one "
                 f"occurrence of its anchor in {mutation.path}, found "
                 f"{source.count(mutation.original)}. The source moved; update the "
-                "mutation or delete it."
+                "mutation or delete it." + hint
             )
-        with tempfile.TemporaryDirectory(prefix="cognitive-mutation-") as cache_dir:
-            try:
-                target.write_text(
-                    source.replace(mutation.original, mutation.mutated), encoding="utf-8"
-                )
-                survived = _run(mutation.tests, repository, Path(cache_dir))
-            finally:
-                target.write_text(source, encoding="utf-8")
+        with (
+            tempfile.TemporaryDirectory(prefix="cognitive-mutation-") as cache_dir,
+            _restore_after(target, source),
+        ):
+            target.write_text(source.replace(mutation.original, mutation.mutated), encoding="utf-8")
+            survived = _run(mutation.tests, repository, Path(cache_dir))
         results.append(
             {
                 "name": mutation.name,
