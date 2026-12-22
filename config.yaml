@@ -1,6 +1,8 @@
 # Project Configuration
 
-# Paths
+# Paths. `templates` and `knowledge_base` are read by the node tooling
+# (`cognitive-create-node`, `cognitive.utils.visualization.network_viz`); the
+# other keys are documentation only and no module reads them.
 paths:
   templates: docs/templates
   knowledge_base: knowledge_base
@@ -62,6 +64,7 @@ visualization:
   interactive: true
 
 # Analysis
+# Analysis and Obsidian blocks. Documentation only: no module reads them.
 analysis:
   metrics:
     - "free_energy"
@@ -79,7 +82,8 @@ obsidian:
   backup_enabled: true
   backup_interval: 86400 # daily
 
-# Logging
+# Logging. Documentation only: logging is configured in code and no module
+# reads this block.
 logging:
   level: "INFO"
   file: "logs/cognitive_model.log"
