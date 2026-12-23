@@ -39,6 +39,7 @@ dev = [
   "mypy>=1.8",
   "pytest>=8.0",
   "pytest-cov>=4.1",
+  "pytest-xdist>=3.8",
   "ruff>=0.6",
   "rdflib>=7.0,<8",
   "typing-extensions>=4.1",
