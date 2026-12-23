@@ -350,7 +350,6 @@ dev = [
     { name = "setuptools" },
     { name = "twine" },
     { name = "types-pyyaml" },
-    { name = "typing-extensions" },
     { name = "wheel" },
 ]
 maintenance = [
@@ -390,11 +389,9 @@ requires-dist = [
     { name = "scipy", marker = "extra == 'network'", specifier = ">=1.10" },
     { name = "seaborn", specifier = ">=0.12" },
     { name = "setuptools", marker = "extra == 'dev'", specifier = ">=77.0.3" },
-    { name = "tomli", marker = "python_full_version < '3.11' and extra == 'dev'", specifier = ">=2.0" },
     { name = "tqdm", marker = "extra == 'maintenance'", specifier = ">=4.66" },
     { name = "twine", marker = "extra == 'dev'", specifier = ">=5.0" },
     { name = "types-pyyaml", marker = "extra == 'dev'", specifier = ">=6.0" },
-    { name = "typing-extensions", marker = "extra == 'dev'", specifier = ">=4.1" },
     { name = "wheel", marker = "extra == 'dev'" },
 ]
 provides-extras = ["network", "maintenance", "dev", "replay"]
