@@ -56,14 +56,28 @@ def _find_root(start: Path) -> Path:
     )
 
 
-ROOT = _find_root(Path(__file__).resolve())
-SPEC_PATH = ROOT / SPEC_RELATIVE_PATH
-PIN_PATH = ROOT / PIN_RELATIVE_PATH
+def root() -> Path:
+    """Return the checkout root that holds the declaration.
+
+    Resolved at call time: the module ships in the wheel and must import without
+    a source checkout, so the lookup cannot run at import.
+    """
+    return _find_root(Path(__file__).resolve())
+
+
+def spec_path() -> Path:
+    """Return the committed declaration's path in the current checkout."""
+    return root() / SPEC_RELATIVE_PATH
+
+
+def pin_path() -> Path:
+    """Return the recorded parser pin's path in the current checkout."""
+    return root() / PIN_RELATIVE_PATH
 
 
 def read_spec_text(path: Path | None = None) -> str:
     """Return the text of the declaration (the committed one by default)."""
-    return (path or SPEC_PATH).read_text(encoding="utf-8")
+    return (path or spec_path()).read_text(encoding="utf-8")
 
 
 def parse_sections(text: str | None = None) -> dict[str, str]:
@@ -209,7 +223,7 @@ def parse_time(text: str | None = None) -> dict[str, str]:
 
 def load_pin(path: Path | None = None) -> dict[str, Any]:
     """Return the recorded upstream parser revision."""
-    return json.loads((path or PIN_PATH).read_text(encoding="utf-8"))
+    return json.loads((path or pin_path()).read_text(encoding="utf-8"))
 
 
 def spec_summary(text: str | None = None) -> dict[str, Any]:

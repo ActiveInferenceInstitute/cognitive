@@ -42,9 +42,7 @@ dev = [
   "pytest-xdist>=3.8",
   "ruff>=0.6",
   "rdflib>=7.0,<8",
-  "typing-extensions>=4.1",
   "scipy>=1.10",
-  "tomli>=2.0; python_version < '3.11'",
   "types-PyYAML>=6.0",
   "pyoxigraph>=0.5.14,<0.6",
 ]
@@ -130,7 +128,7 @@ extend-exclude = ["docs/implementation/rxinfer", "docs/repo_docs/repo_scripts"]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.11"
 check_untyped_defs = false
 disallow_any_generics = false
 disallow_incomplete_defs = false
