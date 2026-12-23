@@ -33,6 +33,13 @@ def test_valid_registry_matches_manuscript_image_declarations(tmp_path: Path) ->
     _validate_figure_registry(output, registry, combined)
 
 
+def test_missing_registry_and_declarations_cannot_pass_together(tmp_path: Path) -> None:
+    combined = tmp_path / "combined.md"
+    combined.write_text("# No figures\n")
+    with pytest.raises(ValueError, match="empty figure registry"):
+        _validate_figure_registry(tmp_path, [], combined)
+
+
 def test_swapped_label_to_image_associations_are_rejected(tmp_path: Path) -> None:
     output, registry, combined = _figure_build(tmp_path)
     registry[0]["file"], registry[1]["file"] = registry[1]["file"], registry[0]["file"]

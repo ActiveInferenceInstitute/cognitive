@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 from scripts.check_markdown_links import main, verify_markdown_link_report
@@ -82,6 +83,12 @@ def test_code_fences_and_latex_are_not_scanned(tmp_path):
     assert report.broken_links == []
 
 
+def test_only_unescaped_openers_create_links(tmp_path: Path) -> None:
+    write_markdown(tmp_path / "page.md", r"\[literal](first.md) \\[link](second.md)")
+    report = verify_markdown_link_report(tmp_path)
+    assert [error["target"] for error in report.broken_links] == ["second.md"]
+
+
 def test_manuscript_figure_references_are_allowed(tmp_path):
     write_markdown(
         tmp_path / "docs" / "manuscript" / "03_results.md",
@@ -91,7 +98,48 @@ def test_manuscript_figure_references_are_allowed(tmp_path):
     report = verify_markdown_link_report(tmp_path)
 
     assert report.checked_links == 1
+    assert report.manuscript_images == ["figures/belief_updates.png"]
     assert report.broken_links == []
+
+
+def test_public_links_require_tracked_page_relative_targets(tmp_path: Path) -> None:
+    page = tmp_path / "docs/guides/authoring.md"
+    target = tmp_path / "generator.py"
+    target.write_text("print('generate')\n")
+    write_markdown(page, "[Generate](../../gener%61tor.py?raw=1#example)")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert not verify_markdown_link_report(tmp_path).broken_links
+
+    write_markdown(page, "[Wrong base](generator.py)")
+    assert [e["target"] for e in verify_markdown_link_report(tmp_path).broken_links] == [
+        "generator.py"
+    ]
+    write_markdown(page, "[Generate](../../generator.py)")
+    subprocess.run(["git", "rm", "--cached", "-q", "generator.py"], cwd=tmp_path, check=True)
+    assert target.is_file()
+    assert [e["target"] for e in verify_markdown_link_report(tmp_path).broken_links] == [
+        "../../generator.py"
+    ]
+    write_markdown(page, "[Local](<../../generator.py>)")
+    assert main([str(tmp_path), "--json"]) == 1
+
+
+def test_only_numbered_manuscript_images_can_wait_for_staging(tmp_path: Path) -> None:
+    manuscript = tmp_path / "docs/manuscript"
+    image = "![Result](figures/result.png)"
+    write_markdown(manuscript / "README.md", image + "\n[[concept|Wiki alias]]")
+    write_markdown(manuscript / "03_results.md", image + "\n[Data](figures/data.json)")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    (manuscript / "figures").mkdir()
+    (manuscript / "figures/result.png").write_bytes(b"local")
+    (manuscript / "figures/data.json").write_text("{}")
+    report = verify_markdown_link_report(tmp_path)
+    assert sorted((e["source"], e["target"]) for e in report.broken_links) == [
+        ("docs/manuscript/03_results.md", "figures/data.json"),
+        ("docs/manuscript/README.md", "figures/result.png"),
+    ]
 
 
 def test_cli_json_exit_code_reflects_broken_links(tmp_path, capsys):

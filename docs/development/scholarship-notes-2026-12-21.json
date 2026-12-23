@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "page:mathematics/causal_sets",
+    "source_sha256": "ae696b8c041552f90112687a942b5a41ff4a69d5211890c86d82717ab3b15459",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L37, 40, 43 and references L57–60. Surya, arXiv:1903.11544v2 p. 9, Theorem 1 and the following paragraph (https://arxiv.org/pdf/1903.11544v2#page=9). Benincasa and Dowker, eq. (12) and the paragraph below (https://arxiv.org/pdf/1001.2725#page=3).",
+    "rationale": "Supply the dimension restriction d > 2 and distinguish the chronological bijection in the theorem from the later causal formulation. Counting fixes the proposed volume scale only under a correspondence with the continuum. For curved space separate the limiting mean, the slow-variation and curvature scales, and the extra premise about fluctuations for a single sprinkling.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/gauge_theories",
+    "source_sha256": "f9c861e030182ab2de01e925d07310e7ed1af7249934bd30c4282635cc620eb5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34, 37–41, 44–51 and reference L64. Dougherty, Gauge Theories in Physics, §§2.2–2.3, eqs. (4)–(5), and §4.2 after eq. (12), https://plato.stanford.edu/entries/gauge-theories/#GauArg",
+    "rationale": "With the page’s positive phase and nonzero charge, the derivative of the phase cancels the shift of the potential. That calculation does not require an independent dynamical interaction. The cited account questions the inference in L41. Explain the additional dynamical assumption and spell out the change of generator and coupling conventions before the commutator in L46.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/lorentzian_manifolds",
+    "source_sha256": "9b303a7d354e97a7cd576febc041fbb331dae2ddc7dba49a7c6cdc5e91cac1d4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 33, 41 and reference L55. Compare Senovilla, Theorem 2.1 and eq. (2.1), https://arxiv.org/pdf/2108.07296#page=2 and Bär, Ginoux and Pfäffle, Theorems 3.2.11–12, https://arxiv.org/pdf/0806.1036#page=91",
+    "rationale": "Specify the equation class and initial data before claiming well-posedness. The cited comparison treats normally hyperbolic operators. For the Penrose statement distinguish null convergence from the energy condition via the field equations, and check that the trapped surface, time direction of incompleteness and noncompact Cauchy surface are stated together.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/quantum_error_correction",
+    "source_sha256": "f35967209e5b9cac0fa768f3218790bc7c187d7e0d8ef2b2f6f3dbc72e831d54",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34, 39 and L56. Nielsen and Chuang, ISBN 9780521635035, contents p. xi, §10.3 p. 435, §10.3.1 p. 438 and §10.6 p. 474 (https://assets.cambridge.org/97805216/35035/frontmatter/9780521635035_frontmatter.pdf#page=9). Compare Knill and Laflamme, Theorem 3.2 (https://arxiv.org/pdf/quant-ph/9604034#page=13) and Aliferis, Gottesman and Preskill §4 (https://arxiv.org/pdf/quant-ph/0504218).",
+    "rationale": "The contents identify where to read, without establishing the theorem wording in the cited edition. Check the operator family including the identity and the requirement of a common recovery against the criterion. Specify the noise and fault assumptions behind the overhead bound. The comparison in §4 treats independent stochastic noise.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/topological_quantum_field_theory",
+    "source_sha256": "c8571ed482b95c0cdc79bec3bf9e760c9d82d4ccc3c8455356335aac1f92394f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–38, 41 and L58–59. Kock’s preface, first three chapters (https://www.cambridge.org/core/books/abs/frobenius-algebras-and-2d-topological-quantum-field-theories/preface/A2A72AE7039DED4E5502A8F9216960B3). Lurie, Theorem 2.4.6, Remark 2.4.8 and Theorem 2.4.18 (https://arxiv.org/pdf/0905.0465#page=43).",
+    "rationale": "Keep the oriented two-dimensional classification over a field separate from the fully extended case. Specify the target category, dualizability and framing or other tangential data. The phrase about assigning data to lower dimensions leaves partial extensions ambiguous. Ask for a separate locator for any framing choices in the three-dimensional example.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/african_communitarianism",
+    "source_sha256": "7bd3ea3468a1307d22c70e4c62bf9aebbabc03a5cb2b91a40166c9ae250bfe11",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–34, 37 and L51–53. Gyekye’s African Ethics §4 quotes Menkiti (1984) p. 176 and discusses onipa. Compare the later treatment of common goods and duties in the same entry.",
+    "rationale": "Keep the quoted view of acquired standing distinct from Gyekye’s interpretation of Akan usage. Check the quotation against the original edition and locate Gyekye’s own limit on community authority before generalizing either view beyond the examples.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/ajivika_determinism",
+    "source_sha256": "cb0d289fa2c07406a900cb82d8a6d847215fed48727d4cfbdbee035ba010ebf2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L27, 30, 33 and L45–46. Compare Dīgha Nikāya 2, Sujato §3.2, https://suttacentral.net/dn2/en/sujato and Balcerowicz’s account of the fragmentary witnesses, https://link.springer.com/article/10.1007/s10781-021-09494-x",
+    "rationale": "The speech attributed to Gosāla is transmitted through a Buddhist account. Add an independent locator for the Jain witness and identify the inscriptions separately. Their evidence for a movement need not establish its members’ doctrine.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/bushido_ethics",
+    "source_sha256": "b802c9beb6622adf9db7539a28f8cb2dc9556cd50e0a363ef0ad6ceeb57ef748",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L27, 30, 33 and L49–50. Kasulis and Bouso use §3.5 to give 1701 as shorthand. Compare Bitō, The Akō Incident, 1701–1703, opening chronology, https://www.columbia.edu/~hds2/pdf/2003b_Bito_Ako_Incident.pdf#page=1",
+    "rationale": "Separate the castle incident in 1701 from the later raid in the twelfth month of Genroku 15. State the calendar before converting that date. Keep later dramatization and modern codification separate from evidence for earlier warrior practices.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/chan_zen",
+    "source_sha256": "81fb18b714eb8faeaae024d9cf9099ed0c84018fc82322f4c35c71555c773c93",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34, 37–38 and L51–53. Littlejohn §3d discusses lineage and immediate knowledge. Van Norden and Jones, introduction and §1.2, describe transmission and distinct episodes of persecution.",
+    "rationale": "Retain the qualification about the founding legend. Locate the historical argument for the northern and southern division separately from the lineage story. Identify a specific Chan passage showing the Huayan borrowing and distinguish the sixth-century disruptions from the ninth-century decline.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/charvaka_materialism",
+    "source_sha256": "0eb779d2a8b4d5706b9246162350bfd5dea8aa7795e939bfee4e7a3e47fde324",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33, 36, 39 and L53–55. Compare Phillips and Vaidya §2 with Wernicki §3a, especially the discussion of inference in practical life, https://iep.utm.edu/indmat/",
+    "rationale": "Restrict the denial of inference to the claimed means of warranted knowledge, or name the interpretation that excludes practical inference too. Flag the difference between an opponent’s reconstruction and the evidence for an ethical doctrine.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/chinese_buddhism",
+    "source_sha256": "3033474c74655770402216b4cd1c57d983e9cfa6ee4aa9865dd48fd8a2c8c404",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L25, 28–32, 35 and L48–50. Littlejohn §3 and §§3b–d and Van Norden and Jones §1.2 provide the chronology and school summaries.",
+    "rationale": "Identify which version of consciousness-only L30 describes and cite a passage in the Cheng weishi lun or a specialist translation. Check whether the ontological reading is disputed. Separate the arrival of texts, the development of schools and the later synthesis of teachings.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/chinese_philosophy",
+    "source_sha256": "dea186da618c4dfe170ee754827ab39b3aca190968863bc239127b715187bb95",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–32, 35 and L49. Littlejohn places Master Han Fei (c. 280–233 BCE) in §1i on the pre-Qin period.",
+    "rationale": "L30 puts Han Fei’s Legalism under a period starting in 221 BCE. Separate the thinker’s dates from later Qin adoption and explain the gap between the 618 endpoint and the Song heading in 960. Identify the survey as one periodization.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/ethnophilosophy",
+    "source_sha256": "9c62187c1fbe4a1cbae131e7eb4943fc3e4d71e06c4a4203941a93dad5dd8fd3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L25, 28–33 and L46–49. Masolo §§1 and 4 distinguish Oruka’s project and Hountondji’s objections to accounts of unanimity.",
+    "rationale": "Locate the particular passage of Tempels that prompts the charge and the corresponding response in Hountondji’s translated edition. Keep the critic’s label separate from a community’s self-description. Identify an interviewed sage to illustrate individual disagreement.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/huayan",
+    "source_sha256": "0da245a7368d2bea5f42be26357db2fc6d65967f4ad4b32c7555ac15ab874a42",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–38 and L51–52. Van Norden and Jones, introduction and §§1.3, 2, distinguish the patriarch list, the net image and Dushun’s later attribution.",
+    "rationale": "Identify the version and passage of the Avataṃsaka used for the net and a commentary for Chengguan’s account of principle. Keep retrospective lineage, shared imagery and the specific One Mind interpretation separately attributed.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/islamic_philosophy",
+    "source_sha256": "d5e9207ffd1d30ce90be3828d9607aeccdccae0582385dae0820e4eb43924a2d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33, 36, 39 and L52–55. D’Ancona §§1–2. Benevich §§1, 3–6. McGinnis and Acar §1.1 cite A. H. Rāzī, Proofs of Prophecy 2.1 and 5.1, pp. 24–26 and 131–134.",
+    "rationale": "Benevich organizes the essence debate and McGinnis and Acar classify views of unaided reason. Keep those two schemes distinct from a periodization of the entire tradition. Retain the reported status of Abū Bakr al-Rāzī’s position pending comparison with the witness and its competing interpretation.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/jain_philosophy",
+    "source_sha256": "635b7e316480ddf02ff1067f962a2cb55be23d1a709eb7787550e5dc7ea0613f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32, 40 and L53–54. In §§1.3 and 2.1 Gorisse distinguishes Tattvārthasūtra 5.2 from 5.38, which occurs only in some textual traditions. In §§1 and 3 Webb discusses the soul and karma.",
+    "rationale": "Qualify the unconditional list of six substances by textual tradition, especially the status of time. Identify the interpretation that moves from limited predication to the stronger claim that truth depends only on the judge.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/kokugaku_nativism",
+    "source_sha256": "c58a13b569ce6bebb0bda6cd6543345ec0180a5fbf4ac002544f2a8d4250e68b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 31–33, 36 and L48. Fujiwara and Nosco §§1, 3.2, 4.1 and 4.3 separate the term’s senses and several participants.",
+    "rationale": "The succession of philologists is one organizing account. Specify the sense of kokugaku in the claim about imperial subjects and identify an educational or institutional source after 1868 before attributing a common political project to earlier writers.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/kyoto_school",
+    "source_sha256": "71e451ff7be6827fb358c2056da663dba0f47bbba6828b027489bc45fc89b8a6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–33, 36 and L49–51. Davis §§3.3–3.6 and 4.1–4.5. The translated 1934 Nishida passage in §3.3 is keyed to NKZ VII, p. 441 and Nishida (1970) p. 29.",
+    "rationale": "Distinguish that later passage from the listed translation of An Inquiry into the Good. Locate the terms for mediation and the three fields in Tanabe and Nishitani separately. Identify speaker, occasion and translation for each wartime claim, including the disputed reading of resistance.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/mono_no_aware",
+    "source_sha256": "04de7d39db170b7632c2874539ba21def620aa7c330c4de190a7fb3106d2156e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–31, 34 and L46–48. Parkes and Loughnane §2 cite Kenkō in Keene’s translation p. 7. Compare Fujiwara and Nosco §3.2 on Norinaga.",
+    "rationale": "Use the transmitted locator for L30 after checking the edition. Locate an individual poem and a Genji passage independently of Norinaga’s later account. The assertion about the frequency of modern examples needs an attributed survey or softer wording.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/nyaya_logic",
+    "source_sha256": "1c33a489dbfe125d2f720c82f86327a6873868ea00afdd4ca29023f3caf65561",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–36 and L52–54. Dasti §1b(ii) gives the teaching example. Gillon §3.2 cites Caraka-saṃhitā 3.8.31 and Nyāya-sūtra 1.1.32, then discusses Vasubandhu. Compare §4.1 and Phillips and Vaidya §1.1.",
+    "rationale": "Separate the five members of public demonstration from inference for oneself. Gillon describes the omission of application and conclusion under Vasubandhu’s Vāda-vidhi and describes Dignāga as enlarging the form. Correct the compressed attribution before using it as a chronology.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/pure_land",
+    "source_sha256": "329bc568789a886ecdc937f18a54f40f3d62a461e78d1917d930229324a389a7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–34 and L47–48. In §§3.1–3.2 Hirota discusses Hōnen’s practice and its interpretation. §4.1 examines the status of Amida and the Pure Land.",
+    "rationale": "Locate the translated Shinran passage for shinjin in the listed collection. Check the role of entrusting in the sufficiency claim separately for Hōnen and Shinran. Distinguish Tanluan’s argument from the later Japanese readings.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/ritual_li",
+    "source_sha256": "535072b74d176479ce676cfa186ad3f5a88411013c08caeace0c56a48715cd3d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–38 and L50–52. In §§3–4 Goldin quotes Xunzi 19.9a on the period of mourning and treats the legitimacy of rituals separately.",
+    "rationale": "Attach the mourning example to that passage. Provide an Analects locator for the claims attributed to Confucius and identify whose interpretation connects the regulation of desire with political legitimacy.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/samkhya_dualism",
+    "source_sha256": "1225765687477e5ff3ce8734fce4ee9186c83f2b18435c3af58751b9fcf10981",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–37 and L50–52. Ruzsa contrasts accounts of causality in §4a, distinguishes nature and persons in §§4b–c and presents the paired travellers in §4d.",
+    "rationale": "Identify the Kārikā verse and translator for the analogy. Check whether describing unconscious nature as purposeful imports an intentional agent or expresses a function relative to puruṣa. Keep the clay illustration separate from the argument for the theory.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/shingon_esoteric",
+    "source_sha256": "650f7dd6f3cc1f2a0b01466fbc9f5b08aaadd902973f8d56b9a46ef085ef4f0f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–34 and L46–47. Krummel §§3.4.1–3.4.3, 3.8 and 3.9 distinguish elements, forms, functions and embodied realization.",
+    "rationale": "Check L33 against a specific ritual passage. The three modes of practice and the four mandalas have different explanatory roles in the source. Identify the textual basis for treating visualization and mandala as interchangeable and for the historical priority claim in L34.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/shinto_philosophy",
+    "source_sha256": "ef79693781f01eaabb561b156b7a49f14f24dbde7dc71a98dbf8548b3994cf87",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L25, 28–32, 35 and L47–48. Kasulis and Bouso §3.1 distinguish ancient kami worship from institutional Shintō. Compare Fujiwara and Nosco §§1 and 3.2 on later interpretation.",
+    "rationale": "Identify the particular creation narrative and translation behind the account of purification. Check how far the interpretation of koto and the description of non-oppositional reception can be extended across periods and institutions.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/tiantai",
+    "source_sha256": "e4df9b0603ad435e522a597e496b19ca2bdaaaf8858edf242068f0a35c14d2f9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–36 and L48–49. Ziporyn §§2, 3, 4.1 and 5.2 discuss three truths, reinterpretation, evil and contemplation respectively.",
+    "rationale": "Give separate textual anchors for Zhiyi’s three-thousand construction and Zhanran’s account of insentient beings. Check which figure makes the claim about evil. A doctrinal relation between the claims cannot by itself establish common authorship.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/ubuntu_philosophy",
+    "source_sha256": "bc484013e0055729697d9c0001c142c7ee554fc7e2629134e8489a0b851f2712",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30, 33–36, 39 and L52–53. Gyekye §4 gives Menkiti (1984) p. 176. Mangena §3 quotes Eze (2010) p. 93 and Eze (2008) p. 106. §6c cites Battle (2009) p. 135.",
+    "rationale": "Distinguish Eze’s historical critique from the argument about how persons and communities develop together. Mark all four as secondhand locators until checked in the originals. Identify which southern African settings the claims about elders and moral authority describe, separately from Gyekye’s Akan examples.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/vedanta_metaphysics",
+    "source_sha256": "163c5dbe3c28fbb605e0d7667467a870ade4bfa9988845aa4d01e65e64fc70a9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30, 33–37, 40 and L53–55. In §§2–3 Menon covers the Advaita account. In §§1–2 Nicholson presents several Bhedābheda positions.",
+    "rationale": "Name the specific author or interpretation for the claim that Bhedābheda reconciles two schools. A conceptual contrast alone does not establish a historical synthesis. Supply a passage for the three planes of reality and identify the source of the translated formula in L37.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/wuwei",
+    "source_sha256": "e56bacb4abd647d78e3fd09aafd30101ee35a2e52a4530ba6475e51ad5476caa",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–35 and L51–53. Chan §7 locates political examples in Laozi 30, 74 and 75. Littlejohn §7 discusses the skilled practitioners and material in Zhuangzi 19.",
+    "rationale": "Keep the analogy with trained conduct distinct from a definition of wuwei as acquired skill. Locate the translation of chapter 38 and check whether the general statement about all value distinctions belongs to Chan’s interpretation or a particular passage.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/yin_yang_theory",
+    "source_sha256": "bb0b5acde939ef44c2408377d7a19faae7866733dfa188daf6ee4510b3a530dc",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32, 35–36 and L49. In §1 Wang dates oracle-bone divination. §5 discusses attribution and Song diagrams, https://iep.utm.edu/yinyang/",
+    "rationale": "The retrieved text does not supply the attributed fourteenth-century CE date for the earliest familiar symbol. Identify a dated image or a catalogue and define which design qualifies. Do not use the BCE reference for the separate history of the diagram.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/ziran_naturalness",
+    "source_sha256": "b4cc3627350e9cd49cdf385be398889ad005ca3fbe0df81bcbea5adee5f488c6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 31–34, 37, 40 and L53–55. Compare Chan §§4 and 7 on the Heshang Gong and Wang Bi readings with Hansen §4.3 on possible paths.",
+    "rationale": "Preserve the competing explanations of natural order. Check the claim about institutions in the named commentary and locate the source text for the rendering of ziran in L40. A modern philosophical gloss cannot stand in for both commentaries.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:biology/caste_determination",
+    "source_sha256": "46f808ef0176423161fb1256dd08e7f267ab4036045c88d92588c289ae5a98ad",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–33, 36 and L51–55. Smith et al. (2008), abstract, https://pubmed.ncbi.nlm.nih.gov/18707530/ reports the approximate 19% for patrilines in P. badius.",
+    "rationale": "Retain the denominator as sampled patrilines rather than individuals. Locate the count, colony sampling and bias test in the results. Keep that observation separate from the hybrid lineage account and the developmental finding in Pheidole.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:biology/confusion_effect",
+    "source_sha256": "32c3ab3de12e28d9c909c2e64f2362fd2484b666159d59b5f783996f2b859be0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–32, 35 and L41–44. Jeschke and Tollrian (2007), abstract p. 387, https://doi.org/10.1016/j.anbehav.2006.08.020 distinguishes four experiments from the pooled count of 16 out of 25 systems.",
+    "rationale": "Check the operational criterion for confusion and the study-by-study classification before attributing the pattern to a perceptual bottleneck. Distinguish attack success, dilution and selection against an unusual individual.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:biology/monoamines",
+    "source_sha256": "ba4a3897b191a516ca271422f8ccb6dfa3a77963f2d32c49437dbb865aaa1f13",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L35, 38, 41, 44 and L55–58. The cited catecholamine review, general textbook and two modeling papers have different scopes.",
+    "rationale": "Supply a textbook edition and section for the 5-HT3 exception and the projection anatomy. Identify a specific primary source for each proposed noradrenergic and serotonergic precision role. Keep the separate cholinergic comparison labeled as such.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:biology/quantum_biology",
+    "source_sha256": "6dbaacd8f4bfecd57dc092171eee96735fea6787c979f575d0f0bdd641c8c814",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–34, 37 and L50–53. Check the evidence conditions in Engel et al. (2007) separately from the wider reviews by Lambert et al. and Marais et al.",
+    "rationale": "Distinguish an oscillatory signal in the preparation from a demonstrated gain in biological efficiency. Locate the temperature and time scale and cite a later competing interpretation. The radical-pair and olfaction examples need separate claim locators.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:cognitive/collocation_analysis",
+    "source_sha256": "6638d3a87dadcb09ac2e66186d18b963212c1df567a97b0607f79f43f172e203",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–29, 33–39 and L56, 58–59. Church and Hanks pp. 23–24 on directed windows and normalization, https://aclanthology.org/J90-1003.pdf#page=2 and Dunning §5, https://aclanthology.org/J93-1003.pdf#page=5",
+    "rationale": "Specify which observations form the denominator for an ordered window, a two-sided window or a dependency pair. State the positive-count domain of the t-score and the treatment of zero cells. The choice affects whether scores based on different windows are comparable.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:cognitive/complementary_computing",
+    "source_sha256": "bd0dbd09e5501886ad4a9ffc8c69397d080342cad4fe17f7dc484852efee8826",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L26, 29–30, 33 and L47–49. Grossberg (2000) is the reference for complementary processing and the 1980 and 2013 works concern resonance theory.",
+    "rationale": "Locate the specific diagrams or paragraphs for contrast polarity and the matching rules in each stream. Identify which statements are assignments in the proposed model and which have separate anatomical or behavioral evidence.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:cognitive/difference_reduction",
+    "source_sha256": "30fb2f446e0ebddae7aa93cf2e6bb891ed3829d43689916aecb289b885893008",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–36, 39, 42 and L48–50. Compare the subgoal instruction at L34 with the claim of a decreasing distance at every step in L42.",
+    "rationale": "The procedure permits solving a precondition that need not reduce the original distance. Distinguish a strictly greedy rule from means–ends analysis with subgoals. Locate a protocol and the corresponding solver trace in Newell and Simon before treating their moves as identical.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:cognitive/ecological_rationality",
+    "source_sha256": "89d1658599fd80829d15186ac1c08b5761950188c3a6beb1510ea920ab422c3d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33–36, 39 and L46–48. The comparison about city populations is attributed to Gigerenzer and Goldstein (1996), https://doi.org/10.1037/0033-295X.103.4.650",
+    "rationale": "Identify the city sample, available cues, training and test split, competing rules and evaluation table. Clarify whether the result concerns prediction or fit before extending it to an environmental principle.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:cognitive/fusion_art",
+    "source_sha256": "09633087d13325b00f03d338595345dd93c52475ae33bdd2e099383bb37e1453",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–37, 40 and L55–57. Compare the multichannel formula with Tan et al. (2007, 2019) and the single-channel baseline of Carpenter et al. (1991).",
+    "rationale": "State how a field with zero norm or missing observations is handled in the vigilance ratio, or restrict the domain of the displayed equation. Supply the multichannel equation locator and specify coding and reset assumptions before inferring memory behavior.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:cognitive/information_cascade",
+    "source_sha256": "3fc5acdb2ddff8e41afbd086ef2063cd7f04084ee6bc65bf96392860cc1c9f52",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–34, 37–39 and L45–48. The odds factorization uses the private signal separately from history. Compare the binary illustration to the models in Bikhchandani et al. and Banerjee (1992).",
+    "rationale": "State conditional independence, prior, payoff threshold and tie-breaking assumptions. Check when actions actually reveal signals. A count of two additional adoptions cannot carry the stated evidential weight in every prior or once choices cease to reveal information.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:cognitive/protocol_analysis",
+    "source_sha256": "35d2f125df515df9cc276d8f3706c58af2affb331676638cd3a4e68a0bfda6a9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–32, 35, 38 and L44–46. Ericsson and Simon’s concurrent report model and Nisbett and Wilson’s causal attribution critique address different questions.",
+    "rationale": "Locate the instructions and evidence for reactivity under verbalization versus explanation. Specify the unit of segmentation and how coding agreement was assessed in an actual protocol before treating the procedure as a validated measurement.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:cognitive/spm_software",
+    "source_sha256": "d1a2919e32f4b0e8f210696316404324b8d01a8e3f8caf46087223b6b49ad93e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–41 and L55–58. The UCL account identifies SPMclassic and its 1991 distribution (https://www.fil.ion.ucl.ac.uk/~spm/). The version list is at https://www.fil.ion.ucl.ac.uk/spm/software/",
+    "rationale": "Keep the original release separate from later feature availability. Identify a versioned manual passage for the specific preprocessing and correction options. Check which assumptions enter estimation at a voxel and which enter inference across the image.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:mathematics/bayesian_mechanics",
+    "source_sha256": "de7ca72f30f70dcfc0c381479a437cc54f473d32e90fe60968d0e2726f22b2dd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L36–46, 49 and L62–67. Da Costa et al., published article 20210518, Lemma 2.3, Definition 2.5 and Fig. 2 (https://discovery.ucl.ac.uk/id/eprint/10140904/1/rspa.2021.0518.pdf#page=5).",
+    "rationale": "State the additional condition for the internal representation to recover the conditional external expectation. Fig. 2 includes a non-example. Separate modes from means outside the Gaussian setting and identify the precise steady-state flow result before moving to control.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/coarea_formula",
+    "source_sha256": "57e49c4a89d32ece4c6105f2ad52aad03082653923600c92d2551a30f03b6249",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–32, 37, 40 and L55–58. The volume example divides by the gradient. The bounded-variation statement uses a perimeter measure.",
+    "rationale": "Specify the value used on the critical set and cite a nonnegative or truncation argument if the reciprocal is not integrable. Locate the separate bounded-variation theorem in the cited edition before treating it as an instance of the displayed Lipschitz formula.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/coarse_graining",
+    "source_sha256": "60669d88f3c7e09931332c8d903bc5efccc0d7531aed282931580395f1f50002",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34–36, 39, 42 and L48–52. The pushforward is written as a sum over states. The dynamics sentence does not specify an initial law.",
+    "rationale": "Retain the discrete deterministic setting for the entropy comparison. Distinguish lumpability for every initial distribution from a special starting law. Identify the trace or model constraints used in the claimed network correspondence.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/decoherence_theory",
+    "source_sha256": "a920aa08b0abd986785f0a4fa0c910d8f1052a82780958cff73577c873dd7b7e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34–42 and L58–61. In §§1.1 and 2.1 Bacciagaluppi distinguishes reduced interference from measurement outcomes. The APS record for L61 lists 23 February 2005 (https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.76.1267).",
+    "rationale": "Retain the conditional environment-state assumption behind the unchanged diagonal elements. A claim about rapid decay needs a coupling model and timescale. Check publication year against the journal’s issue convention before changing the 2004 citation.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/enriched_categories",
+    "source_sha256": "34c085fe98ad17d4c40bf0c4369bc05bff6e2e440ebff64780c877acc16f4289",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–37, 42–44 and L60–62. Compare the displayed composition with the reversed order and additive tensor in the distance example.",
+    "rationale": "The arrows give the stated direction of the triangle inequality. Check whether the intended 2-categories are strict and state what happens to symmetry and separation in the generalized metric. Pin the example to a section in Lawvere or Kelly.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:mathematics/euler_class",
+    "source_sha256": "c614ccdccadb43ffd76bf18426c7b23afdfa8cf9b219b99384437f28119c48ef",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 32–35, 38–40 and L53–55. The Thom construction, the parity observation and the converse about sections carry different assumptions.",
+    "rationale": "Locate the obstruction result for the particular rank and base dimension in L34 and state the orientation and dimension hypotheses. Distinguish vanishing of a class from vanishing after multiplication by two in odd rank.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/exact_renormalization_group",
+    "source_sha256": "34c02140d46e1b09a070802d67f81a1174ab5aee3212a9230970400e62e2b1b1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34–38, 41 and L47–50. The three equations concern different actions and cutoff choices.",
+    "rationale": "Locate the regulator and boundary conditions in the effective-average-action source. Identify the field content assumed by the trace and specify the sense in which the ultraviolet action is bare. Keep approximation errors tied to the chosen truncation.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/financial_mathematics",
+    "source_sha256": "afacb6fda1e771ee9e0fe9d4ba8a74c7780d6f21072ff6e6365e9dfd5efb2258",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–38, 41–46 and L61–64. Harrison and Pliska’s abstract specifies the market model and discusses completeness (https://doi.org/10.1016/0304-4149(81)90026-0).",
+    "rationale": "Identify the exact theorem and admissibility assumptions used in L41. State when the payoff is replicable or the price unique and which rate convention gives the exponential discount. Leave applications outside this mathematical example.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/gauge_cnns",
+    "source_sha256": "7acc681883b4835d643802ae0b591c1ebd3769a6bfca66c388ccade5a00f2ded",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–32, 38 and L52. Cohen et al. (2019), Tables 2–3, https://proceedings.mlr.press/v97/cohen19d/cohen19d.pdf#page=8",
+    "rationale": "Check the gauge convention and how features are transported before applying the displayed kernel constraint. Cite the climate classes separately from image-segmentation metrics and name each comparator. Table 1 concerns another task.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:mathematics/geometric_algebra",
+    "source_sha256": "5ca02ab495d73450e9b1fd9a495077d2956ba21bdaf7e4b8ecf66dd2c3a114a3",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L25–35, 38, 41 and L54–57. The page moves from a general quadratic form to rotations, a quaternion identification and boosts.",
+    "rationale": "Specify the metric signature behind the three-dimensional identification and the plane represented by the generator. Locate the rotor convention and reversion formula in a cited edition before extending the argument to other signatures.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/geometric_control_theory",
+    "source_sha256": "381f450d88b6f9e8e4ec3211cb3b8475f8abd33137f1a788aafe98bcea7a2894",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–35, 38–43 and L57–59. The commutator explanation uses reverse flows and the vehicle example describes forward motion.",
+    "rationale": "Give the allowed controls and smoothness assumptions before using the driftless reachability theorem. Explain whether both signs are allowed in the car model. Separate rank, accessibility with drift and global controllability.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/hammersley_clifford_theorem",
+    "source_sha256": "b837978f6c2c1494fff85c8d4cd95190e11e65572877faf30a6095079e384ef4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33–41 and L52–55. Compare Oxford’s Graphical Models Worksheet 2 (MT 2024), B1(a)–(c), https://www.stats.ox.ac.uk/~evans/gms/w2.pdf#page=1",
+    "rationale": "In a conditional at one node, only factors independent of that node cancel. Check L38 on a single edge with a nonconstant potential. State the implication from global to local to pairwise explicitly and give a zero-support counterexample for the claimed failure of factorization.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/ic_algorithm",
+    "source_sha256": "5cbd8e1bb02807c40a2cec9c79ea7b1e88a44ab9987f5fe15bf21651b3867a4a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32–37 and L54–57. Pearl (2009), Causality, 2nd ed., chapter 2, pp. 41–64. Compare step 3 and the description of the output.",
+    "rationale": "Distinguish directions forced in every compatible graph from choosing one permitted orientation. With a single edge either direction avoids a cycle and a new collider. Specify the orientation rule and state the assumptions concerning unobserved causes.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/minkowski_spacetime",
+    "source_sha256": "f6ab655fa7c3f44bb1aa8984740536f715130e4b76cad58e9e538c42857ec89a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–37, 42 and L55–58. In §§2.3–2.5 DiSalle discusses frames, simultaneity and generalization. The rigidity assertion is attributed to Zeeman.",
+    "rationale": "Cite the order-preservation hypothesis in both directions and specify the allowed time orientation and dilation. Separate symmetry of the metric from automorphisms of the order. Check the choice of strict or reflexive future at the event itself.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/morse_theory",
+    "source_sha256": "54847d2b102468efd64bb426a635583ccf89d864dde58a923f88a296a847de9a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33, 37, 40–47 and L60–62. Compare the sublevel and counting hypotheses in Theorems 3.1.1–2 at https://www.math.stonybrook.edu/~azinger/mat562/AnaDelzant.pdf#page=52",
+    "rationale": "Attach the compactness or properness assumptions to the sublevel claims themselves. Specify the critical points crossed and separate a homotopy equivalence after attaching cells from a statement about the topology of the whole manifold.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/opinion_pooling",
+    "source_sha256": "1d69bfe75f301e55d740d723550f7e839b916833dd58a0c041085a310f541704",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–40, 43 and L61–63. Genest and Zidek (1986) pp. 114–135, https://doi.org/10.1214/ss/1177013825. Compare the support statement at L35 with normalization.",
+    "rationale": "Two positive-weight agents on disjoint supports make the geometric product identically zero. State the common-support and normalization assumptions for both pooling and updating. Locate the result on boundary cases before relying on the interior derivative argument.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/quantum_fisher_information",
+    "source_sha256": "87ceee28cf0952a0f0464915efb36e1a13a1b79393a1eceb91beb54c2882c8dc",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33–45, 48, 55 and L68–70. The page moves from the symmetric logarithmic derivative to an estimation bound and then a metric.",
+    "rationale": "Identify the state-rank, parameter and regularity assumptions for each result. Specify the normalization factor for the stated metric and give a locator for the rank-changing case or explicitly restrict the domain.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:mathematics/quantum_gravity",
+    "source_sha256": "142daa9b9e6ced123cb541580fcc614341f6ec4c21210d369c57ac91947fcadd",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L36, 39–44 and L56–58. Weinstein and Rickles §§2, 3.1, 3.2.3 and 4.2 distinguish perturbative difficulties, approaches and experimental assessment.",
+    "rationale": "Qualify the scope of the perturbative obstruction and separate a spectrum for kinematical geometric operators from an observed discreteness of space. Request a source specific to the horizon and boundary inference in L44.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:mathematics/quantum_logic",
+    "source_sha256": "62cdebfaea036b38a9bb003315c925e95b49fa4fc8a084a0e74cc049d0fb1a0c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–40 and L49–51. In §§1.1 and 1.3 Wilce starts with a separable Hilbert space and gives the probability-measure theorem.",
+    "rationale": "State the Hilbert-space and measure assumptions together. Specify orthogonal projection including self-adjointness, since idempotence alone is insufficient. Keep the interpretive claim about hidden variables limited to the valuation being excluded.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:mathematics/quantum_phase_estimation",
+    "source_sha256": "c225f680e0e7ce07afc70bff37a0f5ba84ac44ac748be11fdc1b26424e1dc18c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L46–47 and bibliography L57–60. The paragraph relates quantum-state language to the repository’s own inference formulations.",
+    "rationale": "The references on quantum computing do not establish a dependency of an inference model on a particular physical implementation. Identify an actual repository or literature example for that generalization or keep only the explicitly qualified analogy. Technical assessment remains with a subject reviewer.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:mathematics/stationary_processes",
+    "source_sha256": "2536f4f2b832ddd78af8d0ef3af176d6679016d873f0ec8e9ceae28eebd73f00",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34–41, 44 and L50–53. The invariant-law statement uses a Markov example. The later discussion concerns a sample path.",
+    "rationale": "Specify a time-homogeneous transition law and invariant initialization. Locate the integrability and almost-sure convergence conditions for the averaging claim. Keep a practical stationarity test separate from a proof of ergodicity.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/actual_occasions",
+    "source_sha256": "41661c606cf00bca8fe6233fe1fc86c1ee7b9cbf478f33d3876daf8484df693e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L27, 30–34, 36 and L49–51. Desmet and Irvine §6 cite Process and Reality, corrected edition (1985) p. 18 for the experience description.",
+    "rationale": "Check the scope of “actual entity” versus “actual occasion” in the primary text and provide a separate locator for the Spinoza comparison. Distinguish the cited metaphor from a claim about all entities having the same form of experience.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/agential_realism",
+    "source_sha256": "f38156b149248168ff480b986686ad4fc66dd049b0ba18d317a5f0cc63cc2b43",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–39, 42 and L56–58. Sauzet’s entry, https://newmaterialism.eu/almanac/p/phenomena-agential-realism.html transmits the Barad (2007) p. 128 passage.",
+    "rationale": "Keep the indirect attribution pending inspection of the original. Locate the distinct discussion of the agential cut and identify an interlocutor for the contested reading of physics. A claim about where influence is greatest requires comparative evidence.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/boundary_objects",
+    "source_sha256": "718272e4ab0c5bfb2757b83aeaa6da82f1e247b12d55f03e3eb39b1343d2c61a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 31–38 and L51–53. Star (2010), abstract, https://doi.org/10.1177/0162243910377624 describes the three aspects of the concept. The earlier museum study is at L51.",
+    "rationale": "Distinguish the four types in the case study from three analytic features in the retrospective. Locate an original museum example for each type and check whether the later critique applies to the uses described here.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/colonial_discourse",
+    "source_sha256": "23bb8bb5ffa11f5c1bddd9a68e97e0a8b6bfbb7b1ece0b5bef02fa753ee3618e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–39 and L53–55. L54 identifies the essay on mimicry starting on p. 125, https://doi.org/10.2307/778467",
+    "rationale": "Pin the claim about mimicry to the essay and the claims about hybridity and Said to their own passages. Preserve the attribution of a binary picture to Bhabha’s reading and check it against Said’s text before treating it as common ground.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/coloniality_of_power",
+    "source_sha256": "66b53cd3563b6df613f7a9ce06479dd6953a45c64ee2930debc3cbc741a4d5ff",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–34 and L47–50. The two Quijano texts dated 2000 are International Sociology pp. 215–232 and Nepantla pp. 533–580.",
+    "rationale": "Assign each claim about classification, labor or Eurocentrism to the appropriate text and translation. Identify the source of the historical origin claim and distinguish later extensions in the modernity and coloniality literature.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/concrescence",
+    "source_sha256": "e8068a9c235bde29d0e848234f7aaf18bccd3d8a0276dd09f1236ca0336f1d43",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L27–32 and L44–46. Desmet and Irvine §6 cite Whitehead’s corrected text, 1985 printing pp. 21 and 108, for synthesis and the initial subjective aim.",
+    "rationale": "Check the exact edition and the distinction between the initial aim and the completed satisfaction. Explain how the account of self-determination fits the qualification about conditioning in the second passage.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/conversation_theory",
+    "source_sha256": "fd370bae49e3dffb12d4a99115fcba2e5854592c0013fbaeabb2a32a538d64b1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–33 and L49–53. Three works carry 1976. The two journal papers concern conversational techniques (pp. 12–25) and strategies (pp. 128–148).",
+    "rationale": "Disambiguate the source of teachback, the entailment mesh and the matching experiment. Locate participant selection, the task and an outcome comparison before extending task-specific strategies to stable learner types.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/copenhagen_interpretation",
+    "source_sha256": "fed31beb4a9e3030e508d9fa565a4973c85c5c67b914c06924218b51071d1d33",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32–36 and L45–49. In §§4–5 and 8–9 Faye separates complementarity, divergent views and the measurement problem.",
+    "rationale": "Retain the distinction between Bohr and later textbook accounts. Trace the observer claim to the specific Wigner text via Faye and identify which of the claims are shared by Heisenberg. Use separate locators for the lecture and its publication.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/critical_pedagogy",
+    "source_sha256": "0a209481c2dc12297bb97d47de55b98237bee633d584a04a495cb2162253c7b7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–33 and L49–50. In §§5a–d and 6 Díaz separates the banking contrast, internalization and critical consciousness.",
+    "rationale": "Locate a primary example of problem-posing dialogue and the passage translated as humanization in the cited edition. Limit the generalization about internalized oppression to the participants and circumstances Freire describes.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/critical_race_theory",
+    "source_sha256": "89935e58dffd142864e8bd5b8c5e951384bd87f714ec385755dba1d2ff740474",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30, 33–42 and L56–59. The page uses the 2001 Delgado and Stefancic introduction alongside Bell (1980), Delgado (1989) and Crenshaw (1991).",
+    "rationale": "Identify the introduction’s edition-specific passage for the list of themes. Cite Bell separately for convergence, Delgado for counterstorytelling and Crenshaw for the analysis of overlapping inequalities. Attribute the origin date to a historiographic source.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/disability_theory",
+    "source_sha256": "9e83f3aca576a13c37baadbf2bebe3ea5229fc67677ecaf5d5f4b70c78b1db2b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–35 and L49–50. Wasserman and Aas §§1.1, 1.2 and 2.2 distinguish models from definitions and reproduce the UPIAS statement.",
+    "rationale": "Keep the indirect attribution to UPIAS. Identify which version of the social model the reported criticism targets, and check whether the affirmative view is presented as an alternative or an extension by its proponents.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/ecofeminism",
+    "source_sha256": "58fcc3fda33456137da4e254960dba5a7fb57c70e28143bcd9c8f0f858e05a94",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31, 34–37 and L52–54. In §§3.1–3.2 Warren introduces the common characterization and the role of a justificatory premise.",
+    "rationale": "Keep that argument distinct from Merchant’s historical reconstruction. Locate the dualism claim by chapter and identify the communities, evidence and time period behind the statement about differential exposure.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/effective_history",
+    "source_sha256": "ffaa408dd94cead5171def41e9cdbafb626be06b57db46fc408a44c5f5b30f49",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30, 33–37 and L53–54. In §§3.1–3.2 Malpas discusses prejudgments and the fusion of horizons. The page lists the 2004 second revised translation.",
+    "rationale": "Check the distinct German expressions for historical effects and consciousness of those effects against that edition. Specify the passage behind the shared horizon and preserve Gadamer’s qualification about the revision of prejudgments.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/environmental_justice",
+    "source_sha256": "49afe668ff4cdfae7a805c13ed4cb5296582d3bd8d146688ac00d7506c87a861",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L26, 29–35, 38 and L52–54. Schlosberg (2007) abstract and ch. 2, https://academic.oup.com/book/4798",
+    "rationale": "The publisher’s summary distinguishes distribution, recognition, capabilities and participation. Give separate evidence for the movement’s origins and empirical claims in the United States. Supply the unit of analysis and comparison from the 1987 report before inferring any mechanism.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/epistemic_violence",
+    "source_sha256": "8719b5a3ba79911786679dbb15cc1859c6d5cc7973d2f08e56d724de7072c9ec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32, 35 and L49–51. Spivak’s essay occupies pp. 271–313 of the listed collection. Dotson’s 2011 article takes testimony and silencing as its focus.",
+    "rationale": "Identify the passage and case for each use of violence. Keep the colonial analysis, the account of audience failure and Fricker’s categories separately attributed. An overlap in subject does not establish equivalent definitions.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/ethics_of_liberation",
+    "source_sha256": "bcd98d7d47155097dd098076b115fb02a65302244d8be38c419ad40b1000c867",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–34 and L48–50. Dussel’s English edition, §§1.5 p. 92, 2.5 p. 141, 3.5 p. 186 and 6.5 p. 413, https://dukeupress.edu/ethics-of-liberation",
+    "rationale": "The contents locate the material, formal and feasibility principles and the later critical discussion. Check the formulation of each in the text. Cite Mendieta’s 1999 piece as a review essay, keeping its interpretation separate from the subsequent translation.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/event_ontology",
+    "source_sha256": "3946eaa3ac84c11de7de4e0660f65fd82693f5b05edda35ebfbf359a7994dece",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–37 and L50–52. Casati and Varzi §§1.1–1.3 and 3.2 distinguish category contrasts from competing identity tests.",
+    "rationale": "Pin the property-exemplification account to Kim and identify which Davidson text is being summarized. Test the Caesar example against both accounts before presenting a criterion for the identity of events.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/exchange_value",
+    "source_sha256": "a41b75e53b89a8c73a237c877797393741983ffb7b8777dd9ecbf07ded935fc9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–33 and L49–50. Wolff and Leopold §§3.1–3.2 reconstruct the argument and discuss alternative readings. The page lists the Fowkes translation of Capital, vol. 1.",
+    "rationale": "Check the commodity example and the move from a common measure to socially necessary labor in the indicated translation. Mark the second step as an argument under discussion and separate value from its exchange expression.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/feminist_phenomenology",
+    "source_sha256": "a4aefc9912c05e872d7743881675d63980c1a84d36429208c69436d90720de68",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30, 33, 36 and L51–53. The encyclopedia section 8.1 summarizes Young’s essay (1980), pp. 137–156, https://doi.org/10.1007/BF02331805",
+    "rationale": "Locate Young’s qualifications on the social and historical setting and the study cited for movement differences. Distinguish those observations from her interpretation of inhibited intentionality. Supply a separate source for the Beauvoir comparison.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/flat_ontology",
+    "source_sha256": "3f3efa3c03396d91bab080b5ed3389010e74fb959b16fb4ed5041907ebc85a01",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L26, 29–35, 38 and L52–55. Compare Bryant, The Democracy of Objects, ch. 6, with the publisher’s overview at https://www.openhumanitiespress.org/books/titles/the-democracy-of-objects/",
+    "rationale": "Verify each of the four formulations against the chapter. Check the distinction between existence on equal footing and equality of effects. Attribute the comparison with DeLanda to a particular passage in each author.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/genealogy",
+    "source_sha256": "e2637d1b2ed6fab0b097f98e7a190fe67e81d77e34633acf60d0a6f951a9ff25",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32, 35–38 and L51–54. Gutting and Oksala §3.3 address the shift in Foucault’s method. Compare Leiter §1.2 on Nietzsche’s critique.",
+    "rationale": "Locate the historical argument in the named Nietzsche essay and an archival case in Foucault. Identify which of the listed features belong to each version and whether contingency is inferred from the case or adopted as a method.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/hilary_putnam",
+    "source_sha256": "4658cb043b584bb181178f6f35d3d43aae474f3c779faa3ebb8c2f730f125d02",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–36 and L42–47. The bibliography starts with a 1975 collection and includes Representation and Reality (1988).",
+    "rationale": "Identify the original essay and date behind the 1960s attribution, then locate the later criticism of functionalism. Keep the argument about meaning, the internal-realist period and the later account of perception separately dated.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/hispanic_scholasticism",
+    "source_sha256": "f5b9fd9060c6e9143df85ab450f055edf6be76e8fc9991c52af20642fde82b16",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32–38 and L52–53. Izbicki and Kaufmann §§5–8 distinguish political theory, enslavement, economic thought and logic. The Suárez entry §1 gives a separate work history.",
+    "rationale": "Name specific authors and passages on conquest and enslavement, including disagreements. Check the scope of the broader Hispanic label against a source about Salamanca before treating the two as interchangeable.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/hyperobjects",
+    "source_sha256": "10875d030a05c640d1320a26a66091b82396d5cc7dbda30df8fd2aad3cef2bf8",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–33 and L49–50. Morton, Hyperobjects, part I, publisher’s contents at https://www.upress.umn.edu/9781452940557/hyperobjects/",
+    "rationale": "The five headings match the contents. Check the particular climate and dimensional examples in the corresponding chapters. Distinguish Morton’s account of phasing from any literal physical claim and identify which criticisms come from the reviewer.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/hyperreality",
+    "source_sha256": "f8778ddc234c47921adbb8637275b571fba56510de71226a2965a963d26eeb0f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–34 and L47–48. Kellner §2 discusses the shift to simulation and the experience of hyperreality.",
+    "rationale": "Check the edition and translator for the borrowed phrase in L31. Separate the commentator’s periodization and technological-determinism objection from Baudrillard’s own formulations of simulation and implosion.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/intergenerational_justice",
+    "source_sha256": "1cb0281ff18825c0e63c92d6d9037f02a158aea1700450327625cf3cafd84a56",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–34, 37, 40 and L54–56. Meyer §§1, 3.1–3.2 and 4.1–4.4 distinguish temporal asymmetry, non-identity and alternative thresholds.",
+    "rationale": "Locate the example in Parfit and the savings principle in the listed Rawls edition. Distinguish absence of direct reciprocity from absence of obligations. Identify which notion of harm is used when different policies affect who exists.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/internal_relations",
+    "source_sha256": "2007866a5e631a289a5f1ca7f091be9ed445ff4283d7add499c6761455aa50e5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28–36 and L52–55. In §§1–2 MacBride cites Moore p. 47 with a 1919 date. The journal lists volume 20, pp. 40–62 in 1920, https://academic.oup.com/aristotelian/issue/20/1",
+    "rationale": "Use the journal date for the listed issue and distinguish the source’s dating convention. Check the same example under Moore’s necessity, Armstrong’s necessitation and Lewis’s supervenience tests. Locate Bradley’s regress separately.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/intersectionality",
+    "source_sha256": "1bc6281c93bdf30f07c4f4c95a9236ed5491a6078f0250dd5c289ad899f6da9e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L30–35, 38 and L49–52. Crenshaw (1989), p. 141, section I on DeGraffenreid, https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/",
+    "rationale": "Attribute the case analysis to the author and separate it from the traffic analogy. Locate each dimension in the 1991 article. Name a critic and a passage for the reception claim. Delimit the search behind L38’s assertion that no empirical connection exists.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/liberation_philosophy",
+    "source_sha256": "917be58112fa45637c56ffdd095f8fc3d11a677e7e8dff93c1846e65d90e6bec",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32, 35–38, 41 and L54–55. Mendieta §§1.1–1.2 and 3–4. The historical sketch points to Dussel (2005), pp. 374–375. Section 3 contrasts Cerutti Guldberg’s four currents with Beorlegui’s six.",
+    "rationale": "Keep the fourfold division attributed and identify the competing classification. Locate the historical passage in the separately cited 2005 work before attributing it to Dussel. Do not transfer the page numbers to the 1985 translation.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/mathematical_formalism",
+    "source_sha256": "8b87dc550fdac9d6f4cea7594044d4dcc0c31c069c7740fff07a0dbd3241928b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32, 35, 38 and L52–54. Weir §1 briefly discusses Hilbert, §2 reconsiders Frege’s reading via Lawrence (2023), and §6 treats Curry.",
+    "rationale": "Identify which interpretation of the ideal sector requires conservativity and the precise formalization of finitistic proof used in the incompleteness claim. The brief survey and Hilbert’s 1926 paper do not by themselves settle the later interpretive dispute.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/pedagogy_of_oppressed",
+    "source_sha256": "32e4d3ee16e5a78e9a6ab6156ecbe4be0bf0d0bc93ae8cdcf156db2bc4fa0cbc",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 31, 34–37 and L50–51. Díaz §§5a–d, 6 and 7. Compare the 1970 Spanish edition catalogued by the Instituto de Formación Docente de Carmelo, https://biblioteca.cfe.edu.uy/IFDcarmelo/opac_css/index.php?id=1861&lvl=notice_display",
+    "rationale": "Díaz dates Spanish publication to 1968. The 1970 record alone cannot establish priority. Separate the manuscript date, first Spanish imprint and Ramos translation. Check the humanism distinction against chapters 3 and 4 of that translation.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/quantum_mind",
+    "source_sha256": "6711145d8de2bd763c89254aebe6d71dd98b383753a0ddcea488fa9e9993a4ba",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L36–37, 40 and L46–48. Atmanspacher §§3.5 and 4.1. Compare Tegmark (2000) and the reply by Hagan, Hameroff and Tuszyński (2002), abstract, https://doi.org/10.1103/PhysRevE.65.061901",
+    "rationale": "Add the missing reference for the reply. State which superposed states and environmental assumptions underlie the different estimates. Neither timescale by itself establishes a mechanism of consciousness. Keep the separate discussion of cognitive probability models independent.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/recognition_theory",
+    "source_sha256": "752cae5f689f3d4462676c8c89c460539e09af952c28a183b00f0b6aedc3a0ba",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34–36, 39 and L52–54. Iser §§2, 2.1 and 3. The entry identifies Taylor (1992) and points to Fraser (2003a), p. 36, on parity.",
+    "rationale": "Check Taylor’s essay for the attribution of a third form involving intimate care. Separate Iser’s fourth category from Honneth’s developmental account. Locate Fraser’s own example and Honneth’s reply independently in the exchange.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/relational_autonomy",
+    "source_sha256": "1e0b5688e35636a552abfb48cebd2b22e928cda6e6062dbbac48022b5bc91564",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L28, 31, 34, 37 and L47–48. Stoljar §§2.1–3, especially the discussion in §3 of how two classifications intersect. Compare the chapter-specific arguments in the 2000 collection.",
+    "rationale": "Test a case of adaptive preference on each account. A theory may classify the role of relationships differently from its classification of substantive constraints. Identify the author of the relevant chapter and keep the analogy with learned priors explicitly interpretive.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:philosophy/richard_rorty",
+    "source_sha256": "25fb7922b2e63affe1d50deee37772a4a770182978acec774cf5a0e1ed6ac173",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L34, 36–38 and L46–49. Ramberg and Dieleman §§2.1, 2.3 and 3.2–3.4, citing Philosophy and the Mirror of Nature p. 174. Compare Rorty’s own discussion of cautionary usage on p. 4, https://catalogimages.wiley.com/images/db/pdf/9780631209829.excerpt.pdf#page=4",
+    "rationale": "The final sentence of L34 risks equating truth and present warrant. Rorty allows a justified belief to turn out false. Separate the account of justification from his objections to explanatory theories of truth, and locate the private and public distinction in the later book.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/robert_brandom",
+    "source_sha256": "f99911cd84122c1c6b2eb2fb61a65b2e6f19c0bed4d4a94aac12fcd4d30e2599",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–36 and L43–45. Brandom, Making It Explicit (1994), chapters 2–3 on inference and commitment, 5 on truth and reference, and 7 on anaphora. Contents at https://find.uoc.ac.in/Record/375305/TOC",
+    "rationale": "Distinguish explanatory priority for inference from dispensing with representation. Check the description of what the conditional expresses against an example, and supply separate passages for the roles of anaphora in reference and truth. The chapter list only locates the discussion.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:philosophy/semantic_information",
+    "source_sha256": "73360c833f7c3312a912f8307d03822e8039f015f9b4fb56a18bf5e284ba0a2b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29–31, 34, 37 and L50–53. Sequoiah-Grayson and Floridi §§1, 1.1 and 1.2. Substitute probabilities one half and one quarter into the two equations at L30.",
+    "rationale": "The content values are 0.5 and 0.75, while the information values are 1 and 2 bits. Both increase as probability falls, yet only one doubles on this pair. Replace literal inverse proportionality with a statement of direction and distinguish Floridi’s informativeness from his factive information.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:philosophy/truth_as_disclosure",
+    "source_sha256": "f83812669f6ff17de5ca04130eafb95dc14042f17f317ea809397ed43f7dcf11",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L29, 32–38 and L50–51. Wrathall §2.7, including the discussion of Friedländer and the references to SZ 218 and GA 21 pp. 112–113 for propositional truth.",
+    "rationale": "Frame the four levels as the entry’s reconstruction across works. Separate the historical etymology, its criticism and the thematic argument. Locate the clearing in a later text and give the translation’s own locator for the 1927 discussion.",
+    "disposition": "defer"
+  },
+  {
+    "id": "page:systems/computational_fluid_dynamics",
+    "source_sha256": "958ab44186e97bde3c0c9867e5342f8fa3dec0b4ab9cef38822a1a73b86af7df",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L32–34, 37–41, 44 and L50–53. Liu et al. (1998), abstract, pp. 461–477, https://pubmed.ncbi.nlm.nih.gov/9438823/",
+    "rationale": "Identify the body force per unit mass in the displayed velocity equation. The abstract ties the pressure and lift result to a simulated wing with geometry based on a Manduca sexta robotic model. Locate the stroke phases and validation data before extending that result to measured forces on live insects.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:systems/computer_graphics",
+    "source_sha256": "6e5161b9fea0797b9ccf21e8cba4e93b3a8b886bc5e2ab064b09b5668617d0d2",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L35–40 and L46–49. Compare Kajiya (1986), pp. 143–150, with Pharr, Jakob and Humphreys, Physically Based Rendering, 4th ed., §13.1, https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation",
+    "rationale": "Identify the formula as a surface reflection form. State how incoming directions are oriented for a nonnegative cosine and where transmission and participating media would enter. The derivation and a claim about the prevalence of a sampling method require different sources.",
+    "disposition": "needs_sources"
+  },
+  {
+    "id": "page:systems/econophysics",
+    "source_sha256": "75a259b3740f7da556f07e6166882f8276dda065268820e39f2b00b9053f37f9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–34, 37 and L51–53. Cont (2001), p. 224, first stylized fact. Yakovenko and Rosser (2009), §II.D, p. 1709, https://www.physics.umd.edu/~yakovenk/papers/RMP-81-1703-2009.pdf#page=7",
+    "rationale": "Keep Cont’s qualification about short intraday intervals. Specify the boundary on balances in the elementary exchange model. The cited survey explicitly treats debt with negative balances. Restrict the claim about omitted credit to the relevant variant and distinguish random exchanges from observations of income.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:systems/embedded_systems",
+    "source_sha256": "993e602799faddbe21b2c418afc25b4ca6cb9bfcb49fe14301d8ce9c2c6bda1b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L38–40 and L57. Liu and Layland (1973), opening assumptions and Theorem 5, https://www.cis.upenn.edu/~lee/07cis505/Lec/liu73scheduling.pdf",
+    "rationale": "Keep the sufficient-bound qualifier. Include preemption and fixed execution requirements in the hypotheses. As a check, tasks with periods 2 and 4 and execution times 1 and 2 can fill a four-unit cycle under those assumptions even though utilization 1 exceeds the two-task bound.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:systems/path_planning",
+    "source_sha256": "ed14e97d95e52f2c7925ae2c4e4d254c749e4e477d42de797e2c3ef400851724",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L33–35 and L54–59. Hart, Nilsson and Raphael (1968), algorithm and consistency discussion. Compare Kleinbort et al., abstract on the two RRT settings, https://arxiv.org/abs/1809.07051",
+    "rationale": "Specify whether an improved path reopens a closed node in A* and where consistency is used if closed nodes stay closed. Give the clearance and dynamics conditions for the particular sampling algorithms. Separate the chance of finding a path from convergence of its cost.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:systems/process_calculi",
+    "source_sha256": "10a1aca60a4cc0c333920f4f41156dad1c461e3be1d04fa6c37faf52dcf72bb4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L27–35, 38, 41 and L53–58. Compare Milner (1980) and van Glabbeek, Musings on Encodings and Expressiveness, p. 90, Table 1, https://cgi.cse.unsw.edu.au/~rvg/pub/encodings.pdf#page=10",
+    "rationale": "Restriction blocks a lone restricted action. A silent transition can still result from an internal synchronization of a complementary pair. Contrast the two derivations before calling the operator hiding. Specify binding and capture avoidance for the separate name-passing rule.",
+    "disposition": "revise"
+  },
+  {
+    "id": "page:systems/sociophysics",
+    "source_sha256": "c74629b0f6d96d333a1fc4bb8b6a884e01ed9062b8815e38a1a4e14f7dd23087",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L31–35, 38 and L51–52. Castellano, Fortunato and Loreto (2009), §III.B on the voter model, including the noisy variant on p. 600, https://pdodds.w3.uvm.edu/files/papers/others/2009/castellano2009a.pdf#page=8",
+    "rationale": "Finiteness alone is insufficient. Two disconnected pairs each unanimous in a different opinion can copy neighbors forever without global agreement. State a connected graph, update protocol and absence of spontaneous flips for the intended consensus result. Delimit the claim about memory to the specified models.",
+    "disposition": "revise"
+  },
+  {
+    "id": "topic:k_theory",
+    "source_sha256": "267e2aed3e0c145c90817f41f85dc3453ea0f2ce8fc13f9d9695a9b0a97ba409",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in ontology/hyperspatial/hyperspace_ontology L1851. Compare mathematics/algebraic_topology L26–35 and mathematics/chern_classes L37.",
+    "rationale": "The integration list puts K-theory next to cohomology without specifying a variety. Those readings give context for invariants and bundles. Ask whether algebraic or topological K-theory is intended before naming a destination.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:motivic_integration",
+    "source_sha256": "ebc594dea37d22720373487c8575096366253edb7ad772936af6d46094cf0510",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/algebraic_geometry L460 and mathematics/homological_algebra L564 and ontology/hyperspatial/hyperspace_ontology L1853. Compare the motivic heading in mathematics/algebraic_geometry L456–460 with the open-problems list in mathematics/homological_algebra L560–564.",
+    "rationale": "The lists name a technique without a construction or a common example. A link to ordinary integration or to motivic cohomology would obscure the distinction. Identify the intended measure and space before considering a dedicated treatment.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:model_categories",
+    "source_sha256": "54c26822c446bdf4b64892e4e7d90baeb422db5c14b9dba6d22859f0939c7c71",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/category_theory L448 and ontology/hyperspatial/hyperspace_ontology L1441, 1767. The higher-category display in ontology/hyperspatial/hyperspace_ontology L1441–1447 mentions W, Cof, Fib and Quillen equivalence. Compare mathematics/homotopy_theory L29–31.",
+    "rationale": "The display points to a homotopical structure. Other occurrences of “model structure” about agent design are unrelated. The general category and homotopy treatments do not explain the three classes and axioms together.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:dg_categories",
+    "source_sha256": "edc98763dba505632176cbc1f85d5c6a0248dfbd6e2bc1abf800a5bf6afbff35",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in ontology/hyperspatial/hyperspace_ontology L1771. The expanded phrase occurs in mathematics/homological_algebra L522–534 and a Keller reference at L590. Compare mathematics/derived_categories L24–30.",
+    "rationale": "The graded Hom display gives a useful reading lead. Check the differential and its compatibility with composition before treating this brief subsection as a definition. A derived category is a distinct target.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:linear_types",
+    "source_sha256": "7f6f77f3b0bd03e36a3d2fede146c86aa2597eafb75847984ddc61753c9b11e1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/cognitive_science L667 and ontology/hyperspatial/hyperspace_ontology L1793. Compare the adjacent dependent and effect types in cognitive/cognitive_science L665–669 with mathematics/type_theory L25–32.",
+    "rationale": "Both lists distinguish several type systems. The general treatment explains typing and dependent types without supplying the linear resource rule. Retain the distinction and avoid redirecting to linear algebra.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:spinor_bundles",
+    "source_sha256": "b078b6d5e7a80a2fd5a6883d839c066d4c91faea3cf6044c01f792b201a83d83",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in ontology/hyperspatial/hyperspace_ontology L261. Compare the adjacent frame bundle link at ontology/hyperspatial/hyperspace_ontology L259–261 with mathematics/fiber_bundles L25–31.",
+    "rationale": "The neighboring page supplies general bundle vocabulary. A specific construction would have to identify the spin structure and representation. Keep the two items distinct.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:infinity_groupoids",
+    "source_sha256": "22f47cf27103df6253a7c469ec87407d055dee01760aaa4ca67b92e1406d4069",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in ontology/hyperspatial/hyperspace_ontology L1455. Compare mathematics/homotopy_theory L29–34 and mathematics/type_theory L32 with the higher structures list.",
+    "rationale": "The background concerns homotopy groups and paths. The entry needs a target addressing higher morphisms and invertibility, which the neighboring derived-category reference does not specify.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:stable_homotopy",
+    "source_sha256": "97978376e9efbe461e4e7f49a1b4aa15ef226368b798fe673ff3927d0d7b7238",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in ontology/hyperspatial/hyperspace_ontology L1459. Compare mathematics/homotopy_theory L29–31 with the higher structures list.",
+    "rationale": "The existing discussion of homotopy groups of spheres is relevant background. Look for explicit treatment of stabilization or spectra before linking this more specific label.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:cylinder_measure",
+    "source_sha256": "45ab9ca6840689cf2e026893a2597ed237c8a388b40a17fc89e1d0cda6a75639",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L34. The request follows a Lebesgue integration reference at mathematics/path_integral_verification L32–34. Compare mathematics/measure_theory L34–41.",
+    "rationale": "A general definition of measure does not construct the finite-dimensional projections requested for path space. Clarify whether a cylinder-set construction or its extension is intended.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:frechet_spaces",
+    "source_sha256": "f0b2519669cb85bf77d071f19f672bc54be414b65aaae58834ebe5c2bae90b49",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L72. Compare mathematics/functional_analysis L54–72 and mathematics/hilbert_spaces L25. The accented plural is present in the verification list.",
+    "rationale": "The treatment of norms and the Hilbert example cannot replace an account of complete metrizable locally convex spaces. Preserve the accent in display text and distinguish the topic from a derivative.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:nuclear_spaces",
+    "source_sha256": "192b051f4b4cf62a75260b9f4227b759c2df8ba7ff36d3b34ef4bff7a1b4d49f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L74. The term follows Fréchet spaces. Compare mathematics/functional_analysis L54–72.",
+    "rationale": "The context is functional analysis. Require a treatment of nuclearity and its role for measures. Neither a neighboring space class nor a page about physical nuclei would meet the request.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:topological_vector_spaces",
+    "source_sha256": "70fabde59e7134b908486f923addcc09416797ecacaf328b766988302fa209e5",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L70 and ontology/mathematical_ontology L125. Compare mathematics/functional_analysis L54–72 with the algebra and geometry heading in ontology/mathematical_ontology L125.",
+    "rationale": "One occurrence asks for prerequisites, the other gives a classification. The normed examples alone do not cover general topologies compatible with the vector operations. Avoid collapsing all three space families into one link.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:unbounded_operators",
+    "source_sha256": "b83e196f87405f6fa620e29dfe94b1eb6399c6e123323fa6f02f9365f2da5e0e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L78 and mathematics/spectral_theory L31. The self-adjoint example in mathematics/spectral_theory L31 discusses the domain. The verification page already names spectral theory at L80.",
+    "rationale": "Keep plain text for now. Review the spectral subsection for a possible scoped link about the Hamiltonian. Confirm whether L78 also requests non-self-adjoint cases and avoid duplicating the adjacent reference.",
+    "disposition": "defer"
+  },
+  {
+    "id": "topic:fredholm_theory",
+    "source_sha256": "06d73e9b274b3e5ef385bf053c4065ee6b6b89c7ed5eac0854af578577e96331",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_verification L82. The integral-operator request follows spectral theory. The other Fredholm hits in cognitive/stimulants L29 and L46 refer to an author.",
+    "rationale": "The surname match is irrelevant to integral equations. A destination should distinguish solvability and index questions from a general account of the spectrum.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:tensor_networks",
+    "source_sha256": "a74cc1006005839650cc28263a7d4c3d8ebedeb800f381a49beb450364f0e334",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/bayesian_renormalization L433 and mathematics/path_integral_free_energy L517. Compare the tree representation in mathematics/bayesian_renormalization L433 with mathematics/tensor_calculus L25–31.",
+    "rationale": "The diagram uses a specific architecture and the other list uses the broader computational family. An account of tensor transformation rules does not explain contraction networks. Clarify whether a method survey or a tree example is wanted.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:quantum_propagator",
+    "source_sha256": "de6c775241c40f4aa025b0901cfe11d0b240f439cd91ac97aa57c288f3507ac7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in mathematics/path_integral_free_energy L198. The equation in mathematics/path_integral_free_energy L202 acts on an initial wavefunction. Compare mathematics/quantum_control L29, mathematics/schrodinger_equation L37 and mathematics/quantum_field_theory L34.",
+    "rationale": "The intended object is the evolution kernel. The control, path-integral and field-theory uses of “propagator” differ in context. Review a destination that defines the actual kernel before linking the displayed term.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:index_theory",
+    "source_sha256": "a72acafaaa9957304593c0f504e2b56bd66c94ae32f4ff7f9cf43841da12eb3f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1606 and mathematics/dynamical_systems L437 and ontology/hyperspatial/hyperspace_ontology L1313. Compare mathematics/morse_theory L33, mathematics/chern_classes L37 and mathematics/variational_free_energy L460–461.",
+    "rationale": "The critical-point list, dynamics course and characteristic-class diagram need separate readings. Determine which use refers to an operator index, a critical-point index or a dynamical invariant. A single redirect would erase that ambiguity.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:handle_decomposition",
+    "source_sha256": "7a55509506164c245995eae3257c217a9887133a3a1b54a2328beda49dd547b0",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1608. Compare mathematics/morse_theory L39–40 and the adjacent critical-point reference in the geometric analysis list.",
+    "rationale": "The Morse page describes cell attachment up to homotopy. Require an explicit handle construction before using that passage for the geometric decomposition.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:one_particle_irreducible",
+    "source_sha256": "94d61550f798bbb16cf39b8f3879da786419af03d0b4ee78cf7f216d841bc81f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1477. The neighboring link describes an effective action. A 1PI occurrence appears at mathematics/exact_renormalization_group L36.",
+    "rationale": "The renormalization page uses the abbreviation to distinguish a type of action. It leaves the criterion for a diagram to be irreducible implicit. A glossary link needs that criterion.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:stationary_phase_approximation",
+    "source_sha256": "b2147e40b8a8f7478933da26cd8ffa7130db33d3b1963f8dceedda5267bad386",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1471 and free_energy_principle/mathematics/advanced_formulations L84. Compare cognitive/free_energy_principle L886 and mathematics/least_action_principle L30 with the proposed analogy to maximum a posteriori estimation.",
+    "rationale": "The weak-noise example gives context. Identify whether the desired explanation concerns oscillatory phase or concentration in a real exponential. Keep the analogy open for review before equating the methods.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:causal_diamonds",
+    "source_sha256": "24e51876744e914f21f24ce9ea4dbf446c31e47f923a0f5242f0244a4dcca793",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1664. Compare the adjacent light cones and conformal boundaries in cognitive/free_energy_principle L1662–1666 with mathematics/lorentzian_manifolds L29.",
+    "rationale": "The Lorentzian page introduces futures. A specific destination should explain how a future and a past bound a region and whether the intervals use causal or chronological order.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:orchestrated_reduction",
+    "source_sha256": "a1b664a6ac9b733e207a64014bc140a2b7c8fd338c4cf11bd10a6a3cfcd3f394",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in cognitive/free_energy_principle L1818 and philosophy/quantum_mind L47. Compare philosophy/quantum_mind L36–37, 47 and research/quantum_cognition L25 with the theoretical developments list.",
+    "rationale": "Keep the citation title intact and retain plain text in the list while a reviewer checks a contextual link to the Penrose and Hameroff paragraph and its objections. The probability-model discussion has a different scope.",
+    "disposition": "defer"
+  },
+  {
+    "id": "topic:object_oriented_ontology",
+    "source_sha256": "6d8ee7531c2035984fd985112404754002300c262ed4528e858dd122f6fa39ae",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/philosophy_topics L1669. Compare philosophy/flat_ontology L26–35 and the existing adjacent link in philosophy/philosophy_topics L1669–1671.",
+    "rationale": "Object-oriented philosophy appears as a context for a view of ontological levels. That does not make the neighboring page a treatment of the movement. Keep the separate list entries.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:speculative_materialism",
+    "source_sha256": "a87cc3f2f0a93d41505e6d7636e5d35924b75e4b13927590cae1640b8fa2c7fa",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/philosophy_topics L1683. Compare the speculative realism heading in philosophy/philosophy_topics L1639 and the usage at philosophy/flat_ontology L26.",
+    "rationale": "The two broader labels leave the intended author and materialist thesis unclear. Obtain a specific textual attribution before choosing a destination or requesting a page.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:new_materialisms",
+    "source_sha256": "b28ce332de91df910a91cfc9057c28867372ef817d31dda04391a2f54100c48c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/agential_realism L29 and philosophy/philosophy_topics L2993, 3023. Compare philosophy/agential_realism L29–32, 58 with the plural heading, diagram and methods list in philosophy/philosophy_topics L2993–3043.",
+    "rationale": "The Barad page supplies one account. Preserve the broader family name in the heading, diagram and list. A future survey would need to explain relationships among positions without equating them with this example.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:queer_theory",
+    "source_sha256": "f3b9d73f448134946222be1a3abe97d892f66f6527780feeae038e32b9901843",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/philosophy_topics L2817, 2841. The first occurrence names a diagram subgraph. Compare philosophy/philosophy_topics L2811–2845 and philosophy/intersectionality L26–34.",
+    "rationale": "The diagram is structural markup. Keep its name intact. The nearby critique of heteronormativity and the separate intersectionality article do not exhaust the theory named in the list.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:postcolonial_theory",
+    "source_sha256": "d6a5d1708035cb3dd379e5e41861d9a4eed58ae88ad8998c1f9ba0c2518e2a5f",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/colonial_discourse L39 and philosophy/philosophy_topics L2721. Compare philosophy/colonial_discourse L30–39 with the postcolonial heading and adjacent link at philosophy/philosophy_topics L2691, 2721–2723.",
+    "rationale": "The existing page limits its treatment to particular readings of Said and Bhabha. The wider field is explicitly acknowledged. Keep that distinction in both locations and avoid a second link to the same example.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:racial_formation",
+    "source_sha256": "45cb88f57c52bf88fdebac0d1cba13b3c105b41d98c958c9ecdb5e798b883569",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/philosophy_topics L2785. Compare the neighboring entries on construction and racialization at philosophy/philosophy_topics L2783–2787 and philosophy/critical_race_theory L30–41.",
+    "rationale": "A broad account of critical race scholarship is relevant background. Identify which historical process or named theory the list means before substituting a disciplinary overview.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "topic:nichiren_buddhism",
+    "source_sha256": "646fd9ecbb10adad0f598dcb629e37cb7828eb5bd848a527c9f630e4dc39e6b4",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "Occurrences in philosophy/philosophy_topics L2239. Compare the Japanese philosophy diagram and list at philosophy/philosophy_topics L2215, 2239–2241 with philosophy/tiantai L28–36.",
+    "rationale": "The shared Lotus Sutra context is insufficient for a Nichiren tradition page. Neither the adjacent Pure Land and Shingon entries nor the Tiantai page supplies the requested history.",
+    "disposition": "retain_text"
+  },
+  {
+    "id": "examples:biology/ant_colony_organization",
+    "source_sha256": "2e38372cd1cb5aa3dea41c89984bf53a2fe7bf165a5b16daa94ec0f2158b1379",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L54–63, 75–79, 97, 102–106, 114–120 and L206. Bonabeau et al. (1996), pp. 1565–1569, https://doi.org/10.1098/rspb.1996.0229 identifies the model family.",
+    "rationale": "Keep all four labels. Seed, worker count, exponent, uniform thresholds, step changes and run lengths are chosen inputs. The fixed point 5 follows from the assumed rates. The logistic slope and arrays illustrate a variant. The cost matrix yields a minimum of 15 in three of 24 permutations. No colony measurement or fitted coefficient follows from this arithmetic.",
+    "disposition": "keep_illustrative"
+  },
+  {
+    "id": "examples:biology/ant_communication_systems",
+    "source_sha256": "2bf2b35c524d54f4897b65675a30682cdae3d045d4f3fbf420ae7a71d074b53c",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L54–69, 93, 144, 242–243, 291, 316–328, 479. The pairing and the intervals in Hz and mm already carry labels.",
+    "rationale": "Keep those labels and extend them to evaporation, deposition, recognition tolerance and priority scores. The zero value initializes storage and the fallback is a code default. Require species, substrate, instrument, units and observation interval before interpreting the bands or rates biologically.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/bee_colony_organization",
+    "source_sha256": "080e782bf6ed93b62f93dc88e268c3e52d086405fbfec5bad04cacf1b925a4b7",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L51–64, 76–84 and 98–105. Labels at L51, 77 and 98 identify the three demonstrations.",
+    "rationale": "Keep queen-signal rates, worker scenarios, age midpoints and width in days, initial informed fraction and hourly recruitment and forgetting rates as assumptions. Step sizes, iteration counts and rounding are computational choices. The displayed equilibrium fractions follow from the equations.",
+    "disposition": "keep_illustrative"
+  },
+  {
+    "id": "examples:biology/bee_communication_systems",
+    "source_sha256": "72f03109f32e01cd52b057fd25c97d590d4d80becc640547b32c830cdfb1fbe9",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L61–71, 93, 113, 136–144, 161, 200–204, 329–331, 362–374, 429–430, 512–513, 693 and L695–696. Esch et al. (2001) p. 581, Fig. 1 and Table 1, https://www.nature.com/articles/35079072",
+    "rationale": "Keep L693. The 1000 m/s factors encode and decode a teaching convention. For L93 specify the population, route, fitted range, slope and intercept. The experiment distinguishes an 11 m tunnel trip from a 72 m outdoor equivalent at 358 ms. Error tolerances, thresholds, proportions, frequencies and weights are assumptions. The 360 is angular wraparound.",
+    "disposition": "needs_locator"
+  },
+  {
+    "id": "examples:biology/myrmecology",
+    "source_sha256": "ad187bc0eaf931cfd506219a27e3d03019134252636a8569eb2b2a1207b526ff",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L111, 126, 261–289, 477–491. The taxonomy dictionary calls 15000 an estimate. The score uses the absolute trend and a weighted sum.",
+    "rationale": "Cite a dated checklist with a defined taxonomic denominator or relabel the count as sample data. A trend of either sign with magnitude 0.9 and habitat loss 0.7 gives 0.82. Separate sample weights and cutoffs from formal threat categories. The other literals update or initialize state.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/apidology",
+    "source_sha256": "cc65033f6efa71fd22d51154dbabfcd9a0de9cf5daddf165e899579994f6588d",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L92–98, 145–152 and 180–193. Labels at L94, 146 and 181.",
+    "rationale": "Keep the pollen load distribution, contact, deposition and success cutoff, dance example at 750 m/s, patch qualities, precisions and observation design as chosen inputs. Seeds, indexing and angle wrap are structural. The coefficient differs from the 1000 m/s illustration on the communication page and supplies no independent calibration.",
+    "disposition": "keep_illustrative"
+  },
+  {
+    "id": "examples:biology/foraging_optimization",
+    "source_sha256": "6aea94a3f630d60b1b999ed49d5976a4589dea205822fea1301a24816ca31aae",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L54 and 149–150 are the three numeric code lines. No local illustrative label accompanies them.",
+    "rationale": "Mark evaporation 0.1, capacity 10 locations and learning rate 0.1 as algorithm settings. Identify a time step and memory task before interpreting them as organism properties. A model citation alone cannot supply those units.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/comparative_social_insect_analysis",
+    "source_sha256": "aed2036f8f1dfa55c49c11a2d63f6e03f21a6e39a4b7b9915c1554b4ba3beb0e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L50–51, 72–95, 106–130, 172 and L192–194. Brady et al. (2006), discussion of fossil calibrations, https://pmc.ncbi.nlm.nih.gov/articles/PMC1838725/ and Cardinal and Danforth (2011), Figs. 2–3, https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0021086",
+    "rationale": "Report the ant estimates of about 115–135 and 140–168 million years under the respective calibrations. The extant corbiculate estimate is 87 with a 78–95 million year interval. L172 needs a separate divergence estimate. Keep seeds, synthetic coordinates, objective, bounds, counts, rates and cycle limits as examples.",
+    "disposition": "needs_locator"
+  },
+  {
+    "id": "examples:biology/active_inference_social_insects",
+    "source_sha256": "37476758935fe3fd708fcd8bacf839cf0232cceca4b443c9f276dd8f50974cf1",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L62–68, 88–97, 120–128, 167–176, 182–191, 202–210 and 253–261. L67 labels the first observation and variance inputs.",
+    "rationale": "Extend the example label to assumed report reliability and priors, sites and trail rates, coder gains, directions and concentration, food preferences, trail validity and the ring simulation. Algebraic factors, grid resolution, seeds, iteration counts and rounding are computational. No observational samples are identified.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/implementation_examples_social_insects",
+    "source_sha256": "2515afd024a86acc962e3f1d3d08ef094b9d186d85232c3f614db7d609b31778",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L60–83, 101–104, 117–142 and 156–171. The grid, optimization and two-state choice blocks have distinct roles.",
+    "rationale": "Label site and movement rules, the relocation at step 300, evaporation sweep and five seeds as simulation design. The Rastrigin function and bounds specify a benchmark. The likelihood columns, preferences and initial beliefs are constructed. Deliveries and choices from these settings are model outputs.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/mathematical_models_social_insects",
+    "source_sha256": "a4cdfb0636e7897eed33ce2dafa10f0416e880bac7dc349ea112a775b585eccb",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L58, 71, 101–114, 157, 181, 292–294, 353–354, 393–407, 426, 441–449 and L608, 611–613. Compare Esch et al., Fig. 1 and Table 1, with the communication example.",
+    "rationale": "Bounds, subscripts, centrality formulas and complexity exponents are mathematical. The 0.05 and L426 target are examples. Require algorithm, instance set and sensitivity results for the seven tuning intervals or mark them as trial settings. L181 needs a fitted waggle relation with units and population. The optic-flow study does not establish one universal slope.",
+    "disposition": "needs_locator"
+  },
+  {
+    "id": "examples:biology/conservation_biology_social_insects",
+    "source_sha256": "ac4cac2edb79a34fc13184004b877320dd70a0b899725c7b08447191ef92a30a",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L86–88, 266 and L659–667. Cameron et al. (2011), Methods on historical and current surveys, Fig. S1A and Table S1, https://pmc.ncbi.nlm.nih.gov/articles/PMC3021065/",
+    "rationale": "No study-specific locator is established here for 25–50% bee habitat loss, 30–70% ant habitat loss, 20–80% richness reduction or 50–90% tropical species loss. Identify region, taxon, denominator, comparison habitat, years and table for each. The US bumblebee survey measures range and relative abundance. Neither measures agricultural habitat area.",
+    "disposition": "needs_locator"
+  },
+  {
+    "id": "examples:biology/ecological_impacts_social_insects",
+    "source_sha256": "66f8b7b3b7b34f904fd1ae4bab57bfe1a3290cfa737b30534928d1ca67be191b",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L92, 94–95, 222–224, 352–353 and L622–629. Klein et al. Fig. 2 (2004 crops), IPBES summary key messages 2–3 (2015 USD), Losey and Vaughan pp. 318–319, Table 3. See the dated teaching notes for links.",
+    "rationale": "Separate leading crop types, production volume from those crops and the fraction attributable to pollination. Count the repeated global valuation once. The US estimate concerns insect control of native herbivores. The infiltration, macroporosity and decomposition ranges still need ecosystem-specific comparisons, time units, controls and tables.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/entomology",
+    "source_sha256": "6db909796a1d01b63ef608c6a1e8ea26b77a85e1c652b2ed899796bfcd29574e",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L208, 282–284 and 344–352. The first value initializes a step. The temperature example assumes a base of 10 and divides by 24.",
+    "rationale": "Specify temperature unit and sampling interval. Identify the organism and stage before treating the chosen base as developmental data. Mark the three trend cutoffs as demonstration rules and avoid conferring formal conservation status without a defined period, population and criterion.",
+    "disposition": "revise"
+  },
+  {
+    "id": "examples:biology/mathematical_entomology",
+    "source_sha256": "73f027346f399302866e0e63cee2607674f256931fa2e617f76e7395a0815a02",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L126–144, 172–184, 248–250, 292–306. The numerical study-design defaults are 0.05 for alpha and 0.8 for power.",
+    "rationale": "Separate those design choices from empirical estimates and make the assumptions explicit beside the defaults. Axis numbers, indices, coefficients in a sample-size approximation, survival fractions and update arithmetic encode computations. They are not observations of insect populations.",
+    "disposition": "keep_illustrative"
+  },
+  {
+    "id": "examples:biology/insect_flight_dynamics",
+    "source_sha256": "2c8b31f52e4470cceab2fc90e65932be661c3e8f7f012d9cab0fb19705989a13",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L112–152 and 164. All entries except the gravity term specify layout, indices, zeros, the kinematic relation or a stability test.",
+    "rationale": "State the sign convention and units for −9.81 as an assumed gravitational acceleration in m/s². Identify coordinate scaling and the source of the stability derivatives before inferring any species-specific flight behavior. Matrix size and the zero comparison are structural.",
+    "disposition": "needs_locator"
+  },
+  {
+    "id": "examples:biology/insect_population_genetics",
+    "source_sha256": "6394ddae6a6bbad62179c19db76ea0ef5dcedfbdede86a247ee48beb622a4fd6",
+    "reviewed_on": "2026-12-21",
+    "reviewer_role": "AI editorial source check for subject review",
+    "evidence": "L93–117, 237, 301, 319, 377–379. The only initialized rate here is zero mutation at L301.",
+    "rationale": "Label zero as an initial setting. Complements, genotype exponents and multiplicities, averaging two inputs, the lineage stopping condition and fitness factors are algebra or control flow. No organism-specific mutation measurement is implied.",
+    "disposition": "keep_illustrative"
+  }
+]
