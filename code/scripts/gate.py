@@ -34,7 +34,27 @@ COMMANDS = {
             "code/tests/test_math_oracles.py",
         ]
     ],
-    "test-full": [[PYTHON, "-m", "pytest", "-q", "-p", "pytest_cov", "--cov"]],
+    # The suite is order-independent: tests build their inputs under tmp_path,
+    # server and CLI paths are process-local, and the only shared reads are
+    # committed sources. Group by file so module-scoped fixtures (the parsed
+    # knowledge-base graph) are built once per worker that owns the file.
+    "test-full": [
+        [
+            PYTHON,
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "pytest_cov",
+            "-p",
+            "xdist.plugin",
+            "--cov",
+            "-n",
+            "auto",
+            "--dist",
+            "loadfile",
+        ]
+    ],
     "docs": [
         [PYTHON, "code/scripts/docs_index.py", "--check"],
         [PYTHON, "code/scripts/validate_docs.py", "--json"],
