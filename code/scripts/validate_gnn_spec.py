@@ -45,7 +45,6 @@ def probe_path() -> Path:
     return gnn_spec.root() / "code" / "tests" / "gnn_parser_probe.py"
 
 
-
 def digest_mismatches(package_dir: Path, pin: dict[str, Any]) -> list[dict[str, str]]:
     """Return the recorded parser and validator files that are missing or have changed."""
     mismatches: list[dict[str, str]] = []

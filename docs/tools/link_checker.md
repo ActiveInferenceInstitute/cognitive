@@ -2,7 +2,7 @@
 title: Link checker
 type: tool
 status: stable
-updated: 2026-12-19
+updated: 2026-12-21
 tags:
   - links
   - tools
@@ -46,4 +46,18 @@ In the JSON report, `broken_links` lists the source page, original link and
 target for each failure. Broken links and unreadable inputs cause exit 1.
 A missing heading, including a same-page reference like `[[#Overview]]`,
 appears in `anchor_warnings` and does not change the exit status.
-`code/scripts/check_markdown_links.py` checks standard Markdown links.
+
+## Standard Markdown links
+
+When run at the checkout root, `code/scripts/check_markdown_links.py` checks
+inline links and images against the Git index. A destination must exist
+relative to the page and be tracked, even when a generated copy is present
+on disk. For generated files, link to the tracked builder and give the
+output path as inline code.
+
+Numbered manuscript sections can display generated images of the form
+`figures/name.png` and link to those same images for download. The JSON
+report lists image declarations under `deferred_manuscript_images` and
+includes both kinds of links in the total count.
+See [[docs/development/README|the development guide]] for the source and
+staged checks.

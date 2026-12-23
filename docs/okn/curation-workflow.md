@@ -124,6 +124,9 @@ shift.
 For the initial relation review, inspect the [neural networks implementation](../../knowledge_base/free_energy_principle/implementations/neural_networks.md),
 [Friston citation](../../knowledge_base/citations/friston_2010.md) and
 [numerical methods guide](../../knowledge_base/mathematics/numerical_methods.md).
+The [dated editorial review](relation-review-2026-12-21.md) links the
+first three groups to the passages reviewed. It also gives the inspection
+order, findings and referrals for every subsequent batch.
 Follow each declaration to its source and read both endpoints. An intentional
 citation, guide or implementation role may be worth retaining. Record the
 scientific question separately from any navigation correction.
@@ -136,7 +139,9 @@ A pair appearing in both has one row with `discovery: true` and a non-null
 `mapping` records existing source evidence, including the original rationale
 and date. Recheck it against the target definition just as you would for a
 discovery-only record. Consult the
-[dated review](mapping-curation-2026-10-20.md) for earlier deferrals.
+[October review](mapping-curation-2026-10-20.md) for earlier deferrals and
+the [December comparison](alignment-review-2026-12-21.md) for the full set of
+candidate pairs, decisions to recheck and priority pages without targets.
 A missing source definition in frontmatter calls for reading the full page.
 A document without an exported topic cannot receive a SKOS mapping.
 
