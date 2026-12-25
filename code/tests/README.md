@@ -80,7 +80,7 @@ temporary directory), `temp_dir`, `sample_matrix_2d`, `sample_matrix_3d`,
 
 ## Continuous integration
 
-The manually dispatched `quality.yml` workflow uses Python 3.12. The
+The manually dispatched `quality.yml` workflow runs its matrix across every advertised Python minor (currently only Python 3.12). The
 `tests` job runs the full suite with branch coverage, documentation checks,
 manuscript rendering, benchmarks, mutation tests, package checks and graph
 replay. The `gnn-conformance` job checks the pinned parser separately.

@@ -21,8 +21,8 @@ adds the setup and verification details needed for a fresh checkout.
 
 ## Prerequisites
 
-- The package requires Python 3.11 or newer. Development gates use Python 3.12
-  and the dependencies in `uv.lock`.
+- The package and development gates require Python 3.12 (the bounded range is
+  `>=3.12,<3.13` in `pyproject.toml`) and the dependencies in `uv.lock`.
 - Install `uv` and use a shell with Bash to run the development gates.
 - Manuscript HTML rendering needs Pandoc and pandoc-crossref. PDF rendering also
   needs XeLaTeX.

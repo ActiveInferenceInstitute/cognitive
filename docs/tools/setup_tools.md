@@ -16,7 +16,7 @@ semantic_relations:
 
 # Setup tools
 
-A fresh checkout requires Python 3.10+ and an editable install:
+A fresh checkout requires Python 3.12 and an editable install:
 
 ```bash
 python -m venv .venv

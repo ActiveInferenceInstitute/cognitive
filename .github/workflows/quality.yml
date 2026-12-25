@@ -17,11 +17,17 @@ jobs:
     name: Hosted quality (optional)
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+    env:
+      PYTHON_VERSION: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Lint and byte compilation
         run: ./run.sh lint
       - name: Types
@@ -68,7 +74,7 @@ jobs:
           uv run --locked --extra dev python -m build --no-isolation --outdir "$RUNNER_TEMP/dist"
           uv run --locked --extra dev python -m twine check "$RUNNER_TEMP"/dist/*
           uv export --locked --extra dev --no-emit-project --output-file "$RUNNER_TEMP/requirements.txt"
-          uv venv --python 3.12 "$RUNNER_TEMP/wheel-smoke"
+          uv venv --python "${{ matrix.python-version }}" "$RUNNER_TEMP/wheel-smoke"
           uv pip sync --python "$RUNNER_TEMP/wheel-smoke/bin/python" "$RUNNER_TEMP/requirements.txt"
           uv pip install --no-deps --python "$RUNNER_TEMP/wheel-smoke/bin/python" "$RUNNER_TEMP"/dist/*.whl
           export PATH="$RUNNER_TEMP/wheel-smoke/bin:$PATH"
@@ -117,11 +123,17 @@ jobs:
     name: gnn conformance (pinned)
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+    env:
+      PYTHON_VERSION: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Provision, validate and require pinned parser conformance
         run: ./run.sh gnn --provision --runtime "$RUNNER_TEMP/gnn-runtime/bin/python" --reports "$RUNNER_TEMP/quality-reports"
       - name: Retain and verify job evidence

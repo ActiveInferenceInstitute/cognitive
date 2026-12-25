@@ -24,9 +24,10 @@ render test. The log lists skipped tests and the ten slowest test phases.
 
 Both jobs use
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
-and `uv.lock` for their Python 3.12 project environments. Shared gates run through
-root `./run.sh`, which invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`.
+and `uv.lock` for every Python minor advertised by `requires-python` (currently a
+bounded `["3.12"]` matrix). Shared gates run through root `./run.sh`, which
+invokes `uv run --locked --extra dev --python "$PYTHON_VERSION" python
+code/scripts/gate.py ARM` with `PYTHON_VERSION` defaulting to `3.12`.
 The GNN parser environment stays separate from the project environment.
 
 `concurrency` cancels a superseded run on the same ref. Preserve the

@@ -22,4 +22,5 @@ check_uv_version() {
     fi
 }
 check_uv_version
-exec uv run --locked --extra dev --python 3.12 python code/scripts/gate.py "$@"
+PYTHON_VERSION="${PYTHON_VERSION:-3.12}"
+exec uv run --locked --extra dev --python "$PYTHON_VERSION" python code/scripts/gate.py "$@"

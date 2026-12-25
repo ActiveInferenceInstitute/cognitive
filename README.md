@@ -38,7 +38,7 @@ checkout.
 
 ## Quick start
 
-Python 3.11 or newer:
+Python 3.12:
 
 ```bash
 python -m pip install -e ".[dev]"
