@@ -6,7 +6,6 @@ import json
 from copy import deepcopy
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
-from typing import TypeAlias
 
 import numpy as np
 from Things.Continuous_Generic import ContinuousActiveInference
@@ -16,7 +15,7 @@ from .models.active_inference.dispatcher import ActiveInferenceDispatcher, Infer
 from .models.active_inference.generative_model import DiscreteGenerativeModel
 from .simulation import Trajectory, corridor_model, run_episode, save_table
 
-JSONValue: TypeAlias = str | int | float | bool | None | list["JSONValue"] | dict[str, "JSONValue"]
+type JSONValue = str | int | float | bool | None | list[JSONValue] | dict[str, JSONValue]
 
 
 @dataclass(frozen=True, slots=True)

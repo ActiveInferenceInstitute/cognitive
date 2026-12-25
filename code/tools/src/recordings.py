@@ -7,7 +7,7 @@ import math
 from copy import deepcopy
 from dataclasses import fields
 from pathlib import Path
-from typing import Any, TypeAlias
+from typing import Any
 
 import numpy as np
 
@@ -17,7 +17,7 @@ from .models.active_inference.dispatcher import InferenceConfig
 from .models.active_inference.generative_model import DiscreteGenerativeModel
 from .simulation import TRAJECTORY_SCHEMA_VERSION, Trajectory
 
-Recording: TypeAlias = Trajectory | ContinuousTrajectory | HierarchicalTrajectory
+type Recording = Trajectory | ContinuousTrajectory | HierarchicalTrajectory
 
 
 def _positive(value: Any, name: str) -> int:
