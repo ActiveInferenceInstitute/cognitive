@@ -301,7 +301,7 @@ def build_review_context(root: Path) -> ReviewContext:
             unassigned.append(row["assertion_id"])
         for endpoint in document_only:
             groups[endpoint].append(row)
-    grouped = []
+    grouped: list[dict[str, Any]] = []
     union: set[str] = set()
     for endpoint in sorted(groups, key=lambda n: (-len(groups[n]), n)):
         incident = groups[endpoint]
