@@ -53,7 +53,7 @@ Every `inference` field is either used or rejected with a `ValueError`:
 
 | Field | Effect |
 |---|---|
-| `learning_rate` | Finite real number, clipped to `[0, 1]` when blending the exact Bayesian posterior into the previous belief. Zero preserves the previous belief. Boolean, nonnumeric, and nonfinite values are rejected during construction. |
+| `learning_rate` | Finite real number in `[0, 1]` blending the exact Bayesian posterior into the previous belief. Zero preserves the previous belief. Boolean, nonnumeric, nonfinite, or out-of-range values are rejected during construction. |
 | `temperature` | Positive number. `step()` samples the action from `softmax(-(G - ln E) / temperature)`, where `G` is the one-step expected free energy and `E` the action prior. Omit it for greedy selection, the zero-temperature limit. Both selection rules exclude actions with zero prior. An explicit action supplied by the caller bypasses selection. |
 | `seed` | Seeds the generator behind transitions, observations, and sampled actions. The root-level `seed` is equivalent; giving both with different values is an error. |
 | `time_horizon`, `temporal_horizon` | Must be 1 when present: the agent scores single actions. Use `ActiveInferenceDispatcher` for multi-step policies. |
@@ -92,22 +92,36 @@ after applying any requested constraints.
   from `A`, applies a Bayes update of the beliefs, and returns
   `(observation, free_energy)`. With no action, it picks one by one-step
   expected free energy minus the log action prior: greedy when `temperature` is
-  absent, softmax-sampled when it is set.
-- `learning_rate` blends the Bayesian posterior into the previous belief.
+  absent, softmax-sampled when it is set. The returned `free_energy` is the
+  variational free energy of the updated belief `q`: `KL(q || predicted) -
+  E_q[log p(o | s)]`, where `predicted = B[:, :, action] @ previous_beliefs`.
+  At `learning_rate = 1`, `q` is the exact Bayesian posterior and the value
+  equals the negative log evidence when evidence is positive. The update
+  preserves relative posterior weights even when multiplying the likelihoods
+  by the prediction directly would underflow. Positive likelihoods keep their
+  true logarithm and an exact zero likelihood uses `log(1e-12)` as a finite
+  diagnostic. When `q` places mass on a state whose predicted probability is
+  zero (for example a deterministic `B` with `learning_rate < 1`), that term
+  also uses `log(1e-12)` as a finite diagnostic instead of returning infinite
+  complexity.
+- `learning_rate` in `[0, 1]` blends the Bayesian posterior into the previous
+  belief.
 - `run(steps, actions=None)` validates the step count and any supplied action
   sequence before taking the first step. `reset()` restores the prior, time,
   and history while leaving the random stream at its current position.
-- `save_state(path)` writes versioned YAML with integer `schema_version: 1`,
+- `save_state(path)` writes versioned YAML with integer `schema_version: 2`,
   `current_state`, `beliefs`, `time_step`, `history`, and `rng_state`.
   Construct the receiving agent with the same configuration, seed, and NumPy
-  environment for exact continuation. The checkpoint stores the PCG64 stream
-  position. It does not store the matrices or configuration. Files written
-  before `rng_state` was added load without changing the receiving stream.
+  environment for exact continuation. Version 2 requires `rng_state`, which
+  stores the PCG64 stream position. The checkpoint does not store the matrices
+  or configuration. Version 1 checkpoints restore the stream if `rng_state`
+  is present and leave the receiving stream unchanged otherwise.
   `load_state(path)` validates the complete payload before replacing state.
   Time must be a non-negative integer value; state, observation, and action
   indices must be integral and within their respective spaces. Booleans are
   not indices or time values.
-  Every required history field must be a list of length `time_step`.
+  The score lists together have length `time_step`; each other history list
+  has length `time_step`.
   Belief vectors have one component per state; expected-free-energy vectors
   have one component per action. Numeric values must be finite.
   Current and historical belief vectors must be non-negative with positive
@@ -117,7 +131,14 @@ after applying any requested constraints.
   and random stream unchanged.
 - The seed defaults to 7 when neither the root nor `inference` sets one.
 - `state.history` records `states`, `observations`, `actions`, `beliefs`,
-  `free_energy`, `efe_total`, `efe_epistemic`, and `efe_pragmatic`.
+  `efe_total`, `efe_epistemic`, and `efe_pragmatic` for every step.
+  Version 1 used `free_energy` for both negative log evidence and variational
+  free energy, with no field to distinguish them. Loading a version 1
+  checkpoint preserves its scores in `legacy_v1_scores` without assigning
+  them either meaning. This list covers the first steps of the episode.
+  `free_energy` contains only variational free energy computed after that
+  prefix. Fresh episodes have an empty `legacy_v1_scores` list. Saving again
+  preserves both score lists separately.
 
 ## Example
 

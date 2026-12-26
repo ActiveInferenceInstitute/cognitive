@@ -1,5 +1,7 @@
 """Tests for the SimplePOMDP implementation."""
 
+from math import log
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
@@ -428,6 +430,126 @@ def test_policy_preference(model):
     assert policy_counts[0] > n_trials * 0.3  # At least 30% should be policy 0
 
 
+def _two_state_config(output_dir: str, **inference: object) -> dict[str, object]:
+    return {
+        "model": {"name": "vfe"},
+        "state_space": {"num_states": 2},
+        "observation_space": {"num_observations": 2},
+        "action_space": {"num_actions": 2},
+        "matrices": {
+            "A_matrix": {
+                "shape": [2, 2],
+                "initialization": "uniform",
+                "constraints": ["column_stochastic"],
+            },
+            "B_matrix": {
+                "shape": [2, 2, 2],
+                "initialization": "uniform",
+                "constraints": ["column_stochastic"],
+            },
+            "C_matrix": {
+                "shape": [2],
+                "initialization": "log_preferences",
+                "initialization_params": {"preferences": [0.0, 0.0]},
+            },
+            "D_matrix": {"shape": [2], "initialization": "uniform"},
+            "E_matrix": {"shape": [2], "initialization": "uniform"},
+        },
+        "inference": {"learning_rate": 0.4, **inference},
+        "visualization": {"output_dir": output_dir},
+    }
+
+
+def test_free_energy_is_the_variational_free_energy_of_the_updated_belief(tmp_path):
+    """Partial updates report VFE, not negative log evidence under the prediction."""
+    rare = 1e-15
+    model = SimplePOMDP(_two_state_config(str(tmp_path / "plots")))
+    model.A = np.array([[1.0 - rare, 0.0], [rare, 1.0]])
+    model.B = np.stack([np.eye(2), np.eye(2)], axis=2)
+    prior = np.array([0.5, 0.5])
+    model.state.beliefs = prior.copy()
+
+    predicted = prior.copy()
+    posterior = predicted * model.A[1]
+    posterior /= posterior.sum()
+    updated = 0.6 * prior + 0.4 * posterior
+    updated /= updated.sum()
+    complexity = float(np.sum(updated * np.log(updated / predicted)))
+    accuracy = float(np.sum(updated * np.log(model.A[1])))
+
+    free_energy = model._update_beliefs(1, 0)
+
+    assert free_energy == pytest.approx(complexity - accuracy, abs=1e-12)
+    assert model.state.beliefs == pytest.approx(updated)
+
+    model.config["inference"]["learning_rate"] = 1.0
+    model.state.beliefs = prior.copy()
+    evidence = float(np.dot(model.A[1], predicted))
+    assert model._update_beliefs(1, 0) == pytest.approx(-log(evidence), abs=1e-12)
+
+
+@pytest.mark.parametrize(
+    ("second_likelihood_units", "posterior", "evidence_units"),
+    [(0, [1.0, 0.0], 0.5), (2, [1 / 3, 2 / 3], 1.5)],
+)
+def test_subnormal_evidence_preserves_posterior_and_free_energy(
+    tmp_path, second_likelihood_units, posterior, evidence_units
+):
+    tiny = float.fromhex("0x0.0000000000001p-1022")
+    config = _two_state_config(str(tmp_path / "plots"), learning_rate=1.0)
+    model = SimplePOMDP(config)
+    model.A = np.array([[1.0, 1.0], [tiny, second_likelihood_units * tiny]])
+
+    free_energy = model._update_beliefs(1, 0)
+
+    np.testing.assert_allclose(model.state.beliefs, posterior, rtol=1e-12, atol=0.0)
+    assert free_energy == pytest.approx(-log(tiny) - log(evidence_units), rel=0.0, abs=1e-12)
+
+
+def test_free_energy_uses_a_finite_penalty_only_for_an_impossible_observation(tmp_path):
+    config = _two_state_config(str(tmp_path / "plots"), learning_rate=1.0)
+    config["action_space"] = {"num_actions": 1}
+    config["matrices"]["B_matrix"]["shape"] = [2, 2, 1]
+    config["matrices"]["E_matrix"]["shape"] = [1]
+    model = SimplePOMDP(config)
+    model.A = np.array([[1.0, 1.0], [0.0, 0.0]])
+    model.state.beliefs = np.array([0.25, 0.75])
+
+    free_energy = model._update_beliefs(1, 0)
+
+    assert np.isfinite(free_energy)
+    assert free_energy == pytest.approx(12 * log(10.0), abs=1e-12)
+
+
+@pytest.mark.parametrize("learning_rate", [0.0, 0.4, 0.9])
+def test_partial_update_with_a_deterministic_transition_reports_finite_free_energy(
+    tmp_path, learning_rate
+):
+    config = _two_state_config(str(tmp_path / "plots"), learning_rate=learning_rate)
+    config["action_space"] = {"num_actions": 1}
+    config["matrices"]["B_matrix"]["shape"] = [2, 2, 1]
+    config["matrices"]["E_matrix"]["shape"] = [1]
+    model = SimplePOMDP(config)
+    model.A = np.array([[1.0, 0.0], [0.0, 1.0]])
+    model.B = np.array([[[1.0], [1.0]], [[0.0], [0.0]]])
+    prior = np.array([0.5, 0.5])
+    model.state.beliefs = prior.copy()
+
+    predicted = np.array([1.0, 0.0])
+    posterior = np.array([1.0, 0.0])
+    updated = (1.0 - learning_rate) * prior + learning_rate * posterior
+    complexity = float(
+        np.sum(updated * np.log(updated / np.where(predicted > 0.0, predicted, 1e-12)))
+    )
+    accuracy = float(np.sum(updated * np.log(np.where(model.A[0] > 0.0, model.A[0], 1e-12))))
+
+    free_energy = model._update_beliefs(0, 0)
+
+    assert np.isfinite(free_energy)
+    assert free_energy == pytest.approx(complexity - accuracy, abs=1e-12)
+    assert model.state.beliefs == pytest.approx(updated)
+
+
 def test_temporal_consistency(model):
     """Test temporal consistency of the model's behavior."""
     n_steps = 10
@@ -661,17 +783,57 @@ def test_checkpoint_resumes_stochastic_run_including_random_matrices(config_path
     assert agent.rng.bit_generator.state == resumed.rng.bit_generator.state
 
 
-def test_checkpoint_without_generator_keeps_live_stream(model, tmp_path):
-    model.run(2)
+@pytest.mark.parametrize("include_rng", [False, True])
+@pytest.mark.parametrize("score_kind", ["evidence", "variational"])
+def test_v1_checkpoint_separates_scores_from_new_free_energy(tmp_path, include_rng, score_kind):
+    model = SimplePOMDP(_two_state_config(str(tmp_path / "plots")))
+    model.A = np.array([[1.0, 0.25], [0.0, 0.75]])
+    model.B = np.stack([np.eye(2), np.eye(2)], axis=2)
+    _, vfe = model.step(0)
     path = model.save_state(tmp_path / "state.yaml")
     saved = yaml.safe_load(path.read_text())
-    saved.pop("rng_state")
+    saved["schema_version"] = 1
+    saved["history"].pop("legacy_v1_scores")
+    v1_score = -log(0.625 + 1e-12) if score_kind == "evidence" else vfe
+    saved["history"]["free_energy"] = [v1_score]
+    saved_rng = saved["rng_state"]
+    if not include_rng:
+        saved.pop("rng_state")
     path.write_text(yaml.safe_dump(saved))
-    model.run(5)
-    before = model.rng.bit_generator.state
+
+    model.run(5, actions=[0] * 5)
+    live_rng = model.rng.bit_generator.state
+    model.load_state(path)
+    assert model.rng.bit_generator.state == (saved_rng if include_rng else live_rng)
+    assert model.state.time_step == 1
+    assert model.state.history["free_energy"] == []
+    assert model.state.history["legacy_v1_scores"] == [v1_score]
+
+    _, variational = model.step(0)
+    model.save_state(path)
+    assert yaml.safe_load(path.read_text())["schema_version"] == 2
+    model.reset()
     model.load_state(path)
     assert model.state.time_step == 2
-    assert model.rng.bit_generator.state == before
+    assert model.state.history["observations"] == [0, 0]
+    assert model.state.history["legacy_v1_scores"] == [v1_score]
+    assert model.state.history["free_energy"] == [variational]
+
+
+def test_checkpoint_rejects_overlapping_score_histories(model, tmp_path):
+    model.step(0)
+    path = model.save_state(tmp_path / "state.yaml")
+    saved = yaml.safe_load(path.read_text())
+    saved["history"]["legacy_v1_scores"] = [0.5]
+    path.write_text(yaml.safe_dump(saved))
+    model.step(0)
+    state, stream = model.state, model.rng.bit_generator.state
+
+    with pytest.raises(ValueError, match=r"history\.free_energy"):
+        model.load_state(path)
+
+    assert model.state is state
+    assert model.rng.bit_generator.state == stream
 
 
 @pytest.mark.parametrize("invalid", [None, {}, "PCG64", True, -1, 2**128, 4])

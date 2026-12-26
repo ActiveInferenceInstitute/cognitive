@@ -25,18 +25,20 @@ job. Superseded runs on the same ref are cancelled by workflow concurrency.
 
 Both jobs use
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
-and the committed `uv.lock` for the project environment on Python 3.12.
-CI calls the same root `./run.sh` entry point as local development, which invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`.
-The pinned GNN parser retains its independent interpreter; it is not installed
-into the project environment.
+and the committed `uv.lock`. Both jobs select the only supported project
+minor, Python 3.12, through `PYTHON_VERSION`. CI calls the same root `./run.sh`
+entry point as local development, which invokes
+`uv run --locked --extra dev --python "$PYTHON_VERSION" python code/scripts/gate.py ARM`.
+`PYTHON_VERSION` defaults to `3.12` locally. The pinned GNN parser retains
+its independent interpreter; it is not installed into the project environment.
 
 ## `tests`
 
 The consolidated job runs the `lint`, `types`, `test-full`, `docs`, and
 `manuscript` arms. These cover Ruff lint and formatting checks, compileall,
-mypy, the entire pytest suite with branch coverage, documentation and OKN
-checks, and the no-render and HTML manuscript builds. The job verifies the
+best-effort mypy (some error categories stay suppressed in `pyproject.toml`),
+the entire pytest suite with branch coverage, documentation and OKN checks, and
+the no-render and HTML manuscript builds. The job verifies the
 pinned Pandoc and pandoc-crossref downloads and installs both before pytest
 so that the HTML regression runs with coverage. The log includes skip reasons
 and the slowest test phases. PDF rendering is opt-in

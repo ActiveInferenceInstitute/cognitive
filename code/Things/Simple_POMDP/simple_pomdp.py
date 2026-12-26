@@ -15,6 +15,16 @@ from cognitive.utils.matrix_utils import as_integer, normalize_mass
 from cognitive.utils.matrix_utils import softmax as _softmax
 
 EPS = 1e-12
+_STEP_HISTORY_FIELDS = (
+    "states",
+    "observations",
+    "actions",
+    "beliefs",
+    "efe_total",
+    "efe_epistemic",
+    "efe_pragmatic",
+)
+_LEGACY_V1_SCORES_KEY = "legacy_v1_scores"
 
 
 @dataclass
@@ -24,14 +34,7 @@ class SimplePOMDPState:
     time_step: int = 0
     history: dict[str, list[Any]] = field(
         default_factory=lambda: {
-            "states": [],
-            "observations": [],
-            "actions": [],
-            "beliefs": [],
-            "free_energy": [],
-            "efe_total": [],
-            "efe_epistemic": [],
-            "efe_pragmatic": [],
+            key: [] for key in (*_STEP_HISTORY_FIELDS, "free_energy", _LEGACY_V1_SCORES_KEY)
         }
     )
 
@@ -79,7 +82,8 @@ class SimplePOMDP:
 
     Every ``inference`` field is either used or rejected:
 
-    * ``learning_rate`` blends the Bayesian posterior into the belief.
+    * ``learning_rate`` in ``[0, 1]`` blends the Bayesian posterior into the belief;
+      out-of-range values are rejected during construction.
     * ``temperature`` makes action selection stochastic: ``step()`` samples an
       action from ``softmax(-(G - ln E) / temperature)``, where ``G`` is the
       one-step expected free energy and ``E`` the action prior. Omit it for
@@ -91,6 +95,9 @@ class SimplePOMDP:
     * ``time_horizon`` / ``temporal_horizon`` must be 1 when present: the agent
       scores single actions, so a longer horizon would be silently ignored.
       Use ``ActiveInferenceDispatcher`` for multi-step policies.
+    * ``step()`` returns the variational free energy of the updated belief
+      relative to the predicted state distribution; at unit learning rate it
+      equals the negative log evidence.
     * ``num_iterations`` and ``policy_learning_rate`` are rejected: the belief
       update is one exact Bayes step and the action prior ``E`` is never
       learned, so nothing would read them.
@@ -278,6 +285,8 @@ class SimplePOMDP:
             finite_rate = False
         if not finite_rate:
             raise ValueError("inference.learning_rate must be a finite number")
+        if not 0.0 <= float(learning_rate) <= 1.0:
+            raise ValueError("inference.learning_rate must be in [0, 1]")
         if "temperature" in inference:
             temperature = inference["temperature"]
             if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
@@ -514,7 +523,7 @@ class SimplePOMDP:
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "schema_version": 1,
+            "schema_version": 2,
             "rng_state": self.rng.bit_generator.state,
             "current_state": self.state.current_state,
             "beliefs": self.state.beliefs.tolist(),
@@ -549,10 +558,14 @@ class SimplePOMDP:
         if (
             not isinstance(payload, dict)
             or type(payload.get("schema_version")) is not int
-            or payload["schema_version"] != 1
+            or payload["schema_version"] not in (1, 2)
         ):
             raise ValueError("Unsupported or malformed POMDP state")
-        missing = {"current_state", "beliefs", "time_step", "history"}.difference(payload)
+        from_v1 = payload["schema_version"] == 1
+        required = {"current_state", "beliefs", "time_step", "history"}
+        if not from_v1:
+            required.add("rng_state")
+        missing = required.difference(payload)
         if missing:
             raise ValueError(f"Saved state is missing required fields: {sorted(missing)}")
 
@@ -564,10 +577,13 @@ class SimplePOMDP:
         if time_step < 0:
             raise ValueError("Saved time_step must be non-negative")
         history = payload["history"]
-        if not isinstance(history, dict) or set(history) != set(self.state.history):
+        history_fields = {*_STEP_HISTORY_FIELDS, "free_energy"}
+        if not from_v1:
+            history_fields.add(_LEGACY_V1_SCORES_KEY)
+        if not isinstance(history, dict) or set(history) != history_fields:
             raise ValueError("Saved history fields are incompatible with this model")
-        for key, values in history.items():
-            if not isinstance(values, list) or len(values) != time_step:
+        for key in _STEP_HISTORY_FIELDS:
+            if not isinstance(history[key], list) or len(history[key]) != time_step:
                 raise ValueError(f"Saved history.{key} must be a list of length time_step")
 
         validated_history: dict[str, list[Any]] = {}
@@ -590,9 +606,24 @@ class SimplePOMDP:
                 self._saved_vector(values, size, f"history.{key}[{index}]", probability=probability)
                 for index, values in enumerate(history[key])
             ]
-        validated_history["free_energy"] = self._saved_vector(
-            history["free_energy"], time_step, "history.free_energy"
-        ).tolist()
+        if from_v1:
+            # Version 1 used the same field for two distinct score definitions.
+            validated_history[_LEGACY_V1_SCORES_KEY] = self._saved_vector(
+                history["free_energy"], time_step, "history.free_energy"
+            ).tolist()
+            validated_history["free_energy"] = []
+        else:
+            legacy_scores = history[_LEGACY_V1_SCORES_KEY]
+            if not isinstance(legacy_scores, list) or len(legacy_scores) > time_step:
+                raise ValueError(
+                    f"Saved history.{_LEGACY_V1_SCORES_KEY} must be a prefix of history"
+                )
+            validated_history[_LEGACY_V1_SCORES_KEY] = self._saved_vector(
+                legacy_scores, len(legacy_scores), f"history.{_LEGACY_V1_SCORES_KEY}"
+            ).tolist()
+            validated_history["free_energy"] = self._saved_vector(
+                history["free_energy"], time_step - len(legacy_scores), "history.free_energy"
+            ).tolist()
         # Earlier v1 files have no random stream. Keep the live one in that case.
         if "rng_state" in payload:
             self.rng = self._saved_rng(payload["rng_state"])
@@ -662,23 +693,46 @@ class SimplePOMDP:
         return int(self.rng.choice(len(probabilities), p=probabilities))
 
     def _update_beliefs(self, observation: int, action: int) -> float:
-        predicted = self.B[:, :, action] @ self.state.beliefs
+        """Update beliefs and return the variational free energy of the result.
+
+        The predicted state distribution is ``B[:, :, action] @ beliefs``. The
+        Bayesian posterior updates that prediction, then ``learning_rate``
+        blends it into the previous belief. The returned value is
+        ``KL(q || predicted) - E_q[log p(o | s)]`` for the updated belief ``q``.
+        At ``learning_rate == 1`` that equals the exact negative log evidence;
+        positive likelihoods keep their true logarithm, and an exact zero
+        likelihood uses ``log(EPS)`` as a finite diagnostic. A zero predicted
+        probability where the updated belief has positive mass (for example a
+        deterministic transition with ``learning_rate < 1``) also uses
+        ``log(EPS)`` in the complexity term instead of returning infinity.
+        """
+        predicted = _normalize(self.B[:, :, action] @ self.state.beliefs)
         likelihood = self.A[observation, :]
-        # Divide by the evidence itself so that a small but positive posterior
-        # mass keeps its shape; only exactly zero evidence falls back to uniform.
-        unnormalized = predicted * likelihood
-        evidence_mass = float(unnormalized.sum())
-        posterior = (
-            unnormalized / evidence_mass
-            if evidence_mass > 0.0
-            else np.full(unnormalized.shape, 1.0 / unnormalized.size)
-        )
+        predicted_support = predicted > 0.0
+        likelihood_support = likelihood > 0.0
+        log_predicted = np.log(np.where(predicted_support, predicted, EPS))
+        log_likelihood = np.log(np.where(likelihood_support, likelihood, EPS))
+        joint_support = predicted_support & likelihood_support
+        if np.any(joint_support):
+            # Shift before exponentiating so positive evidence survives even
+            # when every unscaled joint probability would round to zero.
+            log_joint = log_predicted[joint_support] + log_likelihood[joint_support]
+            with np.errstate(under="ignore"):
+                weights = np.exp(log_joint - log_joint.max())
+            posterior = np.zeros_like(predicted)
+            posterior[joint_support] = weights / weights.sum()
+        else:
+            posterior = np.full(predicted.shape, 1.0 / predicted.size)
         learning_rate = float(self.config["inference"].get("learning_rate", 1.0))
-        learning_rate = float(np.clip(learning_rate, 0.0, 1.0))
-        self.state.beliefs = _normalize(
-            (1.0 - learning_rate) * self.state.beliefs + learning_rate * posterior
+        updated = _normalize((1.0 - learning_rate) * self.state.beliefs + learning_rate * posterior)
+        self.state.beliefs = updated
+        support = updated > 0.0
+        log_updated = np.log(updated[support])
+        complexity = max(
+            float(np.sum(updated[support] * (log_updated - log_predicted[support]))), 0.0
         )
-        return -float(np.log(np.dot(likelihood, predicted) + EPS))
+        accuracy = float(np.sum(updated * log_likelihood))
+        return complexity - accuracy
 
     def _select_action(self) -> tuple[int, np.ndarray]:
         total, _, _ = self._expected_free_energy_components()

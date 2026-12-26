@@ -431,7 +431,7 @@ Use the shared root entry point; bare `./run.sh` defaults to `test`:
 
 ```bash
 ./run.sh lint             # Ruff lint + format check + compileall
-./run.sh types            # mypy
+./run.sh types            # best-effort mypy (suppressed codes in pyproject.toml)
 ./run.sh test             # selected core-model tests only; no coverage
 ./run.sh test-full        # entire suite with branch coverage
 ./run.sh docs             # docs, index freshness, OKN checks
@@ -441,8 +441,9 @@ Use the shared root entry point; bare `./run.sh` defaults to `test`:
 ```
 
 The entry point invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`
-using `uv.lock`. GNN needs `GNN_RUNTIME_PYTHON` pointing to the independently
+`uv run --locked --extra dev --python "${PYTHON_VERSION:-3.12}" python code/scripts/gate.py ARM`
+using `uv.lock` (default 3.12; the optional hosted `tests` job selects 3.11–3.14).
+GNN needs `GNN_RUNTIME_PYTHON` pointing to the independently
 provisioned pinned parser; `./run.sh gnn --provision` explicitly enables its
 network provisioning. See [development resources](docs/development/README.md)
 for prerequisites and additional benchmark and mutation commands.

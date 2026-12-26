@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 
@@ -103,7 +103,9 @@ class ActiveInferenceDispatcher:
         model: DiscreteGenerativeModel,
         rng: np.random.Generator | None = None,
     ) -> None:
-        self.config = config
+        # Own the configuration so precision updates cannot mutate a config
+        # object shared with another dispatcher or with the caller.
+        self.config = replace(config)
         self.model = model
         self._rng = rng or np.random.default_rng(config.seed)
 
@@ -227,7 +229,7 @@ class ActiveInferenceDispatcher:
         return _PolicyScores.evaluate(self.model, state.beliefs, self.config)
 
     def update_precision(self, prediction_error: float) -> float:
-        """Update precision using a bounded reciprocal prediction error."""
+        """Update this dispatcher's precision from a bounded reciprocal prediction error."""
         error = float(prediction_error)
         if error < 0 or not np.isfinite(error):
             raise ValueError("prediction_error must be finite and non-negative")

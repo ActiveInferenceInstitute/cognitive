@@ -160,6 +160,20 @@ def test_the_two_aggregations_disagree_and_are_both_selectable() -> None:
         dispatcher(policy_aggregation="median")
 
 
+def test_precision_update_does_not_mutate_a_shared_config() -> None:
+    shared = InferenceConfig("variational", "discrete", 1, 0.25, 1.0)
+    generative = model()
+    first = ActiveInferenceDispatcher(shared, generative)
+    second = ActiveInferenceDispatcher(shared, generative)
+
+    updated = first.update_precision(0.0)
+
+    assert updated > 1.0
+    assert first.config.precision_init == pytest.approx(updated)
+    assert shared.precision_init == 1.0
+    assert second.config.precision_init == 1.0
+
+
 def test_precision_update_is_clipped_at_its_documented_bounds() -> None:
     """Both ends of the clip are exercised, not just the interior."""
     engine = dispatcher()

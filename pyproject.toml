@@ -64,6 +64,12 @@ cognitive-kb-report = "scripts.kb_report:main"
 cognitive-build-manuscript = "scripts.build_manuscript:main"
 cognitive-mutation-check = "scripts.mutation_check:main"
 
+# The gate is qualified on uv 0.13.6 (see run.sh). This is the compatibility
+# floor for installing or entering the project; the gate itself tests the exact
+# release and CI pins the same setup-uv version.
+[tool.uv]
+required-version = ">=0.13.6"
+
 [tool.setuptools]
 include-package-data = true
 packages = [
@@ -140,6 +146,10 @@ warn_return_any = false
 warn_unused_ignores = false
 follow_imports = "skip"
 no_site_packages = true
+# Best-effort baseline: these codes remain suppressed so the historical arm can
+# run against the untyped numpy-heavy research code. Re-enable them
+# incrementally with annotations and fixes; a green types arm is not a full
+# type-correctness proof.
 disable_error_code = [
   "arg-type",
   "attr-defined",
