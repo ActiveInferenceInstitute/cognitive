@@ -54,8 +54,8 @@ uv run --locked --extra dev python -m scripts.mutation_check --json
 
 The complete development loop and benchmarks are described in
 [`docs/development/README.md`](../development/README.md). The optional hosted
-`.github/workflows/quality.yml` `tests` job runs on a Python 3.11–3.14 matrix
-selected by `PYTHON_VERSION`; `gnn-conformance` stays on Python 3.12.
+`.github/workflows/quality.yml` workflow uses Python 3.12 for both the
+`tests` and `gnn-conformance` jobs.
 
 ## Rules of thumb
 

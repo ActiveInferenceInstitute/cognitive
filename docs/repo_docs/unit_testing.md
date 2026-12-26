@@ -106,7 +106,7 @@ def test_policy_count(model, horizon):
 ## Continuous integration
 
 The optional hosted `.github/workflows/quality.yml` workflow runs the suite
-with branch coverage on a Python 3.11, 3.12, 3.13 and 3.14 matrix, then ruff,
+with branch coverage on Python 3.12, then ruff,
 best-effort mypy, `compileall`, the documentation gates, the manuscript build,
 benchmarks, mutation qualification and package checks. A separate
 `gnn-conformance` job checks the pinned parser on Python 3.12. See

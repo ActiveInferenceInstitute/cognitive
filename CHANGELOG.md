@@ -133,9 +133,8 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Changed
 
-- Run the quality `tests` job across Python 3.11, 3.12, 3.13 and 3.14, selected
-  by `PYTHON_VERSION` in `run.sh` (default 3.12). The manually dispatched
-  `gnn-conformance` job keeps Python 3.12 and its separate locked environment.
+- Select Python 3.12 through `PYTHON_VERSION` for the locked commands in
+  the hosted quality workflow. Both jobs use the sole supported Python minor.
 
 - Updated the development coverage and Ruff patch releases with a current lockfile
   provenance binding; retained gate measurements remain explicitly historical.
@@ -163,7 +162,7 @@ a computed result are marked **behaviour change** and say what moved and why.
 - Validate SimplePOMDP learning rates at construction and complete saved states
   before replacing live state; out-of-range learning rates are rejected rather
   than clipped.
-- Correct the setup guide's Python floor to 3.11+ to match `pyproject.toml`,
+- Correct the setup guide's Python requirement to 3.12 to match `pyproject.toml`,
   add a docs/version consistency assertion, and label the `types` arm as
   best-effort with its suppressed mypy categories documented in `pyproject.toml`.
 - Return status 2 for expected benchmark CLI failures while retaining computed

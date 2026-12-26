@@ -59,6 +59,8 @@ def test_documented_python_version_matches_project_contract() -> None:
         "docs/development/AGENTS.md",
         "docs/development/contribution_guide.md",
         "docs/tools/setup_tools.md",
+        "docs/repo_docs/validation.md",
+        "docs/repo_docs/unit_testing.md",
         "docs/repo_docs/getting_started.md",
         "docs/manuscript/05_experimental_setup.md",
     ):
@@ -67,6 +69,7 @@ def test_documented_python_version_matches_project_contract() -> None:
             f"{relative} does not state the Python {PROJECT_PYTHON} requirement"
         )
         assert "Python 3.10" not in text, f"{relative} still advertises Python 3.10"
+        assert "3.11–3.14" not in text and "Python 3.11," not in text, relative
     static_analyzer = (REPO_ROOT / "docs/tools/static_analyzer.md").read_text(encoding="utf-8")
     assert f'python_version = "{PROJECT_PYTHON}"' in static_analyzer
 

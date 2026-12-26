@@ -442,7 +442,7 @@ Use the shared root entry point; bare `./run.sh` defaults to `test`:
 
 The entry point invokes
 `uv run --locked --extra dev --python "${PYTHON_VERSION:-3.12}" python code/scripts/gate.py ARM`
-using `uv.lock` (default 3.12; the optional hosted `tests` job selects 3.11–3.14).
+using `uv.lock`. The project and both hosted jobs require Python 3.12.
 GNN needs `GNN_RUNTIME_PYTHON` pointing to the independently
 provisioned pinned parser; `./run.sh gnn --provision` explicitly enables its
 network provisioning. See [development resources](docs/development/README.md)
