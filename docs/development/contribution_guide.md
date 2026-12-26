@@ -10,7 +10,9 @@ updated: 2026-10-09
 ## Setup
 
 Follow the [[docs/repo_docs/getting_started|getting-started guide]] to open a
-fresh checkout in the locked Python 3.12 development environment.
+fresh checkout in the locked development environment, which supports only
+Python 3.12. The shared runner defaults to `3.12`; use `PYTHON_VERSION` to
+select a specific 3.12 interpreter.
 
 ## Implementation requirements
 
@@ -33,7 +35,7 @@ Changes to code, tests, dependency pins or workflows require these gates.
 
 ```bash
 ./run.sh lint
-./run.sh types
+./run.sh types  # best-effort mypy; suppressed codes are documented in pyproject.toml
 ./run.sh test-full
 ./run.sh docs
 ```

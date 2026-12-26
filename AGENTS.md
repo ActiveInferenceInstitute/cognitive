@@ -41,14 +41,16 @@ list of importable agents is [[docs/agents/agent_docs_readme|the agent documenta
 
 ## Tests and gates
 
-Use the shared root entry point; it invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`
-against `uv.lock`:
+Use the shared root entry point with Python 3.12, the only supported minor
+for the locked project environment. It invokes
+`uv run --locked --extra dev --python "$PYTHON_VERSION" python code/scripts/gate.py ARM`.
+`PYTHON_VERSION` defaults to `3.12` and can select a specific 3.12 interpreter.
+Both hosted jobs use Python 3.12 for the project environment:
 
 ```bash
 ./run.sh                 # defaults to test
 ./run.sh lint            # Ruff lint + format check + compileall
-./run.sh types           # mypy
+./run.sh types           # best-effort mypy (suppressed codes in pyproject.toml)
 ./run.sh test            # selected core-model tests only; no coverage
 ./run.sh test-full       # whole suite with branch coverage
 ./run.sh docs            # documentation, generated freshness, and OKN gates

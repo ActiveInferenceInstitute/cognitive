@@ -7,11 +7,11 @@ updated: 2026-12-21
 
 # Development resources
 
-The project is configured by the repository root `pyproject.toml` and `uv.lock`.
+The project supports only Python 3.12 (`>=3.12,<3.13` in `pyproject.toml`).
 Use the shared root entry point for local work and CI. It invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`;
-`uv` prepares the locked development environment without a separate editable
-installation step.
+`uv run --locked --extra dev --python "$PYTHON_VERSION" python code/scripts/gate.py ARM`
+against `uv.lock`, without a separate editable installation step.
+`PYTHON_VERSION` defaults to `3.12` and can select a specific 3.12 interpreter.
 
 ## Shared gates
 
@@ -31,7 +31,7 @@ Run from the repository root:
 | Arm | Scope |
 |---|---|
 | `lint` | Ruff lint, Ruff format check, and compileall. It checks formatting without rewriting files. |
-| `types` | mypy over the configured package, agents, and repository scripts. |
+| `types` | Best-effort mypy over the configured package, agents, and repository scripts; suppressed error categories are listed in `pyproject.toml`, so a green run is not a full type-correctness proof. |
 | `test` | Selected core-model test files listed below, with `-m 'not visualization'`, without coverage. |
 | `test-full` | The entire suite, including visualization, with branch coverage over the configured source tree and its configured floor. |
 | `docs` | `validate_docs.py`, documentation-index freshness, OKN submission and quality checks, semantic review and editorial queue freshness. |
@@ -188,4 +188,5 @@ parser test and the per-attempt evidence bundles.
 
 The [contribution guide](contribution_guide.md#publish-the-local-gate-result)
 describes how exact-commit local results satisfy the required `tests` status.
-Hosted job results are informational.
+Both hosted jobs select Python 3.12 for the project environment through
+`PYTHON_VERSION`; their results are informational.

@@ -33,6 +33,16 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Simulation and inference
 
+- **Behaviour change.** `SimplePOMDP` rejects `inference.learning_rate` outside
+  `[0, 1]` instead of silently clipping it. `step()` now reports the variational
+  free energy of the updated belief, `KL(q || predicted) - E_q[log p(o | s)]`,
+  which equals negative log evidence at unit learning rate; positive likelihoods
+  keep their true logarithm and an exact zero likelihood uses `log(1e-12)` as a
+  finite diagnostic.
+- **Behaviour change.** `ActiveInferenceDispatcher` copies its `InferenceConfig`
+  at construction, so `update_precision()` no longer mutates a config object
+  shared with another dispatcher or the caller.
+
 - **Behaviour change.** Episode accuracy and free energy preserve the true
   logarithm of positive likelihoods below `1e-12`. The finite reporting
   convention still applies to exact zeros. Infinite policy costs no longer
@@ -123,11 +133,12 @@ a computed result are marked **behaviour change** and say what moved and why.
 
 ### Changed
 
+- Select Python 3.12 through `PYTHON_VERSION` for the locked commands in
+  the hosted quality workflow. Both jobs use the sole supported Python minor.
+
 - Updated the development coverage and Ruff patch releases with a current lockfile
   provenance binding; retained gate measurements remain explicitly historical.
 
-- Run quality as one Python 3.12 job named `tests`, without a redundant one-cell
-  matrix, to match the required branch-rule context. Commands and thresholds are unchanged.
 - Consolidated CI project checks in `tests` while retaining the independent
   `gnn-conformance` job and its `gnn conformance (pinned)` display name.
   Hosted Actions execution remains blocked by the organization's billing lock;
@@ -149,7 +160,11 @@ a computed result are marked **behaviour change** and say what moved and why.
 - **Behaviour change:** apply the default action prior once across all discrete
   inference methods and preserve exact zero support during sampling belief updates.
 - Validate SimplePOMDP learning rates at construction and complete saved states
-  before replacing live state.
+  before replacing live state; out-of-range learning rates are rejected rather
+  than clipped.
+- Correct the setup guide's Python requirement to 3.12 to match `pyproject.toml`,
+  add a docs/version consistency assertion, and label the `types` arm as
+  best-effort with its suppressed mypy categories documented in `pyproject.toml`.
 - Return status 2 for expected benchmark CLI failures while retaining computed
   stdout measurements when optional file output fails.
 - Correct RDF identifier-alignment and executable-Things guidance without

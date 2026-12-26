@@ -30,7 +30,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Lint and byte compilation
         run: ./run.sh lint
-      - name: Types
+      - name: Types (best-effort; suppressions documented in pyproject.toml)
         run: ./run.sh types
       # Provision both tools before pytest so its HTML regression runs on Linux.
       - name: Install document toolchain
@@ -65,16 +65,16 @@ jobs:
       - name: Manuscript source and HTML (runner has no XeLaTeX)
         run: ./run.sh manuscript --output "$RUNNER_TEMP/manuscript"
       - name: Benchmarks
-        run: uv run --locked --extra dev cognitive-benchmark --repetitions 1 --output "$RUNNER_TEMP/benchmarks.json"
+        run: uv run --locked --extra dev --python "$PYTHON_VERSION" cognitive-benchmark --repetitions 1 --output "$RUNNER_TEMP/benchmarks.json"
       - name: Mutation gate
-        run: uv run --locked --extra dev python -m scripts.mutation_check --json
+        run: uv run --locked --extra dev --python "$PYTHON_VERSION" python -m scripts.mutation_check --json
       - name: Build and install the wheel in an independent environment
         run: |
           set -euo pipefail
-          uv run --locked --extra dev python -m build --no-isolation --outdir "$RUNNER_TEMP/dist"
-          uv run --locked --extra dev python -m twine check "$RUNNER_TEMP"/dist/*
+          uv run --locked --extra dev --python "$PYTHON_VERSION" python -m build --no-isolation --outdir "$RUNNER_TEMP/dist"
+          uv run --locked --extra dev --python "$PYTHON_VERSION" python -m twine check "$RUNNER_TEMP"/dist/*
           uv export --locked --extra dev --no-emit-project --output-file "$RUNNER_TEMP/requirements.txt"
-          uv venv --python "${{ matrix.python-version }}" "$RUNNER_TEMP/wheel-smoke"
+          uv venv --python "$PYTHON_VERSION" "$RUNNER_TEMP/wheel-smoke"
           uv pip sync --python "$RUNNER_TEMP/wheel-smoke/bin/python" "$RUNNER_TEMP/requirements.txt"
           uv pip install --no-deps --python "$RUNNER_TEMP/wheel-smoke/bin/python" "$RUNNER_TEMP"/dist/*.whl
           export PATH="$RUNNER_TEMP/wheel-smoke/bin:$PATH"
@@ -102,12 +102,12 @@ jobs:
       # The optional methods are part of the same lock; install them only for replay.
       - name: Export and replay captured cross-graph evidence
         run: |
-          uv run --locked --extra dev --extra replay python -m scripts.export_rdf
-          uv run --locked --extra dev --extra replay daf-okn join --source output/okn/cognitive-kb.nq \
+          uv run --locked --extra dev --extra replay --python "$PYTHON_VERSION" python -m scripts.export_rdf
+          uv run --locked --extra dev --extra replay --python "$PYTHON_VERSION" daf-okn join --source output/okn/cognitive-kb.nq \
             --query docs/okn/queries/cross_graph_obo.rq \
             --replay docs/okn/evidence/2026-12-20-navigation \
             --output "$RUNNER_TEMP/cognitive-okn-replay"
-          uv run --locked --extra dev --extra replay daf-okn explain-join --source output/okn/cognitive-kb.nq \
+          uv run --locked --extra dev --extra replay --python "$PYTHON_VERSION" daf-okn explain-join --source output/okn/cognitive-kb.nq \
             --query docs/okn/queries/cross_graph_obo.rq \
             --capture docs/okn/evidence/2026-12-20-navigation \
             --output docs/okn/explanations/2026-12-20-navigation --check

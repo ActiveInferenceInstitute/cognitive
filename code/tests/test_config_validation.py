@@ -210,7 +210,7 @@ def test_persistence_rejects_incompatible_saved_state(tmp_path: Path) -> None:
     saved = model.save_state(tmp_path / "state.yaml")
     payload = yaml.safe_load(saved.read_text(encoding="utf-8"))
 
-    payload["schema_version"] = 2
+    payload["schema_version"] = 3
     saved.write_text(yaml.safe_dump(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="Unsupported or malformed POMDP state"):
         model.load_state(saved)
@@ -246,8 +246,21 @@ def test_learning_rate_is_rejected_before_model_construction(
     assert not plots.exists()
 
 
-@pytest.mark.parametrize("learning_rate", [-2.0, 0.0, 0.25, 1.0, 2.0, np.float32(0.25)])
-def test_finite_learning_rates_keep_the_existing_clipped_bayesian_blend(
+@pytest.mark.parametrize("learning_rate", [-1.0, -0.1, 1.1, 2.0])
+def test_learning_rates_outside_the_unit_interval_are_rejected(
+    tmp_path: Path, learning_rate: float
+) -> None:
+    with pytest.raises(ValueError, match=r"inference\.learning_rate must be in \[0, 1\]"):
+        SimplePOMDP(
+            pomdp_config(
+                inference={"learning_rate": learning_rate},
+                visualization={"output_dir": str(tmp_path / "plots")},
+            )
+        )
+
+
+@pytest.mark.parametrize("learning_rate", [0.0, 0.25, 1.0, np.float32(0.25)])
+def test_learning_rates_within_the_unit_interval_blend_toward_the_posterior(
     tmp_path: Path, learning_rate: float
 ) -> None:
     model = SimplePOMDP(
@@ -261,12 +274,12 @@ def test_finite_learning_rates_keep_the_existing_clipped_bayesian_blend(
     observation, _ = model.step(action=0)
     posterior = predicted * model.A[observation]
     posterior /= posterior.sum()
-    weight = min(max(float(learning_rate), 0.0), 1.0)
+    weight = float(learning_rate)
     assert model.state.beliefs == pytest.approx((1.0 - weight) * prior + weight * posterior)
 
 
 @pytest.mark.parametrize(
-    "missing", ["schema_version", "current_state", "beliefs", "time_step", "history"]
+    "missing", ["schema_version", "current_state", "beliefs", "time_step", "history", "rng_state"]
 )
 def test_saved_state_requires_all_fields_without_mutating_live_state(
     tmp_path: Path, missing: str

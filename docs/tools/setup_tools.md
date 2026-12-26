@@ -16,7 +16,8 @@ semantic_relations:
 
 # Setup tools
 
-A fresh checkout requires Python 3.12 and an editable install:
+Use Python 3.12 (`>=3.12,<3.13` in `pyproject.toml`). With `python` pointing
+to that interpreter, install the project in editable mode:
 
 ```bash
 python -m venv .venv

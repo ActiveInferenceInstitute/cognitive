@@ -38,7 +38,10 @@ Use the shared root entry point rather than copying gate subprocess commands:
 ```
 
 It invokes
-`uv run --locked --extra dev --python 3.12 python code/scripts/gate.py ARM`.
+`uv run --locked --extra dev --python "${PYTHON_VERSION:-3.12}" python code/scripts/gate.py ARM`.
+Python 3.12 is the only supported minor version. `PYTHON_VERSION` defaults to
+`3.12` and can select a specific 3.12 interpreter. Both optional hosted jobs
+use Python 3.12 for the project environment.
 The default `test` arm selects only the core-model files documented in
 `docs/development/README.md`, with `-m 'not visualization'` and no coverage.
 It provides narrower feedback, not equivalent full-suite coverage or workload.

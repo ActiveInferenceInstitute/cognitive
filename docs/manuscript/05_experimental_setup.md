@@ -37,7 +37,8 @@ inference in JSON.
 
 ## Software environment
 
-The package declares Python >=3.10 and its runtime dependencies in
-`pyproject.toml`. The publication build requires Pandoc, `pandoc-crossref`,
-and XeLaTeX for PDF output; `--no-pdf` retains the deterministic data and HTML
-path on systems without those external tools.
+To build the manuscript from the current checkout, use Python 3.12, the only
+minor version supported by the package. `pyproject.toml` declares the supported
+range (`>=3.12,<3.13`) and runtime dependencies. The publication build requires
+Pandoc, `pandoc-crossref`, and XeLaTeX for PDF output; `--no-pdf` retains the
+deterministic data and HTML path on systems without those external tools.
