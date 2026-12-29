@@ -2,7 +2,7 @@
 title: Subject review of knowledge pages and teaching examples
 type: guide
 status: active
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Subject review of knowledge pages and teaching examples
@@ -36,6 +36,32 @@ reviews. The initial array had 26 entries. Use the same options for the remainin
 page batches `biology`, `cognitive`, `mathematics`, `philosophy` and `systems`,
 or for `deferred` topics and `numeric` examples. Omitting `--batch` includes all
 records. The commands read local files and print to the terminal.
+
+### Compare a claim with the dated notes
+
+Start with the priority and traditions batches, then check the deferred topics
+and numeric examples. Select one batch at a time.
+
+```bash
+uv run --no-sync python -m scripts.scholarship_review --reading-list --batch priority
+uv run --no-sync python -m scripts.scholarship_review --reading-list --batch traditions
+uv run --no-sync python -m scripts.scholarship_review --reading-list --batch deferred
+uv run --no-sync python -m scripts.scholarship_review --reading-list --batch numeric
+```
+
+Each line pairs the current record with an `editorial_note`. The top-level
+`disposition` comes from the maintained review ledger. Only when the ID and
+source digest match does the note include a `suggested_disposition`, source
+locations and a rationale. Treat those as questions for a subject reviewer.
+For `source_changed`, inspect the new passage or candidate list before
+consulting the original note. A `missing` note leaves the record available
+for review.
+
+For example, compare the illustrative inputs on the ant colony page with
+its model citation. A calculation from chosen rates can be correct without
+establishing any observed rate. Use `--template` to prepare an independent
+decision with the reviewer’s own evidence. Never replace the maintained
+queue or decisions with reading-list output.
 
 ## Where the 109 pages came from
 

@@ -5,7 +5,13 @@ import json
 from pathlib import Path
 
 import pytest
-from scripts.scholarship_review import apply_decisions, build_inventory, main, topic_candidates
+from scripts.scholarship_review import (
+    apply_decisions,
+    build_inventory,
+    main,
+    reading_list,
+    topic_candidates,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -157,3 +163,44 @@ def test_partial_reviews_and_stale_queue(
     (folder / name).write_text('{"decisions":[],"decisions":[]}')
     assert main(args + ["--check"]) == 2
     assert "duplicate field" in capsys.readouterr().err
+
+
+def test_reading_list_keeps_matched_suggestions_separate_and_withholds_stale_ones(
+    tmp_path: Path,
+) -> None:
+    folder = tmp_path / "docs/development"
+    folder.mkdir(parents=True)
+    path = folder / "scholarship-notes-2026-12-21.json"
+    current = {
+        "id": "topic:linear_types",
+        "kind": "topic",
+        "source_sha256": "a" * 64,
+        "disposition": "pending",
+    }
+    other = dict(current, id="topic:k_theory")
+    note = {
+        "id": current["id"],
+        "source_sha256": current["source_sha256"],
+        "reviewed_on": "2026-12-21",
+        "reviewer_role": "editorial source check",
+        "evidence": "Passage at line 10",
+        "rationale": "Check the context before linking.",
+        "disposition": "retain_text",
+    }
+    path.write_text(json.dumps([note]))
+    matched, missing = reading_list(tmp_path, [current, other])
+    assert matched["disposition"] == "pending"
+    assert matched["editorial_note"]["suggested_disposition"] == "retain_text"
+    assert matched["editorial_note"]["evidence"] == note["evidence"]
+    assert missing["editorial_note"] == {"status": "missing"}
+    decided = dict(current, disposition="commission")
+    assert reading_list(tmp_path, [decided])[0]["disposition"] == "commission"
+    changed = dict(current, source_sha256="b" * 64)
+    assert reading_list(tmp_path, [changed])[0]["editorial_note"] == {
+        "status": "source_changed",
+        "source_sha256": note["source_sha256"],
+    }
+    assert "editorial_note" not in current
+    path.write_text(json.dumps([note, dict(note, source_sha256="b" * 64)]))
+    with pytest.raises(ValueError, match="duplicate reading note"):
+        reading_list(tmp_path, [current])
