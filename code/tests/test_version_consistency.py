@@ -24,6 +24,7 @@ PROJECT_PYTHON = "3.12"
 def test_runtime_version_matches_project_metadata() -> None:
     metadata = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert cognitive.__version__ == metadata["project"]["version"]
+    assert f'version: "{cognitive.__version__}"\n' in (REPO_ROOT / "CITATION.cff").read_text()
 
 
 def test_changelog_documents_the_current_version() -> None:
