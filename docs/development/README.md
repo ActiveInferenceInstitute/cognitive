@@ -2,7 +2,7 @@
 title: Development resources
 type: documentation
 status: stable
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Development resources
@@ -134,6 +134,47 @@ Generated gate measurements are recorded in
 [`gate-measurements.md`](gate-measurements.md), from
 [`gate-measurements.json`](gate-measurements.json); keep measured counts and
 execution timings there rather than copying them into guides.
+
+### Refresh stale release evidence
+
+If the gate reports changed sources, measure the current candidate in a
+clean checkout with the pinned uv version and the locked Python 3.12
+environment. Preserve the old report in version control. Reusing old
+timings under new source hashes would attribute the measurements to code
+that did not run.
+
+For a fresh baseline without a comparison, measure the same local arms
+serially. Use a new directory so an earlier run cannot supply a missing
+record or log. Start from the repository root.
+
+```bash
+(
+  set -eu
+  revision=$(git rev-parse HEAD)
+  git diff --quiet HEAD --
+  mkdir -p output/gate-measurements
+  records=$(mktemp -d output/gate-measurements/candidate.XXXXXX)
+  printf 'Measurement records in %s\n' "$records"
+  for arm in lint types test; do
+    ./run.sh "$arm" --record "$records/before.json" > "$records/before-$arm.log" 2>&1
+  done
+  test "$(git rev-parse HEAD)" = "$revision"
+  git diff --quiet HEAD --
+  uv run --locked --extra dev --python 3.12 python code/scripts/gate_evidence.py --refresh \
+    --before "$records/before.json" --baseline-revision "$revision" \
+    --baseline-note "Single candidate baseline. No comparison run was measured."
+  ./run.sh evidence
+)
+```
+
+If any arm fails, inspect its log and repeat from a fresh directory after
+fixing the cause. Review the two generated files together. Check the
+commands and exit codes against the saved logs. Commit both files and run
+`./run.sh evidence` again on the release commit. The baseline covers the
+selected arms only. Follow the [[docs/development/contribution_guide#Required checks|merge checks]]
+separately.
+
+### Compare two revisions
 
 For a future comparison, preserve a before record before editing, then record
 the after phase serially on the same host. Each arm accepts `--record FILE`;

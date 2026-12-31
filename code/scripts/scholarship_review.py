@@ -260,6 +260,37 @@ def build_inventory(root: Path) -> list[Row]:
     return apply_decisions(pages + topics + examples, decisions)
 
 
+def reading_list(root: Path, rows: list[Row]) -> list[Row]:
+    """Show dated editorial suggestions separately from current subject decisions."""
+    path = root / DOCS / "scholarship-notes-2026-12-21.json"
+    _require_regular_source(path, root)
+    notes = json.loads(path.read_bytes(), object_pairs_hook=_unique)
+    # The dated notes follow the decision schema. Validate them in isolation
+    # and discard the resulting dispositions, keeping the maintained queue intact.
+    apply_decisions(rows, notes)
+    by_id = {note["id"]: note for note in notes}
+    if len(by_id) != len(notes):
+        raise ValueError("duplicate reading note")
+    readings = []
+    for row in rows:
+        note = by_id.get(row["id"])
+        if note is None:
+            editorial = {"status": "missing"}
+        elif note["source_sha256"] != row["source_sha256"]:
+            editorial = {"status": "source_changed", "source_sha256": note["source_sha256"]}
+        else:
+            editorial = {
+                "status": "matched",
+                "suggested_disposition": note["disposition"],
+                "reviewer_role": note["reviewer_role"],
+                "reviewed_on": note["reviewed_on"],
+                "evidence": note["evidence"],
+                "rationale": note["rationale"],
+            }
+        readings.append({**row, "editorial_note": editorial})
+    return readings
+
+
 def main(argv: list[str] | None = None) -> int:
     """Print one JSON object per line, or compare with the tracked queue."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -268,12 +299,19 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--jsonl", action="store_true", help="emit one review record per line")
     mode.add_argument("--template", action="store_true", help="emit blank pending decisions")
+    mode.add_argument(
+        "--reading-list",
+        action="store_true",
+        help="show matching dated notes alongside each record",
+    )
     parser.add_argument("--batch", help="restrict output to one batch")
     args = parser.parse_args(argv)
     if args.check and args.batch:
         parser.error("--check requires the full inventory")
     try:
         rows = build_inventory(args.root)
+        if args.reading_list:
+            rows = reading_list(args.root, rows)
         if args.batch:
             rows = [r for r in rows if r["batch"] == args.batch]
             if not rows:
