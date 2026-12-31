@@ -6,5 +6,6 @@ abstract: "Configurable, validated Active Inference models and knowledge tools."
 authors:
   - name: "Active Inference Institute"
 version: "2.1.0"
+date-released: "2026-10-13"
 license: MIT
 repository-code: "https://github.com/ActiveInferenceInstitute/cognitive"
