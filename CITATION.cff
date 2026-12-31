@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Cognitive Active Inference in your work, please cite it as below."
+title: "Cognitive Active Inference"
+type: software
+abstract: "Configurable, validated Active Inference models and knowledge tools."
+authors:
+  - name: "Active Inference Institute"
+version: "2.1.0"
+date-released: "2026-10-13"
+license: MIT
+repository-code: "https://github.com/ActiveInferenceInstitute/cognitive"
