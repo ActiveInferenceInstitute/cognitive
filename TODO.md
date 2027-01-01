@@ -15,10 +15,12 @@ For the documentation, manuscript and pinned GNN prerequisites, see the
 [development guide](docs/development/README.md). The
 [contribution guide](docs/development/contribution_guide.md#publish-the-local-gate-result)
 explains the required local `tests` status for the exact PR head. The optional
-[quality workflow](.github/workflows/quality.yml) requires manual dispatch
-while enabled. [Run 119](https://github.com/ActiveInferenceInstitute/cognitive/actions/runs/50675134344)
-passed on `84e7893` on December 20, 2026. The workflow was then restored to
-its prior disabled state. Check current availability before planning another run.
+[quality workflow](.github/workflows/quality.yml) declares an advisory PR
+lint/types job plus push-to-`main`, weekly schedule, and manual triggers, but
+the workflow was restored to its prior disabled state while Actions billing is
+unavailable. [Run 119](https://github.com/ActiveInferenceInstitute/cognitive/actions/runs/50675134344)
+passed on `84e7893` on December 20, 2026. Check current availability before
+planning another run.
 
 ## Knowledge base
 

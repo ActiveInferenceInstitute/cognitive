@@ -2,7 +2,7 @@
 title: CI tools
 type: tool
 status: stable
-updated: 2026-12-20
+updated: 2026-12-31
 created: 2026-08-02
 tags:
   - ci
@@ -17,24 +17,43 @@ semantic_relations:
 # CI tools
 
 The CI workflow is [quality.yml](../../.github/workflows/quality.yml), named
-`quality`, available through manual dispatch. It defines the `tests` job with
-display name `Hosted quality (optional)` and an independent `gnn-conformance`
-job. Superseded runs on the same ref are cancelled by workflow concurrency.
+`quality`. It runs the cheap advisory `pr-advisory` job on pull requests and
+keeps the heavy jobs off the PR critical path: `pull_request` ignores
+documentation-only changes through `paths-ignore`, while `push` to `main`, a
+weekly `schedule`, and `workflow_dispatch` run the `tests` job with display
+name `Hosted quality (optional)` and the independent `gnn-conformance` job.
+Both heavy jobs skip `pull_request` events. Superseded runs on the same ref
+are cancelled by workflow concurrency.
 
 ## Shared environment and entry point
 
-Both jobs use
+All three jobs use
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
-and the committed `uv.lock`. Both jobs select the only supported project
+with `uv-version: "0.13.6"` (the `UV_GATE_VERSION` required by `run.sh`) and
+the committed `uv.lock`. Every job selects the only supported project
 minor, Python 3.12, through `PYTHON_VERSION`. CI calls the same root `./run.sh`
 entry point as local development, which invokes
 `uv run --locked --extra dev --python "$PYTHON_VERSION" python code/scripts/gate.py ARM`.
 `PYTHON_VERSION` defaults to `3.12` locally. The pinned GNN parser retains
 its independent interpreter; it is not installed into the project environment.
 
+## `pr-advisory`
+
+The advisory PR job is named `PR advisory lint/types (non-required)`. It runs
+only on `pull_request` events that survive the documentation-only
+`paths-ignore` filter. A scope step compares the pull request base with the
+checked-out merge commit using `git diff --quiet -w --ignore-blank-lines`;
+when the diff is empty or whitespace-only, the lint and types steps are
+skipped. Otherwise it runs `./run.sh lint` and `./run.sh types` only, with a
+15-minute timeout. Benchmarks, mutation qualification, manuscript rendering,
+wheel smoke tests, OKN replay and `gnn-conformance` never run on pull
+requests. The check is advisory and is not a merge gate.
+
 ## `tests`
 
-The consolidated job runs the `lint`, `types`, `test-full`, `docs`, and
+The consolidated job runs on push to `main`, the weekly schedule, and manual
+dispatch; it does not run on pull requests. It runs the `lint`, `types`,
+`test-full`, `docs`, and
 `manuscript` arms. These cover Ruff lint and formatting checks, compileall,
 best-effort mypy (some error categories stay suppressed in `pyproject.toml`),
 the entire pytest suite with branch coverage, documentation and OKN checks, and
@@ -61,7 +80,8 @@ no separately named fast CI arm before this entry point.
 ## `gnn-conformance`
 
 Its display name is **`gnn conformance (pinned)`**. Preserve both this display
-name and the `gnn-conformance` job key for check consumers.
+name and the `gnn-conformance` job key for check consumers. It runs on push
+to `main`, the weekly schedule, and manual dispatch, never on pull requests.
 
 The job reads the canonical `gnn-importer-pin/v1` declaration in
 [`specs/gnn-pin.json`](../../specs/gnn-pin.json), checks that its tag still peels

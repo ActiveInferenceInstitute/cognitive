@@ -456,11 +456,13 @@ quality, and semantic-review checks. It does not check the recorded gate
 evidence; the `evidence` arm does that at release time.
 
 CI ([`quality.yml`](.github/workflows/quality.yml), described in
-[CI tools](docs/tools/ci_tools.md)) is manually dispatched. Its
-`Hosted quality (optional)` job runs core gates, manuscript HTML, benchmarks,
-captured OKN replay, mutation qualification,
+[CI tools](docs/tools/ci_tools.md)) runs an advisory `pr-advisory` lint/types
+job on pull requests (documentation-only changes are ignored by `paths-ignore`)
+and keeps the heavy jobs off PRs. On push to `main`, a weekly schedule, and
+manual dispatch, its `Hosted quality (optional)` job runs core gates,
+manuscript HTML, benchmarks, captured OKN replay, mutation qualification,
 and package checks. The independent `gnn-conformance` job keeps its display name
-`gnn conformance (pinned)` and separate parser interpreter. Both use
+`gnn conformance (pinned)` and separate parser interpreter. All jobs use
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
 and the lockfile. The required `tests` status comes from the
 [local merge gate](docs/development/contribution_guide.md#publish-the-local-gate-result).

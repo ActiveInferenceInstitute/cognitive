@@ -31,5 +31,6 @@ is not a pass. See [Model specification](../docs/config/gnn.md).
 The job uses
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
 and `uv.lock` for the project environment; the parser interpreter is separate.
-The hosted job is available through manual dispatch of the optional `quality`
-workflow. Use the local pinned conformance gate for the merge review.
+The hosted job runs on push to `main`, a weekly schedule, and manual dispatch
+of the optional `quality` workflow; pull requests run only the advisory
+lint/types job. Use the local pinned conformance gate for the merge review.

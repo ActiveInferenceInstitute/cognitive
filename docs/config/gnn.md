@@ -203,5 +203,6 @@ so failed provisioning cannot silently skip the parser.
 Only `specs/discrete_variational.gnn.md` is parsed; the job does not discover
 other declarations. See [the GNN CI pointer](../../.github/GNN.md) for scope and
 [CI tools](../tools/ci_tools.md) for the optional hosted quality workflow.
-The hosted workflow runs on manual dispatch. Local conformance uses the
-same pinned parser requirements.
+The hosted workflow runs on push to `main`, a weekly schedule, and manual
+dispatch; pull requests run only the advisory lint/types job. Local
+conformance uses the same pinned parser requirements.

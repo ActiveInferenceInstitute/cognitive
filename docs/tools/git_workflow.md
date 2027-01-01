@@ -52,6 +52,7 @@ mathematical contract updates the executable manuscript.
 
 The required `tests` status comes from the
 [[docs/development/contribution_guide#Publish the local gate result|verified local gate]].
-The hosted `quality` workflow runs on manual dispatch. See
-[[docs/tools/ci_tools|CI tools]] for its jobs. Stage new documentation before
+The hosted `quality` workflow runs an advisory lint/types check on pull
+requests and the heavy suite on push to `main`, schedule, and manual dispatch.
+See [[docs/tools/ci_tools|CI tools]] for its jobs. Stage new documentation before
 checking it locally because `validate_docs.py` reads `git ls-files`.
