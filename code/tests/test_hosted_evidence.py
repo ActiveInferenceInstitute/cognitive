@@ -1,9 +1,10 @@
-"""Exercise the manual workflow's two evidence contracts on actual files."""
+"""Exercise the quality workflow's two evidence contracts on actual files."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -157,15 +158,42 @@ def test_short_digest_and_incomplete_bundle(reports: Path, tmp_path: Path) -> No
         evidence.verify(tmp_path / "partial", identity())
 
 
-def test_manual_workflow_keeps_both_jobs_and_guards() -> None:
+def test_workflow_keeps_jobs_guards_and_trigger_split() -> None:
     workflow = yaml.safe_load(Path(".github/workflows/quality.yml").read_text())
-    assert workflow[True] == {"workflow_dispatch": None}
+    triggers = workflow[True]
+    assert set(triggers) == {"pull_request", "push", "schedule", "workflow_dispatch"}
+    assert triggers["push"] == {"branches": ["main"]}
+    assert triggers["schedule"] == [{"cron": "17 6 * * 1"}]
+    assert triggers["workflow_dispatch"] is None
+    ignore = triggers["pull_request"]["paths-ignore"]
+    assert "**.md" in ignore and "docs/**" in ignore
     assert workflow["permissions"] == {"contents": "read"}
+    assert workflow["concurrency"]["cancel-in-progress"] is True
     for name in ("tests", "gnn-conformance"):
-        steps = workflow["jobs"][name]["steps"]
+        job = workflow["jobs"][name]
+        assert "pull_request" in job["if"]
+        assert job["timeout-minutes"] > 0
+        steps = job["steps"]
         assert steps[-1]["uses"] == "./.github/actions/quality-evidence"
         assert "cancelled()" in steps[-1]["if"]
         assert any("--reports" in step.get("run", "") for step in steps)
+    advisory = workflow["jobs"]["pr-advisory"]
+    assert "pull_request" in advisory["if"]
+    assert advisory["timeout-minutes"] > 0
+    runs = [step.get("run", "") for step in advisory["steps"]]
+    assert any("./run.sh lint" in run for run in runs)
+    assert any("./run.sh types" in run for run in runs)
+    assert not any("./run.sh manuscript" in run or "mutation_check" in run for run in runs)
+    gate_uv = re.search(
+        r'^UV_GATE_VERSION="([^"]+)"', Path("run.sh").read_text(), flags=re.MULTILINE
+    ).group(1)
+    for name in ("pr-advisory", "tests", "gnn-conformance"):
+        setup = next(
+            step
+            for step in workflow["jobs"][name]["steps"]
+            if "setup-python-uv" in step.get("uses", "")
+        )
+        assert setup["with"]["uv-version"] == gate_uv, name
     action = yaml.safe_load(Path(".github/actions/quality-evidence/action.yml").read_text())
     steps = action["runs"]["steps"]
     pins = [step["uses"].split("@") for step in steps if "uses" in step]

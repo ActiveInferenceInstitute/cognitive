@@ -1,6 +1,22 @@
 name: quality
 
 on:
+  pull_request:
+    # Docs-only changes skip the advisory PR job entirely.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'knowledge_base/**'
+      - '.obsidian/**'
+      - 'LICENSE'
+      - 'LICENSE-KNOWLEDGE-BASE.md'
+      - 'CITATION.cff'
+      - '.markdownlint.json'
+      - '.markdownlintignore'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -11,10 +27,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Cheap advisory PR signal: lint and best-effort types only. The heavy jobs
+  # below are reserved for push to main, the weekly schedule and manual dispatch.
+  pr-advisory:
+    name: PR advisory lint/types (non-required)
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    env:
+      PYTHON_VERSION: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
+        with:
+          python-version: "3.12"
+          uv-version: "0.13.6"
+      - name: Check for non-whitespace changes
+        id: scope
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          if git diff --quiet -w --ignore-blank-lines "$base" HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Diff is empty or whitespace-only; skipping advisory lint and types."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Lint and byte compilation
+        if: steps.scope.outputs.changed == 'true'
+        run: ./run.sh lint
+      - name: Types (best-effort; suppressions documented in pyproject.toml)
+        if: steps.scope.outputs.changed == 'true'
+        run: ./run.sh types
+
   # Reuse one locked project environment instead of installing it independently
   # for tests, static/docs checks, mutation checks, packaging and OKN replay.
   tests:
     name: Hosted quality (optional)
+    if: github.event_name != 'pull_request'
     timeout-minutes: 60
     runs-on: ubuntu-latest
     strategy:
@@ -28,6 +80,7 @@ jobs:
       - uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
           python-version: ${{ matrix.python-version }}
+          uv-version: "0.13.6"
       - name: Lint and byte compilation
         run: ./run.sh lint
       - name: Types (best-effort; suppressions documented in pyproject.toml)
@@ -121,6 +174,7 @@ jobs:
   # The optional hosted job requires the pinned parser in a separate environment.
   gnn-conformance:
     name: gnn conformance (pinned)
+    if: github.event_name != 'pull_request'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     strategy:
@@ -134,6 +188,7 @@ jobs:
       - uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
           python-version: ${{ matrix.python-version }}
+          uv-version: "0.13.6"
       - name: Provision, validate and require pinned parser conformance
         run: ./run.sh gnn --provision --runtime "$RUNNER_TEMP/gnn-runtime/bin/python" --reports "$RUNNER_TEMP/quality-reports"
       - name: Retain and verify job evidence

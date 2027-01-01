@@ -52,8 +52,10 @@ export or join query, also replay the capture and verify its explanation.
 The required GitHub status `tests` reports the verified local result for the
 exact pull request head. Keep the passing source-bound receipts with the full
 commit SHA, commands and exit results. Recheck the live head before publishing.
-A new commit needs its own verification. The hosted quality workflow runs only
-when explicitly dispatched and reports separate informational checks.
+A new commit needs its own verification. The hosted quality workflow runs an
+advisory lint/types job on pull requests and the heavy suite on push to
+`main`, a weekly schedule, and manual dispatch; it reports separate
+informational checks.
 
 An authorized maintainer publishes `tests` using the GitHub commit status API.
 Verify the returned commit and context, then read back the result on the

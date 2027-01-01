@@ -46,7 +46,8 @@ Run the shared gates from the repository root on the candidate commit.
 
 See [[docs/development/contribution_guide|the contribution guide]] for the
 additional GNN and replay checks and how to publish the local `tests` status.
-The hosted `quality` workflow requires manual dispatch.
+The hosted `quality` workflow runs an advisory lint/types check on pull
+requests and the heavy suite on push to `main`, schedule, and manual dispatch.
 
 ## Obsidian and Git
 

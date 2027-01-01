@@ -69,7 +69,9 @@ Anchor mismatches in either link checker are warnings and do not fail the gate.
 
 The local `./run.sh docs` gate calls `validate_docs.py --json` and checks
 the generated index, RDF export and semantic review. The optional hosted
-`quality` workflow runs the same gate in its `tests` job on manual dispatch.
+`quality` workflow runs the same gate in its `tests` job on push to `main`,
+schedule, and manual dispatch; pull requests run only the advisory
+lint/types job.
 See the [development guide](../development/README.md) for the full
 validation sequence.
 

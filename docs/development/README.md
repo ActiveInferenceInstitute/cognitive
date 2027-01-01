@@ -220,10 +220,13 @@ captured OKN replay uses the optional `replay` extra, including pinned
 
 Use temporary directories for figures, animations, benchmark JSON, and
 manuscript renders. The [quality workflow](../../.github/workflows/quality.yml)
-is manually dispatched. It defines `Hosted quality (optional)` under the `tests`
-job key and an independent `gnn-conformance` job with display name
-`gnn conformance (pinned)`. Both use the locked project environment
-and the shared setup action; the parser keeps its separate interpreter.
+runs an advisory lint/types job on pull requests (documentation-only changes
+are ignored by `paths-ignore`) and reserves the heavy suite for push to
+`main`, a weekly schedule, and manual dispatch. It defines `Hosted quality
+(optional)` under the `tests` job key and an independent `gnn-conformance`
+job with display name `gnn conformance (pinned)`. All jobs use the locked
+project environment and the shared setup action; the parser keeps its
+separate interpreter.
 See [CI tools](../tools/ci_tools.md) for the job contract, the conditional
 parser test and the per-attempt evidence bundles.
 

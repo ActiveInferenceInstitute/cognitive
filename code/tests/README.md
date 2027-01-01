@@ -80,11 +80,14 @@ temporary directory), `temp_dir`, `sample_matrix_2d`, `sample_matrix_3d`,
 
 ## Continuous integration
 
-The manually dispatched `quality.yml` workflow uses Python 3.12, the project's
-only supported Python minor version. The `tests` job runs the full suite with
-branch coverage, documentation checks, manuscript rendering, benchmarks,
-mutation tests, package checks and graph replay. The `gnn-conformance` job
-checks the pinned parser separately.
+The `quality.yml` workflow uses Python 3.12, the project's
+only supported Python minor version. Pull requests run an advisory
+`pr-advisory` job with `./run.sh lint` and `./run.sh types` only; the heavy
+`tests` job runs the full suite with branch coverage, documentation checks,
+manuscript rendering, benchmarks, mutation tests, package checks and graph
+replay on push to `main`, a weekly schedule, and manual dispatch. The
+`gnn-conformance` job checks the pinned parser separately on those same
+non-PR events.
 See [[docs/tools/ci_tools|CI tools]] for details and the
 [[docs/development/contribution_guide|contribution guide]] for the required
 local checks.

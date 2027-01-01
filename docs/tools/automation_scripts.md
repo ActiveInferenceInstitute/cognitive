@@ -42,4 +42,6 @@ no external automation services.
 
 Run any script with `python <path> --help` for its options. Use `./run.sh` for
 the shared local gates. The optional hosted workflow
-(`.github/workflows/quality.yml`) runs on manual dispatch.
+(`.github/workflows/quality.yml`) runs an advisory lint/types check on pull
+requests and the heavy quality suite on push to `main`, schedule, and manual
+dispatch.
