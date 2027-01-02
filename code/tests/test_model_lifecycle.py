@@ -457,6 +457,28 @@ def test_state_space_and_component_validation() -> None:
         TransitionModel(valid, actions, {"hold": np.eye(2)}, 1)
 
 
+def test_transition_model_rejects_booleans_as_integers() -> None:
+    """Boolean JSON values are not action indexes or a temporal horizon.
+
+    ``as_integer`` already rejects bool (``True`` is an ``int`` subclass, so
+    ``int(True)`` is ``1``). Action lookup and the horizon guard must do the same.
+    """
+    valid = StateSpace([2], {"states": ["a", "b"]}, {"identity": np.eye(2)})
+    actions = StateSpace([2], {"actions": ["hold", "move"]}, {"identity": np.eye(2)})
+    transitions = TransitionModel(
+        valid,
+        actions,
+        {"hold": np.eye(2), "move": np.array([[0.0, 1.0], [1.0, 0.0]])},
+        1,
+    )
+    with pytest.raises(ValueError, match="action must be an integer"):
+        transitions.get_transition_matrix(True)
+    with pytest.raises(ValueError, match="action must be an integer"):
+        transitions.get_transition_matrix(False)
+    with pytest.raises(ValueError, match="temporal_horizon must be an integer"):
+        TransitionModel(valid, actions, {"hold": np.eye(2), "move": np.eye(2)}, True)
+
+
 def test_control_mode_constructors_validate_their_parameters() -> None:
     with pytest.raises(ValueError, match="bounds must be increasing"):
         HomeostaticControl((1.0, 0.0), 0)

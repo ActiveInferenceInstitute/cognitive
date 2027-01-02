@@ -6,6 +6,7 @@ import sys
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from PIL import Image
 
 # Add the parent directory to the Python path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -218,8 +219,15 @@ class TestGeneralizedCoordinates:
             test_output_dir / "generalized_coordinates.png",
         )
 
-        # Create animation
-        visualizer.save_animation(history, test_output_dir / "belief_animation.gif", fps=30)
+        # Keep the complete trajectory for the plot. Pillow buffers every GIF
+        # frame in memory, so sample across that trajectory for the animation.
+        sampled = {key: values[::50] for key, values in history.items()}
+        path = visualizer.save_animation(sampled, test_output_dir / "belief_animation.gif", fps=30)
+        with Image.open(path) as animation:
+            assert animation.format == "GIF"
+            assert animation.n_frames == len(sampled["time"])
+            animation.seek(animation.n_frames - 1)
+            animation.load()
 
 
 @pytest.mark.visualization
