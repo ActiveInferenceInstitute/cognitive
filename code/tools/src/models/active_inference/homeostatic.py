@@ -97,6 +97,10 @@ class TransitionModel:
     def __post_init__(self) -> None:
         state_count = self.state_space.dimensions[0]
         expected_actions = self.action_space.labels.get("actions", [])
+        if isinstance(self.temporal_horizon, (bool, np.bool_)):
+            raise ValueError(
+                f"temporal_horizon must be an integer, got {self.temporal_horizon!r}"
+            )
         if self.temporal_horizon < 1:
             raise ValueError("temporal_horizon must be at least one")
         if set(self.transition_matrices) != set(expected_actions):
@@ -113,6 +117,10 @@ class TransitionModel:
 
     def get_transition_matrix(self, action: int | str) -> np.ndarray:
         labels = self.action_space.labels["actions"]
+        # ``as_integer`` rejects bool. ``True`` is an ``int``, so without this
+        # check ``int(True)`` silently selects the action at index 1.
+        if isinstance(action, (bool, np.bool_)):
+            raise ValueError(f"action must be an integer, got {action!r}")
         if isinstance(action, (int, np.integer)):
             index = int(action)
             if not 0 <= index < len(labels):
