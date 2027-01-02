@@ -476,9 +476,7 @@ def test_transition_model_rejects_booleans_as_integers() -> None:
     with pytest.raises(ValueError, match="action must be an integer"):
         transitions.get_transition_matrix(False)
     with pytest.raises(ValueError, match="temporal_horizon must be an integer"):
-        TransitionModel(
-            valid, actions, {"hold": np.eye(2), "move": np.eye(2)}, True
-        )
+        TransitionModel(valid, actions, {"hold": np.eye(2), "move": np.eye(2)}, True)
 
 
 def test_control_mode_constructors_validate_their_parameters() -> None:

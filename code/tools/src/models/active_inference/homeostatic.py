@@ -98,9 +98,7 @@ class TransitionModel:
         state_count = self.state_space.dimensions[0]
         expected_actions = self.action_space.labels.get("actions", [])
         if isinstance(self.temporal_horizon, (bool, np.bool_)):
-            raise ValueError(
-                f"temporal_horizon must be an integer, got {self.temporal_horizon!r}"
-            )
+            raise ValueError(f"temporal_horizon must be an integer, got {self.temporal_horizon!r}")
         if self.temporal_horizon < 1:
             raise ValueError("temporal_horizon must be at least one")
         if set(self.transition_matrices) != set(expected_actions):
